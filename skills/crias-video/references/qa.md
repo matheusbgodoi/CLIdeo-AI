@@ -1,0 +1,19 @@
+# QA — verify before showing the reel
+
+Report only checks you actually ran, with numbers. Write findings, not verdicts — never "looks great" without having opened the frames.
+
+| Check | Pass | How |
+|---|---|---|
+| Spec | 1080×1920, H.264, yuv420p, audio present, fps as planned, duration ±5% of plan | `ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate:format=duration -of json final.mp4` |
+| Timeline | `check-plan.mjs` prints OK; no delayed card > 1.5 s; no one-word running cards | `node scripts/check-plan.mjs plan.json` |
+| Safe zones | nothing readable touches a dead zone or the button rail on fully-built cards | render once with `"showSafeZones": true`; `scripts/contact-sheet.sh qa.mp4 sheet.png 10` |
+| Caption text | every hook/editorial/CTA word is what is said; low-confidence words confirmed | read `plan.json` blocks against the re-transcription |
+| Caption sync | each card appears on its first word (±0.1 s) unless delayed by a hold | stills at word starts (`ffmpeg -ss <t> -i final.mp4 -frames:v 1`) |
+| Cuts | no clipped word, false start or dangling phrase; no flash frame; no same-scale jump | re-transcribe `final.mp4` and diff against the plan; stills at each cut −0.1 / 0 / +0.1 s |
+| Overlays | face never covered; facts correct; literalness pass; under captions | stills at each anchor −0.12 / +0.06 / +0.30 s |
+| Audio | −14 LUFS ±1, TP ≤ −1, no clicks at cuts, music under voice | `ffmpeg -i final.mp4 -af ebur128 -f null -` (read the summary) |
+| Phone pass | readable at ~390 px wide | scale a contact sheet to 390 px width and look |
+
+Rounds: fix one or two concrete issues per round (frame, problem, fix), two to four rounds. If a check fails, fix it in the stage that owns it (cut → stage 3, words → plan, overlay → project composition, audio → mix).
+
+Hand-off to the user (Gate 2): where the file is (open it), duration, what was cut and why (1–2 lines), caption plan summary (hook / editorial lines / CTA), overlays, audio numbers, what was **not** verified, and 2–3 optional changes.

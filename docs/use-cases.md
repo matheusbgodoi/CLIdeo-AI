@@ -1,0 +1,35 @@
+# Use cases
+
+Each case lists what the agent does and where it stops for approval (Gate 1 = edit plan, Gate 2 = finished reel).
+
+## 1. Raw take → reel (main case)
+> "Edit take-03.mp4 into a 30 s reel with the usual captions."
+- Transcribe, build the content model, pick the hook and the payoff, plan cuts to ~30 s.
+- **Gate 1**: cut list, caption spec (hook keyword + palette, editorial lines, CTA), overlays, music.
+- Cut (frame-accurate, punch-in alternation), re-transcribe, captions + overlays, mix to −14 LUFS.
+- **Gate 2**: final reel opened, QA numbers, optional tweaks.
+
+## 2. Captions only on an edited reel
+> "Put captions on final.mp4."
+- Transcribe, propose the caption spec (**Gate 1** = spec only), render, QA (**Gate 2**).
+- If the reel already has burned captions or a watermark, say so before doing anything.
+
+## 3. Long source → several clips
+> "Cut this 20-minute podcast into the 5 best clips."
+- Score candidates (hook, coherence, value, energy, platform fit; standalone test), propose 5 with reasons and rejected alternatives (**Gate 1**), then produce each clip with the caption track (**Gate 2** per batch).
+
+## 4. Motion graphics for a talking head
+> "Add motion graphics for the numbers he mentions."
+- A/B/C treatment per line, representation table, timing classes, face box; overlays as a per-reel composition (`templates/ReelWithOverlays.tsx`); captions stay `simples` while overlays show.
+
+## 5. Safe-zone check
+> "Does my caption cover the Instagram buttons?"
+- Render with `"showSafeZones": true`, contact sheet, report which frames break which zone.
+
+## 6. Plan only
+> "How would you edit this? Don't render yet."
+- Stop after Gate 1 with the edit plan document.
+
+## 7. Restyle the hook
+> "Make the hook red with the caps style."
+- Change the hook block (`style: "caps"`, `palette: "vermelho"`, `serif` accent word), re-check, re-render only.
