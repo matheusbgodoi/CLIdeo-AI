@@ -11,7 +11,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SKILL = join(ROOT, "skills", "crias-video");
+const SKILL = join(ROOT, "skills", "clideo");
 const OM = process.env.OPENMONTAGE_DIR || join(homedir(), "Developer", "OpenMontage");
 const ESBUILD = join(OM, "remotion-composer", "node_modules", ".bin", "esbuild");
 
@@ -19,7 +19,7 @@ const ESBUILD = join(OM, "remotion-composer", "node_modules", ".bin", "esbuild")
 const TEXT = "Você sabe quanto custa um vídeo ruim, não sabe? Ninguém conta isso, mas custa clientes. Siga pra mais.";
 const WORDS = TEXT.split(" ").map((word, i) => ({ word: ` ${word}`, start: i * 0.3, end: i * 0.3 + 0.25 }));
 
-const tmp = mkdtempSync(join(tmpdir(), "crias-test-"));
+const tmp = mkdtempSync(join(tmpdir(), "clideo-test-"));
 const write = (name, value) => {
   const p = join(tmp, name);
   writeFileSync(p, JSON.stringify(value));
@@ -33,7 +33,7 @@ const makePlan = (spec, words = WORDS) => {
 };
 
 const SPEC = {
-  videoSrc: "crias/x.mp4",
+  videoSrc: "clideo/x.mp4",
   blocks: [
     { mode: "hook", from: 0, to: 4, style: "glow", palette: "vermelho", hero: ["custa"] },
     { mode: "simples", from: 4, to: 10 },
@@ -46,7 +46,7 @@ test("make-plan builds blocks, trims words, marks emphasis and passes props thro
   const { props, stderr } = makePlan(SPEC);
   assert.equal(stderr, "");
   assert.equal(props.safeZone, "instagram-reels");
-  assert.equal(props.videoSrc, "crias/x.mp4");
+  assert.equal(props.videoSrc, "clideo/x.mp4");
   assert.deepEqual(props.blocks.map((b) => b.mode), ["hook", "simples", "editorial", "cta"]);
   assert.equal(props.blocks[0].palette, "vermelho");
   assert.equal(props.blocks[0].words[0].word, "Você");
@@ -67,7 +67,7 @@ test("make-plan applies fixes and a matching script, and warns on gaps", () => {
 
 const bundled = () => {
   const out = join(tmp, "captionTrack.cjs");
-  const r = spawnSync(ESBUILD, [join(SKILL, "engine", "remotion", "crias", "lib", "captionTrack.ts"), "--bundle", "--platform=node", "--format=cjs", `--outfile=${out}`, "--log-level=warning"]);
+  const r = spawnSync(ESBUILD, [join(SKILL, "engine", "remotion", "clideo", "lib", "captionTrack.ts"), "--bundle", "--platform=node", "--format=cjs", `--outfile=${out}`, "--log-level=warning"]);
   assert.equal(r.status, 0, String(r.stderr));
   return createRequire(import.meta.url)(out);
 };
@@ -107,4 +107,15 @@ timelineTest("editorial roles: payoff hero, serif accent, pronouns are content",
   assert.equal(role("depressão?"), "serif");
   assert.equal(role("Você"), "content");
   assert.equal(role("de"), "connector");
+});
+
+test("make-plan joins split words and fixes words by original index", () => {
+  // original indices: 2 "super" + 3 "poderes" joined; 6 "code" fixed only there
+  const words = ["Eu", "dei", "super", "poderes", "pro", "meu", "code", "vibe", "code"].map((w, i) => ({ word: w, start: i * 0.3, end: i * 0.3 + 0.25 }));
+  const { props, stderr } = makePlan({ fixesAt: { 6: "Code" }, join: [2], blocks: [{ mode: "editorial", from: 0, to: 4, serif: ["superpoderes"] }, { mode: "simples", from: 4, to: 9 }] }, words);
+  assert.equal(stderr, "");
+  assert.deepEqual(props.blocks[0].words.map((w) => w.word), ["Eu", "dei", "superpoderes"]);
+  assert.equal(props.blocks[0].words[2].emphasis, "serif");
+  assert.equal(props.blocks[0].words[2].endMs, 1150, "joined word ends with its last part");
+  assert.deepEqual(props.blocks[1].words.map((w) => w.word), ["pro", "meu", "Code", "vibe", "code"]);
 });

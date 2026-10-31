@@ -1,0 +1,34 @@
+# Audio — voice, music, SFX, loudness
+
+Everything is mixed by `clideo mix audio-plan.json mix.wav` (`scripts/mix.py`, one ffmpeg graph), muxed under the muted render, then normalised once by `clideo finalize`.
+
+## Voice (always)
+`"voice": {"path": "cut_voice.wav", "level": true}` applies: high-pass 75 Hz → `dynaudnorm` (raises quiet phrases, lowers loud ones) → 3:1 compressor (−21 dB threshold) → limiter at −1.5 dBFS. Measured on a real take: LRA 5.4 → 1.9 LU, peak +0.1 → −1.5 dBFS (no clipping). Keep the voice dry otherwise.
+
+Extract the voice from the cut losslessly (`pcm_s24le`, 48 kHz) and keep it separate from the picture until the final mux.
+
+## Music (optional — ask or follow the brief)
+- Matheus's taste: clean trap / hip-hop instrumentals, often "slowed" (e.g. "Tell Em" slowed, "Ransom" instrumental). Find with the `youtube-downloader` MCP or `yt-dlp "ytsearch10:<query>"`; prefer high-view instrumental uploads, no vocals.
+- **Find the drop**: momentary loudness / low-end RMS per 100 ms; the drop is the largest sustained jump (e.g. +55 dB in 20–120 Hz at 7.55 s).
+- **Sync the drop** to the reel's biggest visual beat (reveal, flash, first item): `offsetS = dropInTrack − targetTime` (example: 7.55 − 4.20 → start the track at 3.35 s so the drop hits the Superman flash).
+- **Level**: `"gainDb": -7, "duck": true, "duckRatio": 3, "duckThreshold": 0.05` left a trap bed ~12.5 LU under continuous speech. A strong duck (ratio 5, thr 0.03) left it 19.5 LU under — inaudible on a phone. Measure the ducked stem; aim 12–14 LU below the voice.
+- Fade in 0.3 s, fade out 0.8 s.
+- **Rights**: commercial tracks can get the reel muted or demoted on Instagram. Always also deliver a **version without music** so the track can be added from Instagram's own library at the same drop.
+
+## B-roll audio
+`"clips": [{"path", "atS", "fromS", "durS", "gainDb": -16..-20}]` — only while the clip is visible, faded 80/150 ms; loud clips (−10 LUFS) at −20 dB.
+
+## SFX (`clideo sfx`, synthesized, royalty-free)
+| Effect | Use | Level in plan |
+|---|---|---|
+| `whoosh` (0.45 s, peak at 55 %) | every layout change (full↔split); start 20 ms before the change so the peak lands mid-transition | −14 dB |
+| `whoosh --dur 0.35` (soft) | panel swaps inside a split, phone/card entrances | −16/−17 dB |
+| `impact` | flashes, reveals, the drop moment | −10 dB |
+| `pop` | badges, small UI (sparingly) | −18 dB |
+
+Never on every jump cut; thin them out during dense speech. Every SFX belongs to a visual event.
+
+## Loudness and delivery
+- `clideo finalize in.mov out.mp4`: two-pass loudnorm to **−14 LUFS**, true-peak target −1.5 (AAC overshoots; delivered peak ≤ −1), H.264 yuv420p (Remotion renders yuvj420p), AAC 192k, faststart.
+- Verify: `ffmpeg -i out.mp4 -af ebur128=peak=true -f null -` → I ≈ −14.0, peak ≤ −1.
+- Re-transcribe the final and diff against the cut transcript: same words, timing offset ≈ 0 (example: median 0 ms, max 140 ms).

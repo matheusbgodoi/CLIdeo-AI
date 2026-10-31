@@ -1,0 +1,120 @@
+{
+ "videoSrc": "clideo/cinco-repos/cut_video.mp4",
+ "serifFont": "chamberi",
+ "fps": 30,
+ "fixesAt": {
+  "25": "Claude",
+  "26": "Code",
+  "43": "IA",
+  "47": "degradês",
+  "94": "CAPTCHA",
+  "108": "use",
+  "117": "Claude",
+  "118": "Code",
+  "162": "Cloudflare,",
+  "181": "se",
+  "219": "REPOS",
+  "228": "sua",
+  "206": "Markdown.",
+  "150": "sabe",
+  "151": "se a",
+  "130": "coding,"
+ },
+ "join": [
+  21,
+  97
+ ],
+ "blocks": [
+  {
+   "mode": "hook",
+   "from": 0,
+   "to": 9,
+   "style": "glow",
+   "palette": "laranja",
+   "hero": [
+    "burro,"
+   ]
+  },
+  {
+   "mode": "simples",
+   "from": 9,
+   "to": 19
+  },
+  {
+   "mode": "editorial",
+   "from": 19,
+   "to": 23,
+   "serif": [
+    "superpoderes"
+   ]
+  },
+  {
+   "mode": "simples",
+   "from": 23,
+   "to": 35
+  },
+  {
+   "mode": "simples",
+   "from": 35,
+   "to": 57
+  },
+  {
+   "mode": "editorial",
+   "from": 57,
+   "to": 64,
+   "hero": [
+    "60"
+   ],
+   "serif": [
+    "clichês"
+   ]
+  },
+  {
+   "mode": "simples",
+   "from": 64,
+   "to": 126
+  },
+  {
+   "mode": "editorial",
+   "from": 126,
+   "to": 136,
+   "serif": [
+    "edit."
+   ]
+  },
+  {
+   "mode": "simples",
+   "from": 136,
+   "to": 199
+  },
+  {
+   "mode": "editorial",
+   "from": 199,
+   "to": 207
+  },
+  {
+   "mode": "simples",
+   "from": 207,
+   "to": 217
+  },
+  {
+   "mode": "cta",
+   "from": 217,
+   "to": 220,
+   "hero": [
+    "REPOS"
+   ],
+   "accentColor": "#E8825F"
+  },
+  {
+   "mode": "cta",
+   "from": 220,
+   "to": 225
+  },
+  {
+   "mode": "cta",
+   "from": 225,
+   "to": 230
+  }
+ ]
+}

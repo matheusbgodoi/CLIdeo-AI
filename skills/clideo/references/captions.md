@@ -1,0 +1,114 @@
+# Captions — the CRIAs caption track
+
+Status: **default** for Matheus's reels (track grammar requested 2026-10-31; placement rule "one fixed place, never on the face" set the same day — see `layouts.md`).
+
+Origin: Matheus's own Premiere extension **CRIAs Captions** (119 MOGRT templates + a segmenter). On his Mac: `~/Library/Application Support/Adobe/CEP/extensions/CRIAs Captions/` — previews in `templates/mogrets/capas/*.mp4`, rules in `js/cf-caption-segmenter.js`. When a style question is not answered here, watch the previews; do not invent a look.
+
+## 1. Track plan (the grammar)
+
+A reel's captions are one ordered list of **blocks**, each with a mode:
+
+| Order | Mode | Use for | Look |
+|---|---|---|---|
+| 1 | `hook` | The opening line (first 1–3 s), the one that opens the loop | Keyword on stage with its own face and colour (see §6) |
+| 2 | `simples` | Everything that is just speech | One clean white line, bold, uniform |
+| 3 | `editorial` | Impact lines: the claim, punchline, negation, reveal, emotional peak | Stacked typographic block, hero word, serif accent |
+| 4 | `simples` | Back to speech | — |
+| last | `cta` | The call to action (follow, comment, link, buy) — **always editorial** | Same as editorial; optional brand `accentColor` on hero/serif |
+
+**Placement: one fixed place for every mode.** All cards sit with their bottom edge on the same baseline (Reels: y 1000 = the split seam); editorial/CTA cards grow upward only to just under the chin; only a hook may cover the face. Use `CaptionTrack anchor` (layouts.md §2). Without `anchor` (no speaker, e.g. text-only reels) running captions sit at the bottom of the safe band and editorial cards are centred.
+
+Choosing editorial lines (judgement rules):
+- An editorial line must be worth a screenshot: a claim, a number with meaning, a contrast, a negation, a payoff. Not a transition ("então", "e aí").
+- Cadence: at most one editorial block every ~6–8 s of speech; never two in a row; never right after the hook (put ≥ 1 simples card between).
+- Prefer complete short ideas (≤ 8 words). Split a long impact sentence: keep the payoff part editorial, the setup simples.
+- The hook is a single block of ≤ 6 words with one keyword. If the opening sentence is longer, the remainder becomes simples.
+- One colour per video for hooks (palette), unless it is a showcase. Brand pieces: use the brand's accent (read the brand identity skill if one exists).
+
+## 2. Plan spec → props (commands)
+
+1. Word timestamps: OpenMontage `transcriber` (faster-whisper; `language: "pt"`, `model_size: "medium"` for real takes, `small` for TTS). Output `word_timestamps`.
+2. Write a spec (word indices, `to` exclusive):
+
+```json
+{
+  "videoSrc": "clideo/take.mp4",
+  "serifFont": "chamberi",
+  "fixes": {"atar": "atrai"},
+  "blocks": [
+    {"mode": "hook", "from": 0, "to": 4, "style": "glow", "palette": "violeta", "hero": ["Nike"]},
+    {"mode": "simples", "from": 4, "to": 13},
+    {"mode": "editorial", "from": 13, "to": 16, "serif": ["passadona,"]},
+    {"mode": "simples", "from": 16, "to": 20},
+    {"mode": "cta", "from": 20, "to": 24, "serif": ["consagrada."]}
+  ]
+}
+```
+
+3. Build, check, render:
+
+```bash
+node scripts/make-plan.mjs --words words.json --spec spec.json --out plan.json --media <take.mp4>
+node scripts/check-plan.mjs plan.json            # prints the card timeline; exit 1 on violations
+cd "$OPENMONTAGE_DIR/remotion-composer" && npx remotion render src/clideo/index.ts CaptionTrackVideo out.mp4 --props=plan.json
+```
+
+- Media referenced by props lives under `remotion-composer/public/` (e.g. `public/clideo/take.mp4` → `"videoSrc": "clideo/take.mp4"`). Absolute paths also resolve.
+- Whisper mishears and splits words. Fix with `"fixesAt": {"<index>": "Word"}` (one word), `"fixes"` (every occurrence), `"join": [i]` (word i + i+1, e.g. "super"+"poderes"), or `"script"` (when token counts match). Indices are the transcript's original ones.
+- Never ship unverified words in a hook, editorial or CTA card. Cross-check with a second transcription (personal-media `edit_transcribe_blocks`, or re-transcribing the final): example "vibe code" vs "vibe coding" — two of three said "coding", the script said "coding" → fixed before delivery.
+- The spoken take is the source, not the script: speakers improvise; caption what was said.
+- `--media` sets `durationInSeconds` from the take so the render ends with it. Add `"showSafeZones": true` for a QA render.
+
+## 3. Segmentation (from the CRIAs segmenter v1.2.0)
+
+- Break on: silence ≥ 280 ms, any punctuation (`, . ? ! : ; —`), word cap, duration cap.
+- Presets — `simples`: ≤ 4 words / 28 chars / 1.5 s. `editorial`/`cta`: ≤ 8 words / 48 chars / 2.8 s.
+- Orphans: a one-word card after continuous speech borrows the previous card's last word; that card then keeps its trailing connector.
+- Connectors: a dangling connector (`de`, `que`, `e`, `a`…) moves to the next card.
+- Never split a spoken number or cross a sentence end inside one card.
+
+## 4. Editorial grammar (roles)
+
+| Role | Size (× hero) | Face | Chosen by |
+|---|---|---|---|
+| `hero` | 1.0 | Helvetica Neue Bold, tracking −0.045em | Auto: the **payoff** = last content word with ≥ 4 letters ("de **tristeza**", "isso **agora**"). Override with `hero`. |
+| `serif` | 1.08 | **Chamberi Display Bold Italic** (CRIAs templates' accent face) | Manual only (`serif`), the emotional/accent word, ≤ 1 per card |
+| `content` | 0.52 | Bold | Other meaningful words (pronouns included: "Você") |
+| `connector` | 0.34 | Weight 500 | Articles, prepositions, conjunctions |
+
+- A card with a serif accent and < 5 words has no bold hero ("Equilíbrio / atrai / *dinheiro.*"); longer cards get both ("de **tristeza** / e *depressão?*").
+- Rows: connectors glue to the next word; hero/serif own their row; two short words (≤ 5 letters) may share a row. Rows overlap (line-height 0.8) and cascade to the right (0.24 × hero per row, less for tall stacks).
+- Size: `heroSize` (default 170 px at 1080 wide) is a maximum; each card shrinks to fit the safe band in width (incl. cascade) and height.
+- `simples`: hero × 0.44 (≈ 75 px), weight 700, line-height 1.05, wraps within the band.
+- Colour: pure white, no box, no stroke; soft shadow only over footage. `accentColor` (block) or `color` (word) for a single accent.
+
+## 5. Motion and timing
+
+- Word entrance on its own timestamp: opacity 0→1, blur 0.12 em→0, slide 0.35 em from `enterFrom` (default `baixo`), 0.24 s, ease-out cubic; hero also scales 1.1→1. The block drifts into place as it fills.
+- Cards hard-cut to the next card. A card followed by a pause holds 600 ms after its last word, then fades out in 0.14 s.
+- Minimum holds: hook ≥ 1.2 s after its keyword starts; editorial/cta ≥ 350 ms after the last word; any card ≥ 400 ms. A hold delays the next card; words already spoken appear at once (`showStartMs` > `startMs`). `check-plan` warns when a card is delayed > 1.5 s — then shorten the hook/editorial block instead.
+- Never two cards on screen at once.
+
+## 6. Hook styles
+
+| `style` | CRIAs ref | Look |
+|---|---|---|
+| `glow` | Texto 98/100/101 | Small words spread across the keyword's width; keyword bold in a vertical colour gradient with bloom over a grainy spotlight; enters grey, then colours |
+| `caps` | Texto 80 | UPPERCASE bold drawn as an outline, then filled; small oblique caps spread under it; a Chamberi accent (`serif`) sliced in by a glitch; tiny tail word |
+| `serif` | Texto 96 | One giant Chamberi italic word with a gradient tint (`ouro` default) |
+| `swap` | Texto 26 | Giant Chamberi word, tiny words tucked on its top-right (`slots: {"word": "above"}`), a word below replaced on each spoken word (`slots: {"word": "swap"}`) |
+
+Palettes: `violeta`, `vermelho`, `menta`, `ouro`, `laranja` (Claude terracotta), `branco`. Keyword = `hero`; words before it sit above (spread across the keyword's width, max 4 per row), after it below (override with `slots`). A hook holds ≥ 1.2 s after its keyword — the next card waits.
+
+## 7. Fonts
+
+`serifFont`: `chamberi` (Matheus's look; licensed, local file), `redaction` (local), `playfair` (bundled, portable). `scripts/setup.mjs` copies local faces into `remotion-composer/public/fonts-local/`. A missing local font **fails the render** — never let it fall back silently. Sans: system Helvetica Neue (macOS); on Linux pass `sansFont` explicitly.
+
+## 8. Anti-patterns
+
+- TikTok highlight box / per-word colour on every word / karaoke underline (not this style).
+- Captions in dead zones or under the right button rail (see `safe-zones.md`).
+- One-word running cards, orphan connectors, re-centring lines.
+- Editorial on filler; two editorials in a row; hook text that is not what is said.
+- Mixing several hook colours in one normal video.
+- Shipping misheard words.

@@ -1,0 +1,100 @@
+{
+ "duration": 57.057,
+ "voice": {
+  "path": "assets/audio/cut_voice.wav",
+  "level": true
+ },
+ "music": {
+  "path": "assets/music/tell-em-slowed_-rNBkTXTYyQ.wav",
+  "offsetS": 3.35,
+  "gainDb": -7,
+  "duck": true,
+  "fadeInS": 0.3,
+  "fadeOutS": 0.8,
+  "duckRatio": 3,
+  "duckThreshold": 0.05
+ },
+ "clips": [
+  {
+   "path": "<downloads>/imaginou-0e06c3dc.mp4",
+   "atS": 2.98,
+   "fromS": 2.23,
+   "durS": 1.3,
+   "gainDb": -20
+  },
+  {
+   "path": "<downloads>/imaginou-c6b11cf1.mp4",
+   "atS": 4.2,
+   "fromS": 1.0,
+   "durS": 3.5,
+   "gainDb": -16
+  }
+ ],
+ "sfx": [
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 2.96,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 7.68,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 11.43,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 25.13,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 27.24,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 33.28,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 37.38,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 41.98,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 47.68,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 51.53,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 17.78,
+   "gainDb": -16
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 29.79,
+   "gainDb": -17
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 4.18,
+   "gainDb": -10
+  }
+ ]
+}
