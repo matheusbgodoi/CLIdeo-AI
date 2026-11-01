@@ -2,59 +2,67 @@
 
 Stages, in order. **Gates** = stop, show the user, end the turn, wait for approval. Never skip a gate because an earlier "go ahead" was given; approval is per gate. Exception: the user explicitly asks for end-to-end delivery ("edit 100% and leave it on my desktop") — then keep going, write every decision into `edit-plan.md`, and report them at the end.
 
+`clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>` (SKILL.md). Work in `$OPENMONTAGE_DIR/projects/<reel-id>/` (kebab-case id); run `clideo mix` from there (audio-plan paths are relative to the current directory). Put media the renderer reads under `$OPENMONTAGE_DIR/remotion-composer/public/clideo/<reel-id>/`.
+
 | # | Stage | Output (in `projects/<reel-id>/`) | Gate |
 |---|---|---|---|
-| 0 | Preflight | engine ready (`scripts/setup.mjs`), take probed | — |
-| 1 | Understand | `artifacts/words.json`, content model notes | — |
-| 2 | Edit plan | `artifacts/edit-plan.md`: cut list, caption spec, overlay plan, music/SFX | **Gate 1: approve the plan** |
-| 3 | Cut | `renders/cut.mp4` (+ Premiere XML if personal-media) | — |
-| 4 | Re-time | `artifacts/words-cut.json` (re-transcribed cut) | — |
-| 5 | Captions + overlays | `artifacts/plan.json` (checked), project composition if overlays | — |
-| 6 | Render + audio | `renders/final.mp4` | — |
-| 7 | QA | `artifacts/qa.md` + contact sheets | **Gate 2: approve the reel** |
-
-Work in `$OPENMONTAGE_DIR/projects/<reel-id>/` (kebab-case id). Put media the renderer reads under `remotion-composer/public/clideo/<reel-id>/`.
+| 0 | Preflight | engine ready, take probed | — |
+| 1 | Understand | `artifacts/words_raw.json`, speech blocks, content model notes | — |
+| 2 | Edit plan | `artifacts/edit-plan.md`: cuts, stage, caption spec, b-roll, audio | **Gate 1: approve the plan** |
+| 3 | Cut | `assets/cut_video.mp4`, `assets/audio/cut_voice.wav` (+ Premiere XML with personal-media) | — |
+| 4 | Re-time | `artifacts/words_cut.json`, `artifacts/spec.json`, `artifacts/plan.json` (checked) | — |
+| 5 | Assets | keyed WebMs, page captures, music, SFX (under `public/clideo/<reel-id>/` and `assets/`) | — |
+| 6 | Compose + render | `src/clideo/projects/<reel-id>.tsx`, `renders/video-muted.mp4` | — |
+| 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `renders/final-no-music.mp4`, `review/` | **Gate 2: approve the reel** |
 
 ## 0. Preflight
-- `node <skill>/scripts/setup.mjs` (idempotent; `--skip-make --skip-pip` when already set up).
+- First run on a machine: `clideo setup` (clones OpenMontage if missing, creates its Python venv, installs the Remotion entry `src/clideo`, fonts, type-checks). Later runs: `clideo setup --skip-make --skip-pip` (refreshes the engine only).
 - Probe the take: `ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of json <take>`. Note rotation, fps, audio.
 - If the take already has burned captions or a watermark, stop and say so (captions would collide).
 
-## 1. Understand (cutting.md §2)
-Transcribe (`transcriber`, explicit language), build the speech/silence map and the content model: hook candidates, claims, payoffs, CTA, restarts, overlay cues, doubtful words/facts, face box.
+## 1. Understand (cutting.md §2, language.md)
+- Identify the spoken language. Transcribe with it set explicitly (OpenMontage `transcriber`, `language: "pt"` / `"en"`) → `words_raw.json` (the `word_timestamps` array).
+- Speech/silence map: personal-media MCP `edit_plan` + `edit_transcribe_blocks` when available; otherwise OpenMontage `silence_cutter` analysis + an ffmpeg envelope (cutting.md §4).
+- Content model: hook candidates, claims, payoffs, CTA, restarts, overlay cues, doubtful words/facts. Check spoken facts against their sources. Measure the face (layouts.md §3).
 
 ## 2. Edit plan → Gate 1
 One short document the user can approve in a minute:
 - **Cuts**: kept blocks (in/out, text), removed (reason), target duration.
-- **Caption spec**: block ranges with modes — hook (style + palette + keyword), simples, editorial lines (with hero/serif words), CTA (captions.md §1).
 - **Stage**: segments `full`/`split` with panel ids and zooms; mode changes on cut points (layouts.md).
+- **Caption spec**: block ranges with modes — hook (style + palette + keyword), simple, editorial lines (hero/serif words), CTA (captions.md §1).
 - **B-roll per panel**: source, trim, key/capture, the word each key moment lands on (broll.md).
 - **Overlays** (full-frame only): line → representation → timing class (motion-overlays.md).
-- **Audio**: music source/decision, SFX events, loudness target.
+- **Audio**: music source/decision and drop target, SFX events, loudness target.
 - **Words to confirm**: low-confidence words that will appear in hook/editorial/CTA.
-Show it, end the turn.
+Write it in the user's language. Show it, end the turn.
 
 ## 3. Cut (cutting.md §4)
-personal-media flow when available, else `silence_cutter` + frame-accurate FFmpeg re-encode. Apply punch-in alternation now (before captions) if planned.
+- Validated cut list: personal-media `edit_build_sequence` (checks every cut point, writes Premiere XML) when available; else cut points from `silence_cutter` / measured valleys.
+- Frame-exact re-encode from the original take (never `-c copy`): `cut_video.mp4` at ≥ 1.5× the delivery size (4K source → 1620×2880, so stage zooms stay sharp) and the voice losslessly: `cut_voice.wav` (`pcm_s24le`, 48 kHz).
+- Punch-ins are not baked: the stage zooms at render time (layouts.md §4).
 
 ## 4. Re-time
-Re-transcribe `cut.mp4` (verifies the edit too) → `words-cut.json`. Compare its text with the planned text; any clipped word or false start → back to stage 3.
+- Re-transcribe the cut (it also verifies the edit) → `words_cut.json`. Any clipped word or false start → back to stage 3.
+- Map the approved caption spec onto `words_cut.json` indices → `spec.json` (captions.md §2; `language` required).
+- `clideo plan --words words_cut.json --spec spec.json --out plan.json --media ../assets/cut_video.mp4`
+- `clideo check plan.json` must print `OK`; fix warnings about delayed cards, one-word cards and languages without connector lists.
 
-## 5. Captions + overlays
-- Map the approved caption spec onto `words-cut.json` indices → `spec.json`.
-- `node <skill>/scripts/make-plan.mjs --words words-cut.json --spec spec.json --out plan.json --media <cut.mp4>`
-- `node <skill>/scripts/check-plan.mjs plan.json` must print `OK`; fix warnings about delayed cards and one-word cards.
-- Overlays: copy `templates/ReelWithOverlays.tsx` into `src/clideo/projects/<reel-id>.tsx`, register it, measure the face box, implement the planned overlays.
+## 5. Assets (broll.md, audio.md)
+`clideo key` for green/black/white backgrounds (check `--preview`), `clideo capture` for pages, music via the `youtube-downloader` MCP or `yt-dlp` (find the drop), `clideo sfx` for whooshes/impacts.
 
-## 6. Render + audio
-- `cd $OPENMONTAGE_DIR/remotion-composer && npx remotion render src/clideo/index.ts <CaptionTrackVideo|reel-id> ../projects/<id>/renders/captioned.mp4 --props=../projects/<id>/artifacts/plan.json`
-- Music/SFX/loudness per `audio.md` (mix after captions, normalize once at the end).
-- Final encode: `bash <skill>/scripts/finalize.sh captioned.mp4 final.mp4` — two-pass loudnorm to −14 LUFS (TP −1.5 target so AAC stays ≤ −1), H.264 yuv420p (Remotion outputs yuvj420p), AAC 192k, faststart.
+## 6. Compose + render
+- Captions over the plain take: render `CaptionTrackVideo` (no composition needed).
+- Stage, b-roll or overlays: copy `examples/five-repos/five-repos.tsx` (full/split stage) or `templates/ReelWithOverlays.tsx` (overlays in full frame) into `src/clideo/projects/<reel-id>.tsx`, register it in `projects/index.ts` (engine.md), measure the face, implement the plan.
+- QA render first: `"showSafeZones": true` in a copy of `plan.json`, `clideo render <id> plan-qa.json qa.mp4 --scale=0.4`; contact sheet; fix.
+- Final render, muted (audio is mixed separately): `clideo render <id> plan.json ../renders/video-muted.mp4 --muted --crf=16`.
 
-## 7. QA → Gate 2 (qa.md)
-Run the checks, write `qa.md` with what was actually checked and the numbers, deliver (`~/Desktop/<title> - final.mp4` and `<title> - sem musica.mp4` when music is commercial), open it for the user, end the turn.
+## 7. Audio, deliver, QA → Gate 2 (audio.md, qa.md)
+- `clideo mix audio-plan.json mix.wav` (and a plan without `music` for the no-music version).
+- Mux: `ffmpeg -i video-muted.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le muxed.mov` → `clideo finalize muxed.mov final.mp4` (−14 LUFS, TP −1.5 target so AAC stays ≤ −1, H.264 yuv420p, AAC 192k, faststart). Same for the no-music mix.
+- Re-transcribe `final.mp4` and diff against `words_cut.json`; measure loudness; contact sheet into `review/`.
+- Deliver: `~/Desktop/<title> - final.mp4` plus the no-music version whenever the reel has music (file names in the user's language: Matheus gets `<title> - sem musica.mp4`). Open the final for the user. Hand-off in the user's language (SKILL.md output contract). End the turn.
 
 ## Shortcuts
-- **Captions only** (user hands an already-edited reel): stages 1 → 5 → 6 → 7, Gate 1 = the caption spec only.
+- **Captions only** (user hands an already-edited reel): stages 1 → 4 → 6 with `CaptionTrackVideo` rendered **without** `--muted` (the take's own audio plays) → `clideo finalize` → QA. Gate 1 = the caption spec only.
 - **Plan only**: stop after Gate 1.
 - **Full OpenMontage production** (generated assets, not an existing take): follow OpenMontage `AGENT_GUIDE.md` pipelines; use this skill's caption track at its compose stage.

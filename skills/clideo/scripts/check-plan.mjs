@@ -29,7 +29,7 @@ const esbuild = spawnSync(
 );
 if (esbuild.status !== 0) throw new Error("esbuild failed — run scripts/setup.mjs first");
 
-const { buildCaptionTrack, HOOK_HOLD_AFTER_KEYWORD_MS } = createRequire(import.meta.url)(bundle);
+const { buildCaptionTrack, hasWordLists, HOOK_HOLD_AFTER_KEYWORD_MS } = createRequire(import.meta.url)(bundle);
 const props = JSON.parse(readFileSync(propsPath, "utf8"));
 const cards = buildCaptionTrack(props.blocks);
 const errors = [];
@@ -45,12 +45,16 @@ cards.forEach((c, n) => {
   if (c.endMs <= c.showStartMs) errors.push(`card ${n} is empty`);
   if (n > 0 && c.showStartMs < cards[n - 1].endMs) errors.push(`cards ${n - 1} and ${n} overlap`);
   if (c.showStartMs - c.startMs > 1500) warnings.push(`card ${n} appears ${c.showStartMs - c.startMs} ms after its first word (a hold pushed it; shorten the hook/editorial block)`);
-  if (c.kind === "caption" && c.variant === "simples" && c.caption.words.length === 1 && n < cards.length - 1) warnings.push(`card ${n} is a one-word running caption: "${text(c)}"`);
+  if (c.kind === "caption" && c.variant === "simple" && c.caption.words.length === 1 && n < cards.length - 1) warnings.push(`card ${n} is a one-word running caption: "${text(c)}"`);
 });
 for (const c of cards.filter((c) => c.kind === "hook")) {
   const keyword = c.spec.words.find((w) => w.emphasis === "hero");
   if (!keyword) warnings.push(`hook "${text(c)}" has no keyword marked "hero" (last word used)`);
   else if (c.endMs < keyword.startMs + HOOK_HOLD_AFTER_KEYWORD_MS) errors.push(`hook "${text(c)}" holds less than ${HOOK_HOLD_AFTER_KEYWORD_MS} ms after its keyword`);
+}
+for (const language of new Set(props.blocks.map((b) => b.language))) {
+  if (language === undefined) warnings.push("blocks have no language (plan from Clideo <= 0.2): read as pt-BR; rebuild with make-plan");
+  else if (!hasWordLists(language)) warnings.push(`no connector lists for "${language}": captions render, connector rules are off (add them in lib/language.ts)`);
 }
 if (cards.length && cards[0].kind !== "hook") warnings.push("plan does not open with a hook");
 const last = cards[cards.length - 1];

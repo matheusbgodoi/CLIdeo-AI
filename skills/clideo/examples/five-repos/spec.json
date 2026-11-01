@@ -1,5 +1,6 @@
 {
- "videoSrc": "clideo/cinco-repos/cut_video.mp4",
+ "language": "pt-BR",
+ "videoSrc": "clideo/five-repos/cut_video.mp4",
  "serifFont": "chamberi",
  "fps": 30,
  "fixesAt": {
@@ -30,13 +31,13 @@
    "from": 0,
    "to": 9,
    "style": "glow",
-   "palette": "laranja",
+   "palette": "orange",
    "hero": [
     "burro,"
    ]
   },
   {
-   "mode": "simples",
+   "mode": "simple",
    "from": 9,
    "to": 19
   },
@@ -49,12 +50,12 @@
    ]
   },
   {
-   "mode": "simples",
+   "mode": "simple",
    "from": 23,
    "to": 35
   },
   {
-   "mode": "simples",
+   "mode": "simple",
    "from": 35,
    "to": 57
   },
@@ -70,7 +71,7 @@
    ]
   },
   {
-   "mode": "simples",
+   "mode": "simple",
    "from": 64,
    "to": 126
   },
@@ -83,7 +84,7 @@
    ]
   },
   {
-   "mode": "simples",
+   "mode": "simple",
    "from": 136,
    "to": 199
   },
@@ -93,7 +94,7 @@
    "to": 207
   },
   {
-   "mode": "simples",
+   "mode": "simple",
    "from": 207,
    "to": 217
   },

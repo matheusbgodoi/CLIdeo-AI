@@ -15,7 +15,7 @@ Give every transcript line one treatment plus a one-sentence reason:
 
 Rhythm: open on A and close on A · no A stretch > ~8 s · a cover lasts 3–8 s · never two covers back to back · a speaker sliver < 1 s between scenes reads as a flicker (make the scenes meet) · change treatment only at line boundaries · overlays ≤ ~20% of runtime (3–6 per minute at 3–5 s each).
 
-Coexistence with the caption track: overlays and covers run under **`simples`** cards only. Hook, editorial and CTA cards own the screen — no overlay while they show.
+Coexistence with the caption track: overlays and covers run under **`simple`** cards only. Hook, editorial and CTA cards own the screen — no overlay while they show.
 
 ## 3. Choosing the representation — show, don't label
 | Spoken pattern | Representation |
@@ -58,7 +58,8 @@ Signature moves: leading edge moves first, trailing edge a beat later · contain
   - `stage`: y 420–960 full width — above the running captions.
   - `lower-left`: x 48–840, y 1100–1500 — lower thirds and chips, left of the button rail.
   - `full`: opaque covers (captions keep running on top).
-- **Face box**: measure head + hair + margin on stills at ≥ 3 timestamps (e.g. `frame_sampler` with `timestamps`, or `face_tracker` — degraded Haar cascade on this Mac, so verify by eye). Pass it as `avoid`; overlays never enter it.
+- **Face box**: measure head + hair + margin on stills at ≥ 3 timestamps (e.g. `frame_sampler` with `timestamps`, or `face_tracker` — it may fall back to a Haar cascade, so verify by eye). Pass it as `avoid`; overlays never enter it.
+- `avoid` takes a `SlotRect {left, top, width, height}`, not the stage's `FaceBox {x, y, top, bottom}`. Convert with a margin: `{ left: face.x − w/2, top: face.top − 40, width: w, height: face.bottom − face.top + 80 }` where `w` is the measured head width + 80. Under a zoomed stage, measure on the rendered frame.
 - Weight: an overlay > 40% of the frame becomes a cover — make it opaque and treat it as C. An empty card shown > 0.6 s without content reads as a glitch.
 - Minimum type at 1080 wide: body ≥ 34 px, labels ≥ 28 px, headlines ≥ 96 px. Spacing ≥ 24 px inside containers, ≥ 40 px between unrelated groups. One main read path per screen.
 

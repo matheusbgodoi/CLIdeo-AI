@@ -6,7 +6,7 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 > "Edit take-03.mp4 into a 30 s reel with the usual captions."
 - Transcribe, build the content model, pick the hook and the payoff, plan cuts to ~30 s.
 - **Gate 1**: cut list, caption spec (hook keyword + palette, editorial lines, CTA), overlays, music.
-- Cut (frame-accurate, punch-in alternation), re-transcribe, captions + overlays, mix to −14 LUFS.
+- Cut (frame-accurate), re-transcribe, stage (full/split, punch-ins on cut points), captions + b-roll, mix to −14 LUFS.
 - **Gate 2**: final reel opened, QA numbers, optional tweaks.
 
 ## 2. Captions only on an edited reel
@@ -20,7 +20,7 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 
 ## 4. Motion graphics for a talking head
 > "Add motion graphics for the numbers he mentions."
-- A/B/C treatment per line, representation table, timing classes, face box; overlays as a per-reel composition (`templates/ReelWithOverlays.tsx`); captions stay `simples` while overlays show.
+- A/B/C treatment per line, representation table, timing classes, face box; overlays as a per-reel composition (`templates/ReelWithOverlays.tsx`); captions stay `simple` while overlays show.
 
 ## 5. Safe-zone check
 > "Does my caption cover the Instagram buttons?"
@@ -30,6 +30,14 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 > "How would you edit this? Don't render yet."
 - Stop after Gate 1 with the edit plan document.
 
-## 7. Restyle the hook
+## 7. List video with split screen (the default preset)
+> "Edit this: 5 repos I use. Only me at first, split screen when I point up, each repo on top."
+- `full` on each problem, `split` on each answer with the real repo page (spotlight on the spoken line) and a GitHub badge, keyed character on the reveal with the music drop, editorial on the punchlines, CTA close-up; deliver with and without music (`references/viral-split.md`).
+
+## 8. A take in Brazilian Portuguese (or any language)
+> "Edita esse vídeo e deixa na minha mesa."
+- Same flow; transcription and caption spec set to `pt-BR`, English product names checked against their pages, captions as spoken (`pra`, `tá`), hand-off and file names in Portuguese (`references/language.md`).
+
+## 9. Restyle the hook
 > "Make the hook red with the caps style."
-- Change the hook block (`style: "caps"`, `palette: "vermelho"`, `serif` accent word), re-check, re-render only.
+- Change the hook block (`style: "caps"`, `palette: "red"`, `serif` accent word), re-check, re-render only.

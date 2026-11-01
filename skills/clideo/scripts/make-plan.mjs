@@ -11,6 +11,7 @@
  *   transcriber `word_timestamps`) or [{word, startMs, endMs}].
  * spec.json:
  *   {
+ *     "language": "pt-BR",                   // required: BCP-47 tag of the spoken language
  *     "script": "optional exact script; when its token count matches, it replaces the transcript words",
  *     "fixes": {"atar": "atrai"},           // optional token corrections (exact match, after trim)
  *     "fixesAt": {"26": "Code"},            // optional correction of one word by index
@@ -18,8 +19,8 @@
  *     "videoSrc": "clideo/take.mp4",         // any other top-level key is passed through to the props
  *     "serifFont": "chamberi",
  *     "blocks": [
- *       {"mode": "hook", "from": 0, "to": 4, "style": "glow", "palette": "violeta", "hero": ["Nike"]},
- *       {"mode": "simples", "from": 4, "to": 13},
+ *       {"mode": "hook", "from": 0, "to": 4, "style": "glow", "palette": "violet", "hero": ["Nike"]},
+ *       {"mode": "simple", "from": 4, "to": 13},
  *       {"mode": "editorial", "from": 13, "to": 16, "serif": ["passadona,"]},
  *       {"mode": "cta", "from": 20, "to": 24, "accentColor": "#FFD400"}
  *     ]
@@ -27,6 +28,8 @@
  * `from`/`to`, `fixesAt` and `join` use the transcript's ORIGINAL word indices
  * (to is exclusive); joined words count as one word on screen. `hero`/`serif` list words of
  * the block by text; `slots` maps a word to "above" | "below" | "swap" (hooks).
+ * Every block carries the spec's `language` (a block may override it for a
+ * line in another language); the engine picks its connector lists from it.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -41,6 +44,9 @@ const words = JSON.parse(readFileSync(option("--words"), "utf8"));
 const spec = JSON.parse(readFileSync(option("--spec"), "utf8"));
 const out = option("--out");
 const media = args.includes("--media") ? option("--media") : null;
+if (!spec.language) {
+  throw new Error('spec.language is required: the BCP-47 tag of the spoken language, e.g. "pt-BR" or "en-US"');
+}
 
 const toMs = (w) => ({
   word: String(w.word).trim(),
@@ -80,7 +86,7 @@ const blocks = spec.blocks.map((b, n) => {
   for (const key of [...(b.hero ?? []), ...(b.serif ?? [])]) {
     if (!slice.some((w) => w.word === key)) warnings.push(`block ${n}: "${key}" not found in its words`);
   }
-  const block = { mode: b.mode, words: slice };
+  const block = { mode: b.mode, language: b.language ?? spec.language, words: slice };
   for (const key of ["style", "palette", "accentColor"]) if (b[key] !== undefined) block[key] = b[key];
   return block;
 });

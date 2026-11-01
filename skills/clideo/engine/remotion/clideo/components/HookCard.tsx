@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { EditorialWord } from "../lib/segmentation";
 import { SerifFace } from "../lib/fonts";
+import { LEGACY_PALETTES, englishName } from "../lib/legacyNames";
 
 /**
  * Hook captions — the "diferentonas" CRIAs templates that put one keyword on
@@ -22,7 +23,7 @@ import { SerifFace } from "../lib/fonts";
  */
 
 export type HookStyle = "glow" | "caps" | "serif" | "swap";
-export type HookPalette = "violeta" | "vermelho" | "menta" | "ouro" | "laranja" | "branco";
+export type HookPalette = "violet" | "red" | "mint" | "gold" | "orange" | "white";
 export type HookSlot = "above" | "below" | "swap";
 
 export type HookWord = EditorialWord & { slot?: HookSlot };
@@ -36,12 +37,12 @@ export type HookSpec = {
 
 // [top, bottom] of the keyword's vertical gradient, then the bloom colour.
 const PALETTES: Record<HookPalette, [string, string, string]> = {
-  violeta: ["#EDE4FF", "#8B5CF6", "#A78BFA"],
-  vermelho: ["#FFE1E6", "#E11D48", "#FB7185"],
-  menta: ["#F2FFF9", "#7FE8C5", "#6EE7B7"],
-  ouro: ["#FFE48A", "#F5A300", "#FBBF24"],
-  laranja: ["#FFE3D6", "#D97757", "#E8825F"], // Claude terracotta
-  branco: ["#FFFFFF", "#E5E5E5", "#FFFFFF"],
+  violet: ["#EDE4FF", "#8B5CF6", "#A78BFA"],
+  red: ["#FFE1E6", "#E11D48", "#FB7185"],
+  mint: ["#F2FFF9", "#7FE8C5", "#6EE7B7"],
+  gold: ["#FFE48A", "#F5A300", "#FBBF24"],
+  orange: ["#FFE3D6", "#D97757", "#E8825F"], // Claude terracotta
+  white: ["#FFFFFF", "#E5E5E5", "#FFFFFF"],
 };
 
 const ENTER_SECONDS = 0.26;
@@ -97,8 +98,9 @@ export const HookCard: React.FC<{
   const enter = (w: HookWord, seconds = ENTER_SECONDS) => ramp(frame, localStart(w), Math.round(seconds * fps));
 
   const { keyword, above, below, swap } = splitSlots(spec.words);
+  const palette = englishName(spec.palette, LEGACY_PALETTES);
   const key = spec.words[keyword];
-  const [top, bottom, bloom] = PALETTES[spec.palette ?? (spec.style === "serif" ? "ouro" : "violeta")];
+  const [top, bottom, bloom] = PALETTES[palette ?? (spec.style === "serif" ? "gold" : "violet")];
   const serifKeyword = spec.style === "serif" || spec.style === "swap";
   const keyText = spec.style === "caps" ? key.word.toUpperCase() : key.word;
   const advance = serifKeyword ? SERIF_ADVANCE : SANS_ADVANCE;
@@ -202,7 +204,7 @@ export const HookCard: React.FC<{
       </span>
     );
   } else {
-    const tinted = spec.style === "serif" && spec.palette !== "branco";
+    const tinted = spec.style === "serif" && palette !== "white";
     keywordNode = (
       <span
         style={{

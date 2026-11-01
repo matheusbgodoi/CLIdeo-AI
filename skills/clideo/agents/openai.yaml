@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clideo"
+  short_description: "Edit talking-head takes into captioned split-screen reels"
+  default_prompt: "Use $clideo to edit my video into a vertical reel with the default viral split-screen preset."

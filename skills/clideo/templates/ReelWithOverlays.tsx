@@ -11,7 +11,7 @@
  *
  * Rules (references/motion-overlays.md): one new element per phrase; facts only
  * from the transcript; overlays live in SafeSlot regions and never in the face
- * box; they coexist with `simples` captions only (hook/editorial/cta cards own
+ * box; they coexist with `simple` captions only (hook/editorial/cta cards own
  * the screen); entrance ~0.55 s, exit ~0.3 s, exits end before the next entry.
  */
 import React from "react";

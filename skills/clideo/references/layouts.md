@@ -8,7 +8,7 @@ Status: **default** for talking-head reels (set by Matheus, 2026-10-31). The ful
 | `full` | Speaker fills the frame, zoomed around the face and pushed up (video bottom on frame bottom) | Hook, the pain line of each item, CTA |
 | `split` | Top panel (b-roll) down to the seam, fading into the speaker through a vertical gradient; speaker slides down so the hair starts just under the seam | When the speaker points up / says "this one here", explanations, proof |
 
-Default rhythm for list videos: `full` on the problem ("Se você…"), `split` on the answer ("use esse aqui"), `full` again on the next problem. Open full (frame 1 = face + hook text); close full (CTA close-up).
+Default rhythm for list videos: `full` on the problem ("Se você…" — "If you…"), `split` on the answer ("use esse aqui" — "use this one"), `full` again on the next problem. Open full (frame 1 = face + hook text); close full (CTA close-up).
 
 ## 2. One caption place (hard rule)
 - Every caption card's **bottom edge sits on one baseline** for the whole video — never sometimes top, sometimes bottom (it tires the viewer even inside the safe zone).
@@ -19,7 +19,7 @@ Default rhythm for list videos: `full` on the problem ("Se você…"), `split` o
 ## 3. Measure the face first (per take)
 1. Extract 4–5 frames across the take scaled to 1080×1920 with a 100 px grid: `ffmpeg -ss T -i take.mp4 -frames:v 1 -vf "scale=1080:1920,drawgrid=w=1080:h=100:t=2:c=red@0.5" f.png`.
 2. Read hair top, face centre and chin (worst case across frames, include gestures that raise the head). Example take: hair 480, centre 725, chin 970.
-3. Geometry (`lib/stage.ts` `StageGeometry`): `face {x,y,top,bottom}`, `seamY 1000`, `fadePx 230`, `headGap 18`, `transitionMs 450`, `chinGap 26`, `splitCaptionTop 650`.
+3. Geometry (`lib/stage.ts` `StageGeometry`): `width 1080`, `height 1920`, `face {x,y,top,bottom}`, `seamY 1000`, `fadePx 230`, `headGap 18`, `transitionMs 450`, `chinGap 26`, `splitCaptionTop 650`.
 4. Check the full-mode zoom leaves room: chin at zoom z = `H − (H − face.y)·z + (face.bottom − face.y)·z`. Example: z 1.15 → chin 833 (captions 920–1000 fit); z 1.32 (CTA close-up) → chin 666 (big CTA fits).
 
 Shoot / cut at ≥ 1.5× the delivery size (4K source → 1620×2880 intermediate) so zooms up to 1.5 stay sharp.
@@ -28,7 +28,7 @@ Shoot / cut at ≥ 1.5× the delivery size (4K source → 1620×2880 intermediat
 ```ts
 const SEGMENTS: StageSegment[] = [
   { fromMs: 0, mode: "full", zoom: 1.15 },
-  { fromMs: 2980, mode: "split", panel: "pelado" },
+  { fromMs: 2980, mode: "split", panel: "naked" },
   { fromMs: 4200, mode: "split", panel: "superman", enter: "cut" },   // flash inside the panel hides the swap
   { fromMs: 7700, mode: "full", zoom: 1.25 },                          // punch-in alternation 1.15 / 1.25
   { fromMs: 39410, mode: "split", panel: "security", zoom: 1.07 },     // same panel: no remount, hard punch
@@ -45,3 +45,13 @@ const SEGMENTS: StageSegment[] = [
 - Backgrounds may bleed into the top dead zone; text and logos may not.
 - For keyed subjects (no background), use the speaker's own room enlarged + blurred (`scale 1.35, blur 30px, brightness .62`) — clean and continuous with the shot.
 - Components: `SpeakerStage` (stage + panel mounting), `PageBroll`, `GitHubBadge`, `SafeSlot` (overlays in `full` mode, with face avoidance). See `broll.md`.
+
+### `SpeakerStage` props
+| Prop | Type | Meaning |
+|---|---|---|
+| `src` | path | The cut (`cut_video.mp4`), cover-fitted. Always played **muted** — the voice comes from `clideo mix`. |
+| `segments` | `StageSegment[]` | `{fromMs, mode: "full" \| "split", zoom?, panel?, enter?: "rise" \| "cut"}`; each lasts until the next. Default zoom: full 1.15, split 1.0. |
+| `geometry` | `StageGeometry` | `{width, height, face: {x, y, top, bottom}, seamY, fadePx, headGap, transitionMs, chinGap, splitCaptionTop}` (§3) |
+| `panels` | `Record<id, PanelRenderer>` | Content of the top panel per `panel` id |
+
+`PanelRenderer` = `React.FC<{durationInFrames, height}>`: rendered inside a `Sequence` that starts when its segment starts (frame 0 = panel start), `height` = the panel height (`seamY`). Consecutive segments with the same `panel` id share one mount (no remount on a punch-in). Caption placement: `<CaptionTrack anchor={{ baselineY: GEO.seamY, minTopAt: (ms) => captionTopAt(SEGMENTS, ms, GEO) }} />` (§2).

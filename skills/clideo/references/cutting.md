@@ -37,17 +37,17 @@ Duration (sources conflict — choose by goal and say which):
 1. Cut only at **speech-block edges or measured silence valleys**, never mid-word. A valley ≤ −38 dB lasting ≥ 0.10 s in a 10–20 ms envelope is a clean cut [PM]. Use **one threshold per project** for probe and build.
 2. **Handles**: 50 ms before the first syllable, 40 ms after the last [PM].
 3. **Pauses**: remove gaps ≥ 0.5 s; keep sentence-end breaths of 0.3–0.6 s (about 5–6 per 100 s — zero pauses sound robotic) [PM]; the hook is gapless [H].
-4. **Filler** ("é…", "tipo", "né", um/uh): cut on word timestamps; Whisper often omits fillers, so confirm the gap on the envelope [OM/H].
+4. **Filler** (pt "é…", "tipo", "né"; en um/uh, "like"): cut on word timestamps; Whisper often omits fillers, so confirm the gap on the envelope [OM/H].
 5. **Restarts/repeats**: keep the final clean take; detect by text overlap between adjacent blocks [PM].
 6. **Frame accuracy**: final cuts must re-encode. `video_trimmer` with `codec: copy` and its `concat` snap to keyframes — never use them for final cuts [OM gotcha]. `silence_cutter` `remove` re-encodes but joins without an audio crossfade: add a 5–10 ms `afade` in/out per segment to avoid clicks [H].
 7. **Lip sync**: audio and video share every in/out. After a speed change, caption/overlay time = t / speed factor [OM].
 8. **J/L cuts**: only when the picture cuts to B-roll/overlay (single camera) — J: next audio ~0.5 s early; L: current audio ~0.5 s past the cut; hard cuts at topic changes [OM].
-9. **Jump-cut mitigation**: alternate scale per block 1.00× / 1.10–1.20× centred on the face, baked into the video **before** captions (no tool does this; FFmpeg `crop`+`scale`, see `engine.md`). Never the same scale on both sides of a cut [H]. Or hide the jump with an overlay/B-roll cutaway anchored to block edges (an overlay ending 8 frames early flashes the face for 0.27 s) [PM].
-10. **Reframing**: `auto_reframe` for 16:9 → 9:16 (Haar-cascade fallback on this Mac: verify the face stays in frame; downgrade to 4:5 honestly if it fails) [OM].
+9. **Jump-cut mitigation**: alternate scale per block 1.00× / 1.10–1.20× centred on the face — `SpeakerStage` does it at render time (a zoom change on a cut point; layouts.md §4), so nothing is baked into the cut. Never the same scale on both sides of a cut [H]. Or hide the jump with an overlay/B-roll cutaway anchored to block edges (an overlay ending 8 frames early flashes the face for 0.27 s) [PM].
+10. **Reframing**: `auto_reframe` for 16:9 → 9:16 (it may fall back to a Haar cascade: verify the face stays in frame; downgrade to 4:5 honestly if it fails) [OM].
 
 ## 5. Pacing
 
-- **Hook (first 1–2 s)**: frame 1 already interesting (no logo, no "fala galera"); voice starts immediately; hook text on screen ≤ 0.5 s (the caption track's `hook` block). A cold-open hook may be lifted from later in the take [PM/H].
+- **Hook (first 1–2 s)**: frame 1 already interesting (no logo, no "fala galera" / "hey guys"); voice starts immediately; hook text on screen ≤ 0.5 s (the caption track's `hook` block). A cold-open hook may be lifted from later in the take [PM/H].
 - **Rhythm**: some visual change every ~2–4 s at uneven intervals (cut, punch-in, caption card, overlay); semantic re-hook every 6–10 s; no static hold > ~4 s [OM/H].
 - **Speed**: 1.2–1.5× is acceptable for setup, 1.0× for the payoff; 1.25× is the safe tightening ceiling for speech [OM].
 - **Ending**: one CTA (editorial caption), no trailing silence, hard cut — no fade-out; for loops the last line connects back to the first [OM/H].
@@ -61,7 +61,7 @@ All caption and overlay times live on the **post-cut timeline**. After cutting, 
 
 | Engine | When | Notes |
 |---|---|---|
-| personal-media MCP (`edit_guide` first, then `edit_plan` → `edit_build_sequence` → `edit_render_final`, or `edit_autocut`) | Available on Matheus's Mac; Premiere XML hand-off | Most rigorous cut-point rules; on any error surface it — never install fallbacks |
+| personal-media MCP (`edit_guide` first, then `edit_plan` → `edit_build_sequence` → `edit_render_final`, or `edit_autocut`) | Optional local MCP (on the author's machine); Premiere XML hand-off | Most rigorous cut-point rules; on any error surface it — never install fallbacks |
 | OpenMontage `silence_cutter` + FFmpeg re-encode | Portable path | −35 dB / 0.5 s / 0.08 s padding defaults; add afades |
 
 Hand-off note after cutting [PM]: block table (in/out in s and frames), unused takes with reasons, what the footage is missing, 2–3 optional extra cuts with their cost.

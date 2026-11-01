@@ -8,6 +8,8 @@
  * optional serif-italic accent carries the emotional word.
  */
 
+import { wordListsFor } from "./language";
+
 export type WordRole = "hero" | "serif" | "content" | "connector";
 
 export interface EditorialWord {
@@ -38,7 +40,7 @@ export interface SegmentConfig {
 
 // Running captions: CRIAs segmenter defaults (cf-caption-segmenter.js v1.2.0,
 // 2 lines x 14 chars).
-export const SIMPLES_SEGMENT_CONFIG: SegmentConfig = {
+export const SIMPLE_SEGMENT_CONFIG: SegmentConfig = {
   maxWordsPerCaption: 4,
   maxCharsPerCaption: 28,
   maxDurationMs: 1500,
@@ -49,30 +51,16 @@ export const SIMPLES_SEGMENT_CONFIG: SegmentConfig = {
 // Editorial blocks carry a whole idea ("Você sabe a diferença de tristeza &
 // depressão?" is one CRIAs template), so they hold more words and time.
 export const EDITORIAL_SEGMENT_CONFIG: SegmentConfig = {
-  ...SIMPLES_SEGMENT_CONFIG,
+  ...SIMPLE_SEGMENT_CONFIG,
   maxWordsPerCaption: 8,
   maxCharsPerCaption: 48,
   maxDurationMs: 2800,
 };
 
-const FUNCTION_WORDS = new Set(
-  (
-    "a ao aos as o os um uma uns umas de da das do dos em na nas no nos por para pra pro " +
-    "com sem sob sobre entre e ou mas porque que se como quando onde me te lhe " +
-    "isso isto essa esse este já só mais menos " +
-    "é & the of to and in on at for is"
-  ).split(" ")
-);
-
-const TRAILING_CONNECTORS = new Set(
-  "a ao aos as o os de da das do dos em na nas no nos por para pra pro com sem e ou mas porque que se como quando".split(" ")
-);
-
 const bare = (w: string) =>
   w.toLowerCase().replace(/^[^0-9a-záàâãéêíóôõúüç&]+|[^0-9a-záàâãéêíóôõúüç&]+$/g, "");
 
-export const isFunctionWord = (w: string) => FUNCTION_WORDS.has(bare(w));
-const isTrailingConnector = (w: string) => TRAILING_CONNECTORS.has(bare(w));
+type WordLists = ReturnType<typeof wordListsFor>;
 const hasPhraseBoundary = (w: string) => /(?:\.\.\.|…|[.!?,;:—])["'”’)]*$/.test(w.trim());
 
 const fitsChars = (words: EditorialWord[], cfg: SegmentConfig) =>
@@ -117,12 +105,17 @@ const rebalanceOrphans = (groups: EditorialWord[][], cfg: SegmentConfig, keepCon
 };
 
 /** Move a dangling connector ("de", "que"...) to the start of the next idea. */
-const rebalanceConnectors = (groups: EditorialWord[][], cfg: SegmentConfig, keepConnector: Set<EditorialWord[]>) => {
+const rebalanceConnectors = (
+  groups: EditorialWord[][],
+  cfg: SegmentConfig,
+  keepConnector: Set<EditorialWord[]>,
+  words: WordLists
+) => {
   for (let i = 1; i < groups.length; i++) {
     const left = groups[i - 1];
     const right = groups[i];
     const connector = left[left.length - 1];
-    if (left.length < 2 || keepConnector.has(left) || !isTrailingConnector(connector.word)) continue;
+    if (left.length < 2 || keepConnector.has(left) || !words.trailing.has(bare(connector.word))) continue;
     if (right[0].startMs - connector.endMs >= cfg.gapBreakMs) continue;
     if (right.length >= cfg.maxWordsPerCaption) continue;
     groups[i - 1] = left.slice(0, -1);
@@ -133,9 +126,9 @@ const rebalanceConnectors = (groups: EditorialWord[][], cfg: SegmentConfig, keep
 
 const MIN_HERO_CHARS = 4;
 
-const inferRoles = (words: EditorialWord[]): WordRole[] => {
+const inferRoles = (words: EditorialWord[], lists: WordLists): WordRole[] => {
   const roles: WordRole[] = words.map((w) =>
-    w.emphasis ?? (isFunctionWord(w.word) ? "connector" : "content")
+    w.emphasis ?? (lists.connectors.has(bare(w.word)) ? "connector" : "content")
   );
   if (roles.includes("hero")) return roles;
   // A serif accent already carries a short idea ("equilíbrio atrai *dinheiro*");
@@ -192,9 +185,11 @@ const buildRows = (words: EditorialWord[], roles: WordRole[]): number[][] => {
 export const segmentEditorialCaptions = (
   words: EditorialWord[],
   config: Partial<SegmentConfig> = {},
-  preset: SegmentConfig = EDITORIAL_SEGMENT_CONFIG
+  preset: SegmentConfig = EDITORIAL_SEGMENT_CONFIG,
+  language?: string
 ): EditorialCaption[] => {
   const cfg = { ...preset, ...config };
+  const lists = wordListsFor(language);
   const clean = words.filter((w) => w.word.trim() && w.endMs >= w.startMs);
   const groups: EditorialWord[][] = [];
   let group: EditorialWord[] = [];
@@ -208,10 +203,10 @@ export const segmentEditorialCaptions = (
   if (group.length) groups.push(group);
 
   const keepConnector = new Set<EditorialWord[]>();
-  return rebalanceConnectors(rebalanceOrphans(groups, cfg, keepConnector), cfg, keepConnector)
+  return rebalanceConnectors(rebalanceOrphans(groups, cfg, keepConnector), cfg, keepConnector, lists)
     .filter((g) => g.length)
     .map((g) => {
-      const roles = inferRoles(g);
+      const roles = inferRoles(g, lists);
       return {
         words: g.map((w, i) => ({ ...w, role: roles[i] })),
         rows: buildRows(g, roles),

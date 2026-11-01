@@ -8,11 +8,13 @@ plan.json
 {
   "duration": 57.057,
   "voice": {"path": "cut_voice.wav", "level": true},
-  "music": {"path": "track.wav", "offsetS": 3.35, "gainDb": -9, "duck": true,
+  "music": {"path": "track.wav", "offsetS": 3.35, "gainDb": -7, "duck": true,
             "fadeInS": 0.3, "fadeOutS": 0.8, "duckRatio": 3, "duckThreshold": 0.05},
   "clips": [{"path": "broll.mp4", "atS": 2.98, "fromS": 2.23, "durS": 1.3, "gainDb": -18}],
   "sfx":   [{"path": "whoosh.wav", "atS": 7.68, "gainDb": -14}]
 }
+Field reference (types, defaults, required): references/audio.md. Paths are
+relative to the current directory (run it from projects/<reel-id>/).
 
 Voice "level": high-pass 75 Hz -> dynaudnorm (raises quiet phrases, tames loud
 ones) -> 3:1 compressor -> limiter at -1.5 dBFS, so the voice is even and never
@@ -66,7 +68,7 @@ def main():
     if m:
         mi = inp(m["path"], ["-ss", str(m.get("offsetS", 0))])
         fade_out_start = max(0, dur - m.get("fadeOutS", 0.8))
-        c = (f"[{mi}:a]{fmt},atrim=0:{dur},asetpts=PTS-STARTPTS,volume={db(m.get('gainDb', -9))},"
+        c = (f"[{mi}:a]{fmt},atrim=0:{dur},asetpts=PTS-STARTPTS,volume={db(m.get('gainDb', -7))},"
              f"afade=t=in:d={m.get('fadeInS', 0.3)},afade=t=out:st={fade_out_start}:d={m.get('fadeOutS', 0.8)}")
         if m.get("duck", True):
             chains.append(c + "[mus]")

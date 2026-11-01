@@ -2,6 +2,26 @@
 
 Everything is mixed by `clideo mix audio-plan.json mix.wav` (`scripts/mix.py`, one ffmpeg graph), muxed under the muted render, then normalised once by `clideo finalize`.
 
+## Audio plan (`audio-plan.json`)
+Paths are relative to the directory `clideo mix` runs in (the project folder). Example: `examples/five-repos/audio-plan.json`.
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `duration` | seconds | **required** | Length of the mix (the cut's duration) |
+| `voice.path` | path | **required** | Lossless voice of the cut (`cut_voice.wav`) |
+| `voice.level` | bool | `true` | Voice chain below |
+| `music` | object | none | Omit for a no-music mix |
+| `music.path` | path | required with `music` | Track (WAV) |
+| `music.offsetS` | seconds | `0` | Where the track starts playing: `dropInTrack − targetTime` |
+| `music.gainDb` | dB | `−7` | Bed level before ducking |
+| `music.duck` | bool | `true` | Sidechain-duck under the processed voice |
+| `music.duckRatio` / `music.duckThreshold` | number | `3` / `0.05` | Ducking strength (see Music) |
+| `music.fadeInS` / `music.fadeOutS` | seconds | `0.3` / `0.8` | Fades at the start and end of the mix |
+| `clips[]` | array | `[]` | B-roll audio: `{path, atS, durS, fromS = 0, gainDb = −18}` — `atS` reel time, `fromS` clip time, `durS` required |
+| `sfx[]` | array | `[]` | `{path, atS, gainDb = −14}` |
+
+Output: 48 kHz stereo WAV, not loudness-normalised (`clideo finalize` does that once, at the end).
+
 ## Voice (always)
 `"voice": {"path": "cut_voice.wav", "level": true}` applies: high-pass 75 Hz → `dynaudnorm` (raises quiet phrases, lowers loud ones) → 3:1 compressor (−21 dB threshold) → limiter at −1.5 dBFS. Measured on a real take: LRA 5.4 → 1.9 LU, peak +0.1 → −1.5 dBFS (no clipping). Keep the voice dry otherwise.
 

@@ -7,7 +7,7 @@ import { SafeZonePreset, safeZoneFor } from "../lib/safeZones";
  * zone so overlays never land in dead zones or under the button rail.
  *
  * - stage:      full-width area above the running captions (y 420–960 on
- *               Reels). Overlays here coexist with `simples` captions only;
+ *               Reels). Overlays here coexist with `simple` captions only;
  *               hook/editorial/cta cards own the screen.
  * - lower-left: left of the button rail, below the running captions
  *               (x 48–840, y 1100–1500 on Reels) — lower thirds, small chips.

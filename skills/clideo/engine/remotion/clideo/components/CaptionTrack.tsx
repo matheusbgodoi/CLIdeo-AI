@@ -5,9 +5,10 @@ import { SafeZonePreset, fullWidthBand, safeZoneFor } from "../lib/safeZones";
 import { SerifFont, serifFace } from "../lib/fonts";
 import { CaptionCard, CardPlacement, EnterFrom } from "./CaptionCard";
 import { HookCard } from "./HookCard";
+import { LEGACY_ENTER_FROM, englishName } from "../lib/legacyNames";
 
 /**
- * Renders a caption track plan (hook -> simples -> editorial -> cta) inside
+ * Renders a caption track plan (hook -> simple -> editorial -> cta) inside
  * the platform safe zone. Running captions sit on the bottom of the
  * full-width band (just above the right button rail); editorial blocks, CTAs
  * and hooks are centred in that band and shrink to fit it.
@@ -55,7 +56,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
   color = "#FFFFFF",
   serifFont = "playfair",
   sansFont = "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  enterFrom = "baixo",
+  enterFrom = "bottom",
   shadow = true,
   anchor,
 }) => {
@@ -103,12 +104,12 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
               <CaptionCard
                 caption={card.caption}
                 variant={card.variant}
-                enterFrom={enterFrom}
+                enterFrom={englishName(enterFrom, LEGACY_ENTER_FROM) ?? "bottom"}
                 heroSize={heroSize}
                 color={color}
                 serif={serif}
                 sansFont={sansFont}
-                placement={card.variant === "simples" ? running : centredAt(card.showStartMs)}
+                placement={card.variant === "simple" ? running : centredAt(card.showStartMs)}
                 shadow={shadow}
                 exitFrame={exitFrame}
                 originMs={card.showStartMs}

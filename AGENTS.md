@@ -3,7 +3,9 @@
 This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use* the skill, read `skills/clideo/SKILL.md`. These notes are for *changing* it.
 
 ## Conventions
-- Everything in English (the skill, code, comments, docs). Captions rendered for the user stay in the language spoken.
+- Everything in English (the skill, code, comments, docs, option names and identifiers). Captions rendered for the user stay in the language spoken; quote speech in another language only as data, with an English gloss.
+- Language-dependent behaviour lives in `engine/remotion/clideo/lib/language.ts` (connector lists per language); add a language there with a case in `tests/plan.test.mjs`. Renamed option values keep working through `lib/legacyNames.ts`.
+- The CLI is `skills/clideo/scripts/clideo.mjs` (inside the skill, so installed copies run on their own); `bin/clideo.mjs` only forwards to it. A new command or flag goes there and into the `references/engine.md` CLI table.
 - `SKILL.md` is the router: keep it short (≈ 100 lines), rules and commands only; details go to `references/*.md`, one topic per file, linked from the "Read when" table.
 - Every number in a reference states its source in `references/sources.md` or is marked as a heuristic.
 - Engine code (`engine/remotion/clideo/`) is original and MIT: never copy code from OpenMontage (AGPL) or from skills without a license; import from OpenMontage at runtime only (the bundled Playfair font).

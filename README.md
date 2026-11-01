@@ -2,21 +2,30 @@
 
 **An agent-first video editor for Claude Code and Codex.** Hand it a raw talking-head take; get back a finished vertical reel — cut on measured silences, laid out full-frame or split-screen with b-roll, captioned in one fixed place that never covers your face, with a leveled voice, a music bed synced to the drop, and a QA report.
 
-Clideo is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is [OpenMontage](https://github.com/calesthio/OpenMontage); Clideo installs its own Remotion entry next to it and never patches OpenMontage files.
+<p align="center">
+  <img src="docs/images/demo.gif" width="240" alt="Excerpt of a reel edited by Clideo: colour hook, split screen with a GitHub page spotlight and repo badge, editorial line, CTA">
+</p>
+<p align="center"><sub>Excerpt of the example reel (Brazilian Portuguese, posted on Instagram). Hook → split screen with the real repo page, spotlight on the spoken line and a GitHub badge → editorial line → CTA.</sub></p>
 
-![Caption track: hook, simples, editorial, CTA](docs/images/caption-track.png)
+Clideo is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is [OpenMontage](https://github.com/calesthio/OpenMontage); Clideo installs its own Remotion entry next to it and never patches OpenMontage files. Everything the agent reads is English; the videos can be in any language.
+
+![Caption track: hook, simple, editorial, CTA](docs/images/caption-track.png)
 
 ## What it does
 
 | Stage | How |
 |---|---|
-| Understand the take | Word-level transcript (faster-whisper) + on-device speech blocks; finds the hook, claims, payoffs, CTA, restarts; checks spoken facts against the source |
+| Understand the take | Word-level transcript in the spoken language (faster-whisper) + speech blocks; finds the hook, claims, payoffs, CTA, restarts; checks spoken facts against the source |
 | Cut | Cuts only on speech-block edges or measured silence valleys (≤ −38 dB); frame-exact re-encode from the 4K source; optional Premiere XML |
 | Lay out | `full` on the problem, `split` (b-roll on top, gradient seam) when the speaker points up; mode changes land on cut points to hide jump cuts; punch-ins elsewhere |
 | B-roll | Green/black/white keying to transparent WebM, real page captures with a spotlight on the spoken line, GitHub mark + `owner / name` badges, the tool's own renders |
-| Captions | The CRIAs caption track — colour **hook**, clean **simples**, **editorial** impact lines, **CTA** always editorial — word-synced, one fixed baseline |
+| Captions | The CRIAs caption track — colour **hook**, clean **simple** captions, **editorial** impact lines, **CTA** always editorial — word-synced, one fixed baseline |
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
+
+## Default preset: viral split-screen edit
+
+The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
 
 ## Optimized for Instagram Reels
 
@@ -27,6 +36,16 @@ Clideo is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remo
 - Editorial cards grow upward only to just under the chin; only a hook may cross the face.
 
 ![B-roll and layouts](docs/images/broll-layouts.png)
+
+## Languages
+
+Captions show exactly what was said, in the language it was said — never a translation. The spoken language is set explicitly (transcriber + `"language": "pt-BR"` in the caption spec) and drives the caption layout rules: which words render small as connectors and which ones may not end a card ("no" is a connector in Portuguese and a negation in English).
+
+- **Brazilian Portuguese**: proven on the posted example reel, with notes on English product names inside Portuguese speech, colloquial forms (`pra`, `tá`, `né`), number format and accents in caps.
+- **English**: connector lists and tests; first real take still to come.
+- **Any other language**: captions work; connector rules are off until its word lists are added (one file, one test).
+
+Details: [`references/language.md`](skills/clideo/references/language.md).
 
 ## Install
 
@@ -39,10 +58,10 @@ npx github:matheusbgodoi/clideo install
 
 # then, once per machine: OpenMontage (cloned + set up if missing), pinned Python extras,
 # the Remotion entry (src/clideo), local fonts, type-check
-npx github:matheusbgodoi/clideo setup
+node ~/.agents/skills/clideo/scripts/clideo.mjs setup
 ```
 
-Requirements: git, ffmpeg, Node ≥ 18, Python 3.12 (via `uv` or the system), Google Chrome/Chromium for page captures. macOS or Linux. OpenMontage location: `--openmontage <dir>` or `OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`).
+Requirements: git, ffmpeg, Node ≥ 18, Python 3.12 (via `uv` or the system), Google Chrome/Chromium for page captures. macOS or Linux. OpenMontage location: `OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`; `setup` also takes `--openmontage <dir>`).
 
 Recommended MCP (downloads b-roll and music):
 
@@ -53,19 +72,31 @@ codex mcp add youtube-downloader -- npx -y @kevinwatt/yt-dlp-mcp
 
 Optional licensed fonts — Chamberi Display Bold Italic (the CRIAs accent face) and Redaction Italic — are copied by `setup` when installed on the machine; otherwise use the bundled Playfair (`"serifFont": "playfair"`).
 
-## Default preset: viral split-screen edit
+### Use it from Claude Code or Codex
 
-The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
-
-## Use cases
-
-Ask the agent in plain language:
+Start a new session after installing, then ask in plain language — the skill's description makes the agent load it for video-editing requests. To call it explicitly: `/clideo` in Claude Code, `$clideo` in Codex.
 
 ```text
 Edit ~/Movies/take-03.mp4 into a reel. Start full-frame, split screen when I point up,
 b-roll of each repo on top, my usual captions, trap instrumental with the drop on the reveal.
 Put it on my Desktop.
 ```
+
+```text
+Edita ~/Movies/take-03.mov em um reel com a edição viral tela dividida e deixa na minha mesa.
+```
+
+The agent stops twice for approval — the edit plan and the finished reel — unless you ask for end-to-end delivery. Hand-offs and delivered file names follow your language.
+
+### Update and uninstall
+
+```bash
+npx github:matheusbgodoi/clideo install                       # update: reinstall the skill
+node ~/.agents/skills/clideo/scripts/clideo.mjs setup --skip-make --skip-pip   # refresh the engine
+npx github:matheusbgodoi/clideo uninstall                     # removes the skill and its links; OpenMontage stays
+```
+
+## Use cases
 
 | Use case | What happens |
 |---|---|
@@ -76,41 +107,71 @@ Put it on my Desktop.
 | **Long source → clips** | Score candidates (hook, coherence, value, energy, platform fit), cut each one |
 | **Safe-zone check** | QA render with dead zones painted, contact sheet, report |
 
-The example reel's full composition, caption spec and audio plan live in [`skills/clideo/examples/cinco-repos/`](skills/clideo/examples/cinco-repos).
+More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reel's composition, caption spec and audio plan: [`skills/clideo/examples/five-repos/`](skills/clideo/examples/five-repos).
 
 ## CLI
 
+The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` (agents use this form), or `clideo <command>` after `npm i -g github:matheusbgodoi/clideo`.
+
 ```bash
+clideo setup [--skip-make --skip-pip] [--openmontage DIR]
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
 clideo check P                                      # validate the caption timeline
 clideo render COMPOSITION P OUT [remotion flags]    # CaptionTrackVideo or a per-reel composition
 clideo key IN OUT.webm [--mode green|white|black] [--start S] [--black-until S] [--preview PNG]
-clideo capture URL OUT.png                          # headless page capture (dark, 2x)
-clideo sfx whoosh|impact|pop OUT.wav
+clideo capture URL OUT.png [css_height] [css_width] [light]
+clideo sfx whoosh|impact|pop OUT.wav [--dur S]
 clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
-clideo finalize IN OUT.mp4                          # -14 LUFS, H.264 yuv420p, faststart
-clideo sheet VIDEO OUT.png [every_n]
+clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
+clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 ```
+
+Every flag and default: [`references/engine.md`](skills/clideo/references/engine.md).
+
+## Documentation map
+
+| Topic | File |
+|---|---|
+| Entry point for agents (hard rules, defaults, workflow, commands) | [`SKILL.md`](skills/clideo/SKILL.md) |
+| Default preset | [`viral-split.md`](skills/clideo/references/viral-split.md) |
+| Stage-by-stage workflow and delivery | [`workflow.md`](skills/clideo/references/workflow.md) |
+| Spoken language, pt-BR, adding a language | [`language.md`](skills/clideo/references/language.md) |
+| Cutting rules and pacing | [`cutting.md`](skills/clideo/references/cutting.md) |
+| Full/split stage, face measurement, fixed caption place | [`layouts.md`](skills/clideo/references/layouts.md) |
+| Caption track and spec fields | [`captions.md`](skills/clideo/references/captions.md) |
+| B-roll, keying, page captures, badges | [`broll.md`](skills/clideo/references/broll.md) |
+| Safe zones | [`safe-zones.md`](skills/clideo/references/safe-zones.md) |
+| Motion overlays | [`motion-overlays.md`](skills/clideo/references/motion-overlays.md) |
+| Audio plan, voice, music, SFX, loudness | [`audio.md`](skills/clideo/references/audio.md) |
+| QA and hand-off | [`qa.md`](skills/clideo/references/qa.md) |
+| Setup, CLI, components, props | [`engine.md`](skills/clideo/references/engine.md) |
+| Provenance of every rule | [`sources.md`](skills/clideo/references/sources.md) |
 
 ## Repository layout
 
 ```
 skills/clideo/
   SKILL.md                   entry point: hard rules, defaults, workflow, commands, reference map
-  references/                workflow, cutting, layouts, captions, broll, safe-zones,
-                             motion-overlays, audio, qa, engine, sources
+  agents/openai.yaml         Codex display metadata
+  references/                viral-split, workflow, language, cutting, layouts, captions, broll,
+                             safe-zones, motion-overlays, audio, qa, engine, sources
   engine/remotion/clideo/    Remotion entry: caption track, hook cards, stage (full/split),
-                             page b-roll, GitHub badge, safe slots
-  scripts/                   setup, make-plan, check-plan, key-clip, capture-page, sfx, mix,
-                             finalize, contact-sheet
+                             page b-roll, GitHub badge, safe slots, language lists
+  scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, key-clip, capture-page,
+                             sfx, mix, finalize, contact-sheet
   templates/                 ReelWithOverlays.tsx
-  examples/                  spec.json, cinco-repos/ (composition + spec + audio plan)
-bin/clideo.mjs               installer + CLI
-tests/                       node --test (plan, timeline, segmentation, stage)
+  examples/                  spec.json, five-repos/ (composition + spec + audio plan)
+bin/clideo.mjs               npm/npx entry, forwards to the skill's CLI
+docs/                        use cases, README images
+tests/                       node --test (plan, language, timeline, segmentation, stage)
 ```
+
+## Development
+
+`npm test` runs the plan, language, timeline and stage tests (the timeline tests need OpenMontage's esbuild and are skipped without it). Conventions for changing the skill: [`AGENTS.md`](AGENTS.md).
 
 ## Credits and license
 
 Caption look: CRIAs Captions (Premiere extension by the author). Engine: OpenMontage (AGPL-3.0), installed separately, not vendored. Motion and editing rules distilled from iart-ai/motion-skills (MIT) and other skills; provenance in [`references/sources.md`](skills/clideo/references/sources.md). GitHub mark from primer/octicons (MIT).
 
-MIT for this repository's code and docs.
+MIT for this repository's code and docs. The demo excerpt and images show the author's own reel.

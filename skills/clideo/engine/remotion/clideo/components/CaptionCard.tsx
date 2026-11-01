@@ -9,14 +9,13 @@ import { SerifFace } from "../lib/fonts";
  * - "editorial": stacked block, one hero word, small connectors, optional
  *   serif-italic accent, rows cascading to the right with tight overlap
  *   (CRIAs "Texto NN" templates).
- * - "simples": one clean line, uniform weight (CRIAs "Simples Baixo/Cima/...").
+ * - "simple": one clean line, uniform weight (the CRIAs "Simples" templates).
  *
  * Every word enters on its own spoken timestamp: fade + blur-to-sharp + a short
  * slide from `enterFrom`. Timing between cards is decided by the caption track.
  */
 
-export type EnterFrom = "baixo" | "cima" | "esquerda" | "direita";
-
+export type EnterFrom = "bottom" | "top" | "left" | "right";
 
 
 const ROLE_SCALE: Record<WordRole, number> = {
@@ -38,12 +37,12 @@ const ROLE_TRACKING: Record<WordRole, string> = {
   connector: "-0.01em",
 };
 const DIRECTION: Record<EnterFrom, [number, number]> = {
-  baixo: [0, 1],
-  cima: [0, -1],
-  esquerda: [-1, 0],
-  direita: [1, 0],
+  bottom: [0, 1],
+  top: [0, -1],
+  left: [-1, 0],
+  right: [1, 0],
 };
-const SIMPLES_SCALE = 0.44; // running captions sit well below hero size
+const SIMPLE_SCALE = 0.44; // running captions sit well below hero size
 const ENTER_SECONDS = 0.24;
 const EXIT_SECONDS = 0.14;
 const CASCADE_STEP = 0.24; // row offset in hero-size units
@@ -93,7 +92,7 @@ const progressFor = (frame: number, startFrame: number, enterFrames: number) =>
 
 export const CaptionCard: React.FC<{
   caption: EditorialCaption;
-  variant: "editorial" | "simples";
+  variant: "editorial" | "simple";
   enterFrom: EnterFrom;
   heroSize: number;
   color: string;
@@ -131,8 +130,8 @@ export const CaptionCard: React.FC<{
 
   const renderWord = (index: number) => {
     const w = caption.words[index];
-    const role: WordRole = variant === "simples" ? "content" : w.role;
-    const size = variant === "simples" ? heroSize * SIMPLES_SCALE : heroSize * ROLE_SCALE[role];
+    const role: WordRole = variant === "simple" ? "content" : w.role;
+    const size = variant === "simple" ? heroSize * SIMPLE_SCALE : heroSize * ROLE_SCALE[role];
     const p = progress[index];
     const travel = (1 - p) * size * 0.35;
     const isSerif = role === "serif";
@@ -147,7 +146,7 @@ export const CaptionCard: React.FC<{
           fontWeight: isSerif ? serif.fontWeight : ROLE_WEIGHT[role],
           fontSize: size,
           letterSpacing: ROLE_TRACKING[role],
-          lineHeight: variant === "simples" ? 1.05 : ROW_HEIGHT,
+          lineHeight: variant === "simple" ? 1.05 : ROW_HEIGHT,
           color: w.color ?? color,
           opacity: p,
           filter: p < 1 ? `blur(${(1 - p) * size * 0.12}px)` : undefined,
@@ -160,7 +159,7 @@ export const CaptionCard: React.FC<{
     );
   };
 
-  const rows = variant === "simples" ? [caption.words.map((_, i) => i)] : caption.rows;
+  const rows = variant === "simple" ? [caption.words.map((_, i) => i)] : caption.rows;
   const middle = (rows.length - 1) / 2;
   // Tall stacks cascade less so the staircase stays inside the frame.
   const cascade = cascadeUnits(rows.length) * heroSize;
@@ -186,10 +185,10 @@ export const CaptionCard: React.FC<{
             key={r}
             style={{
               display: "flex",
-              flexWrap: variant === "simples" ? "wrap" : "nowrap",
+              flexWrap: variant === "simple" ? "wrap" : "nowrap",
               justifyContent: "center",
               alignItems: "baseline",
-              columnGap: heroSize * (variant === "simples" ? 0.13 : 0.1),
+              columnGap: heroSize * (variant === "simple" ? 0.13 : 0.1),
 
               transform:
                 variant === "editorial" ? `translateX(${(r - middle) * cascade}px)` : undefined,

@@ -1,8 +1,8 @@
 /**
  * Caption track plan — Matheus's caption grammar for a reel:
  *
- *   hook (colour, keyword on stage) -> simples (running captions)
- *   -> editorial on impactful lines -> simples -> cta (always editorial)
+ *   hook (colour, keyword on stage) -> simple (running captions)
+ *   -> editorial on impactful lines -> simple -> cta (always editorial)
  *
  * The plan is a list of blocks in spoken order. Each block chooses a mode;
  * this module turns it into one non-overlapping timeline of cards.
@@ -11,11 +11,14 @@ import type { HookPalette, HookSpec, HookStyle, HookWord } from "../components/H
 import {
   EDITORIAL_SEGMENT_CONFIG,
   EditorialCaption,
-  SIMPLES_SEGMENT_CONFIG,
+  SIMPLE_SEGMENT_CONFIG,
   segmentEditorialCaptions,
 } from "./segmentation";
+import { LEGACY_MODES, englishName } from "./legacyNames";
 
-export type CaptionMode = "hook" | "simples" | "editorial" | "cta";
+export { hasWordLists } from "./language";
+
+export type CaptionMode = "hook" | "simple" | "editorial" | "cta";
 
 export type CaptionBlock = {
   mode: CaptionMode;
@@ -25,6 +28,8 @@ export type CaptionBlock = {
   palette?: HookPalette;
   // editorial/cta: colour for the hero and serif words (e.g. brand yellow)
   accentColor?: string;
+  // BCP-47 tag of the spoken language ("pt-BR", "en-US"); picks the connector lists
+  language?: string;
 };
 
 // startMs: first spoken word (origin for word animations).
@@ -42,7 +47,7 @@ export type TrackCard =
   | (CardTiming & {
       kind: "caption";
       mode: Exclude<CaptionMode, "hook">;
-      variant: "simples" | "editorial";
+      variant: "simple" | "editorial";
       caption: EditorialCaption;
     });
 
@@ -54,7 +59,7 @@ type Untimed =
       naturalEndMs: number;
       minEndMs: number;
       mode: Exclude<CaptionMode, "hook">;
-      variant: "simples" | "editorial";
+      variant: "simple" | "editorial";
       caption: EditorialCaption;
     };
 
@@ -68,7 +73,11 @@ const withAccent = (caption: EditorialCaption, accentColor?: string): EditorialC
       }
     : caption;
 
-const blockCards = (block: CaptionBlock, tailPadMs: number): Untimed[] => {
+const blockCards = (rawBlock: CaptionBlock, tailPadMs: number): Untimed[] => {
+  const block: CaptionBlock = {
+    ...rawBlock,
+    mode: englishName(rawBlock.mode, LEGACY_MODES) as CaptionMode,
+  };
   const words = block.words.filter((w) => w.word.trim());
   if (!words.length) return [];
   if (block.mode === "hook") {
@@ -78,9 +87,9 @@ const blockCards = (block: CaptionBlock, tailPadMs: number): Untimed[] => {
     const naturalEndMs = Math.max(words[words.length - 1].endMs + tailPadMs, minEndMs);
     return [{ kind: "hook", startMs: words[0].startMs, naturalEndMs, minEndMs, spec }];
   }
-  const variant = block.mode === "simples" ? "simples" : "editorial";
-  const preset = variant === "simples" ? SIMPLES_SEGMENT_CONFIG : EDITORIAL_SEGMENT_CONFIG;
-  return segmentEditorialCaptions(words, {}, preset).map((caption) => ({
+  const variant = block.mode === "simple" ? "simple" : "editorial";
+  const preset = variant === "simple" ? SIMPLE_SEGMENT_CONFIG : EDITORIAL_SEGMENT_CONFIG;
+  return segmentEditorialCaptions(words, {}, preset, block.language).map((caption) => ({
     kind: "caption" as const,
     startMs: caption.startMs,
     naturalEndMs: caption.endMs + tailPadMs,

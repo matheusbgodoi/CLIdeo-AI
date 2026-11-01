@@ -1,7 +1,8 @@
 /**
  * Reel "5 repos" (Matheus, 2026-10-31): full-frame talking head that splits
  * when he points up; each repo gets a top panel (b-roll + GitHub badge).
- * Cut timeline (ms) from the 57.06 s cut; see projects/cinco-repos/artifacts.
+ * Cut timeline (ms) from the 57.06 s cut. Assets are not shipped: point A() at
+ * your own public/clideo/<reel-id>/ folder (the author's local project is "cinco-repos").
  */
 import React from "react";
 import { AbsoluteFill, Easing, OffthreadVideo, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
@@ -13,7 +14,7 @@ import { PanelRenderer, SpeakerStage } from "../components/SpeakerStage";
 import { resolveAsset } from "../lib/resolveAsset";
 import { StageGeometry, StageSegment, captionTopAt } from "../lib/stage";
 
-const A = (f: string) => `clideo/cinco-repos/${f}`;
+const A = (f: string) => `clideo/five-repos/${f}`;
 
 // Measured on the cover-fitted cut at zoom 1 (100 px grid): hair 480, chin 970.
 const GEO: StageGeometry = {
@@ -33,7 +34,8 @@ const GEO: StageGeometry = {
 const SEGMENTS: StageSegment[] = [
   { fromMs: 0, mode: "full", zoom: 1.15 },
   // split after the hook card leaves (2 980), on "mas na verdade é porque você tá usando ele pelado"
-  { fromMs: 2980, mode: "split", panel: "pelado" },
+  // ("but really it's because you're using it naked")
+  { fromMs: 2980, mode: "split", panel: "naked" },
   { fromMs: 4200, mode: "split", panel: "superman", enter: "cut" },
   { fromMs: 7700, mode: "full", zoom: 1.25 },
   { fromMs: 11450, mode: "split", panel: "antiwebslop" },
@@ -82,11 +84,11 @@ const Keyed: React.FC<{ src: string; size: number; y: number; startFromS?: numbe
   />
 );
 
-const PeladoPanel: PanelRenderer = () => (
+const NakedPanel: PanelRenderer = () => (
   <AbsoluteFill>
     <RoomBackdrop fromMs={2980} />
-    {/* webm t = cut t - 0.95: clothes burst (webm 2.3 s) on "usando ele" 3.25 s, naked on "pelado" 3.52 s */}
-    <Keyed src={A("claude-pelado.webm")} size={640} y={CONTENT_CENTER_Y} startFromS={2.03} />
+    {/* webm t = cut t - 0.95: clothes burst (webm 2.3 s) on "usando ele" ("using it") 3.25 s, naked on "pelado" ("naked") 3.52 s */}
+    <Keyed src={A("claude-naked.webm")} size={640} y={CONTENT_CENTER_Y} startFromS={2.03} />
   </AbsoluteFill>
 );
 
@@ -111,7 +113,7 @@ const SupermanPanel: PanelRenderer = () => {
   );
 };
 
-/** Before/after dashboard; the redesign lands on "repaginada" (16.46 s). */
+/** Before/after dashboard; the redesign lands on "repaginada" ("makeover", 16.46 s). */
 const AntiwebslopPanel: PanelRenderer = () => (
   <AbsoluteFill style={{ background: "#0b0b10" }}>
     <OffthreadVideo
@@ -144,7 +146,7 @@ const WebscrapingPanel: PanelRenderer = () => (
   </AbsoluteFill>
 );
 
-/** README hero, then the agent's own render in a phone on "vira seu editor de vídeo". */
+/** README hero, then the agent's own render in a phone on "vira seu editor de vídeo" ("becomes your video editor"). */
 const OpenMontagePanel: PanelRenderer = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -228,7 +230,7 @@ const LeisPanel: PanelRenderer = () => (
 );
 
 const PANELS: Record<string, PanelRenderer> = {
-  pelado: PeladoPanel,
+  naked: NakedPanel,
   superman: SupermanPanel,
   antiwebslop: AntiwebslopPanel,
   webscraping: WebscrapingPanel,
