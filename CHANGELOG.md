@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-11-01
+- New default preset **viral split-screen edit** (`references/viral-split.md`): the beat structure, fixed values and build steps of the "5 repos" reel, approved and posted by the author.
+- `SKILL.md` and README point to it as the default.
+
 ## 0.2.0 — 2026-10-31 — Clideo
 - Renamed `crias-video` → **Clideo** (skill `clideo`, CLI `clideo`, engine entry `src/clideo`, media under `public/clideo/`).
 - Layouts: `SpeakerStage` with `full`/`split` modes (face-anchored zoom, top panel with gradient seam, eased transitions, hard punch-ins, panel grouping, `enter: cut`), `lib/stage.ts` geometry + `captionTopAt`.

@@ -1,6 +1,6 @@
 # Layouts — the stage, split screen and the fixed caption place
 
-Status: **default** for talking-head reels (set by Matheus, 2026-10-31).
+Status: **default** for talking-head reels (set by Matheus, 2026-10-31). The full recipe that uses these layouts is `viral-split.md`.
 
 ## 1. Two modes
 | Mode | Picture | Use for |

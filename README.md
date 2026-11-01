@@ -53,6 +53,10 @@ codex mcp add youtube-downloader -- npx -y @kevinwatt/yt-dlp-mcp
 
 Optional licensed fonts — Chamberi Display Bold Italic (the CRIAs accent face) and Redaction Italic — are copied by `setup` when installed on the machine; otherwise use the bundled Playfair (`"serifFont": "playfair"`).
 
+## Default preset: viral split-screen edit
+
+The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
+
 ## Use cases
 
 Ask the agent in plain language:

@@ -16,6 +16,7 @@ Agent-first video editor. Engine: OpenMontage tools + a separate Remotion entry 
 6. **The recording is not altered** beyond cuts, reframes and punch-ins; voice processing is leveling/compression only. Report only checks you ran; surface tool errors verbatim.
 
 ## Defaults (Matheus)
+**Default preset: viral split-screen edit** (`references/viral-split.md`, approved and posted 2026-11-01) — use it unless the user names another style.
 Portuguese captions as spoken · track `hook → simples → editorial (impact) → simples → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when he points up / "use esse aqui" · CTA close-up · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version.
 
 ## Workflow (details: references/workflow.md)
@@ -43,6 +44,7 @@ clideo sheet final.mp4 sheet.png 10
 ## Read when
 | Need | Read |
 |---|---|
+| The default edit recipe (beats, values, how to start from the example) | `references/viral-split.md` |
 | Stage-by-stage procedure, artifacts, delivery | `references/workflow.md` |
 | Choosing moments, cut rules, pacing, cut engines | `references/cutting.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |

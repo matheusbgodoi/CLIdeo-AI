@@ -1,6 +1,6 @@
 {
   "name": "clideo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Agent-first video editor for Claude Code and Codex: cuts talking-head takes into vertical reels with split-screen b-roll, CRIAs-style captions in one fixed place inside the Reels safe zones, leveled voice and synced music.",
   "type": "module",
   "bin": {

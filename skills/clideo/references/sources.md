@@ -11,6 +11,7 @@
 | Matheus's Reels safe-zone sheet | Dead zones (top/bottom 420 px, right rail x > 840 from y 1100) | measured 2026-10-31 |
 | Matheus's direction (2026-10-31) | Fixed caption place never on the face; split screen with gradient seam and caption on the seam; full on the problem / split when pointing up; GitHub mark + name badges; trap/hip-hop slowed beds synced to the drop; voice leveling | user decisions |
 | Example reel "5 repos" (2026-10-31) | Measured numbers: voice LRA 5.4→1.9 LU, ducking settings vs. gap, keying of dark vignettes, Chrome capture hang | measured in this repo's example |
+| Matheus's approval of "5 repos" (posted 2026-11-01) | The viral split-screen preset (`viral-split.md`) is the default; its values are the reel's | user decision |
 | primer/octicons `mark-github` | GitHub mark used by `GitHubBadge` | MIT |
 | `@kevinwatt/yt-dlp-mcp` | Recommended MCP for downloading b-roll/music | MIT, external |
 
@@ -18,7 +19,7 @@
 | Topic | Chosen default | Alternatives |
 |---|---|---|
 | Reels safe zone | Matheus's sheet (420/420 + rail) | motion-designer 260/150/460/150 box; OpenMontage 210/310/84 |
-| Loudness | −14 LUFS, TP −1 at the end | OpenMontage −16 / TP −1.5 |
+| Loudness | −14 LUFS, TP −1.5 target at the end (AAC stays ≤ −1) | OpenMontage −16 / TP −1.5 |
 | Pause handling | remove ≥ 0.5 s, keep 0.3–0.6 s breaths (≈5–6 per 100 s) | trim only > 1.5 s (OpenMontage video-editing) |
 | Duration | by goal: reach 15–30 s, value 45–90 s | personal-media 90–100 s |
 | Text hold | ≥ words/3 + 1 s | motion-lab 0.3 s/word + 0.5 s |
