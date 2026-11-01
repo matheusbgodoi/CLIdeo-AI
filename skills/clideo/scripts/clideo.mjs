@@ -40,7 +40,8 @@ const option = (name, fallback) => {
 const agentsDir = option("--agents-dir", join(homedir(), ".agents", "skills"));
 const linkDirs = [option("--claude-dir", join(homedir(), ".claude", "skills")), option("--codex-dir", join(homedir(), ".codex", "skills"))];
 const installed = join(agentsDir, NAME);
-const skillDir = existsSync(join(installed, "SKILL.md")) ? installed : SOURCE_SKILL;
+// Always the skill this CLI ships in: a repository checkout, an npx copy or an installed copy.
+const skillDir = SOURCE_SKILL;
 const OM = resolve(process.env.OPENMONTAGE_DIR || join(homedir(), "Developer", "OpenMontage"));
 const venvPython = join(OM, ".venv", "bin", "python");
 const python = existsSync(venvPython) ? [venvPython, "-I"] : ["python3", "-I"];
