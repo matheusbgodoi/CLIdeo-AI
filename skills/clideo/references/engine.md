@@ -25,7 +25,7 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2 |
 | `check` | `check-plan.mjs` | `PLAN` — prints the card timeline; exit 1 on violations |
 | `transcribe` | `transcribe.py` | `IN OUT.json --lang pt [--model medium] [--prompt TEXT] [--engine faster\|mlx]` — `[{word, start, end, probability}]`; lists words under 0.5 probability |
-| `silences` | `silences.py` | `IN OUT.json [--db -35] [--min 0.5] [--pad 0.08] [--words words.json]` — silences with their measured valley (`cutAt`) and speech blocks; never inside a word |
+| `silences` | `silences.py` | `IN OUT.json [--db -35] [--min 0.5] [--pad 0.08] [--words words.json]` — silences with their measured valley (`cutAt`), every clean gap ≤ −38 dB from 30 ms (`valleys`, labelled with the words around) and speech blocks; never inside a word |
 | `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo` or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
 | `key` | `key-clip.py` | `IN OUT.webm [--mode green\|white\|black (green)] [--start S (0)] [--end S] [--strength K (1.0)] [--no-despill] [--black-until S (0)] [--black-strength K (2.0)] [--preview PNG]` |
 | `capture` | `capture-page.sh` | `URL OUT.png [css_height (3600)] [css_width (1100)] [light]` — 2× density, dark unless `light`; Chrome from `$CHROME_BIN`, else Google Chrome / chromium on PATH |
@@ -48,7 +48,7 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 
 ## Transcription and the speech map
 - `clideo transcribe take.wav words_raw.json --lang pt --model medium` (large-v3 for final timing; `--engine mlx` on Apple silicon when mlx-whisper is installed). Save the cut's transcript as `words_cut.json`.
-- `clideo silences take.wav silences.json --words words_raw.json` → silences ≥ 0.5 s under −35 dB with the quietest 10 ms (`cutAt`, a valley ≤ −38 dB is a clean cut point) and speech blocks.
+- `clideo silences take.wav silences.json --words words_raw.json` → silences ≥ 0.5 s under −35 dB with the quietest 10 ms (`cutAt`), and `valleys`: every clean gap (≤ −38 dB, ≥ 30 ms) — most cuts land in these short gaps between phrases. Whisper word edges can be ~0.3 s off: the envelope decides where a cut lands, the words only label it.
 - Gotchas: stream-copy trims and concat snap to keyframes (never for final cuts — re-encode); burn captions only through this engine (fixed place, safe zones).
 
 ## Remotion entry `src/clideo/`

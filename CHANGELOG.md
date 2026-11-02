@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.1 — 2026-11-02
+- `clideo silences`: `valleys` lists every clean gap (≤ −38 dB, ≥ 30 ms) with its deepest point, labelled with the words around it. Checked on the "calendário 2030" raw take: all 26 cut points of the posted edit fall inside gaps it reports (the 0.9.0 output covered 7). Whisper word edges can be ~0.3 s off, so the envelope decides the cut and the words only label it.
+
 ## 0.9.0 — 2026-11-02
 - **Standalone engine**: `clideo setup` builds CLIdeo's own Remotion workspace (`$CLIDEO_ENGINE`, default `~/Developer/clideo-engine`) from `engine/remotion/package.json` (pinned remotion, react, typescript, esbuild, three), downloads Playfair Display Italic (OFL) from Google Fonts, and creates a Python venv (`$CLIDEO_VENV`, default `~/.cache/clideo/venv`). Nothing is cloned. `--from-old DIR` copies compositions (with their registry), `public/clideo/` and local fonts from a previous workspace once (APFS clones). `clideo render`, `check`, the tests and every Python command use it (`scripts/paths.mjs`).
 - New `clideo transcribe` (faster-whisper, or mlx-whisper with `--engine mlx`; word probabilities; low-confidence words listed) and `clideo silences` (10 ms RMS envelope: silences with their measured valley `cutAt`, speech blocks, never inside a word).

@@ -49,3 +49,17 @@ test("retime adds silence after a sentence end and refuses a pad where nobody pa
   assert.ok(Math.abs(w[1].s - 1.9) < 1e-6, `"Two" moves by the 0.5 s pad: ${w[1].s}`);
   assert.ok(Math.abs(w[2].s - w[1].e) < 1e-6, "no silence inserted inside the glued words");
 });
+
+test("silences finds the short clean gap between two phrases that touch", () => {
+  const dir = mkdtempSync(join(tmpdir(), "clideo-silences-"));
+  const ff = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=200:d=1", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-f", "lavfi", "-i", "sine=f=300:d=1",
+    "-filter_complex", "[1]atrim=0:0.08[s];[0]aresample=16000[a];[2]aresample=16000[b];[a][s][b]concat=n=3:v=0:a=1", "-ac", "1", join(dir, "a.wav")]);
+  if (ff.status !== 0) return;
+  const r = spawnSync("python3", ["skills/clideo/scripts/silences.py", join(dir, "a.wav"), join(dir, "s.json")], { encoding: "utf8" });
+  if (r.status !== 0 && /No module named 'numpy'/.test(r.stderr)) return;
+  assert.equal(r.status, 0, r.stderr);
+  const d = JSON.parse(readFileSync(join(dir, "s.json"), "utf8"));
+  assert.equal(d.silences.length, 0, "an 80 ms gap is not a silence");
+  const v = d.valleys.find((g) => g.at > 0.98 && g.at < 1.1);
+  assert.ok(v && v.db <= -38, `the gap is a clean valley: ${JSON.stringify(d.valleys)}`);
+});
