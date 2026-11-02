@@ -61,3 +61,9 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 - Low-res preview with the mix → the user's notes → final frames, `clideo create finish`, `clideo create qc`.
 - **Gate 2**: the `_upload.mp4` per channel + caption `.txt`, QC numbers, licence notes (voice plan, SFX, 3D models).
 - Example and the notes of each review round: [`examples/create-ad/`](../skills/clideo/examples/create-ad).
+
+## 12. The post caption for a reel
+> "Preciso de uma legenda viral pro vídeo que você editou." ("I need a viral caption for the video you edited.")
+- "Legenda" here is the post text, not the burned captions (`references/language.md`). From the transcript and the edit plan: the promise in one sentence, one primary goal (a comparison reel that ends on a question → comments), 6–10 hook drafts, a body checked against the video, the reel's own question as the CTA, five topical hashtags, no "viral" promise.
+- `clideo post-caption` prints OK; the text goes to `~/Desktop/<title> - legenda.txt` and leads the hand-off, ready to paste, with a 3-line diagnosis and one alternative angle.
+- Example: `examples/calendario-2030/post-caption.txt` (`references/post-caption.md`).

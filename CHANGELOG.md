@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 2026-11-02
+- **Post caption** (new pipeline stage 8): the text published with the reel — `references/post-caption.md` (platform facts with dates and sources kept apart from practice and hypotheses; procedure: promise → one goal → hook drafts → body checked against the video → one CTA that exists → keywords + ≤ 5 topical hashtags; shape, length bands, rubric, what to reject, 10 evals). Delivered as `~/Desktop/<title> - legenda.txt` and shown first in the hand-off; create mode's caption `.txt` follows it too.
+- New `clideo post-caption CAPTION.txt [--lang pt|en] [--keyword WORD] [--json]`: fails on > 2,200 characters, > 5 hashtags, repeated or topic-less tags (`#viral`, `#fyp`…), Markdown, reach promises; warns on a long first line, stacked CTAs, emojis, caps, a missing comment keyword. Tests in `tests/post-caption.test.mjs`.
+- `language.md`: in pt-BR "legenda" is either the burned captions or the post caption. README section "Post caption" with the posted reel's caption; use case 12; `examples/calendario-2030/post-caption.txt`.
+
 ## 0.6.0 — 2026-11-02
 - **Create mode**: the skill now also makes videos from a brief (ads, product/launch films). `SKILL.md` decides the mode first (edit / create / mixed; one question when unclear) and reads the user's private profile (`~/.config/clideo/profile.md` or `$CLIDEO_PROFILE`).
 - New references: `create.md` (intake → script → voice → picture → fit → music → render → deliver), `create-direction.md` (the approved look and every rejected pattern), `create-voice.md`, `create-music.md`, `profiles.md`; `profiles/example.json`.

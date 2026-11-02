@@ -14,6 +14,7 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 | 5 | Assets | keyed WebMs, page captures, music, SFX (under `public/clideo/<reel-id>/` and `assets/`) | — |
 | 6 | Compose + render | `src/clideo/projects/<reel-id>.tsx`, `renders/video-muted.mp4` | — |
 | 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `renders/final-no-music.mp4`, `review/` | **Gate 2: approve the reel** |
+| 8 | Post caption | `artifacts/post-caption.txt` (checked), `~/Desktop/<title> - legenda.txt` | shown with the reel |
 
 ## 0. Preflight
 - First run on a machine: `clideo setup` (clones OpenMontage if missing, creates its Python venv, installs the Remotion entry `src/clideo`, fonts, type-checks). Later runs: `clideo setup --skip-make --skip-pip` (refreshes the engine only).
@@ -61,6 +62,11 @@ Write it in the user's language. Show it, end the turn.
 - Mux: `ffmpeg -i video-muted.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le muxed.mov` → `clideo finalize muxed.mov final.mp4` (−14 LUFS, TP −1.5 target so AAC stays ≤ −1, H.264 yuv420p, AAC 192k, faststart). Same for the no-music mix.
 - Re-transcribe `final.mp4` and diff against `words_cut.json`; measure loudness; contact sheet into `review/`.
 - Deliver: `~/Desktop/<title> - final.mp4` plus the no-music version whenever the reel has music (file names in the user's language: Matheus gets `<title> - sem musica.mp4`). Open the final for the user. Hand-off in the user's language (SKILL.md output contract). End the turn.
+
+## 8. Post caption (post-caption.md)
+- From the transcript and the edit plan: promise → one primary goal → 6–10 hook drafts → body checked against the video → one CTA that exists → keywords in the prose + ≤ 5 topical hashtags.
+- `clideo post-caption artifacts/post-caption.txt [--lang pt|en] [--keyword WORD]` must print OK; copy to `~/Desktop/<title> - legenda.txt`.
+- In the hand-off the caption comes first, as it will be pasted (plain text), then ≤ 3 lines of diagnosis and one alternative angle. When the user asks only for the caption (any reel, even one not edited here), run only this stage.
 
 ## Shortcuts
 - **Captions only** (user hands an already-edited reel): stages 1 → 4 → 6 with `CaptionTrackVideo` rendered **without** `--muted` (the take's own audio plays) → `clideo finalize` → QA. Gate 1 = the caption spec only.

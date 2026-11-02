@@ -27,6 +27,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Captions | The CRIAs caption track — colour **hook**, clean **simple** captions, **editorial** impact lines, **CTA** always editorial — word-synced, one fixed baseline |
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
+| Post caption | The text to paste with the reel: a first line that holds the promise, the context the edit left out, one honest CTA, up to 5 topical hashtags — written from the transcript, checked by `clideo post-caption`, saved to the Desktop |
 
 ## Caption styles
 
@@ -81,6 +82,30 @@ The drawing toolkit is [cth9191/animate](https://github.com/cth9191/animate) (MI
 </p>
 
 Beat table, the notes that shaped it and the files: [`examples/calendario-2030/`](skills/clideo/examples/calendario-2030). The rules it added to the preset: [`viral-split.md` §6](skills/clideo/references/viral-split.md).
+
+## Post caption
+
+The reel ships with the text that goes under it. Instagram's own guidance is the frame — keywords in the caption text for search, at most five hashtags, no caption that "hacks" distribution — and the rest is editorial practice from a research dossier, kept apart from the facts: a first line that holds the promise when everything else is hidden, one action that actually exists, nothing the video does not show. `clideo post-caption` checks what a script can (2,200 characters, ≤ 5 topical tags, no `#viral`/`#fyp`, no Markdown, no reach promises, one CTA, the first line's length).
+
+The caption of the posted "calendário 2030" reel:
+
+```text
+6 meses separam essas duas animações feitas pelo Claude.
+
+O cavalo é do Claude Sonnet 4.6, que era o estado da arte. O robô é do Claude Fable 5.5, feito com programação, não com IA de vídeo: tem história, troca de cena e de câmera, som e roteiro.
+
+Se em 6 meses foi isso, como vai estar em 2027? Me conta nos comentários.
+
+#ClaudeAI #InteligenciaArtificial #Animacao #Programacao #Tecnologia
+```
+
+```
+$ clideo post-caption post-caption.txt
+391 chars (321 without hashtags), first line 56, 5 hashtags, CTA: comment, emojis 0
+OK
+```
+
+How it is written (facts vs practice, the procedure, the rubric, evals): [`references/post-caption.md`](skills/clideo/references/post-caption.md).
 
 ## Optimized for Instagram Reels
 
@@ -191,6 +216,7 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 | **Long source → clips** | Score candidates (hook, coherence, value, energy, platform fit), cut each one |
 | **Animated explainer panels** | "Edição viral tela dividida com animação": the metaphor or count on each line is drawn (sketchbook by default), its beats landed on the spoken words, taped into the split panel |
 | **Safe-zone check** | QA render with dead zones painted, contact sheet, report |
+| **Post caption ("legenda pro post")** | The Instagram text for a reel — edited here or not: promise, one primary goal, hook drafts, body checked against the video, one CTA that exists, ≤ 5 topical tags; plain text ready to paste, a 3-line diagnosis, A/B angles on request |
 | **Product ad from a brief (create mode)** | Script with the brand's claims, narration, the real app as a browser card on 3D devices, voice fitted in its own pauses, music bed, one picture → every channel with its own CTA, caption `.txt` |
 
 More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reels' compositions, caption specs and audio plans: [`five-repos/`](skills/clideo/examples/five-repos) and [`calendario-2030/`](skills/clideo/examples/calendario-2030).
@@ -210,6 +236,7 @@ clideo sfx whoosh|impact|pop OUT.wav [--dur S]
 clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
 clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
+clideo post-caption CAPTION.txt [--lang pt|en] [--keyword WORD]   # post caption rules: length, <=5 tags, one CTA, no hype
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
 clideo create TOOL [args]                           # create mode: align, retime, extend_music, eleven_web, frames, finish, qc
 ```
@@ -227,6 +254,7 @@ Every flag and default: [`references/engine.md`](skills/clideo/references/engine
 | Cutting rules and pacing | [`cutting.md`](skills/clideo/references/cutting.md) |
 | Full/split stage, face measurement, fixed caption place | [`layouts.md`](skills/clideo/references/layouts.md) |
 | Caption track and spec fields | [`captions.md`](skills/clideo/references/captions.md) |
+| Post caption: facts vs practice, hook/CTA/hashtags, checker, evals | [`references/post-caption.md`](skills/clideo/references/post-caption.md) |
 | B-roll, keying, page captures, badges | [`broll.md`](skills/clideo/references/broll.md) |
 | Drawn/animated b-roll | [`animated-broll.md`](skills/clideo/references/animated-broll.md) |
 | Safe zones | [`safe-zones.md`](skills/clideo/references/safe-zones.md) |

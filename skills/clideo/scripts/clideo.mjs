@@ -141,12 +141,13 @@ const commands = {
   capture: () => run("bash", [script("capture-page.sh"), ...rest]),
   finalize: () => run("bash", [script("finalize.sh"), ...rest]),
   sheet: () => run("bash", [script("contact-sheet.sh"), ...rest]),
+  "post-caption": () => run(process.execPath, [script("post-caption.mjs"), ...rest]),
   animate,
   create,
 };
 
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

@@ -31,6 +31,7 @@ clideo setup --skip-make --skip-pip         # later: refresh the engine only (ad
 | `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md |
 | `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)]` — two-pass loudnorm, TP −1.5 target, H.264 yuv420p, AAC 192k, faststart |
 | `sheet` | `contact-sheet.sh` | `VIDEO OUT.png [every_n (10)] [crop_y:crop_h]` |
+| `post-caption` | `post-caption.mjs` | `CAPTION.txt [--lang pt\|en (pt)] [--keyword WORD] [--json]` — post-caption rules (post-caption.md §7); exit 1 on errors |
 | `animate` | `animate/tools/<tool>.mjs` | `TOOL [args]` — `build PIECE`, `still PIECE T1,T2 OUT.png [--scale 0.5]`, `tile PIECE OUT.png FRAMES...`, `export PIECE [--no-audio] [--no-captions] [--share] [--from N --to N]`, `review PIECE`, `storyboard`, `gallery`, `capture`, `beats`, `voice`, `textcheck`, `compare`, `framehash` (flags: each tool's header and `animate/ANIMATE.md`) |
 | `create align` | `scripts/create/align.py` | `TAKE SCRIPT.txt OUT.json [--lang pt] [--prompt TEXT] [--model REPO]` — script words with Whisper times (mlx-whisper, else openai-whisper) |
 | `create retime` | `scripts/create/retime.py` | `--take W --words J --out-wav W --out-words J [--lead .25] [--pads JSON] [--fit CMD] [--tail-take W --tail-words J --tail-from WORD] [--tail-gap .35] [--hold 3]` — silence only in existing pauses |

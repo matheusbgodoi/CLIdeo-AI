@@ -1,6 +1,6 @@
 ---
 name: clideo
-description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones. Renders with Remotion through OpenMontage. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
+description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the reel (Instagram description, hook line, one CTA, up to 5 hashtags — "legenda pro post", "legenda viral", copy). Renders with Remotion through OpenMontage. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
 ---
 
 # CLIdeo AI
@@ -35,6 +35,7 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 5. **Assets** — `clideo key` (green/black/white), `clideo capture` (pages), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, `clideo sfx`.
 6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`, or `examples/calendario-2030/` for drawn panels, full-screen b-roll and `BrushTitle`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
 7. **Audio + deliver** — `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; contact sheet; copy to Desktop; open it.
+8. **Post caption** — the text to paste with the reel (`references/post-caption.md`): one promise, one CTA that exists, ≤ 5 topical hashtags, nothing the video does not show; `clideo post-caption` must print OK; `~/Desktop/<title> - legenda.txt`, shown first in the hand-off.
 
 ## Commands
 ```bash
@@ -47,6 +48,7 @@ clideo render <reel-id|CaptionTrackVideo> plan.json video.mp4 --muted --crf=16
 clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
+clideo post-caption post-caption.txt --lang pt   # the post caption's rules (length, ≤5 tags, one CTA, no hype)
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 clideo create align|retime|extend_music|eleven_web|frames|finish|qc ...  # create mode (references/create.md)
 ```
@@ -61,6 +63,7 @@ Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (de
 | Choosing moments, cut rules, pacing, cut engines | `references/cutting.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
 | Caption track, spec fields, modes, hook styles, fonts, word fixes | `references/captions.md` |
+| The post caption ("legenda pro post"): facts vs practice, hook/CTA/hashtags, checker, evals | `references/post-caption.md` |
 | B-roll sources, keying, page captures, GitHub badges, clip timing | `references/broll.md` |
 | Drawn/animated b-roll in the split panel (styles, timing, `PaperCard`) | `references/animated-broll.md` |
 | Dead zones and verification | `references/safe-zones.md` |
@@ -76,4 +79,4 @@ Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (de
 | Where each rule came from; resolved conflicts | `references/sources.md` |
 
 ## Output contract
-`$OPENMONTAGE_DIR/projects/<reel-id>/`: `artifacts/` (words_raw.json, words_cut.json, edit-plan.md, spec.json, plan.json, audio-plan.json, Premiere XML), `assets/` (cut_video.mp4, audio/cut_voice.wav, b-roll, music, sfx), `renders/` (final.mp4, final-no-music.mp4), `review/` (contact sheets). Final: H.264 yuv420p 1080×1920, AAC, −14 LUFS. Hand-off, in the user's language: path (opened), duration, what was cut and why, layout/b-roll per segment, caption highlights, audio numbers, facts checked, what was not verified, 2–3 optional changes.
+`$OPENMONTAGE_DIR/projects/<reel-id>/`: `artifacts/` (words_raw.json, words_cut.json, edit-plan.md, spec.json, plan.json, audio-plan.json, Premiere XML), `assets/` (cut_video.mp4, audio/cut_voice.wav, b-roll, music, sfx), `renders/` (final.mp4, final-no-music.mp4), `review/` (contact sheets), `artifacts/post-caption.txt`. Final: H.264 yuv420p 1080×1920, AAC, −14 LUFS. Hand-off, in the user's language: the post caption first (ready to paste), then path (opened), duration, what was cut and why, layout/b-roll per segment, caption highlights, audio numbers, facts checked, what was not verified, 2–3 optional changes.
