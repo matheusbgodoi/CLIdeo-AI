@@ -1,0 +1,18 @@
+{
+ "language": "pt-BR",
+ "videoSrc": "clideo/calendario-2030/cut_video_v3.mp4",
+ "serifFont": "chamberi",
+ "fps": 30,
+ "fixesAt": {"14": "Claude", "27": "IA", "48": "tá", "83": "Claude", "92": "estado", "94": "arte.", "98": "IA", "113": "meses?", "125": "Veo,"},
+ "join": [16, 85],
+ "blocks": [
+  {"mode": "hook", "from": 0, "to": 8, "style": "glow", "palette": "orange", "hero": ["diferença"]},
+  {"mode": "simple", "from": 8, "to": 52},
+  {"mode": "editorial", "from": 52, "to": 59, "serif": ["animado."]},
+  {"mode": "simple", "from": 59, "to": 104},
+  {"mode": "editorial", "from": 104, "to": 114, "hero": ["seis", "meses?"], "serif": ["evolução"]},
+  {"mode": "simple", "from": 114, "to": 175},
+  {"mode": "cta", "from": 175, "to": 180, "hero": ["2027,"], "accentColor": "#E8825F"},
+  {"mode": "simple", "from": 180, "to": 187}
+ ]
+}

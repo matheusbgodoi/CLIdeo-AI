@@ -1,0 +1,22 @@
+{
+  "name": "trofeu",
+  "title": "Melhor IA do mundo",
+  "format": {
+    "width": 1230,
+    "height": 600,
+    "fps": 30,
+    "bpm": 120,
+    "duration": 2.48,
+    "frames": 74
+  },
+  "storyFormat": "single shot, fixed hero",
+  "style": "sketchbook",
+  "review": {
+    "safe": {
+      "top": 30,
+      "bottom": 30,
+      "right": 30
+    },
+    "refs": {}
+  }
+}

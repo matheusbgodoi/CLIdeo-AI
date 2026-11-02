@@ -1,8 +1,10 @@
 /**
  * Stage layout for a talking-head reel: where the speaker sits, per moment.
  *
- * - "full":  the speaker fills the frame, zoomed around the face and pushed up
- *            (bottom-aligned) so captions fit under the chin.
+ * - "full":  the speaker fills the frame, zoomed around the face; the face sits as
+ *            low as the caption room under the chin allows (never higher than
+ *            needed, so it stays clear of the top dead zone), and the video
+ *            always covers the frame.
  * - "split": a top panel (b-roll) covers the frame down to `seamY`; the speaker
  *            slides down so the hair starts just under the seam. Captions sit on
  *            the seam, like Matheus's split-screen reference.
@@ -39,6 +41,8 @@ export interface StageGeometry {
   transitionMs: number;
   chinGap: number; // px kept between the chin and caption cards
   splitCaptionTop: number; // highest a caption card may reach in split mode
+  captionRoom?: number; // full mode: height kept free for a running caption card above the baseline (default 80)
+  fullAnchor?: "face" | "bottom"; // full mode: "face" (default) as low as the caption room allows; "bottom" = video bottom on the frame bottom (Clideo <= 0.4)
 }
 
 export interface SpeakerPose {
@@ -57,8 +61,13 @@ export const poseFor = (seg: StageSegment, g: StageGeometry): SpeakerPose => {
     return { zoom, faceY: g.seamY + g.headGap + (g.face.y - g.face.top) * zoom, panel: 1 };
   }
   const zoom = seg.zoom ?? DEFAULT_FULL_ZOOM;
-  // bottom-aligned: the video's bottom edge stays on the frame's bottom edge
-  return { zoom, faceY: g.height - (g.height - g.face.y) * zoom, panel: 0 };
+  // the face's range that keeps the frame covered: bottom edge on the frame's bottom (highest) .. top edge on the top (lowest)
+  const highest = g.height - (g.height - g.face.y) * zoom;
+  const lowest = g.face.y * zoom;
+  if (g.fullAnchor === "bottom") return { zoom, faceY: highest, panel: 0 };
+  // lowest face position that still leaves a running caption under the chin
+  const underCaptions = g.seamY - (g.captionRoom ?? 80) - g.chinGap - (g.face.bottom - g.face.y) * zoom;
+  return { zoom, faceY: Math.min(lowest, Math.max(highest, underCaptions)), panel: 0 };
 };
 
 const segmentIndexAt = (segments: StageSegment[], tMs: number) => {

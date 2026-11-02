@@ -1,0 +1,215 @@
+{
+ "duration": 54.855,
+ "voice": {
+  "path": "assets/audio/cut_voice_v3.wav",
+  "level": true
+ },
+ "music": {
+  "path": "assets/music/succession_LlgWqcHXD8w.wav",
+  "offsetS": 1.442,
+  "gainDb": -15,
+  "duck": true,
+  "fadeInS": 0.3,
+  "fadeOutS": 0.8,
+  "duckRatio": 3,
+  "duckThreshold": 0.05
+ },
+ "clips": [
+  {
+   "path": "assets/broll/robot_src.mp4",
+   "atS": 14.94,
+   "fromS": 60.45,
+   "durS": 0.8,
+   "gainDb": -16
+  },
+  {
+   "path": "assets/broll/robot_src.mp4",
+   "atS": 2.102,
+   "fromS": 60.42,
+   "durS": 3.0,
+   "gainDb": -22
+  }
+ ],
+ "sfx": [
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 2.082,
+   "gainDb": -13
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 2.102,
+   "gainDb": -9
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 5.085,
+   "gainDb": -17
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 5.66,
+   "gainDb": -17
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 8.655,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 10.635,
+   "gainDb": -15
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 11.595,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 11.959,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 12.3,
+   "gainDb": -19
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 13.12,
+   "gainDb": -19
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 14.22,
+   "gainDb": -19
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 15.72,
+   "gainDb": -19
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 16.44,
+   "gainDb": -19
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 17.865,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 19.633,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 22.6,
+   "gainDb": -13
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 23.604,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh-soft.wav",
+   "atS": 26.08,
+   "gainDb": -16
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 28.48,
+   "gainDb": -12
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 28.5,
+   "gainDb": -10
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 29.78,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 30.16,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 32.112,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 35.048,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 38.14,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 40.02,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 41.08,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 43.59,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 43.9,
+   "gainDb": -15
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 47.24,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/whoosh.wav",
+   "atS": 47.761,
+   "gainDb": -14
+  },
+  {
+   "path": "assets/sfx/pop.wav",
+   "atS": 49.901,
+   "gainDb": -16
+  },
+  {
+   "path": "assets/sfx/flip.wav",
+   "atS": 51.471,
+   "gainDb": -15
+  },
+  {
+   "path": "assets/sfx/flip.wav",
+   "atS": 51.891,
+   "gainDb": -15
+  },
+  {
+   "path": "assets/sfx/flip.wav",
+   "atS": 52.461,
+   "gainDb": -15
+  },
+  {
+   "path": "assets/sfx/impact.wav",
+   "atS": 52.641,
+   "gainDb": -11
+  }
+ ]
+}

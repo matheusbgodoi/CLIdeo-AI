@@ -1,0 +1,8 @@
+{
+  "name": "calendario",
+  "title": "Calendario 2030 -> 2027 (split panel, reel calendario-2030)",
+  "format": { "width": 1230, "height": 600, "fps": 30, "bpm": 120, "duration": 7.1, "frames": 213 },
+  "storyFormat": "single shot, fixed hero",
+  "style": "sketchbook",
+  "review": { "safe": { "top": 30, "bottom": 30, "right": 30 }, "refs": {} }
+}

@@ -23,7 +23,9 @@ Paths are relative to the directory `clideo mix` runs in (the project folder). E
 Output: 48 kHz stereo WAV, not loudness-normalised (`clideo finalize` does that once, at the end).
 
 ## Voice (always)
-`"voice": {"path": "cut_voice.wav", "level": true}` applies: high-pass 75 Hz → `dynaudnorm` (raises quiet phrases, lowers loud ones) → 3:1 compressor (−21 dB threshold) → limiter at −1.5 dBFS. Measured on a real take: LRA 5.4 → 1.9 LU, peak +0.1 → −1.5 dBFS (no clipping). Keep the voice dry otherwise.
+`"voice": {"path": "cut_voice.wav", "level": true}` applies: high-pass 80 Hz → breath gate (`agate`, −12 dB between words) → gentle `dynaudnorm` (max gain 4×) → 3:1 compressor (−22 dB threshold) → limiter at −1.5 dBFS. Measured on the "5 repos" take with the first chain (no gate, max gain 8×): LRA 5.4 → 1.9 LU, peak +0.1 → −1.5 dBFS. On the "calendário 2030" take that chain lifted breaths and room noise to −41 dB between words (the author heard them); the current chain keeps phrase-to-phrase spread at 1.96 dB (was 1.79) with the pauses at −49.8 dB. Keep the voice dry otherwise.
+
+**Before mixing, check the take for clipping** (camera audio recorded too hot): count samples at ≥ 0.995 per kept block. If there are any, rebuild `cut_voice.wav` through `adeclip` (with 0.25 s of context around each block, −1 dB first) and **match the blocks to each other**: integrated loudness per block, gain to the median, clamp ±6 dB, written with 6 dB of headroom. On "calendário 2030": 18–456 clipped samples per block, a 7 LU spread between blocks, then peak −3.4 dBFS and no flat tops.
 
 Extract the voice from the cut losslessly (`pcm_s24le`, 48 kHz) and keep it separate from the picture until the final mux.
 

@@ -1,0 +1,22 @@
+{
+  "name": "codigo",
+  "title": "Codigo vira robo",
+  "format": {
+    "width": 1230,
+    "height": 600,
+    "fps": 30,
+    "bpm": 120,
+    "duration": 3.31,
+    "frames": 99
+  },
+  "storyFormat": "single shot, fixed hero",
+  "style": "sketchbook",
+  "review": {
+    "safe": {
+      "top": 30,
+      "bottom": 30,
+      "right": 30
+    },
+    "refs": {}
+  }
+}

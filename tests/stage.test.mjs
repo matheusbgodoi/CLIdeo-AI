@@ -39,15 +39,33 @@ const SEGS = [
   { fromMs: 6000, mode: "full", zoom: 1.25 },
 ];
 
-t("full mode keeps the video bottom on the frame bottom and the face higher when zoomed", () => {
+t("full mode puts the face as low as the caption room allows and keeps the frame covered", () => {
   const { poseFor } = load();
   for (const zoom of [1.15, 1.25, 1.32]) {
     const p = poseFor({ fromMs: 0, mode: "full", zoom }, GEO);
-    assert.ok(Math.abs(p.faceY + (GEO.height - GEO.face.y) * zoom - GEO.height) < 1e-9, "bottom aligned");
+    const chin = p.faceY + (GEO.face.bottom - GEO.face.y) * zoom;
+    assert.ok(Math.abs(chin - (GEO.seamY - 80 - GEO.chinGap)) < 1e-9, `chin just above a running caption (zoom ${zoom})`);
     assert.ok(p.faceY - GEO.face.y * zoom <= 0, "top edge above the frame (no gap)");
+    assert.ok(p.faceY + (GEO.height - GEO.face.y) * zoom >= GEO.height, "bottom edge below the frame (no gap)");
     assert.equal(p.panel, 0);
   }
-  assert.ok(poseFor({ fromMs: 0, mode: "full", zoom: 1.25 }, GEO).faceY < poseFor({ fromMs: 0, mode: "full", zoom: 1.15 }, GEO).faceY);
+  // the 5-repos take at 1.25: bottom-aligned put the face centre at ~426 (the author's face cut by the dead zone)
+  assert.ok(poseFor({ fromMs: 0, mode: "full", zoom: 1.25 }, GEO).faceY > 560);
+});
+
+t("full mode never leaves a gap: a face too big for the caption room stays bottom-aligned", () => {
+  const { poseFor } = load();
+  const big = { ...GEO, face: { x: 480, y: 790, top: 300, bottom: 1040 }, seamY: 1040, chinGap: 10 };
+  const p = poseFor({ fromMs: 0, mode: "full", zoom: 1.1 }, big);
+  assert.ok(Math.abs(p.faceY - (big.height - (big.height - big.face.y) * 1.1)) < 1e-9);
+});
+
+t("fullAnchor bottom keeps the pre-0.5 placement (posted reels re-render unchanged)", () => {
+  const { poseFor } = load();
+  for (const zoom of [1.15, 1.25, 1.32]) {
+    const p = poseFor({ fromMs: 0, mode: "full", zoom }, { ...GEO, fullAnchor: "bottom" });
+    assert.ok(Math.abs(p.faceY + (GEO.height - GEO.face.y) * zoom - GEO.height) < 1e-9, "bottom aligned");
+  }
 });
 
 t("split mode puts the hair just under the seam", () => {

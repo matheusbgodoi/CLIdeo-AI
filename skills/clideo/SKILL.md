@@ -16,7 +16,7 @@ Agent-first video editor. Engine: OpenMontage tools + a separate Remotion entry 
 6. **The recording is not altered** beyond cuts, reframes and punch-ins; voice processing is leveling/compression only. Report only checks you ran; surface tool errors verbatim.
 
 ## Defaults
-**Default preset: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it unless the user names another style.
+**Default preset: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it unless the user names another style. Its retention rules (§6, from the posted "calendário 2030" reel): what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; one `BrushTitle` for the title phrase; no dead air (breaths at block heads trimmed).
 Captions in the spoken language (`references/language.md`) · track `hook → simple → editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" / sketch style → drawn panels (`references/animated-broll.md`, sketchbook style) · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
@@ -26,7 +26,7 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
 4. **Re-time** — re-transcribe the cut → `words_cut.json`; build `spec.json`; `clideo plan` → `clideo check` (must print OK).
 5. **Assets** — `clideo key` (green/black/white), `clideo capture` (pages), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, `clideo sfx`.
-6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
+6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`, or `examples/calendario-2030/` for drawn panels, full-screen b-roll and `BrushTitle`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
 7. **Audio + deliver** — `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; contact sheet; copy to Desktop; open it.
 
 ## Commands

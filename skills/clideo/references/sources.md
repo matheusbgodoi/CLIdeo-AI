@@ -15,6 +15,7 @@
 | primer/octicons `mark-github` | GitHub mark used by `GitHubBadge` | MIT |
 | cth9191/animate (commit `7e5eb56`, 2026-10-05) | Vendored as `animate/`: procedural canvas animation kit, 7 styles, build/still/export/review tools, story and frame grammar | MIT, Copyright (c) 2026 cth9191 — code copied with its LICENSE (`animate/UPSTREAM.md`); only `SKILL.md` renamed to `ANIMATE.md` |
 | Matheus's approval of the "superpoderes" drawn panel (2026-11-02) | Animated b-roll in the split panel (`animated-broll.md`, `PaperCard` geometry 860×419 at top 428, sketchbook default) | user decision |
+| Matheus's notes on the "calendário 2030" reel (2026-11-02, v1 → v3, posted) | Retention rules (`viral-split.md` §6), story reorder and breath heads (`cutting.md`), declip + phrase matching and the breath-gated voice chain (`audio.md`; measurements on that take) | user decision |
 | `@kevinwatt/yt-dlp-mcp` | Recommended MCP for downloading b-roll/music | MIT, external |
 
 ## Resolved conflicts

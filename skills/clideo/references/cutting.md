@@ -21,6 +21,8 @@ Single reel from one take [PM]:
 - Best take = no stumble > more concrete > shorter. False starts out.
 - For a repeated argument, keep the version that flows into what follows. Keep source order.
 - One CTA. Material that belongs to another video is cut whole (it may become the cold-open hook).
+- **Story order beats source order when the hook's payoff comes late**: blocks are independent sentences, so move the one that answers the hook forward. "Calendário 2030": the hook says "look at the difference"; the answer ("this evolution took six months") moved from ~50 s to ~32 s by putting the context block (video/image AIs) after it, not before. Keep a block's internal order; reorder only whole sentences [H, approved by the author 2026-11-02].
+- **A stalled phrase** ("…o Google Veo… ou… Sora…"): look for a cleaner retake of the same idea elsewhere in the take and splice its first half to the next phrase at a valley ("IAs de vídeo, tipo o Veo, | ou IAs de imagem como…") [H].
 
 Several clips from a long source (clip-factory) [OM]:
 - Score each candidate 1–5 on `hook`, `coherence`, `value`, `energy`, `platform_fit` [OM criteria; weights H]. Require hook ≥ 4 and coherence ≥ 4; rank by sum; diversify families (`hook`, `insight`, `story`, `proof`, `opinion`).
@@ -35,7 +37,7 @@ Duration (sources conflict — choose by goal and say which):
 ## 4. Cut rules (defaults)
 
 1. Cut only at **speech-block edges or measured silence valleys**, never mid-word. A valley ≤ −38 dB lasting ≥ 0.10 s in a 10–20 ms envelope is a clean cut [PM]. Use **one threshold per project** for probe and build.
-2. **Handles**: 50 ms before the first syllable, 40 ms after the last [PM].
+2. **Handles**: 50 ms before the first syllable, 40 ms after the last [PM]. **Block heads often start with a breath** (−25 to −37 dB for 0.3–0.6 s, above the silence threshold, so speech-block tools include it): scan the head and start at the valley after the breath, or drop the first word when the breath runs straight into it (no valley) [H, "calendário 2030"].
 3. **Pauses**: remove gaps ≥ 0.5 s; keep sentence-end breaths of 0.3–0.6 s (about 5–6 per 100 s — zero pauses sound robotic) [PM]; the hook is gapless [H].
 4. **Filler** (pt "é…", "tipo", "né"; en um/uh, "like"): cut on word timestamps; Whisper often omits fillers, so confirm the gap on the envelope [OM/H].
 5. **Restarts/repeats**: keep the final clean take; detect by text overlap between adjacent blocks [PM].

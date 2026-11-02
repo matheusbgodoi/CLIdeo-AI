@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codigo vira robo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a17; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 1230 / 600)); height: auto; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1230" height="600"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  CODIGO: a split-panel b-roll of the calendario-2030 reel (PaperCard 860x419 at y 428), 3.31 s @ 30 fps.
+//  "Cara, eu não diria que foi uma IA de programação que conseguiu fazer isso." A laptop is pencilled in and types code; "</>" is stamped on "programação"; the code lines lift off and assemble a robot doodle on "conseguiu fazer isso", which hops on "isso".
+//  t = 0 is the panel's cut; word times relative to it (words_cut.json).
+// =====================================================================
+const FPS = 30, W = 1230, H = 600;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 3.31;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 30, bottom: 30, right: 30 };
+const HAND = '"Ink Free", "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive';
+const CX = 615;
+
+const ERA_LIST = [[0, DURATION, () => sceneCode()]];
+const SHOTS = [['codigo', 0, 0.0, DURATION, 'Codigo vira robo']];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'single-shot',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [],
+  morphs: [],
+  // word times (s from the cut): Cara 0.09, IA 1.49, programação 1.97, conseguiu 2.55, fazer 2.69, isso 2.95
+  cues: { draw: 0.0, ia: 1.49, prog: 1.97, build: 2.50, isso: 2.95 },
+  acts: [{ name: '1', role: 'build', t0: 0, t1: DURATION }],
+  board: [],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

@@ -55,6 +55,7 @@ components/
   SpeakerStage        full/split stage + top panels  PageBroll  page pan + spotlight highlight
   GitHubBadge         GitHub mark + owner/name       SafeSlot   overlay regions with face avoidance
   PaperCard           drawn animation taped in the split panel (animated-broll.md §6)
+  BrushTitle          cinematic title card: blurred frame, dry-brush strokes, serif words on their spoken times (viral-split.md §6)
 lib/
   stage           layout geometry (full/split poses, caption top)   captionTrack  blocks -> card timeline
   segmentation    card splitting, roles, rows                        language      connector lists per language

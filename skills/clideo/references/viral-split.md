@@ -15,6 +15,8 @@ Status: **default preset** for Matheus's talking-head reels. Approved and posted
 | **Each item: answer** ("use esse aqui" — "use this one", pointing up) | `split`: page / product / clip on top, GitHub badge `owner / name` | `simple`; the claim with a number or a contrast → `editorial` | whoosh on every mode change |
 | **CTA** | `full`, close-up zoom 1.32 | `cta` editorial, keyword hero in the accent colour | music out under the last words |
 
+**Full-screen b-roll** (the speaker leaves the frame): for a montage that lists what the clip shows (one scene per spoken item, cut on the word), or a clip that is the joke ("esse cavalo aqui…"). Lay it over the stage as a `Sequence` that zooms in from 1.12 over 7 frames and leaves on a hard cut; give the caption anchor room (`minTopAt` ≈ 560) inside that window. A small or 16:9 clip is shown framed on its own blurred copy, never stretched to 9:16. First used on the "calendário 2030" reel (2026-11-02).
+
 Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel swap [H, matches the reference reel]. Mode changes land on cut points to hide the jump; cuts inside a mode get a hard punch (1.00 → 1.07 in split, 1.15 ↔ 1.25 in full).
 
 ## 2. Fixed values (from the approved reel)
@@ -38,3 +40,15 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 
 ## 5. Variant — with animation (approved 2026-11-02)
 "Edição viral tela dividida com animação": the same shape, but a panel whose line is a metaphor or a count gets a drawn sketchbook animation taped over the blurred room instead of a stock clip (`PaperCard`, animated-broll.md). The draw-on lands on the setup word and the colour/payoff on the punch word (the cape flares on "poderes"); repos and products keep their real page captures and badges. Example: `examples/animated-broll/superpoderes/`.
+
+## 6. Retention rules (approved and posted, "calendário 2030", 2026-11-02)
+The author's notes on the first cut of that reel, now part of the preset ("esse sim é uma edit viral"):
+- **Show what the hook promises, alone.** When the hook points at something ("olha a diferença entre essas duas animações aqui"), cut to it full screen for ~3 s with no speaker (insert a silent gap in the cut; music enters there), then bring the speaker back.
+- **Something on screen always explains the line.** After the hook the speaker is never alone: split panels, drawn sketch panels (one per idea: code → robot, a results chart, a trophy that gathers dust, a calendar flipping back), logos, full-screen b-roll. Full-frame speaker is for the hook only, or for a short reaction.
+- **Panels open with their content.** Never slide a panel in and wait for the word: open it when the content is there, or give it something from the first frame (column headers and empty slots that the logos then fill).
+- **One title card per reel.** The phrase that should feel like a title ("estado da arte") gets `BrushTitle`: the frame blurs, dry-brush strokes paint in, the words land in the serif italic; captions hide meanwhile.
+- **Sides follow the speaker's pointing** (he points left at the horse → horse left, robot right), and badges carry the full name he says ("Claude Fable 5.5").
+- **No dead air**: trim breaths at block heads, shorten pauses inside phrases to ~0.1 s, drop a first word glued to a breath; cover moments where the speaker looks down with b-roll or a drawn panel.
+- **Motion**: every entrance eased (`bezier(0.16, 1, 0.3, 1)`) with a whoosh; full-screen windows enter with scale 1.12 → 1 + blur; cuts inside a montage settle with a small zoom; soft film grain and vignette under the captions.
+- **Audio**: declip camera audio that clips, match phrase loudness, breath gate (audio.md).
+Composition, spec and audio plan: `examples/calendario-2030/`.

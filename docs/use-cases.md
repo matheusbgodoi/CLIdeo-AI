@@ -47,3 +47,8 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 ## 10. Restyle the hook
 > "Make the hook red with the caps style."
 - Change the hook block (`style: "caps"`, `palette: "red"`, `serif` accent word), re-check, re-render only.
+
+## 11. Comparison reel with drawn panels on every line
+> "Quero animação representando o que eu falo, sempre; não me deixa falando sozinho; quando eu falo estado da arte, embaça o fundo e aparece pintado a pincel." ("Animation for everything I say; don't leave me talking alone; on 'state of the art', blur the background and paint it with a brush.")
+- Hook full-frame, then both clips alone for 3 s; split panels that open with their content; four sketch panels cued to words; logos of the models named; `BrushTitle` on "estado da arte"; story reordered so the hook's payoff lands at ~60 % instead of the end; breaths trimmed, clipped camera audio repaired.
+- Example: `examples/calendario-2030/` (posted by the author, 2026-11-02).

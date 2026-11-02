@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-11-02
+- **New approved example `examples/calendario-2030/`** (posted by the author): a comparison reel where something on screen explains every line — composition, caption spec, audio plan and a beat table with the notes that shaped v1 → v3. README section with a 10-frame strip and the brush-title GIF; use case 11.
+- **`BrushTitle`** engine component: a cinematic title card (blurred, darkened frame; dry-brush strokes with bristles that run out, rough edges and splatter; serif words landing on their spoken times).
+- Four more sketchbook panels in `examples/animated-broll/`: `calendario`, `codigo`, `resultados`, `trofeu`.
+- `viral-split.md` §6 retention rules; `cutting.md`: reorder whole sentences when the hook's payoff comes late, splice a cleaner retake into a stalled phrase, trim breaths at block heads.
+- **Face placement fix** (full mode): the speaker's face now sits as low as the caption room under the chin allows (`captionRoom`, default 80), instead of the video's bottom edge on the frame's bottom. Bottom-aligned zooms pushed the face up with every zoom step (eyes at ≈ y 370 at 1.25 on the "5 repos" take, inside the top dead zone). `fullAnchor: "bottom"` keeps the old placement for reels already posted. `layouts.md` §3: check the eyes per zoom; negative `headGap` tucks the hair under the panel for a large face.
+- **Voice chain**: a breath gate before a gentler leveller (`dynaudnorm` max gain 4×, was 8×): breaths and room noise between words sit ~9 dB lower (−49.8 vs −41 dB on the "calendário 2030" take) with phrase-to-phrase spread 1.96 dB (was 1.79). `audio.md`: check camera audio for clipping and rebuild the voice through `adeclip` with blocks matched to the median loudness.
+- `viral-split.md`: full-screen b-roll moments (the speaker leaves the frame) alongside full and split.
+
 ## 0.4.2 — 2026-11-02
 - README: caption styles section (animated hooks GIF; the 4 hook styles × 6 palettes; editorial, accent and CTA cards; simple captions), a "Cut, voice and music" figure from the example reel's real audio, and a stage-moves strip (eased split transition, punch-ins, CTA close-up).
 - New `examples/caption-gallery/` (render props for every caption look on black).

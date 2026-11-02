@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados melhores</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a17; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 1230 / 600)); height: auto; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1230" height="600"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  RESULTADOS: a split-panel b-roll of the calendario-2030 reel (PaperCard 860x419 at y 428), 4.17 s @ 30 fps.
+//  "Só que com programação, as IAs já estão conseguindo fazer isso e tá tendo resultados até melhores." Two columns: a film strip ("IA de vídeo") and "</>" ("código"); on "resultados" two bars grow, on "melhores" the code bar overtakes and is circled.
+//  t = 0 is the panel's cut; word times relative to it (words_cut.json).
+// =====================================================================
+const FPS = 30, W = 1230, H = 600;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 4.17;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 30, bottom: 30, right: 30 };
+const HAND = '"Ink Free", "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive';
+const CX = 615;
+
+const ERA_LIST = [[0, DURATION, () => sceneResults()]];
+const SHOTS = [['resultados', 0, 0.0, DURATION, 'Resultados melhores']];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'single-shot',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [],
+  morphs: [],
+  // word times (s from the cut): com 0.03, programação 0.29, conseguindo 1.49, resultados 2.97, até 3.33, melhores 3.63
+  cues: { draw: 0.0, prog: 0.29, labels: 1.10, bars: 2.97, best: 3.63 },
+  acts: [{ name: '1', role: 'build', t0: 0, t1: DURATION }],
+  board: [],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

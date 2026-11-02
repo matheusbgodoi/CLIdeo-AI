@@ -1,6 +1,6 @@
 # Animated b-roll — drawn animation that explains what is said
 
-When the user asks for animation instead of (or besides) clips ("com animação explicando o que eu falo", "estilo sketch", "desenhado", "motion graphics no lugar do b-roll"), draw the panel content in code with the vendored animation toolkit (`animate/`, MIT, from cth9191/animate; see `animate/UPSTREAM.md`) and show it in the split panel as a taped sheet (`PaperCard`). Approved by the author on the "5 repos" reel (2026-11-02): `examples/animated-broll/superpoderes/`.
+When the user asks for animation instead of (or besides) clips ("com animação explicando o que eu falo", "estilo sketch", "desenhado", "motion graphics no lugar do b-roll"), draw the panel content in code with the vendored animation toolkit (`animate/`, MIT, from cth9191/animate; see `animate/UPSTREAM.md`) and show it in the split panel as a taped sheet (`PaperCard`). Approved by the author on the "5 repos" reel (2026-11-02): `examples/animated-broll/superpoderes/`; four more panels from the posted "calendário 2030" reel: `calendario` (a desk calendar on 2030 whose pages flip back to 2027 on the word), `codigo` (a laptop types code that assembles a robot), `resultados` (bars: "IA de vídeo" vs `</>` code, the code bar overtakes on "melhores"), `trofeu` (a #1 trophy that gathers dust on "seis meses atrás").
 
 ![a drawn hero gets a cape on "superpoderes"](../../../docs/images/animated-broll.png)
 

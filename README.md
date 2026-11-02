@@ -68,7 +68,19 @@ Ask for "split screen with animation explaining what I say" and the panels whose
 
 ![The drawn panel inside the reel, beat by beat](docs/images/animated-broll.png)
 
-The drawing toolkit is [cth9191/animate](https://github.com/cth9191/animate) (MIT), vendored in `skills/clideo/animate/` and run through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](skills/clideo/references/animated-broll.md); the example: [`examples/animated-broll/superpoderes/`](skills/clideo/examples/animated-broll/superpoderes).
+The drawing toolkit is [cth9191/animate](https://github.com/cth9191/animate) (MIT), vendored in `skills/clideo/animate/` and run through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
+
+## Example: a comparison reel, drawn line by line
+
+"Calendário 2030", posted by the author: Claude's robot animation against a horse made six months earlier. After the hook the two clips play alone for 3 s; from then on something on screen explains every line — split panels that open with their content, four sketchbook panels cued to words, the official marks of the models named, a full-screen montage cut on each spoken item, and one cinematic title painted with a dry brush. The story was reordered so the hook's answer ("six months") lands at 60 % of the reel, breaths were trimmed and clipped camera audio repaired.
+
+![Ten moments of the "calendário 2030" reel](docs/images/calendario-2030.png)
+
+<p align="center">
+  <img src="docs/images/brush-title.gif" width="300" alt="The frame blurs, red and black dry-brush strokes paint across, 'estado da arte' lands in serif italic">
+</p>
+
+Beat table, the notes that shaped it and the files: [`examples/calendario-2030/`](skills/clideo/examples/calendario-2030). The rules it added to the preset: [`viral-split.md` §6](skills/clideo/references/viral-split.md).
 
 ## Optimized for Instagram Reels
 
@@ -155,7 +167,7 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 | **Animated explainer panels** | "Edição viral tela dividida com animação": the metaphor or count on each line is drawn (sketchbook by default), its beats landed on the spoken words, taped into the split panel |
 | **Safe-zone check** | QA render with dead zones painted, contact sheet, report |
 
-More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reel's composition, caption spec and audio plan: [`skills/clideo/examples/five-repos/`](skills/clideo/examples/five-repos).
+More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reels' compositions, caption specs and audio plans: [`five-repos/`](skills/clideo/examples/five-repos) and [`calendario-2030/`](skills/clideo/examples/calendario-2030).
 
 ## CLI
 
@@ -211,8 +223,8 @@ skills/clideo/
   scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, key-clip, capture-page,
                              sfx, mix, finalize, contact-sheet, animate-runtime (Playwright shim)
   templates/                 ReelWithOverlays.tsx
-  examples/                  spec.json, five-repos/ (composition + spec + audio plan),
-                             animated-broll/superpoderes/ (drawn panel)
+  examples/                  spec.json, five-repos/ and calendario-2030/ (composition + spec + audio plan),
+                             animated-broll/ (superpoderes, calendario, codigo, resultados, trofeu: drawn panels)
 bin/clideo.mjs               npm/npx entry, forwards to the skill's CLI
 docs/                        use cases, README images
 tests/                       node --test (plan, language, timeline, segmentation, stage)

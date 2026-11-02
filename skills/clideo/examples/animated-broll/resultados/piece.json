@@ -1,0 +1,22 @@
+{
+  "name": "resultados",
+  "title": "Resultados melhores",
+  "format": {
+    "width": 1230,
+    "height": 600,
+    "fps": 30,
+    "bpm": 120,
+    "duration": 4.17,
+    "frames": 125
+  },
+  "storyFormat": "single shot, fixed hero",
+  "style": "sketchbook",
+  "review": {
+    "safe": {
+      "top": 30,
+      "bottom": 30,
+      "right": 30
+    },
+    "refs": {}
+  }
+}

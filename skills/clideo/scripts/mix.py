@@ -16,8 +16,8 @@ plan.json
 Field reference (types, defaults, required): references/audio.md. Paths are
 relative to the current directory (run it from projects/<reel-id>/).
 
-Voice "level": high-pass 75 Hz -> dynaudnorm (raises quiet phrases, tames loud
-ones) -> 3:1 compressor -> limiter at -1.5 dBFS, so the voice is even and never
+Voice "level": high-pass 80 Hz -> breath gate (-12 dB between words) -> gentle
+dynaudnorm (max gain 4x) -> 3:1 compressor -> limiter at -1.5 dBFS, so the voice is even and never
 clips. Music is ducked under the (processed) voice with sidechaincompress.
 Aim for the ducked music ~12-14 LU below the voice: with nearly continuous
 speech a strong ratio keeps it ducked all the time and it disappears on a
@@ -31,9 +31,12 @@ import subprocess
 import sys
 
 VOICE_CHAIN = (
-    "highpass=f=75,"
-    "dynaudnorm=f=200:g=11:p=0.9:m=8:s=12,"
-    "acompressor=threshold=-21dB:ratio=3:attack=8:release=140:makeup=2,"
+    "highpass=f=80,"
+    # breaths and room noise between words go down ~12 dB before anything raises the level
+    "agate=threshold=0.02:ratio=3:range=0.12:attack=4:release=180:knee=3:detection=rms,"
+    # gentle leveller: max gain 4x (was 8x, which lifted breaths ~10 dB on the calendario-2030 take)
+    "dynaudnorm=f=400:g=15:p=0.9:m=4:s=15:t=0.01,"
+    "acompressor=threshold=-22dB:ratio=3:attack=8:release=150:makeup=2,"
     "alimiter=limit=0.84:attack=3:release=60:level=disabled"
 )
 
