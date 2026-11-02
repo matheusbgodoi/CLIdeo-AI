@@ -11,7 +11,7 @@
 </p>
 <p align="center"><sub>Excerpt of the example reel (Brazilian Portuguese, posted on Instagram). Hook → split screen with the real repo page, spotlight on the spoken line and a GitHub badge → editorial line → CTA.</sub></p>
 
-CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is [OpenMontage](https://github.com/calesthio/OpenMontage); CLIdeo AI installs its own Remotion entry next to it and never patches OpenMontage files. Everything the agent reads is English; the videos can be in any language.
+CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is CLIdeo AI's own Remotion project, installed by `clideo setup` into a workspace on your machine; nothing else is cloned. Everything the agent reads is English; the videos can be in any language.
 
 ![Caption track: hook, simple, editorial, CTA](docs/images/caption-track.png)
 
@@ -167,12 +167,12 @@ npx skills add matheusbgodoi/CLIdeo-AI -g -y
 # or the bundled installer: one copy in ~/.agents/skills, linked into ~/.claude/skills and ~/.codex/skills
 npx github:matheusbgodoi/CLIdeo-AI install
 
-# then, once per machine: OpenMontage (cloned + set up if missing), pinned Python extras,
-# the Remotion entry (src/clideo), local fonts, type-check
+# then, once per machine: the engine workspace (pinned Remotion deps), a Python venv,
+# fonts, type-check
 node ~/.agents/skills/clideo/scripts/clideo.mjs setup
 ```
 
-Requirements: git, ffmpeg, Node ≥ 18, Python 3.12 (via `uv` or the system), Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. OpenMontage location: `OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`; `setup` also takes `--openmontage <dir>`).
+Requirements: ffmpeg, Node ≥ 18 with npm, Python ≥ 3.10, Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. Engine workspace: `CLIDEO_ENGINE` (default `~/Developer/clideo-engine`; `setup` also takes `--engine <dir>`).
 
 Recommended MCP (downloads b-roll and music):
 
@@ -204,7 +204,7 @@ The agent stops twice for approval — the edit plan and the finished reel — u
 ```bash
 npx github:matheusbgodoi/CLIdeo-AI install                       # update: reinstall the skill
 node ~/.agents/skills/clideo/scripts/clideo.mjs setup --skip-make --skip-pip   # refresh the engine
-npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the skill and its links; OpenMontage stays
+npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the skill and its links; the engine workspace stays
 ```
 
 ## Use cases
@@ -228,7 +228,9 @@ More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The ex
 The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` (agents use this form), or `clideo <command>` after `npm i -g github:matheusbgodoi/CLIdeo-AI`.
 
 ```bash
-clideo setup [--skip-make --skip-pip] [--openmontage DIR]
+clideo setup [--skip-pip] [--engine DIR]
+clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
+clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
 clideo check P                                      # validate the caption timeline
 clideo render COMPOSITION P OUT [remotion flags]    # CaptionTrackVideo or a per-reel composition
@@ -291,10 +293,10 @@ tests/                       node --test (plan, language, timeline, segmentation
 
 ## Development
 
-`npm test` runs the plan, language, timeline and stage tests (the timeline tests need OpenMontage's esbuild and are skipped without it). Conventions for changing the skill: [`AGENTS.md`](AGENTS.md).
+`npm test` runs the plan, language, timeline and stage tests (the timeline tests use the engine workspace's esbuild and are skipped before `clideo setup`). Conventions for changing the skill: [`AGENTS.md`](AGENTS.md).
 
 ## Credits and license
 
-Caption look: CRIAs Captions (Premiere extension by the author). Engine: OpenMontage (AGPL-3.0), installed separately, not vendored. Motion and editing rules distilled from iart-ai/motion-skills (MIT) and other skills; provenance in [`references/sources.md`](skills/clideo/references/sources.md). GitHub mark from primer/octicons (MIT). Animation toolkit: [cth9191/animate](https://github.com/cth9191/animate) (MIT, Copyright (c) 2026 cth9191), vendored with its license in `skills/clideo/animate/`.
+Caption look: CRIAs Captions (Premiere extension by the author). GitHub mark from primer/octicons (MIT). The vendored animation toolkit in `skills/clideo/animate/` keeps its own MIT license file.
 
 MIT for this repository's code and docs (the vendored `animate/` keeps its own MIT notice). The demo excerpt and images show the author's own reel.

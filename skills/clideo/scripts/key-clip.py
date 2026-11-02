@@ -20,7 +20,7 @@ Modes
 It stays off afterwards so black outlines of the subject survive.
 
 Edges: alpha is a smoothstep, then green spill is clamped to max(r, b).
-Needs ffmpeg and numpy. Run with the OpenMontage venv python (-I).
+Needs ffmpeg and numpy (the CLIdeo venv, `clideo setup`).
 """
 import argparse
 import json

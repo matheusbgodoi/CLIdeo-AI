@@ -1,6 +1,6 @@
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
-// Bundled with OpenMontage's remotion-composer (SIL OFL 1.1).
-import playfairItalicUrl from "../../fonts/PlayfairDisplay-Italic-latin.woff2";
+// Playfair Display Italic (SIL OFL 1.1), downloaded from Google Fonts by `clideo setup` into src/clideo/fonts/.
+import playfairItalicUrl from "../fonts/PlayfairDisplay-Italic.woff2";
 
 /**
  * Serif-italic accent faces for captions.
@@ -8,15 +8,14 @@ import playfairItalicUrl from "../../fonts/PlayfairDisplay-Italic-latin.woff2";
  * - chamberi: Chamberi Display Bold Italic — the accent face the CRIAs Captions
  *   templates declare (definition.json usedFonts). Licensed; local file only.
  * - redaction: Redaction Italic, shipped with the CRIAs extension. Local only.
- * - playfair: Playfair Display Italic, bundled with OpenMontage (portable).
+ * - playfair: Playfair Display Italic (portable; fetched by setup).
  *
- * Local faces live in remotion-composer/public/fonts-local/ (gitignored and
+ * Local faces live in <engine>/public/fonts-local/ (machine-only,
  * filled by scripts/setup.mjs). A missing file fails the render instead of
  * silently falling back to another face.
  *
- * Registration is deferred to a microtask, as in OpenMontage's localFonts.ts:
- * a delayRender handle created during bundle evaluation can be wiped by
- * Remotion's own init and then time out.
+ * Registration is deferred to a microtask: a delayRender handle created during
+ * bundle evaluation can be wiped by Remotion's own init and then time out.
  */
 export type SerifFont = "chamberi" | "redaction" | "playfair";
 

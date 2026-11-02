@@ -1,11 +1,11 @@
 ---
 name: clideo
-description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the reel (Instagram description, hook line, one CTA, up to 5 hashtags — "legenda pro post", "legenda viral", copy). Renders with Remotion through OpenMontage. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
+description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the reel (Instagram description, hook line, one CTA, up to 5 hashtags — "legenda pro post", "legenda viral", copy). Renders with its own Remotion engine. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
 ---
 
 # CLIdeo AI
 
-Agent-first video editor. Engine: OpenMontage tools + a separate Remotion entry (`src/clideo/`). Every command below is `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>`, where `<skill-dir>` is the folder of this file (normally `~/.agents/skills/clideo`).
+Agent-first video editor and maker. Engine: its own Remotion workspace (`$CLIDEO_ENGINE`, entry `src/clideo/`) + Python tools. Every command below is `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>`, where `<skill-dir>` is the folder of this file (normally `~/.agents/skills/clideo`).
 
 ## Mode — decide first
 - **Edit** — the user brings footage/takes to cut, caption, reframe or turn into a reel → the workflow below.
@@ -27,8 +27,8 @@ Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/cl
 Captions in the spoken language (`references/language.md`) · track `hook → simple → editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" / sketch style → drawn panels (`references/animated-broll.md`, sketchbook style) · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
-0. **Preflight** — first time on a machine: `clideo setup` (clones OpenMontage if missing, Python venv, Remotion entry, fonts, type-check); afterwards `clideo setup --skip-make --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
-1. **Understand** — transcribe with an explicit language; speech blocks from the personal-media MCP (`edit_plan`, `edit_transcribe_blocks`) when it is available, otherwise OpenMontage `silence_cutter` + measured valleys (cutting.md); content model (hook, claims, payoffs, CTA, restarts, overlay cues); verify facts; measure the face (layouts.md §3).
+0. **Preflight** — first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
+1. **Understand** — transcribe with an explicit language; speech blocks from the personal-media MCP (`edit_plan`, `edit_transcribe_blocks`) when it is available, otherwise `clideo transcribe` + `clideo silences` (measured valleys, cutting.md); content model (hook, claims, payoffs, CTA, restarts, overlay cues); verify facts; measure the face (layouts.md §3).
 2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan.
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
 4. **Re-time** — re-transcribe the cut → `words_cut.json`; build `spec.json`; `clideo plan` → `clideo check` (must print OK).
@@ -39,7 +39,9 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 
 ## Commands
 ```bash
-clideo setup [--skip-make --skip-pip] [--openmontage DIR]
+clideo setup [--skip-pip] [--engine DIR]
+clideo transcribe take.wav words_raw.json --lang pt --model medium
+clideo silences take.wav silences.json --words words_raw.json
 clideo plan --words words_cut.json --spec spec.json --out plan.json --media cut_video.mp4
 clideo check plan.json
 clideo key clip.mp4 clip.webm --mode green --start 0.2 --preview check.png
@@ -52,7 +54,7 @@ clideo post-caption post-caption.txt --lang pt   # the post caption's rules (len
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 clideo create align|retime|extend_music|eleven_web|frames|finish|qc ...  # create mode (references/create.md)
 ```
-Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`).
+Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`).
 
 ## Read when
 | Need | Read |
@@ -70,7 +72,7 @@ Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (de
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
 | Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |
 | QA checklist and hand-off | `references/qa.md` |
-| Setup, every CLI flag, OpenMontage tools, components, props | `references/engine.md` |
+| Setup, every CLI flag, transcription, components, props | `references/engine.md` |
 | Create mode: intake → script → voice → picture → fit → music → render → deliver | `references/create.md` |
 | Create mode look: kinetic type, clean lines, real UI cards, what was rejected | `references/create-direction.md` |
 | Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |
@@ -79,4 +81,4 @@ Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (de
 | Where each rule came from; resolved conflicts | `references/sources.md` |
 
 ## Output contract
-`$OPENMONTAGE_DIR/projects/<reel-id>/`: `artifacts/` (words_raw.json, words_cut.json, edit-plan.md, spec.json, plan.json, audio-plan.json, Premiere XML), `assets/` (cut_video.mp4, audio/cut_voice.wav, b-roll, music, sfx), `renders/` (final.mp4, final-no-music.mp4), `review/` (contact sheets), `artifacts/post-caption.txt`. Final: H.264 yuv420p 1080×1920, AAC, −14 LUFS. Hand-off, in the user's language: the post caption first (ready to paste), then path (opened), duration, what was cut and why, layout/b-roll per segment, caption highlights, audio numbers, facts checked, what was not verified, 2–3 optional changes.
+`$CLIDEO_ENGINE/reels/<reel-id>/`: `artifacts/` (words_raw.json, words_cut.json, edit-plan.md, spec.json, plan.json, audio-plan.json, Premiere XML), `assets/` (cut_video.mp4, audio/cut_voice.wav, b-roll, music, sfx), `renders/` (final.mp4, final-no-music.mp4), `review/` (contact sheets), `artifacts/post-caption.txt`. Final: H.264 yuv420p 1080×1920, AAC, −14 LUFS. Hand-off, in the user's language: the post caption first (ready to paste), then path (opened), duration, what was cut and why, layout/b-roll per segment, caption highlights, audio numbers, facts checked, what was not verified, 2–3 optional changes.

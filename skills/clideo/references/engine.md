@@ -1,29 +1,31 @@
-# Engine — OpenMontage + the `clideo` Remotion entry + the `clideo` CLI
+# Engine — the `clideo` render engine (Remotion) + the `clideo` CLI
 
 ## Setup
 ```bash
 npx github:matheusbgodoi/CLIdeo-AI install     # skill -> ~/.agents/skills/clideo + links in ~/.claude/skills and ~/.codex/skills
-clideo setup                                # first time: OpenMontage + venv + Remotion entry + fonts + tsc
-clideo setup --skip-make --skip-pip         # later: refresh the engine only (add --skip-animate to skip the animation runtime)
+clideo setup                                # engine workspace + fonts + Python venv + tsc (+ animation runtime)
+clideo setup --skip-pip                     # later: refresh the engine only (add --skip-animate to skip the animation runtime)
 ```
 - `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/CLIdeo-AI`.
-- OpenMontage location: `$OPENMONTAGE_DIR` for every command (default `~/Developer/OpenMontage`); `setup` and `check` also take `--openmontage DIR`. `setup` clones it and runs `make setup PYTHON_VERSION=3.12` when it is missing.
-- Engine copied to `remotion-composer/src/clideo/` (separate Remotion entry; OpenMontage files never patched; listed in `.git/info/exclude`). `src/clideo/projects/` (per-reel compositions) is preserved on reinstall.
-- Python pins: `av==15.1.0` (av 19 breaks faster-whisper 1.2.x), plus yt-dlp, faster-whisper, youtube-transcript-api, opencv-python-headless. Python tools run with the OpenMontage venv (`.venv/bin/python -I`) when present, else `python3`.
-- Licensed local fonts are copied into `public/fonts-local/` when installed on the machine (Chamberi Display Bold Italic, Redaction Italic); otherwise use the bundled Playfair.
+- Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`, `setup --engine DIR`) — a Remotion project made from `engine/remotion/` (`package.json` with pinned `remotion`, `@remotion/cli`, `react`, `typescript`, `esbuild`; `tsconfig.json`), the engine in `src/clideo/`, media in `public/`, reel work folders in `reels/<reel-id>/`. `src/clideo/projects/` (per-reel compositions) and `public/` are preserved on every setup; `npm install` runs only when the pinned dependencies change.
+- `setup --from-old DIR` copies compositions (with their `projects/index.ts`), `public/clideo/` and `public/fonts-local/` from a previous render workspace once (APFS clones on macOS); the source is not touched.
+- Python: a venv at `$CLIDEO_VENV` (default `~/.cache/clideo/venv`) with numpy, faster-whisper, yt-dlp, opencv-python-headless and `av==15.1.0` (av 19 breaks faster-whisper 1.2.x). Python commands use it when present, else `python3`. Create-mode tools run with `python3` (mlx-whisper, Playwright).
+- Fonts: Playfair Display Italic (SIL OFL 1.1) is downloaded from Google Fonts into `src/clideo/fonts/` once; licensed local faces are copied into `public/fonts-local/` when installed on the machine (Chamberi Display Bold Italic, Redaction Italic).
 - Animation runtime: `setup` installs `playwright-core@1.63.0` into `~/.cache/clideo/animate` (once); `clideo animate` puts a shim first on `NODE_PATH` so the vendored toolkit's `require("playwright")` drives the installed Chrome/Chromium (`CHROME_BIN` overrides). No Playwright browser download.
-- Needs: git, ffmpeg/ffprobe, Node ≥ 18 (OpenMontage's optional HyperFrames runtime needs Node ≥ 22), Python 3.12, Google Chrome or Chromium for `capture`.
+- Needs: ffmpeg/ffprobe, Node ≥ 18 with npm, Python ≥ 3.10, Google Chrome or Chromium for `capture` and drawn panels. Nothing else is cloned or installed.
 
 ## Update and uninstall
-- Update: pull the repository (or use npx) and run `install` again, then `clideo setup --skip-make --skip-pip`. `install` refuses to run from the installed copy itself.
-- `clideo uninstall` removes `~/.agents/skills/clideo` and its links; OpenMontage and `src/clideo` stay. Install options: `--agents-dir`, `--claude-dir`, `--codex-dir`.
+- Update: pull the repository (or use npx) and run `install` again, then `clideo setup --skip-pip`. `install` refuses to run from the installed copy itself.
+- `clideo uninstall` removes `~/.agents/skills/clideo` and its links; the engine workspace and the venv stay. Install options: `--agents-dir`, `--claude-dir`, `--codex-dir`.
 
 ## CLI (every command and flag)
 | Command | Script | Arguments and flags (defaults) |
 |---|---|---|
-| `setup` | `setup.mjs` | `[--openmontage DIR] [--skip-make] [--skip-pip] [--skip-animate]` |
+| `setup` | `setup.mjs` | `[--engine DIR] [--from-old DIR] [--skip-npm] [--skip-pip] [--skip-animate]` |
 | `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2 |
-| `check` | `check-plan.mjs` | `PLAN [--openmontage DIR]` — prints the card timeline; exit 1 on violations |
+| `check` | `check-plan.mjs` | `PLAN` — prints the card timeline; exit 1 on violations |
+| `transcribe` | `transcribe.py` | `IN OUT.json --lang pt [--model medium] [--prompt TEXT] [--engine faster\|mlx]` — `[{word, start, end, probability}]`; lists words under 0.5 probability |
+| `silences` | `silences.py` | `IN OUT.json [--db -35] [--min 0.5] [--pad 0.08] [--words words.json]` — silences with their measured valley (`cutAt`) and speech blocks; never inside a word |
 | `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo` or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
 | `key` | `key-clip.py` | `IN OUT.webm [--mode green\|white\|black (green)] [--start S (0)] [--end S] [--strength K (1.0)] [--no-despill] [--black-until S (0)] [--black-strength K (2.0)] [--preview PNG]` |
 | `capture` | `capture-page.sh` | `URL OUT.png [css_height (3600)] [css_width (1100)] [light]` — 2× density, dark unless `light`; Chrome from `$CHROME_BIN`, else Google Chrome / chromium on PATH |
@@ -42,15 +44,10 @@ clideo setup --skip-make --skip-pip         # later: refresh the engine only (ad
 | `create qc` | `scripts/create/qc.sh` | `VIDEO... [--lang pt]` — fps/size/duration, LUFS/peak, black stretches, last 9 s transcribed |
 | `install` / `uninstall` | — | `[--agents-dir D] [--claude-dir D] [--codex-dir D]` |
 
-## OpenMontage tools (Python)
-```bash
-cd "$OPENMONTAGE_DIR" && PATH=$PWD/.venv/bin:$PATH .venv/bin/python -c "
-from tools.tool_registry import registry; registry.discover()
-r = registry._tools['transcriber'].execute({'input_path': 'voice.wav', 'model_size': 'medium', 'language': 'pt', 'output_dir': 'projects/<id>/artifacts/stt'})
-print(r.success, r.error)"
-```
-- `transcriber` → `data['word_timestamps']` (`word`, `start`, `end`, `probability`): save that array as `words_raw.json` / `words_cut.json`.
-- Gotchas: always prefix `PATH=$PWD/.venv/bin:$PATH`; `video_trimmer` copy/concat is keyframe-snapped (not for final cuts); `remotion_caption_burn` forces 30 fps and draws OpenMontage's boxed captions (not this style); `TalkingHead` overlay positions violate the Reels dead zones.
+## Transcription and the speech map
+- `clideo transcribe take.wav words_raw.json --lang pt --model medium` (large-v3 for final timing; `--engine mlx` on Apple silicon when mlx-whisper is installed). Save the cut's transcript as `words_cut.json`.
+- `clideo silences take.wav silences.json --words words_raw.json` → silences ≥ 0.5 s under −35 dB with the quietest 10 ms (`cutAt`, a valley ≤ −38 dB is a clean cut point) and speech blocks.
+- Gotchas: stream-copy trims and concat snap to keyframes (never for final cuts — re-encode); burn captions only through this engine (fixed place, safe zones).
 
 ## Remotion entry `src/clideo/`
 ```
@@ -70,7 +67,7 @@ lib/
   legacyNames     Clideo 0.2 Portuguese option names -> English      safeZones, fonts, metadata, resolveAsset
 projects/  per-reel compositions (agent-written, preserved): index.ts registers them
 ```
-Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx remotion render src/clideo/index.ts …` in `remotion-composer`). Media paths in props are relative to `remotion-composer/public/` (use `public/clideo/<reel-id>/…`) or absolute.
+Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx remotion render src/clideo/index.ts …` in the engine workspace). Media paths in props are relative to the workspace's `public/` (use `public/clideo/<reel-id>/…`) or absolute.
 
 ## Per-reel composition (layouts + b-roll)
 1. Copy `examples/five-repos/five-repos.tsx` (full + split stage, keyed clips, page b-roll, badges) or `templates/ReelWithOverlays.tsx` (overlays in full frame) to `src/clideo/projects/<reel-id>.tsx`.

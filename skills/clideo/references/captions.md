@@ -27,7 +27,7 @@ Choosing editorial lines (judgement rules):
 
 ## 2. Plan spec → props (commands)
 
-1. Word timestamps: OpenMontage `transcriber` (faster-whisper; explicit `language`, e.g. `"pt"`, `model_size: "medium"` for real takes, `small` for TTS). Output `word_timestamps`.
+1. Word timestamps: `clideo transcribe IN words.json --lang pt` (faster-whisper; explicit language; `--model medium` for real takes, `small` for TTS).
 2. Write a spec (word indices, `to` exclusive):
 
 ```json
@@ -51,7 +51,7 @@ Choosing editorial lines (judgement rules):
 ```bash
 node scripts/make-plan.mjs --words words.json --spec spec.json --out plan.json --media <take.mp4>
 node scripts/check-plan.mjs plan.json            # prints the card timeline; exit 1 on violations
-cd "$OPENMONTAGE_DIR/remotion-composer" && npx remotion render src/clideo/index.ts CaptionTrackVideo out.mp4 --props=plan.json
+clideo render CaptionTrackVideo plan.json out.mp4
 ```
 
 Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
@@ -76,7 +76,7 @@ Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
 `words.json` is the bare array `[{word, start, end}]` in seconds (the transcriber's `word_timestamps`) or `[{word, startMs, endMs}]` — not the transcriber's whole result object. `--media` sets `durationInSeconds` from the take.
 
 - Option names are English: modes `hook`/`simple`/`editorial`/`cta`, palettes `violet`/`red`/`mint`/`gold`/`orange`/`white`, `enterFrom` `bottom`/`top`/`left`/`right`. Plans from Clideo 0.2 with the Portuguese names (`simples`, `laranja`, `baixo`…) still render.
-- Media referenced by props lives under `remotion-composer/public/` (e.g. `public/clideo/take.mp4` → `"videoSrc": "clideo/take.mp4"`). Absolute paths also resolve.
+- Media referenced by props lives under the engine workspace's `public/` (e.g. `public/clideo/take.mp4` → `"videoSrc": "clideo/take.mp4"`). Absolute paths also resolve.
 - Whisper mishears and splits words. Fix with `"fixesAt": {"<index>": "Word"}` (one word), `"fixes"` (every occurrence), `"join": [i]` (word i + i+1, e.g. "super"+"poderes"), or `"script"` (when token counts match). Indices are the transcript's original ones.
 - Never ship unverified words in a hook, editorial or CTA card. Cross-check with a second transcription (personal-media `edit_transcribe_blocks`, or re-transcribing the final): example "vibe code" vs "vibe coding" — two of three said "coding", the script said "coding" → fixed before delivery.
 - The spoken take is the source, not the script: speakers improvise; caption what was said.
@@ -127,7 +127,7 @@ Palettes: `violet`, `red`, `mint`, `gold`, `orange` (Claude terracotta), `white`
 
 ## 7. Fonts
 
-`serifFont`: `chamberi` (Matheus's look; licensed, local file), `redaction` (local), `playfair` (bundled, portable). `scripts/setup.mjs` copies local faces into `remotion-composer/public/fonts-local/`. A missing local font **fails the render** — never let it fall back silently. Sans: system Helvetica Neue (macOS); on Linux pass `sansFont` explicitly.
+`serifFont`: `chamberi` (Matheus's look; licensed, local file), `redaction` (local), `playfair` (fetched by setup, portable). `clideo setup` copies local faces into the workspace's `public/fonts-local/`. A missing local font **fails the render** — never let it fall back silently. Sans: system Helvetica Neue (macOS); on Linux pass `sansFont` explicitly.
 
 ## 8. Anti-patterns
 

@@ -7,8 +7,7 @@
  * --media: the background video (or audio) file; its duration (ffprobe) becomes
  *   `durationInSeconds`, so the render ends exactly with the take.
  *
- * words.json: [{word, start, end}] in seconds (faster-whisper / OpenMontage
- *   transcriber `word_timestamps`) or [{word, startMs, endMs}].
+ * words.json: [{word, start, end}] in seconds (`clideo transcribe`) or [{word, startMs, endMs}].
  * spec.json:
  *   {
  *     "language": "pt-BR",                   // required: BCP-47 tag of the spoken language

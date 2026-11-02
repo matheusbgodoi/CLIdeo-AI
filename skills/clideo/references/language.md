@@ -4,7 +4,7 @@ CLIdeo AI's instructions, code and docs are English; the video is not. Captions 
 
 ## 1. Set the language explicitly
 1. Identify the spoken language from the request and the first seconds of the take. Mixed speech (Portuguese with English product names) counts as the main language.
-2. Transcribe with an explicit language, never auto-detect on short takes: OpenMontage `transcriber` `language: "pt"` / `"en"` (ISO 639-1).
+2. Transcribe with an explicit language, never auto-detect on short takes: `clideo transcribe … --lang pt` / `--lang en` (ISO 639-1).
 3. Put the BCP-47 tag in the caption spec: `"language": "pt-BR"` (required; `make-plan` stops without it). Every block inherits it; a block may override it (`{"mode": "editorial", "language": "en-US", ...}`) for a line spoken in another language.
 4. `check-plan` warns when a language has no connector lists (below) or when a plan predates the field (read as `pt-BR`).
 

@@ -7,9 +7,11 @@
  *   clideo <command>                                    (after npm i -g github:matheusbgodoi/CLIdeo-AI)
  *
  *   npx github:matheusbgodoi/CLIdeo-AI install        skill -> ~/.agents/skills + Claude Code/Codex links
- *   clideo setup [--openmontage DIR]               engine: OpenMontage + src/clideo + fonts + tsc
+ *   clideo setup [--engine DIR] [--from-old DIR]   engine workspace + fonts + Python venv + tsc
  *   clideo plan --words W --spec S --out P [--media M]   caption plan from word timestamps
- *   clideo check PLAN [--openmontage DIR]          validate the caption timeline
+ *   clideo check PLAN                              validate the caption timeline
+ *   clideo transcribe IN OUT.json [--lang pt] [--model medium]   word timestamps (+ probability)
+ *   clideo silences IN OUT.json [--db -35] [--min 0.5]          speech blocks and silence valleys
  *   clideo render COMPOSITION PLAN OUT [remotion flags...]   e.g. CaptionTrackVideo or a project id
  *   clideo key IN OUT.webm [--mode green|white|black] [--start S] [--end S] [--strength K]
  *              [--no-despill] [--black-until S] [--black-strength K] [--preview PNG]
@@ -25,8 +27,8 @@
  *   clideo uninstall
  *
  * Install options: --agents-dir, --claude-dir, --codex-dir.
- * OpenMontage: --openmontage DIR (setup, check) or $OPENMONTAGE_DIR (every command),
- * default ~/Developer/OpenMontage.
+ * Engine workspace: $CLIDEO_ENGINE (default ~/Developer/clideo-engine); Python: $CLIDEO_VENV
+ * (default ~/.cache/clideo/venv). See scripts/paths.mjs.
  */
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, rmSync, symlinkSync } from "node:fs";
@@ -34,6 +36,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { animateNodePath } from "./animate-runtime/runtime.mjs";
+import { ENGINE, python as clideoPython } from "./paths.mjs";
 
 const NAME = "clideo";
 const SOURCE_SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -47,9 +50,7 @@ const linkDirs = [option("--claude-dir", join(homedir(), ".claude", "skills")), 
 const installed = join(agentsDir, NAME);
 // Always the skill this CLI ships in: a repository checkout, an npx copy or an installed copy.
 const skillDir = SOURCE_SKILL;
-const OM = resolve(process.env.OPENMONTAGE_DIR || join(homedir(), "Developer", "OpenMontage"));
-const venvPython = join(OM, ".venv", "bin", "python");
-const python = existsSync(venvPython) ? [venvPython, "-I"] : ["python3", "-I"];
+const python = clideoPython();
 
 const exists = (p) => {
   try {
@@ -85,7 +86,7 @@ const animate = () => {
   run(process.execPath, [file, ...args], undefined, { ...process.env, NODE_PATH: animateNodePath() });
 };
 
-// Create mode tools (scripts/create/): system python3 (mlx-whisper / Playwright live there, not in the OpenMontage venv).
+// Create mode tools (scripts/create/): system python3 (mlx-whisper / Playwright usually live there).
 const create = () => {
   const [tool, ...args] = rest;
   const dir = join(skillDir, "scripts", "create");
@@ -112,7 +113,7 @@ const install = () => {
     symlinkSync(installed, link);
     console.log(`link    -> ${link}`);
   }
-  console.log(`\nNext: prepare the engine (OpenMontage + Remotion entry + fonts):\n  node "${join(installed, "scripts", "clideo.mjs")}" setup`);
+  console.log(`\nNext: prepare the engine (render workspace + fonts + Python venv):\n  node "${join(installed, "scripts", "clideo.mjs")}" setup`);
 };
 
 const uninstall = () => {
@@ -121,7 +122,7 @@ const uninstall = () => {
     if (exists(link)) rmSync(link, { recursive: true, force: true });
   }
   rmSync(installed, { recursive: true, force: true });
-  console.log(`removed ${installed} and its links (OpenMontage is left untouched)`);
+  console.log(`removed ${installed} and its links (the engine workspace and venv are left untouched)`);
 };
 
 const commands = {
@@ -133,11 +134,13 @@ const commands = {
   render: () => {
     const [composition, plan, out, ...flags] = rest;
     if (!composition || !plan || !out) throw new Error("usage: clideo render COMPOSITION PLAN OUT [flags]");
-    run("npx", ["remotion", "render", "src/clideo/index.ts", composition, resolve(out), `--props=${resolve(plan)}`, ...flags], join(OM, "remotion-composer"));
+    run("npx", ["remotion", "render", "src/clideo/index.ts", composition, resolve(out), `--props=${resolve(plan)}`, ...flags], ENGINE);
   },
   key: () => run(python[0], [...python.slice(1), script("key-clip.py"), ...rest]),
   sfx: () => run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
   mix: () => run(python[0], [...python.slice(1), script("mix.py"), ...rest]),
+  transcribe: () => run(python[0], [...python.slice(1), script("transcribe.py"), ...rest]),
+  silences: () => run(python[0], [...python.slice(1), script("silences.py"), ...rest]),
   capture: () => run("bash", [script("capture-page.sh"), ...rest]),
   finalize: () => run("bash", [script("finalize.sh"), ...rest]),
   sheet: () => run("bash", [script("contact-sheet.sh"), ...rest]),
@@ -148,6 +151,6 @@ const commands = {
 
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|plan|check|transcribe|silences|render|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

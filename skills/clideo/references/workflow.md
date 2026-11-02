@@ -2,7 +2,7 @@
 
 Stages, in order. **Gates** = stop, show the user, end the turn, wait for approval. Never skip a gate because an earlier "go ahead" was given; approval is per gate. Exception: the user explicitly asks for end-to-end delivery ("edit 100% and leave it on my desktop") — then keep going, write every decision into `edit-plan.md`, and report them at the end.
 
-`clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>` (SKILL.md). Work in `$OPENMONTAGE_DIR/projects/<reel-id>/` (kebab-case id); run `clideo mix` from there (audio-plan paths are relative to the current directory). Put media the renderer reads under `$OPENMONTAGE_DIR/remotion-composer/public/clideo/<reel-id>/`.
+`clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>` (SKILL.md). Work in `$CLIDEO_ENGINE/reels/<reel-id>/` (kebab-case id; default workspace `~/Developer/clideo-engine`); run `clideo mix` from there (audio-plan paths are relative to the current directory). Put media the renderer reads under `$CLIDEO_ENGINE/public/clideo/<reel-id>/`.
 
 | # | Stage | Output (in `projects/<reel-id>/`) | Gate |
 |---|---|---|---|
@@ -17,13 +17,13 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 | 8 | Post caption | `artifacts/post-caption.txt` (checked), `~/Desktop/<title> - legenda.txt` | shown with the reel |
 
 ## 0. Preflight
-- First run on a machine: `clideo setup` (clones OpenMontage if missing, creates its Python venv, installs the Remotion entry `src/clideo`, fonts, type-checks). Later runs: `clideo setup --skip-make --skip-pip` (refreshes the engine only).
+- First run on a machine: `clideo setup` (creates the engine workspace with its pinned Remotion dependencies, the Python venv, fonts, type-checks). Later runs: `clideo setup --skip-pip` (refreshes the engine only).
 - Probe the take: `ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of json <take>`. Note rotation, fps, audio.
 - If the take already has burned captions or a watermark, stop and say so (captions would collide).
 
 ## 1. Understand (cutting.md §2, language.md)
-- Identify the spoken language. Transcribe with it set explicitly (OpenMontage `transcriber`, `language: "pt"` / `"en"`) → `words_raw.json` (the `word_timestamps` array).
-- Speech/silence map: personal-media MCP `edit_plan` + `edit_transcribe_blocks` when available; otherwise OpenMontage `silence_cutter` analysis + an ffmpeg envelope (cutting.md §4).
+- Identify the spoken language. Transcribe with it set explicitly (`clideo transcribe take.wav words_raw.json --lang pt`).
+- Speech/silence map: personal-media MCP `edit_plan` + `edit_transcribe_blocks` when available; otherwise `clideo silences take.wav silences.json --words words_raw.json` (cutting.md §4).
 - Content model: hook candidates, claims, payoffs, CTA, restarts, overlay cues, doubtful words/facts. Check spoken facts against their sources. Measure the face (layouts.md §3).
 
 ## 2. Edit plan → Gate 1
@@ -71,4 +71,4 @@ Write it in the user's language. Show it, end the turn.
 ## Shortcuts
 - **Captions only** (user hands an already-edited reel): stages 1 → 4 → 6 with `CaptionTrackVideo` rendered **without** `--muted` (the take's own audio plays) → `clideo finalize` → QA. Gate 1 = the caption spec only.
 - **Plan only**: stop after Gate 1.
-- **Full OpenMontage production** (generated assets, not an existing take): follow OpenMontage `AGENT_GUIDE.md` pipelines; use this skill's caption track at its compose stage.
+- **No take at all** (an ad or a film from a brief): create mode (`create.md`); mixed requests create the scenes there and edit them in here.

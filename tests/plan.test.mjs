@@ -1,6 +1,6 @@
 // node --test tests/
 // make-plan runs anywhere; the timeline tests bundle the engine's
-// captionTrack.ts with OpenMontage's esbuild and are skipped without it.
+// captionTrack.ts with the engine workspace's esbuild and are skipped without it.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -12,8 +12,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL = join(ROOT, "skills", "clideo");
-const OM = process.env.OPENMONTAGE_DIR || join(homedir(), "Developer", "OpenMontage");
-const ESBUILD = join(OM, "remotion-composer", "node_modules", ".bin", "esbuild");
+const ENGINE_DIR = process.env.CLIDEO_ENGINE || join(homedir(), "Developer", "clideo-engine");
+const ESBUILD = join(ENGINE_DIR, "node_modules", ".bin", "esbuild");
 
 // "Você sabe quanto custa um vídeo ruim, não sabe? Ninguém conta isso, mas custa clientes. Siga pra mais."
 const TEXT = "Você sabe quanto custa um vídeo ruim, não sabe? Ninguém conta isso, mas custa clientes. Siga pra mais.";

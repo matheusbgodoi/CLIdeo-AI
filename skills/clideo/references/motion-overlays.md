@@ -1,6 +1,6 @@
 # Motion overlays — illustrating what is said
 
-Sources: iart-ai/motion-skills (`talking-head-b-roll`, `short-form-video`, `caption-animation`, `animation-principles`; MIT), Matheus's `motion-lab` and `motion-designer` skills. Distilled rules, not copied text (see `sources.md`).
+House rules for motion overlays on a talking head (heuristics unless `sources.md` says otherwise).
 
 ## 1. Contract
 - Inputs: the cut take, `words-cut.json`, the face box, fps. **Never alter the recording** — overlays are layers.
@@ -64,11 +64,11 @@ Signature moves: leading edge moves first, trailing edge a beat later · contain
 - Minimum type at 1080 wide: body ≥ 34 px, labels ≥ 28 px, headlines ≥ 96 px. Spacing ≥ 24 px inside containers, ≥ 40 px between unrelated groups. One main read path per screen.
 
 ## 6. Building overlays (Remotion)
-- Copy `templates/ReelWithOverlays.tsx` → `remotion-composer/src/clideo/projects/<reel-id>.tsx`, register it in `projects/index.ts`, render that composition id with the same `plan.json`.
+- Copy `templates/ReelWithOverlays.tsx` → `<engine workspace>/src/clideo/projects/<reel-id>.tsx`, register it in `projects/index.ts`, render that composition id with the same `plan.json`.
 - `CaptionTrackVideo` draws `children` between the footage and the captions — overlays are always under the captions.
-- Do **not** use OpenMontage `TalkingHead` overlay positions as-is: `upper_third` starts at y = 80 and `lower_third` reaches y ≈ 1600 (Reels dead zones), `right_panel` sits under the button rail.
-- Reusable OpenMontage components (`StatReveal`, `ComparisonCard`, charts, `ScreenshotScene`) may be imported for mechanics, but restyle them to the reel; never ship their default look.
-- For HTML/GSAP-native ideas, HyperFrames is available in OpenMontage; render the overlay pass separately and composite only if Remotion cannot express it.
+- Never take a library's default overlay positions as-is: an upper third that starts near y = 80 or a lower third reaching y ≈ 1600 lands in the Reels dead zones, and a right panel sits under the button rail — place by the safe boxes.
+- Charts, stat reveals and comparison cards are built for each reel in the engine (restyled to the reel), never shipped with a library's default look.
+- For HTML/GSAP-native ideas, render the overlay pass with `clideo create frames` and composite only if Remotion cannot express it.
 
 ## 7. Sound pairing
 Every SFX is tied to a visual event (land, tap, count, stamp, whoosh on a camera move) — never on every jump cut. Details in `audio.md`.

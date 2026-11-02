@@ -3,9 +3,9 @@
  * Validate a caption plan before rendering: prints the card timeline and
  * fails on contract violations.
  *
- *   node scripts/check-plan.mjs props.json [--openmontage <dir>]
+ *   node scripts/check-plan.mjs props.json
  *
- * Uses the installed engine (<OpenMontage>/remotion-composer/src/clideo) so the
+ * Uses the installed engine (<engine workspace>/src/clideo, scripts/paths.mjs) so the
  * timeline printed is exactly what the render will show.
  */
 import { spawnSync } from "node:child_process";
@@ -13,13 +13,12 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { ENGINE } from "./paths.mjs";
 
 const args = process.argv.slice(2);
 const propsPath = args.find((a) => !a.startsWith("--"));
-if (!propsPath) throw new Error("usage: check-plan.mjs props.json [--openmontage <dir>]");
-const i = args.indexOf("--openmontage");
-const OM = resolve(i >= 0 ? args[i + 1] : process.env.OPENMONTAGE_DIR || join(homedir(), "Developer", "OpenMontage"));
-const composer = join(OM, "remotion-composer");
+if (!propsPath) throw new Error("usage: check-plan.mjs props.json");
+const composer = ENGINE;
 const bundle = join(mkdtempSync(join(tmpdir(), "clideo-plan-")), "captionTrack.cjs");
 
 const esbuild = spawnSync(

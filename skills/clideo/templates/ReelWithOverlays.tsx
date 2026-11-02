@@ -1,7 +1,7 @@
 /**
  * Template: one reel with bespoke motion-graphic overlays.
  *
- * Copy to <OpenMontage>/remotion-composer/src/clideo/projects/<reel-id>.tsx,
+ * Copy to <engine workspace>/src/clideo/projects/<reel-id>.tsx ($CLIDEO_ENGINE),
  * replace the example overlay, and register it in projects/index.ts:
  *
  *   import { Reel } from "./<reel-id>";

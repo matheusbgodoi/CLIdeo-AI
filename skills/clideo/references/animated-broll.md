@@ -25,13 +25,13 @@ The toolkit's own three check-ins (story, look, storyboard) are for standalone v
 
 ## 5. Build
 ```bash
-PIECE=$OPENMONTAGE_DIR/projects/<reel-id>/pieces/<name>
+PIECE=$CLIDEO_ENGINE/reels/<reel-id>/pieces/<name>
 mkdir -p "$PIECE" && cp -R <skill-dir>/examples/animated-broll/superpoderes/. "$PIECE"   # or animate/styles/<style>/demo/
 # edit piece.json (duration, frames), src/head.html (DURATION, cues), src/scenes.js (the drawing)
 clideo animate build "$PIECE"
 clideo animate still "$PIECE" 0.3,0.7,2.45,3.3 "$PIECE/look.png" --scale 0.5   # look at it; fix; repeat
 clideo animate export "$PIECE" --no-audio --no-captions                       # -> $PIECE/renders/final.mp4
-cp "$PIECE/renders/final.mp4" "$OPENMONTAGE_DIR/remotion-composer/public/clideo/<reel-id>/<name>.mp4"
+cp "$PIECE/renders/final.mp4" "$CLIDEO_ENGINE/public/clideo/<reel-id>/<name>.mp4"
 ```
 - `clideo animate <tool>` runs any toolkit tool (`build`, `still`, `tile`, `export`, `review`, `storyboard`, `gallery`, `capture`, `beats`, `voice`…) with Playwright supplied by `clideo setup` (playwright-core driving the installed Chrome; `CHROME_BIN` overrides).
 - Use `still` for checks: `tile` draws 9:16 tiles and squashes a wide canvas.
