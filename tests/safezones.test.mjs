@@ -1,4 +1,4 @@
-// node --test tests/*.test.mjs — platform safe zones (lib/safeZones.ts, bundled with OpenMontage's esbuild; skipped without it).
+// node --test tests/*.test.mjs — platform safe zones (lib/safeZones.ts, bundled with the engine workspace's esbuild; skipped before `clideo setup`).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -9,8 +9,8 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const OM = process.env.OPENMONTAGE_DIR || join(homedir(), "Developer", "OpenMontage");
-const ESBUILD = join(OM, "remotion-composer", "node_modules", ".bin", "esbuild");
+const ENGINE_DIR = process.env.CLIDEO_ENGINE || join(homedir(), "Developer", "clideo-engine");
+const ESBUILD = join(ENGINE_DIR, "node_modules", ".bin", "esbuild");
 const t = existsSync(ESBUILD) ? test : test.skip;
 const tmp = mkdtempSync(join(tmpdir(), "clideo-zones-"));
 

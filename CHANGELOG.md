@@ -1,16 +1,16 @@
 # Changelog
 
-## 0.8.0 — 2026-11-02
-- **TikTok and YouTube Shorts safe zones** from the author's reference sheets: presets `tiktok` (top 252, bottom 704, sides 120, rail x > 840 from y 360; drawn at 540×960, doubled), `youtube-shorts` (top 240, bottom 380, left 60, right 120, rail x > 880 from y 720) and `all-platforms` (the intersection). Spec `"safeZone"`; `clideo plan` rejects unknown names.
-- Engine: `fullWidthBand` narrows centred text around the frame centre when a rail starts in the upper half (600 px on TikTok, 680 on Shorts; Reels unchanged); `SafeSlot` keeps a full-height stage left of a high rail; the QA overlay paints platform side margins.
-- `safe-zones.md` per platform with a figure of the four presets over the same frame; SKILL.md hard rule 4, layouts, captions, engine docs; README section "Safe zones: Reels, TikTok and Shorts"; use case 13; tests in `tests/safezones.test.mjs`.
-
-## 0.7.0 — 2026-11-02
+## 0.9.0 — 2026-11-02
 - **Standalone engine**: `clideo setup` builds CLIdeo's own Remotion workspace (`$CLIDEO_ENGINE`, default `~/Developer/clideo-engine`) from `engine/remotion/package.json` (pinned remotion, react, typescript, esbuild, three), downloads Playfair Display Italic (OFL) from Google Fonts, and creates a Python venv (`$CLIDEO_VENV`, default `~/.cache/clideo/venv`). Nothing is cloned. `--from-old DIR` copies compositions (with their registry), `public/clideo/` and local fonts from a previous workspace once (APFS clones). `clideo render`, `check`, the tests and every Python command use it (`scripts/paths.mjs`).
 - New `clideo transcribe` (faster-whisper, or mlx-whisper with `--engine mlx`; word probabilities; low-confidence words listed) and `clideo silences` (10 ms RMS envelope: silences with their measured valley `cutAt`, speech blocks, never inside a word).
 - Create mode: `clideo create tts` (ElevenLabs API — v4 through Text to Dialogue, older models through Text to Speech, `--list` voices; macOS `say` drafts; any local TTS via `--cmd`), `clideo create music` (ACE-Step 1.5 on this machine or a GPU host over ssh/WSL, installed only with `--install`, aborts on a busy GPU, files copied back), `create/kit/devices.js` (studio, GLB devices with the screen as a texture inside the glass, screen points, camera shots).
 - `create frames` falls back to full Chromium, then the installed Chrome, when Playwright's headless shell is missing.
 - Docs: every workflow step uses CLIdeo's own commands; work folders live in `$CLIDEO_ENGINE/reels/<reel-id>/`.
+
+## 0.8.0 — 2026-11-02
+- **TikTok and YouTube Shorts safe zones** from the author's reference sheets: presets `tiktok` (top 252, bottom 704, sides 120, rail x > 840 from y 360; drawn at 540×960, doubled), `youtube-shorts` (top 240, bottom 380, left 60, right 120, rail x > 880 from y 720) and `all-platforms` (the intersection). Spec `"safeZone"`; `clideo plan` rejects unknown names.
+- Engine: `fullWidthBand` narrows centred text around the frame centre when a rail starts in the upper half (600 px on TikTok, 680 on Shorts; Reels unchanged); `SafeSlot` keeps a full-height stage left of a high rail; the QA overlay paints platform side margins.
+- `safe-zones.md` per platform with a figure of the four presets over the same frame; SKILL.md hard rule 4, layouts, captions, engine docs; README section "Safe zones: Reels, TikTok and Shorts"; use case 13; tests in `tests/safezones.test.mjs`.
 
 ## 0.7.0 — 2026-11-02
 - **Post caption** (new pipeline stage 8): the text published with the reel — `references/post-caption.md` (platform facts with dates and sources kept apart from practice and hypotheses; procedure: promise → one goal → hook drafts → body checked against the video → one CTA that exists → keywords + ≤ 5 topical hashtags; shape, length bands, rubric, what to reject, 10 evals). Delivered as `~/Desktop/<title> - legenda.txt` and shown first in the hand-off; create mode's caption `.txt` follows it too.
