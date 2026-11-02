@@ -52,3 +52,12 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 > "Quero animação representando o que eu falo, sempre; não me deixa falando sozinho; quando eu falo estado da arte, embaça o fundo e aparece pintado a pincel." ("Animation for everything I say; don't leave me talking alone; on 'state of the art', blur the background and paint it with a brush.")
 - Hook full-frame, then both clips alone for 3 s; split panels that open with their content; four sketch panels cued to words; logos of the models named; `BrushTitle` on "estado da arte"; story reordered so the hook's payoff lands at ~60 % instead of the end; breaths trimmed, clipped camera audio repaired.
 - Example: `examples/calendario-2030/` (posted by the author, 2026-11-02).
+
+## 12. Product ad from a brief (create mode)
+> "Make a 30 s Instagram ad for my product: the phone, the laptop, someone comments, the DM arrives."
+- Mode check: no footage → create. Read the profile (brand, claims, voice, CTA per channel, caption tone).
+- Script + beat map with the real flow in order and the brand's key offer line (**Gate 1**, unless authorised end-to-end).
+- Capture the real app (production build against a mock), narration take(s) checked by transcription, the timeline from `templates/create/`, `clideo create retime --fit` so every step gets its time.
+- Low-res preview with the mix → the user's notes → final frames, `clideo create finish`, `clideo create qc`.
+- **Gate 2**: the `_upload.mp4` per channel + caption `.txt`, QC numbers, licence notes (voice plan, SFX, 3D models).
+- Example and the notes of each review round: [`examples/create-ad/`](../skills/clideo/examples/create-ad).

@@ -7,6 +7,8 @@
 - New `clideo create <tool>`: `align` (script words with Whisper times), `retime` (silence only in existing pauses; `--fit` lets the picture ask for time; per-channel CTA tails), `extend_music` (measured BPM, whole bars), `eleven_web` (ElevenLabs website in the user's Safari, download via history), `frames` (resumable deterministic renderer), `finish` (motion blur, grade, master + `_upload`), `qc`.
 - `clideo mix`: `music.bedLuUnderVoice` sets a constant bed measured against the voice (no ducking).
 - Validated by reproducing the approved ad's narration timing with the generic `retime` (identical word times).
+- README section "Create mode: an ad from a brief" with a 12-moment strip, a walkthrough GIF and the 9:16 vs 16:9 comparison; use case 12; `examples/create-ad/` (beat map, the notes of each review round, delivered numbers, `fit.example.mjs`).
+- `eleven_web` acts only in an exact `https://elevenlabs.io/app` tab and checks the page origin before running anything.
 
 ## 0.5.0 — 2026-11-02
 - **New approved example `examples/calendario-2030/`** (posted by the author): a comparison reel where something on screen explains every line — composition, caption spec, audio plan and a beat table with the notes that shaped v1 → v3. README section with a 10-frame strip and the brush-title GIF; use case 11.

@@ -28,11 +28,30 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
 
-## Create mode
+## Create mode: an ad from a brief
 
-No footage? Ask for an ad or a product film and the agent switches to **create mode** (it infers edit vs create from the request, and asks one question when it is unclear):
-brief → script with the brand's real claims and a CTA per channel → narration (ElevenLabs API, the ElevenLabs website in your own browser, or local TTS) → a deterministic HTML/Three.js timeline with the **real product** (captured app states played as a flat browser card with cursor and step row), kinetic type and clean line graphics → the voice fitted by adding silence only in its own pauses → generated music extended by whole bars under a constant bed → 240 fps frames with motion blur → per-channel deliveries (`_upload.mp4` + caption `.txt`) with QC numbers.
-Start from [`references/create.md`](skills/clideo/references/create.md) and `templates/create/`. Your brand, voice and tone live in a private profile (`~/.config/clideo/profile.md`, [`profiles.md`](skills/clideo/references/profiles.md)), never in the repo.
+No footage? Ask for an ad, a product film or "a Reels for X" and the agent switches to **create mode** — it infers edit vs create from the request and asks one short question when it is unclear. The example below is a 34 s product ad the author approved after three review rounds (Keymatic, an Instagram comment → DM automation): eight deliveries from one picture — Reels narrated and sound-only, YouTube narrated and sound-only, Shorts, site narrated, with sound and muted — each with its own CTA.
+
+![Twelve moments of the product ad: the hook, comments pouring in, the laptop opening, the real app as a browser card (keyword, post, DM preview, live), the keyword flying to the phone, the DM arriving, everyone getting it, the offer line, the CTA end card](docs/images/create-ad-strip.png)
+
+<p align="center">
+  <img src="docs/images/create-walkthrough.gif" width="420" alt="The real app as a flat browser card: the keyword QUERO is typed, the post is picked, the DM with its link button is written, a step row with one orange progress line advances">
+</p>
+
+| Stage | How |
+|---|---|
+| Brief → script | The brand's real claims only (its free-tier line kept verbatim), the product steps named in the order they happen on screen, a CTA per channel (comment keyword on Instagram, URL on YouTube, an action line on the site) on one shared body |
+| Voice | ElevenLabs (API, or the website in the user's own logged-in browser when the plan's API cannot reach the voice) or local TTS; each take transcribed and checked before use |
+| Picture | A deterministic HTML/Three.js timeline: 3D devices with screens as textures, the **real product** (captured app states played as a flat browser card with eased crops, a real cursor and a step row), kinetic type with blur-in, one stroke weight for every line |
+| Fit | The take is placed by adding silence **only in its own pauses** until each product step has its time on screen — the picture's schedule asks for each 0.1 s (`clideo create retime --fit`) |
+| Music + mix | A generated track extended by whole bars to the film, a constant bed 16 LU under the voice (no ducking), SFX on picture events, −14 LUFS |
+| Deliver | 240 fps → motion blur → 60 fps, a soft grade, `_upload.mp4` per channel + the post caption as `.txt`; QC prints size, loudness, black stretches and transcribes the ending |
+
+Each format is composed on its own — on 16:9 the app card grows and zooms out to show as much of the page as the vertical cut:
+
+![The same moment in 9:16 and 16:9](docs/images/create-formats.png)
+
+The method, the look and everything that was rejected on the way: [`create.md`](skills/clideo/references/create.md), [`create-direction.md`](skills/clideo/references/create-direction.md); the example's beat map and fit script: [`examples/create-ad/`](skills/clideo/examples/create-ad). Your brand, voice and tone live in a private profile (`~/.config/clideo/profile.md`, [`profiles.md`](skills/clideo/references/profiles.md)), never in the repo.
 
 ## Caption styles
 
@@ -172,6 +191,7 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 | **Long source → clips** | Score candidates (hook, coherence, value, energy, platform fit), cut each one |
 | **Animated explainer panels** | "Edição viral tela dividida com animação": the metaphor or count on each line is drawn (sketchbook by default), its beats landed on the spoken words, taped into the split panel |
 | **Safe-zone check** | QA render with dead zones painted, contact sheet, report |
+| **Product ad from a brief (create mode)** | Script with the brand's claims, narration, the real app as a browser card on 3D devices, voice fitted in its own pauses, music bed, one picture → every channel with its own CTA, caption `.txt` |
 
 More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reels' compositions, caption specs and audio plans: [`five-repos/`](skills/clideo/examples/five-repos) and [`calendario-2030/`](skills/clideo/examples/calendario-2030).
 
