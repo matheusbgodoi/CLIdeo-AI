@@ -67,3 +67,8 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 - "Legenda" here is the post text, not the burned captions (`references/language.md`). From the transcript and the edit plan: the promise in one sentence, one primary goal (a comparison reel that ends on a question → comments), 6–10 hook drafts, a body checked against the video, the reel's own question as the CTA, five topical hashtags, no "viral" promise.
 - `clideo post-caption` prints OK; the text goes to `~/Desktop/<title> - legenda.txt` and leads the hand-off, ready to paste, with a 3-line diagnosis and one alternative angle.
 - Example: `examples/calendario-2030/post-caption.txt` (`references/post-caption.md`).
+
+## 13. One reel for TikTok and YouTube Shorts too
+> "Esse vídeo vai pro Reels, TikTok e Shorts." ("This video goes to Reels, TikTok and Shorts.")
+- Spec `"safeZone": "all-platforms"` (or `tiktok` / `youtube-shorts` for one platform): TikTok's deep bottom (704 px) and its button rail from y 360 narrow centred text to x 240–840; the QA render paints every platform's margins (`references/safe-zones.md`).
+- Same stage geometry (baseline y 1000, badges at y 446); check the contact sheet with `showSafeZones` before the final render.

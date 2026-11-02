@@ -70,6 +70,7 @@ Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
 | `fixesAt` | no | `{"<index>": "Right"}` — one word by original index |
 | `join` | no | `[i, …]` — word *i* absorbs word *i + 1* (`super` + `poderes`) |
 | `script` | no | Exact text; replaces the words only when its token count equals the transcript's |
+| `safeZone` | no | `instagram-reels` (default), `tiktok`, `youtube-shorts`, `all-platforms`, `none` — the platform the reel is laid out for (safe-zones.md); unknown names are rejected |
 | anything else | no | Passed through to the render props (`videoSrc`, `serifFont`, `fps`, `showSafeZones`, `heroSize`, `enterFrom`…; engine.md) |
 
 `words.json` is the bare array `[{word, start, end}]` in seconds (the transcriber's `word_timestamps`) or `[{word, startMs, endMs}]` — not the transcriber's whole result object. `--media` sets `durationInSeconds` from the take.

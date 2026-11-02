@@ -42,7 +42,13 @@ export const SafeZoneOverlay: React.FC<{ preset: SafeZonePreset }> = ({ preset }
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{ ...dead, left: 0, right: 0, top: 0, height: z.top }} />
       <div style={{ ...dead, left: 0, right: 0, top: z.bottom, bottom: 0 }} />
-      <div style={{ ...dead, left: z.railLeft, right: 0, top: z.railTop, height: z.bottom - z.railTop }} />
+      <div style={{ ...dead, left: z.railLeft, right: 0, top: Math.max(z.railTop, z.top), height: z.bottom - Math.max(z.railTop, z.top) }} />
+      {z.sidesDead ? (
+        <>
+          <div style={{ ...dead, left: 0, width: z.left, top: z.top, height: z.bottom - z.top }} />
+          {z.railTop > z.top ? <div style={{ ...dead, left: z.right, right: 0, top: z.top, height: z.railTop - z.top }} /> : null}
+        </>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -61,7 +67,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
   anchor,
 }) => {
   const { fps, width, height } = useVideoConfig();
-  const band = fullWidthBand(safeZoneFor(safeZone, width, height));
+  const band = fullWidthBand(safeZoneFor(safeZone, width, height), width);
   const serif = serifFace(serifFont);
   const cards = buildCaptionTrack(blocks);
 

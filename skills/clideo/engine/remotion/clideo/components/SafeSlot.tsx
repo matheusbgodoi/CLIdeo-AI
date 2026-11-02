@@ -31,11 +31,14 @@ const STAGE_BOTTOM = 960; // reference px: top of a two-line running caption
 export const slotRect = (slot: SlotName, preset: SafeZonePreset, width: number, height: number): SlotRect => {
   if (slot === "full") return { left: 0, top: 0, width, height };
   const z = safeZoneFor(preset, width, height);
+  const stageBottom = STAGE_BOTTOM * (height / 1920);
+  // a rail that starts above the stage's bottom (TikTok, Shorts) narrows the stage instead of cutting it short
+  const highRail = z.railTop < stageBottom;
   if (slot === "stage") {
-    const bottom = Math.min(STAGE_BOTTOM * (height / 1920), z.railTop);
-    return { left: z.left, top: z.top, width: z.right - z.left, height: bottom - z.top };
+    return { left: z.left, top: z.top, width: (highRail ? z.railLeft : z.right) - z.left, height: stageBottom - z.top };
   }
-  return { left: z.left, top: z.railTop, width: z.railLeft - z.left, height: z.bottom - z.railTop };
+  const top = highRail ? stageBottom : z.railTop;
+  return { left: z.left, top, width: z.railLeft - z.left, height: z.bottom - top };
 };
 
 const AVOID_GAP = 24; // px kept between an overlay region and the avoided box

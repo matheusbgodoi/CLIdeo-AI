@@ -93,7 +93,7 @@ Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx
 | `blocks` | — | `[{mode, language, words, style?, palette?, accentColor?}]` from `clideo plan` |
 | `videoSrc` / `audioSrc` | — | `CaptionTrackVideo` only; the video's own audio plays unless rendered `--muted` |
 | `backgroundColor` | `#000000` | `CaptionTrackVideo` only; behind a missing or letterboxed video |
-| `safeZone` | `instagram-reels` | or `none` |
+| `safeZone` | `instagram-reels` | `tiktok`, `youtube-shorts`, `all-platforms` (the intersection) or `none` (safe-zones.md) |
 | `showSafeZones` | `false` | paints the dead zones (QA renders) |
 | `heroSize` / `hookKeywordSize` | 170 / 230 | maxima; cards shrink to fit |
 | `color` | `#FFFFFF` | caption text colour |

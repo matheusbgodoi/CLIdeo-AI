@@ -1,5 +1,7 @@
 # Safe zones (vertical 1080×1920)
 
+Presets: `instagram-reels` (default), `tiktok`, `youtube-shorts`, `all-platforms` (the intersection), `none`.
+
 ## Instagram Reels — preset `instagram-reels` (default)
 
 Source: Matheus's reference sheet "Reels", measured in pixels on 2026-10-31.
@@ -19,7 +21,41 @@ Derived placement bands used by the engine (`lib/safeZones.ts`) when no anchor i
 - **Full-width band:** y 420–1100, x 48–1032 → hooks, editorial, CTA centred at y ≈ 760; running captions sit with their bottom edge at y ≈ 1076.
 - **Lower band:** y 1100–1500, x 48–840 → only left-aligned or narrow elements (lower thirds, small overlays). Never centred captions.
 
-Other platforms: not measured yet. Use `instagram-reels` for TikTok and YouTube Shorts too (conservative) until a measured sheet exists; record the measurement in this file when it does.
+## TikTok — preset `tiktok`
+
+Source: Matheus's reference sheet (2026-11-02), drawn at 540×960 — every value doubled to 1080×1920.
+
+| Zone | Rule (1080×1920 px) |
+|---|---|
+| Top dead zone | y < 252 (Following / For You) |
+| Bottom dead zone | y > 1216 (704 px: @name, description, sound, download bar, tab bar) |
+| Left margin | x < 120 |
+| Right margin | x > 960 down to y 360 |
+| Right button rail | x > 840 **and** y > 360 (avatar, like, comment, share, sound disc — 1560 px tall on the sheet) |
+
+The rail starts high, so there is no full-width band: centred text stays within **x 240–840** (600 px around the frame centre), y 252–1216. The bottom zone is the deepest of the three platforms — the caption baseline y 1000 still fits, but a two-line running caption must not grow below 1216.
+
+## YouTube Shorts — preset `youtube-shorts`
+
+Source: Matheus's reference sheet (2026-11-02), 1080×1920.
+
+| Zone | Rule (1080×1920 px) |
+|---|---|
+| Top dead zone | y < 240 |
+| Bottom dead zone | y > 1540 (380 px: title, channel, subscribe) |
+| Left margin | x < 60 |
+| Right margin | x > 960 |
+| Right button rail | x > 880 **and** y > 720 (1200 px tall: like, dislike, comment, share, remix) |
+
+Centred text: **x 200–880** (680 px around the centre), y 240–1540.
+
+## One video for every platform — preset `all-platforms`
+
+The intersection of the three sheets: top 420 (Reels), bottom 1216 and left 120 and the rail x > 840 from y 360 (TikTok), right 960 (TikTok/Shorts). Use it when the same render goes to Reels, TikTok and Shorts; centred text x 240–840, y 420–1216. The stage geometry of `layouts.md` (seam/baseline y 1000, badges at y 446, panel content centred ≈ 650) already sits inside it; what changes is width — keep caption cards, badges and panel text inside x 240–840 (b-roll backgrounds may bleed under the rail, text and logos may not).
+
+Set it in the caption spec: `"safeZone": "tiktok" | "youtube-shorts" | "all-platforms"` (default `instagram-reels`; `clideo plan` rejects other names). Engine: `lib/safeZones.ts` (`SAFE_ZONE_PRESETS`, `fullWidthBand` narrows centred text around the centre when the rail starts in the upper half); the QA overlay paints the side margins too for TikTok, Shorts and all-platforms.
+
+![The four presets over the same frame](../../../docs/images/safe-zones-platforms.png)
 
 ## Face box (talking heads)
 

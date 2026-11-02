@@ -18,7 +18,7 @@ Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/cl
 1. **Never invent a cut point.** Cuts land on speech-block edges or measured silence valleys (≤ −38 dB), never mid-word; final cuts re-encode frame-exact.
 2. **Caption what was said, in the language it was said.** Not the script, not a translation. Set the spoken language explicitly (transcriber + spec `language`). Confirm low-confidence words in hook, editorial or CTA cards with a second transcription. On-screen facts only from the transcript or the source page; check spoken claims.
 3. **One caption place, never on the face.** All cards sit on one baseline (Reels: y 1000); editorial cards grow up only to just under the chin; only a hook may cover the face.
-4. **Safe zones always** (Reels: top 420 px, bottom 420 px, right rail x > 840 below y 1100). Overlays never cover the face.
+4. **Safe zones always**, per platform (Reels: top 420, bottom 420, rail x > 840 below y 1100; TikTok: top 252, bottom 704, sides 120, rail x > 840 below y 360; Shorts: top 240, bottom 380, left 60, right 120, rail x > 880 below y 720; `all-platforms` = the intersection; `references/safe-zones.md`). Overlays never cover the face.
 5. **Two gates** — edit plan before rendering, finished reel with QA numbers — unless the user explicitly authorises end-to-end delivery (then record decisions in `edit-plan.md` and report them).
 6. **The recording is not altered** beyond cuts, reframes and punch-ins; voice processing is leveling/compression only. Report only checks you ran; surface tool errors verbatim.
 

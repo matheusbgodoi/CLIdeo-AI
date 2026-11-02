@@ -107,13 +107,15 @@ OK
 
 How it is written (facts vs practice, the procedure, the rubric, evals): [`references/post-caption.md`](skills/clideo/references/post-caption.md).
 
-## Optimized for Instagram Reels
+## Safe zones: Reels, TikTok and Shorts
 
 ![Reels safe zones: full frame and split screen](docs/images/reels-safe-zones.png)
 
-- Dead zones: top 420 px, bottom 420 px, and the right button rail (x > 840 from y 1100) on a 1080×1920 frame. Nothing readable goes there.
+- Dead zones on a 1080×1920 frame, measured from the author's reference sheets: **Reels** top 420, bottom 420, button rail x > 840 from y 1100 · **TikTok** top 252, bottom 704, sides 120, rail x > 840 from y 360 · **YouTube Shorts** top 240, bottom 380, left 60, right 120, rail x > 880 from y 720 · **`all-platforms`**, the intersection, for one render posted everywhere. Pick one with `"safeZone"` in the caption spec; nothing readable goes into red.
 - **One caption place**: every card sits on the same baseline (y 1000). In full frame that is just under the chin (the face is measured per take); in split screen it is the seam, captions resting on the gradient.
 - Editorial cards grow upward only to just under the chin; only a hook may cross the face.
+
+![The four presets over the same frame: instagram-reels, tiktok, youtube-shorts, all-platforms](docs/images/safe-zones-platforms.png)
 
 ![B-roll and layouts](docs/images/broll-layouts.png)
 

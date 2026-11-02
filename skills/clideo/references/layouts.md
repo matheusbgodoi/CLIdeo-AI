@@ -24,6 +24,8 @@ Default rhythm for list videos: `full` on the problem ("Se você…" — "If you
 5. Check every zoom you use (the eyes are the face): eyes ≥ ≈ 520 (clear of the 420 dead zone), forehead/hairline ≥ ≈ 380, chin + `chinGap` ≤ caption top. When both cannot hold, lower the zoom; with a big face (framed close, hair at ≈ 300) full mode stays at 1.10–1.15 and the editorial lines go on split or full-screen b-roll moments, where cards have room.
 6. Split mode with a big face: a negative `headGap` tucks the hair under the panel so eyes..chin sit between the seam and the bottom dead zone (1500). Example "calendário 2030" take (hair 300, eyes 705, chin 1040): `seamY 1040`, `headGap −265` → eyes ≈ 1180, chin ≈ 1515; full z 1.10 → eyes ≈ 584, chin ≈ 952.
 
+For TikTok, Shorts or one render for all three (`safeZone` presets, safe-zones.md): the same seam, baseline and badge heights work; keep caption cards, badges and panel text inside x 240–840 (TikTok, all-platforms) or 200–880 (Shorts), because their button rails start at y 360 / 720.
+
 Shoot / cut at ≥ 1.5× the delivery size (4K source → 1620×2880 intermediate) so zooms up to 1.5 stay sharp.
 
 ## 4. Segments

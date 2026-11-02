@@ -47,6 +47,10 @@ const media = args.includes("--media") ? option("--media") : null;
 if (!spec.language) {
   throw new Error('spec.language is required: the BCP-47 tag of the spoken language, e.g. "pt-BR" or "en-US"');
 }
+const SAFE_ZONES = ["instagram-reels", "tiktok", "youtube-shorts", "all-platforms", "none"]; // lib/safeZones.ts
+if (spec.safeZone !== undefined && !SAFE_ZONES.includes(spec.safeZone)) {
+  throw new Error(`spec.safeZone "${spec.safeZone}" is not a preset: ${SAFE_ZONES.join(", ")}`);
+}
 
 const toMs = (w) => ({
   word: String(w.word).trim(),
