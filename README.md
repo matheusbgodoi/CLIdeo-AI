@@ -1,13 +1,17 @@
-# Clideo
+<p align="center">
+  <img src="docs/logo/banner.png" width="760" alt="CLIdeo AI, the agent-first video editor: a hand-drawn SD card with a pencil drawing the cut">
+</p>
+
+# CLIdeo AI
 
 **An agent-first video editor for Claude Code and Codex.** Hand it a raw talking-head take; get back a finished vertical reel — cut on measured silences, laid out full-frame or split-screen with b-roll, captioned in one fixed place that never covers your face, with a leveled voice, a music bed synced to the drop, and a QA report.
 
 <p align="center">
-  <img src="docs/images/demo.gif" width="240" alt="Excerpt of a reel edited by Clideo: colour hook, split screen with a GitHub page spotlight and repo badge, editorial line, CTA">
+  <img src="docs/images/demo.gif" width="240" alt="Excerpt of a reel edited by CLIdeo AI: colour hook, split screen with a GitHub page spotlight and repo badge, editorial line, CTA">
 </p>
 <p align="center"><sub>Excerpt of the example reel (Brazilian Portuguese, posted on Instagram). Hook → split screen with the real repo page, spotlight on the spoken line and a GitHub badge → editorial line → CTA.</sub></p>
 
-Clideo is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is [OpenMontage](https://github.com/calesthio/OpenMontage); Clideo installs its own Remotion entry next to it and never patches OpenMontage files. Everything the agent reads is English; the videos can be in any language.
+CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is [OpenMontage](https://github.com/calesthio/OpenMontage); CLIdeo AI installs its own Remotion entry next to it and never patches OpenMontage files. Everything the agent reads is English; the videos can be in any language.
 
 ![Caption track: hook, simple, editorial, CTA](docs/images/caption-track.png)
 

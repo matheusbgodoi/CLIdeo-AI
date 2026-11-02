@@ -9,7 +9,7 @@ This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use*
 - `SKILL.md` is the router: keep it short (≈ 100 lines), rules and commands only; details go to `references/*.md`, one topic per file, linked from the "Read when" table.
 - Every number in a reference states its source in `references/sources.md` or is marked as a heuristic.
 - Engine code (`engine/remotion/clideo/`) is original and MIT: never copy code from OpenMontage (AGPL) or from skills without a license; import from OpenMontage at runtime only (the bundled Playfair font).
-- `skills/clideo/animate/` is vendored from cth9191/animate (MIT): keep its `LICENSE`, change nothing there except what `animate/UPSTREAM.md` lists, and update it by copying upstream again. Clideo code that drives it lives outside (`scripts/animate-runtime/`, `PaperCard`, `references/animated-broll.md`).
+- `skills/clideo/animate/` is vendored from cth9191/animate (MIT): keep its `LICENSE`, change nothing there except what `animate/UPSTREAM.md` lists, and update it by copying upstream again. CLIdeo AI code that drives it lives outside (`scripts/animate-runtime/`, `PaperCard`, `references/animated-broll.md`).
 - Engine changes must keep `src/clideo` self-contained: a separate Remotion entry, no edits to OpenMontage files, `projects/` preserved by `setup.mjs`.
 
 ## Validate a change

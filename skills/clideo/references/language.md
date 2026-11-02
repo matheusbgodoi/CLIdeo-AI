@@ -1,6 +1,6 @@
 # Language — any spoken language, Brazilian Portuguese first
 
-Clideo's instructions, code and docs are English; the video is not. Captions show exactly what was said, in the language it was said. File names for the user and the hand-off message use the user's language (Matheus: Portuguese).
+CLIdeo AI's instructions, code and docs are English; the video is not. Captions show exactly what was said, in the language it was said. File names for the user and the hand-off message use the user's language (Matheus: Portuguese).
 
 ## 1. Set the language explicitly
 1. Identify the spoken language from the request and the first seconds of the take. Mixed speech (Portuguese with English product names) counts as the main language.

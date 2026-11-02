@@ -13,7 +13,7 @@ When the user asks for animation instead of (or besides) clips ("com animação 
 `animate/styles/`: **sketchbook** (graphite + one terracotta hero on a dotted page; proven in a reel, the default here), crosshatch (ink), cut-paper, riso, math (manim-like), pixel, isometric. A new look from the user's references: `animate/new-style.md`. Read the style's `STYLE.md` and its frame checklist before drawing; the toolkit's craft rules are in `animate/craft.md` and `animate/grammar/FRAME.md`.
 
 ## 3. Gates inside a reel
-The toolkit's own three check-ins (story, look, storyboard) are for standalone videos. Inside a reel the Clideo gates apply:
+The toolkit's own three check-ins (story, look, storyboard) are for standalone videos. Inside a reel the CLIdeo AI gates apply:
 - **Gate 1 (edit plan)**: per animated panel — the spoken line, what is drawn, and the word each beat lands on. Add 2–3 stills (`clideo animate still`) when the user wants to see the look first.
 - End-to-end delivery: draw, check the stills yourself against the style checklist, keep going.
 

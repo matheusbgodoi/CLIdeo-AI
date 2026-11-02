@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>banner</title>
+<style>html, body { margin: 0; background: #1d1a17; } canvas { max-width: 100vw; max-height: 100vh; display: block; margin: auto; }</style>
+</head>
+<body>
+<canvas id="c" width="1600" height="520"></canvas>
+<script>
+"use strict";
+// CLIdeo AI banner: a still drawn with the sketchbook kit (skills/clideo/animate). Render: see docs/logo/README.md
+const FPS = 24, W = 1600, H = 520;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 1.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 0, bottom: 0, right: 0 };
+const HAND = '"Ink Free", "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive';
+const CX = W / 2;
+const ERA_LIST = [[0, 1, () => sceneBanner()]];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'still', shots: [{ id: 1, key: 'still', era: 0, t0: 0, t1: 1, title: 'banner' }], cuts: [], morphs: [], cues: {},
+  acts: [{ name: 'still', role: 'gift', t0: 0, t1: 1 }], board: [{ t: 0, title: 'banner', sound: '', next: '' }], narration: [],
+};
+window.TIMELINE = TIMELINE;

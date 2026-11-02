@@ -3,7 +3,7 @@ name: clideo
 description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones. Renders with Remotion through OpenMontage.
 ---
 
-# Clideo
+# CLIdeo AI
 
 Agent-first video editor. Engine: OpenMontage tools + a separate Remotion entry (`src/clideo/`). Every command below is `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>`, where `<skill-dir>` is the folder of this file (normally `~/.agents/skills/clideo`).
 

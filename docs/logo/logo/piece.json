@@ -1,0 +1,2 @@
+{ "name": "clideo-logo", "style": "sketchbook", "scenes": ["../mark.js", "src/scenes.js"],
+  "format": { "width": 1024, "height": 1024, "fps": 24, "duration": 1.0, "frames": 24 } }

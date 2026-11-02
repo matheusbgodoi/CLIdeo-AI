@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-11-02
+- Display name **CLIdeo AI** (README, `SKILL.md` title, Codex `display_name`); the skill id, CLI and repository stay `clideo`, so installs and links keep working.
+- Logo and README banner: an SD card with a pencil drawing the cut and an AI sparkle, drawn with the vendored sketchbook kit (`docs/logo/`, reproducible).
+
 ## 0.4.0 — 2026-11-02
 - **Animated b-roll**: the procedural animation toolkit [cth9191/animate](https://github.com/cth9191/animate) (MIT, commit `7e5eb56`) is vendored in `skills/clideo/animate/` with its license (`UPSTREAM.md`; `SKILL.md` renamed `ANIMATE.md` so installers do not list it as a second skill). New `clideo animate <tool>` runs its tools; `clideo setup` installs `playwright-core` into `~/.cache/clideo/animate` and a shim drives the installed Chrome (`--skip-animate` to skip).
 - New engine component `PaperCard` (a drawn animation taped in the split panel, clear of the captions and the top dead zone; settle-in and bumps on payoff words).

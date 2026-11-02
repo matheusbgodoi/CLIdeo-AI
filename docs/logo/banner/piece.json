@@ -1,0 +1,2 @@
+{ "name": "clideo-banner", "style": "sketchbook", "scenes": ["../mark.js", "src/scenes.js"],
+  "format": { "width": 1600, "height": 520, "fps": 24, "duration": 1.0, "frames": 24 } }
