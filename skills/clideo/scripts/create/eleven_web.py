@@ -19,15 +19,18 @@ def osa(script):
     r = subprocess.run(['osascript', '-'], input=script, capture_output=True, text=True)
     if r.returncode: raise SystemExit('osascript: ' + r.stderr.strip())
     return r.stdout.strip()
-def js(code):   # run in the elevenlabs tab (not the front tab: the user may be browsing)
-    return osa(f'''tell application "Safari"
+def js(code):   # run only in the elevenlabs.io tab (exact origin), never in the user's other tabs
+    guarded = "(location.origin==='https://elevenlabs.io'&&location.pathname.startsWith('/app'))?(" + code + "):'WRONG_ORIGIN'"
+    r = osa(f'''tell application "Safari"
   repeat with w in windows
     repeat with t in tabs of w
-      if URL of t contains "elevenlabs.io/app" then return do JavaScript {json.dumps(code)} in t
+      if URL of t starts with "https://elevenlabs.io/app" then return do JavaScript {json.dumps(guarded)} in t
     end repeat
   end repeat
   return "NO_TAB"
 end tell''')
+    if r == 'WRONG_ORIGIN': raise SystemExit('the matched tab is not on https://elevenlabs.io — stopped')
+    return r
 def api(path):
     return urllib.request.urlopen(urllib.request.Request('https://api.elevenlabs.io' + path, headers={'xi-api-key': KEY}))
 
