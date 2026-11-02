@@ -16,12 +16,15 @@ ap.add_argument('--host', default='local'); ap.add_argument('--wsl', action='sto
 ap.add_argument('--home', default='~/ace-step'); ap.add_argument('--model', choices=['xl-sft', 'turbo'], default='xl-sft')
 ap.add_argument('--steps', type=int); ap.add_argument('--install', action='store_true'); ap.add_argument('--force', action='store_true')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+import re
+if a.host != 'local' and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._@:-]*', a.host): sys.exit(f'invalid --host: {a.host!r}')
+if not re.fullmatch(r'~?[A-Za-z0-9_./-]+', a.home): sys.exit(f'invalid --home: {a.home!r}')
 REPO = 'https://github.com/ace-step/ACE-Step-1.5.git'
 gen = open(os.path.join(HERE, 'remote', 'ace_gen.py')).read()
 model, lm, steps, guidance = (('acestep-v15-xl-sft', 'acestep-5Hz-lm-4B', a.steps or 60, 7.0) if a.model == 'xl-sft' else ('acestep-v15-turbo', 'acestep-5Hz-lm-1.7B', a.steps or 8, 1.0))
 
 job = f'''set -uo pipefail
-export ACE_HOME="{a.home}"; ACE_HOME="${{ACE_HOME/#\\~/$HOME}}"
+ACE_HOME={shlex.quote(a.home)}; case "$ACE_HOME" in "~"*) ACE_HOME="$HOME${{ACE_HOME#?}}";; esac; export ACE_HOME
 export UV_CACHE_DIR="$ACE_HOME/.uv-cache" UV_PYTHON_INSTALL_DIR="$ACE_HOME/.uv-python" HF_HOME="$ACE_HOME/.hf-home" HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false
 export PATH="$ACE_HOME/.tools/bin:$HOME/.local/bin:$PATH"
 if [ ! -d "$ACE_HOME/repo/.venv" ]; then
@@ -43,17 +46,20 @@ mkdir -p "$ACE_HOME/out"
 .venv/bin/python clideo_ace_gen.py --prompt {shlex.quote(a.prompt)} --lyrics "[Instrumental]" --duration {a.duration} {f"--bpm {a.bpm}" if a.bpm else ""} --timesig 4 \\
   --model {model} --lm {lm} {"--backend mlx" if a.host == "local" and sys.platform == "darwin" else "--backend vllm --offload"} --steps {steps} --guidance {guidance} --shift 3.0 \\
   --seed {" ".join(map(str, a.seeds))} --out "$ACE_HOME/out/clideo-music-seed{{seed}}.wav" || exit 7
-for s in {" ".join(map(str, a.seeds))}; do f="$ACE_HOME/out/clideo-music-seed$s.wav"; [ -f "$f" ] && echo "FILE $s $f"; done
+for s in {" ".join(map(str, a.seeds))}; do f="$ACE_HOME/out/clideo-music-seed$s.wav"; [ -f "$f" ] && echo "FILE $s"; done
+echo "HOME_DIR $ACE_HOME"
 '''
 def sh(script):
     if a.host == 'local': cmd = ['bash', '-s']
-    else: cmd = ['ssh', '-o', 'ConnectTimeout=10', a.host] + (['wsl.exe', '-e', 'bash', '-s'] if a.wsl else ['bash', '-s'])
+    else: cmd = ['ssh', '-o', 'ConnectTimeout=10', '--', a.host] + (['wsl.exe', '-e', 'bash', '-s'] if a.wsl else ['bash', '-s'])
     return subprocess.run(cmd, input=script, capture_output=True, text=True)
 r = sh(job); print(r.stdout[-3000:]);
 if r.returncode: sys.exit(f'music job failed ({r.returncode}): {r.stderr[-1500:]}')
-for line in r.stdout.splitlines():
-    if not line.startswith('FILE '): continue
-    _, seed, path = line.split(' ', 2); dst = os.path.join(a.out, f'music-seed{seed}.wav')
+home = next((l.split(' ', 1)[1] for l in r.stdout.splitlines() if l.startswith('HOME_DIR ')), None)
+done = {int(l.split()[1]) for l in r.stdout.splitlines() if l.startswith('FILE ') and l.split()[1].lstrip('-').isdigit()}
+for seed in a.seeds:   # paths computed here, only for the seeds asked for
+    if seed not in done or not home: print(f'seed {seed}: no file'); continue
+    path = f'{home}/out/clideo-music-seed{int(seed)}.wav'; dst = os.path.join(a.out, f'music-seed{int(seed)}.wav')
     if a.host == 'local': subprocess.run(['cp', path, dst], check=True)
     else:
         b = sh(f'base64 -w0 {shlex.quote(path)}')
