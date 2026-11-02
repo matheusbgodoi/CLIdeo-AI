@@ -17,6 +17,10 @@
 | Matheus's approval of the "superpoderes" drawn panel (2026-11-02) | Animated b-roll in the split panel (`animated-broll.md`, `PaperCard` geometry 860×419 at top 428, sketchbook default) | user decision |
 | Matheus's notes on the "calendário 2030" reel (2026-11-02, v1 → v3, posted) | Retention rules (`viral-split.md` §6), story reorder and breath heads (`cutting.md`), declip + phrase matching and the breath-gated voice chain (`audio.md`; measurements on that take) | user decision |
 | `@kevinwatt/yt-dlp-mcp` | Recommended MCP for downloading b-roll/music | MIT, external |
+| Matheus's product ad "Comentou. Recebeu." r3 (approved 2026-11-02 after 3 review rounds) — **create** | Create mode as a whole (`create*.md`): real UI as a flat card with ≥ ~1.5 s per step, kinetic type values, one-weight lines, constant music bed ~16 LU under the voice (heuristic: what he approved), CTA per channel, upload-only delivery with a caption .txt; every "Don't" in `create-direction.md` is a rejected draft | user decisions + measured in that project |
+| ClickUp 4.0 launch film (user's reference, 2026-11-02) | The clean kinetic-type / single-line / flat-UI-card look | reference only, nothing copied |
+| ElevenLabs API responses (2026-11-02, Free plan) | Library voices refused through the API (`free_users_not_allowed`, `paid_plan_required`); website generation returns v4 + v4_exp items readable via `/v1/history` | measured |
+| ACE-Step 1.5 runs (2026-11-02) | Takes end ~6 s before the requested length → ask longer, fit by bars; licence MIT per model card | measured; licence per upstream card |
 
 ## Resolved conflicts
 | Topic | Chosen default | Alternatives |

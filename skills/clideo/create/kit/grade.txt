@@ -1,0 +1,1 @@
+curves=master='0/0.012 0.3/0.292 0.7/0.71 1/1',eq=saturation=1.035,noise=alls=2.5:allf=t

@@ -28,6 +28,12 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
 
+## Create mode
+
+No footage? Ask for an ad or a product film and the agent switches to **create mode** (it infers edit vs create from the request, and asks one question when it is unclear):
+brief → script with the brand's real claims and a CTA per channel → narration (ElevenLabs API, the ElevenLabs website in your own browser, or local TTS) → a deterministic HTML/Three.js timeline with the **real product** (captured app states played as a flat browser card with cursor and step row), kinetic type and clean line graphics → the voice fitted by adding silence only in its own pauses → generated music extended by whole bars under a constant bed → 240 fps frames with motion blur → per-channel deliveries (`_upload.mp4` + caption `.txt`) with QC numbers.
+Start from [`references/create.md`](skills/clideo/references/create.md) and `templates/create/`. Your brand, voice and tone live in a private profile (`~/.config/clideo/profile.md`, [`profiles.md`](skills/clideo/references/profiles.md)), never in the repo.
+
 ## Caption styles
 
 One caption track, four modes, every card on the same baseline: a colour **hook** opens the loop, **simple** captions carry the speech, **editorial** cards land the impact lines, and the **CTA** is always editorial. All of these are real renders of the engine (`clideo render`, black background), from [`examples/caption-gallery/`](skills/clideo/examples/caption-gallery).
@@ -185,6 +191,7 @@ clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked mu
 clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
+clideo create TOOL [args]                           # create mode: align, retime, extend_music, eleven_web, frames, finish, qc
 ```
 
 Every flag and default: [`references/engine.md`](skills/clideo/references/engine.md).
@@ -207,6 +214,8 @@ Every flag and default: [`references/engine.md`](skills/clideo/references/engine
 | Audio plan, voice, music, SFX, loudness | [`audio.md`](skills/clideo/references/audio.md) |
 | QA and hand-off | [`qa.md`](skills/clideo/references/qa.md) |
 | Setup, CLI, components, props | [`engine.md`](skills/clideo/references/engine.md) |
+| Create mode (ads/product films from a brief) | [`create.md`](skills/clideo/references/create.md), [`create-direction.md`](skills/clideo/references/create-direction.md), [`create-voice.md`](skills/clideo/references/create-voice.md), [`create-music.md`](skills/clideo/references/create-music.md) |
+| User/brand profile | [`profiles.md`](skills/clideo/references/profiles.md) |
 | Provenance of every rule | [`sources.md`](skills/clideo/references/sources.md) |
 
 ## Repository layout

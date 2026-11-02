@@ -10,6 +10,7 @@ plan.json
   "voice": {"path": "cut_voice.wav", "level": true},
   "music": {"path": "track.wav", "offsetS": 3.35, "gainDb": -7, "duck": true,
             "fadeInS": 0.3, "fadeOutS": 0.8, "duckRatio": 3, "duckThreshold": 0.05},
+  (constant bed instead: "duck": false, "bedLuUnderVoice": 16 — gain measured so the music sits 16 LU under the voice)
   "clips": [{"path": "broll.mp4", "atS": 2.98, "fromS": 2.23, "durS": 1.3, "gainDb": -18}],
   "sfx":   [{"path": "whoosh.wav", "atS": 7.68, "gainDb": -14}]
 }
@@ -41,6 +42,13 @@ VOICE_CHAIN = (
 )
 
 
+def lufs(path, ss=0.0, t=None):
+    """integrated loudness (EBU R128) of a file or a segment of it"""
+    cmd = ["ffmpeg", "-hide_banner", "-ss", str(ss), "-i", path] + (["-t", str(t)] if t else []) + ["-af", "ebur128", "-f", "null", "-"]
+    err = subprocess.run(cmd, capture_output=True, text=True).stderr
+    return float(err[err.rindex("I:"):].split()[1])
+
+
 def db(g):
     return f"{10 ** (g / 20):.6f}"
 
@@ -70,6 +78,10 @@ def main():
     m = plan.get("music")
     if m:
         mi = inp(m["path"], ["-ss", str(m.get("offsetS", 0))])
+        if m.get("bedLuUnderVoice") is not None:   # constant bed: no ducking, level set once from measured loudness
+            m["duck"] = False
+            m["gainDb"] = round(lufs(v["path"]) - m["bedLuUnderVoice"] - lufs(m["path"], m.get("offsetS", 0), dur), 2)
+            print(f"music bed gain {m['gainDb']} dB ({m['bedLuUnderVoice']} LU under the voice)")
         fade_out_start = max(0, dur - m.get("fadeOutS", 0.8))
         c = (f"[{mi}:a]{fmt},atrim=0:{dur},asetpts=PTS-STARTPTS,volume={db(m.get('gainDb', -7))},"
              f"afade=t=in:d={m.get('fadeInS', 0.3)},afade=t=out:st={fade_out_start}:d={m.get('fadeOutS', 0.8)}")

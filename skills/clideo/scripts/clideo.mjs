@@ -20,6 +20,8 @@
  *   clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
  *   clideo animate TOOL [args...]                  drawn b-roll: the vendored animation toolkit's tools
  *              (build, still, tile, export, review, storyboard, gallery...; see references/animated-broll.md)
+ *   clideo create TOOL [args...]                   create mode (references/create.md): align, retime, extend_music,
+ *              frames, finish, qc, eleven_web
  *   clideo uninstall
  *
  * Install options: --agents-dir, --claude-dir, --codex-dir.
@@ -83,6 +85,17 @@ const animate = () => {
   run(process.execPath, [file, ...args], undefined, { ...process.env, NODE_PATH: animateNodePath() });
 };
 
+// Create mode tools (scripts/create/): system python3 (mlx-whisper / Playwright live there, not in the OpenMontage venv).
+const create = () => {
+  const [tool, ...args] = rest;
+  const dir = join(skillDir, "scripts", "create");
+  const names = readdirSync(dir).filter((f) => /\.(py|sh)$/.test(f)).map((f) => f.replace(/\.(py|sh)$/, ""));
+  if (!tool || !names.includes(tool)) throw new Error(`usage: clideo create <${names.join("|")}> [args]`);
+  const py = join(dir, `${tool}.py`);
+  if (existsSync(py)) run("python3", [py, ...args]);
+  else run("bash", [join(dir, `${tool}.sh`), ...args]);
+};
+
 const install = () => {
   if (samePath(SOURCE_SKILL, installed)) {
     console.log(`already installed at ${installed}; to update, run install from the repository or npx github:matheusbgodoi/CLIdeo-AI install`);
@@ -129,10 +142,11 @@ const commands = {
   finalize: () => run("bash", [script("finalize.sh"), ...rest]),
   sheet: () => run("bash", [script("contact-sheet.sh"), ...rest]),
   animate,
+  create,
 };
 
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|animate|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

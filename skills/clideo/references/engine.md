@@ -32,6 +32,13 @@ clideo setup --skip-make --skip-pip         # later: refresh the engine only (ad
 | `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)]` — two-pass loudnorm, TP −1.5 target, H.264 yuv420p, AAC 192k, faststart |
 | `sheet` | `contact-sheet.sh` | `VIDEO OUT.png [every_n (10)] [crop_y:crop_h]` |
 | `animate` | `animate/tools/<tool>.mjs` | `TOOL [args]` — `build PIECE`, `still PIECE T1,T2 OUT.png [--scale 0.5]`, `tile PIECE OUT.png FRAMES...`, `export PIECE [--no-audio] [--no-captions] [--share] [--from N --to N]`, `review PIECE`, `storyboard`, `gallery`, `capture`, `beats`, `voice`, `textcheck`, `compare`, `framehash` (flags: each tool's header and `animate/ANIMATE.md`) |
+| `create align` | `scripts/create/align.py` | `TAKE SCRIPT.txt OUT.json [--lang pt] [--prompt TEXT] [--model REPO]` — script words with Whisper times (mlx-whisper, else openai-whisper) |
+| `create retime` | `scripts/create/retime.py` | `--take W --words J --out-wav W --out-words J [--lead .25] [--pads JSON] [--fit CMD] [--tail-take W --tail-words J --tail-from WORD] [--tail-gap .35] [--hold 3]` — silence only in existing pauses |
+| `create extend_music` | `scripts/create/extend_music.py` | `SRC OUT --end S [--bpm N] [--content-end S] [--at S] [--beats-per-bar 4]` |
+| `create eleven_web` | `scripts/create/eleven_web.py` | `--voice "Name - Description" --text FILE --out DIR [--v4] [--wait 40]` — macOS Safari, user's session; API key only for `/v1/history` |
+| `create frames` | `scripts/create/frames.py` | `URL OUTDIR --dur S [--w 1080 --h 1920] [--fps 240] [--scale 1] [--workers 3] [--fn seek] [--step 1]` — resumable; loop until `complete` |
+| `create finish` | `scripts/create/finish.sh` | `FRAMES FPS_IN MIX.wav OUT.mp4 [GRADE]` — tmix → 60 fps → grade → master + `_upload.mp4` |
+| `create qc` | `scripts/create/qc.sh` | `VIDEO... [--lang pt]` — fps/size/duration, LUFS/peak, black stretches, last 9 s transcribed |
 | `install` / `uninstall` | — | `[--agents-dir D] [--claude-dir D] [--codex-dir D]` |
 
 ## OpenMontage tools (Python)

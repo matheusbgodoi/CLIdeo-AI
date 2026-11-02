@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-11-02
+- **Create mode**: the skill now also makes videos from a brief (ads, product/launch films). `SKILL.md` decides the mode first (edit / create / mixed; one question when unclear) and reads the user's private profile (`~/.config/clideo/profile.md` or `$CLIDEO_PROFILE`).
+- New references: `create.md` (intake → script → voice → picture → fit → music → render → deliver), `create-direction.md` (the approved look and every rejected pattern), `create-voice.md`, `create-music.md`, `profiles.md`; `profiles/example.json`.
+- New kit `create/kit/` (`walkthrough.js` shared schedule of real app states, `appcard.js` flat browser card with eased crops, cursor and step row, `motion.js` curves/kinetic type/clean lines, `grade.txt`) and `templates/create/timeline.html` (deterministic starter with safe zones for 9:16 and 16:9).
+- New `clideo create <tool>`: `align` (script words with Whisper times), `retime` (silence only in existing pauses; `--fit` lets the picture ask for time; per-channel CTA tails), `extend_music` (measured BPM, whole bars), `eleven_web` (ElevenLabs website in the user's Safari, download via history), `frames` (resumable deterministic renderer), `finish` (motion blur, grade, master + `_upload`), `qc`.
+- `clideo mix`: `music.bedLuUnderVoice` sets a constant bed measured against the voice (no ducking).
+- Validated by reproducing the approved ad's narration timing with the generic `retime` (identical word times).
+
 ## 0.5.0 — 2026-11-02
 - **New approved example `examples/calendario-2030/`** (posted by the author): a comparison reel where something on screen explains every line — composition, caption spec, audio plan and a beat table with the notes that shaped v1 → v3. README section with a 10-frame strip and the brush-title GIF; use case 11.
 - **`BrushTitle`** engine component: a cinematic title card (blurred, darkened frame; dry-brush strokes with bristles that run out, rough edges and splatter; serif words landing on their spoken times).

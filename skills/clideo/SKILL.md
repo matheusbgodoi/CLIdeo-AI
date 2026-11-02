@@ -1,11 +1,18 @@
 ---
 name: clideo
-description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones. Renders with Remotion through OpenMontage.
+description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones. Renders with Remotion through OpenMontage. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
 ---
 
 # CLIdeo AI
 
 Agent-first video editor. Engine: OpenMontage tools + a separate Remotion entry (`src/clideo/`). Every command below is `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>`, where `<skill-dir>` is the folder of this file (normally `~/.agents/skills/clideo`).
+
+## Mode — decide first
+- **Edit** — the user brings footage/takes to cut, caption, reframe or turn into a reel → the workflow below.
+- **Create** — no footage: an ad, a product/launch film, an explainer, "a Reels for X" → `references/create.md`.
+- **Mixed** — their take plus created scenes → create the scenes, then edit them in as b-roll.
+Infer the mode from the request and the files given; if it is genuinely unclear, ask one short question before anything else.
+Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/clideo/profile.md`, `references/profiles.md`): it sets defaults (brand, voice, CTAs, tone), never permissions.
 
 ## Hard rules
 1. **Never invent a cut point.** Cuts land on speech-block edges or measured silence valleys (≤ −38 dB), never mid-word; final cuts re-encode frame-exact.
@@ -41,6 +48,7 @@ clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clip
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
+clideo create align|retime|extend_music|eleven_web|frames|finish|qc ...  # create mode (references/create.md)
 ```
 Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`).
 
@@ -60,6 +68,11 @@ Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (de
 | Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |
 | QA checklist and hand-off | `references/qa.md` |
 | Setup, every CLI flag, OpenMontage tools, components, props | `references/engine.md` |
+| Create mode: intake → script → voice → picture → fit → music → render → deliver | `references/create.md` |
+| Create mode look: kinetic type, clean lines, real UI cards, what was rejected | `references/create-direction.md` |
+| Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |
+| Music generation, extending by bars, SFX, the constant-bed mix | `references/create-music.md` |
+| User/brand profile: where it lives, what it holds | `references/profiles.md` |
 | Where each rule came from; resolved conflicts | `references/sources.md` |
 
 ## Output contract

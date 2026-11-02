@@ -16,6 +16,7 @@ Paths are relative to the directory `clideo mix` runs in (the project folder). E
 | `music.gainDb` | dB | `−7` | Bed level before ducking |
 | `music.duck` | bool | `true` | Sidechain-duck under the processed voice |
 | `music.duckRatio` / `music.duckThreshold` | number | `3` / `0.05` | Ducking strength (see Music) |
+| `music.bedLuUnderVoice` | LU | unset | Constant bed instead of ducking: the gain is measured so the music sits this far under the voice (create mode uses 16; create-music.md) |
 | `music.fadeInS` / `music.fadeOutS` | seconds | `0.3` / `0.8` | Fades at the start and end of the mix |
 | `clips[]` | array | `[]` | B-roll audio: `{path, atS, durS, fromS = 0, gainDb = −18}` — `atS` reel time, `fromS` clip time, `durS` required |
 | `sfx[]` | array | `[]` | `{path, atS, gainDb = −14}` |

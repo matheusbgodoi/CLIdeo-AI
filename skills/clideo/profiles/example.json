@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "name": "Acme",
+    "slogan": "One line the site already uses",
+    "colors": { "paper": "#fbf9f6", "ink": "#1c140d", "accent": "#e86e2c" },
+    "fonts": { "display": "path/to/Display.woff2", "body": "path/to/Body.woff2" },
+    "logo": "path/to/logo.svg",
+    "approvedClaims": ["Start free", "No credit card"],
+    "forbidden": ["invented metrics", "customer names or numbers not on the site"]
+  },
+  "channels": {
+    "instagram": { "cta": "Comment KEY and get the link in your DMs", "caption": true },
+    "youtube": { "cta": "acme.com/start" },
+    "site": { "cta": "Create your first automation now" }
+  },
+  "voice": { "engine": "elevenlabs-web", "voice": "Name - Description", "model": "v4", "language": "pt", "pronounce": {} },
+  "captionTone": "company voice; no heart emojis; one pointing emoji at the CTA is fine",
+  "music": { "engine": "ace-step", "host": "gpu-box", "bedLuUnderVoice": 16 },
+  "delivery": { "uploadOnly": true, "othersFolder": "others", "captionTxt": true }
+}

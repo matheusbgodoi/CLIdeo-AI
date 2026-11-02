@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Create-mode starter timeline. Deterministic: window.seek(t) is a pure function of t; window.ready when loaded.
+     ?ar=9x16|16x9  &cta=<channel>  &vo=1 (captions for the narrated cut)  &guides=1 (safe zones)
+     Copy this folder into the project, then replace the beats below with the film's beat map (references/create.md).
+     The words file (final_words_<cta>.json from `clideo create retime`) keys every beat to the narration. -->
+<html lang="en"><head><meta charset="utf-8"><title>timeline</title>
+<style>
+:root{--paper:#fbf9f6;--ink:#1c140d;--accent:#e86e2c;--display:system-ui;--body:system-ui}
+html,body{margin:0;overflow:hidden;background:var(--paper)}
+#stage{position:relative;overflow:hidden;background:var(--paper);font-family:var(--body);color:var(--ink)}
+.lay{position:absolute;inset:0;pointer-events:none}
+.hlw{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.hlw .spec{color:var(--accent)}
+#guides div{position:absolute;border:2px dashed rgba(255,0,80,.7)}
+</style></head><body><div id="stage">
+  <div class="lay" id="world"></div>      <!-- devices / 3D (optional) -->
+  <div class="lay" id="card"></div>       <!-- AppCard walkthrough -->
+  <svg class="lay" id="lines" style="overflow:visible"></svg>
+  <div class="lay" id="heads"></div>
+  <div class="lay" id="end"></div>
+  <div id="guides" style="display:none"><div id="safe"></div></div>
+</div>
+<script type="module">
+import { clamp, seg, easeOut, easeInOut, words, wordsAt, Lines } from './kit/motion.js';
+// import { Walkthrough } from './kit/walkthrough.js'; import { AppCard } from './kit/appcard.js';
+
+const Q = new URLSearchParams(location.search);
+const AR = Q.get('ar') === '16x9' ? '16x9' : '9x16', [W, H] = AR === '16x9' ? [1920, 1080] : [1080, 1920], TALL = H > W;
+const CTA = Q.get('cta') || 'main', VO = Q.get('vo') === '1';
+const stage = document.getElementById('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+// safe boxes: Reels/TikTok/Shorts dead zones (top 420, bottom 420, right rail x>840 below y 1100) · YouTube overlay
+const SAFE = { '9x16': { t: 420, r: 150, b: 440, l: 150 }, '16x9': { t: 183, r: 163, b: 388, l: 110 } }[AR];
+const SB = { x: SAFE.l, y: SAFE.t, w: W - SAFE.l - SAFE.r, h: H - SAFE.t - SAFE.b };
+if (Q.get('guides')) { const g = document.getElementById('safe'); Object.assign(g.style, { left: SB.x + 'px', top: SB.y + 'px', width: SB.w + 'px', height: SB.h + 'px' }); document.getElementById('guides').style.display = 'block'; }
+
+// narration word times → marks (a missing words file gives an evenly spaced placeholder so the page still runs)
+const get = p => new Promise(r => { const x = new XMLHttpRequest(); x.open('GET', p); x.onload = () => { try { r(JSON.parse(x.responseText)); } catch { r(null); } }; x.onerror = () => r(null); x.send(); });   // XHR: works on file:// with --allow-file-access-from-files
+const WORDS = (await get(`vo/final_words_${CTA}.json`)) || 'Your hook here. Then the product. Then the call to action.'.split(' ').map((w, i) => ({ w, s: .4 + i * .38, e: .7 + i * .38 }));
+const norm = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+const at = (word, n = 1) => { let c = 0; for (const x of WORDS) if (norm(x.w) === norm(word) && ++c === n) return x.s; throw new Error('word not found ' + word); };
+const M = { HOOK: 0, CTA: WORDS[Math.max(0, WORDS.length - 5)].s };       // ← replace with at('word') marks
+M.DUR = Math.round((WORDS[WORDS.length - 1].e + 2.3) * 60) / 60;
+window.MARK = M; window.DUR = M.DUR;
+
+// headlines (sound-only cut; the narrated cut shows captions in the same place)
+const heads = document.getElementById('heads'), HFS = TALL ? 96 : 92;
+const HEADS = [[words(heads, ['Your *hook', 'line here.'], `left:${SB.x}px;top:${SB.y + 24}px;width:${SB.w}px;font-size:${HFS}px;text-align:${TALL ? 'center' : 'left'}`), M.HOOK - .3, M.CTA - .6]];
+const L = Lines(document.getElementById('lines')); const ring = L.rings(2), under = L.underline();
+document.getElementById('lines').setAttribute('width', W); document.getElementById('lines').setAttribute('height', H);
+
+// end card (one per channel CTA)
+const end = document.getElementById('end');
+end.innerHTML = `<div style="position:absolute;left:${SB.x}px;top:${SB.y + 20}px;width:${SB.w}px;text-align:${TALL ? 'center' : 'left'}">
+  <div class="hlw" style="font-size:${TALL ? 104 : 88}px">Comment <span class="spec k">KEY</span></div>
+  <div style="font-size:${TALL ? 42 : 34}px;margin-top:24px">and get the link in your DMs.</div></div>`;
+
+async function seek(t) {
+  window.__t = t;
+  HEADS.forEach(([h, a, b]) => { if (VO) { h.style.visibility = 'hidden'; return; } wordsAt(h, t, a, b); });
+  const e = easeOut(seg(t, M.CTA, M.CTA + .5)); end.style.opacity = e; end.style.visibility = t >= M.CTA ? 'visible' : 'hidden';
+  under(t, M.CTA + .4, end.querySelector('.k').getBoundingClientRect());
+  ring(t, 1.0, [W / 2, H / 2]);   // example: two thin rings at t = 1 s
+}
+window.seek = seek;
+await document.fonts.ready; await seek(+Q.get('t') || 0); window.ready = true;
+</script></body></html>
