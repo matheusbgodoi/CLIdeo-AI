@@ -13,6 +13,8 @@
 | Example reel "5 repos" (2026-10-31) | Measured numbers: voice LRA 5.4→1.9 LU, ducking settings vs. gap, keying of dark vignettes, Chrome capture hang | measured in this repo's example |
 | Matheus's approval of "5 repos" (posted 2026-11-01) | The viral split-screen preset (`viral-split.md`) is the default; its values are the reel's | user decision |
 | primer/octicons `mark-github` | GitHub mark used by `GitHubBadge` | MIT |
+| cth9191/animate (commit `7e5eb56`, 2026-10-05) | Vendored as `animate/`: procedural canvas animation kit, 7 styles, build/still/export/review tools, story and frame grammar | MIT, Copyright (c) 2026 cth9191 — code copied with its LICENSE (`animate/UPSTREAM.md`); only `SKILL.md` renamed to `ANIMATE.md` |
+| Matheus's approval of the "superpoderes" drawn panel (2026-11-02) | Animated b-roll in the split panel (`animated-broll.md`, `PaperCard` geometry 860×419 at top 428, sketchbook default) | user decision |
 | `@kevinwatt/yt-dlp-mcp` | Recommended MCP for downloading b-roll/music | MIT, external |
 
 ## Resolved conflicts

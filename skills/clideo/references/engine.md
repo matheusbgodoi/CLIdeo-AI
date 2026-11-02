@@ -4,13 +4,14 @@
 ```bash
 npx github:matheusbgodoi/clideo install     # skill -> ~/.agents/skills/clideo + links in ~/.claude/skills and ~/.codex/skills
 clideo setup                                # first time: OpenMontage + venv + Remotion entry + fonts + tsc
-clideo setup --skip-make --skip-pip         # later: refresh the engine only
+clideo setup --skip-make --skip-pip         # later: refresh the engine only (add --skip-animate to skip the animation runtime)
 ```
 - `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/clideo`.
 - OpenMontage location: `$OPENMONTAGE_DIR` for every command (default `~/Developer/OpenMontage`); `setup` and `check` also take `--openmontage DIR`. `setup` clones it and runs `make setup PYTHON_VERSION=3.12` when it is missing.
 - Engine copied to `remotion-composer/src/clideo/` (separate Remotion entry; OpenMontage files never patched; listed in `.git/info/exclude`). `src/clideo/projects/` (per-reel compositions) is preserved on reinstall.
 - Python pins: `av==15.1.0` (av 19 breaks faster-whisper 1.2.x), plus yt-dlp, faster-whisper, youtube-transcript-api, opencv-python-headless. Python tools run with the OpenMontage venv (`.venv/bin/python -I`) when present, else `python3`.
 - Licensed local fonts are copied into `public/fonts-local/` when installed on the machine (Chamberi Display Bold Italic, Redaction Italic); otherwise use the bundled Playfair.
+- Animation runtime: `setup` installs `playwright-core@1.63.0` into `~/.cache/clideo/animate` (once); `clideo animate` puts a shim first on `NODE_PATH` so the vendored toolkit's `require("playwright")` drives the installed Chrome/Chromium (`CHROME_BIN` overrides). No Playwright browser download.
 - Needs: git, ffmpeg/ffprobe, Node ≥ 18 (OpenMontage's optional HyperFrames runtime needs Node ≥ 22), Python 3.12, Google Chrome or Chromium for `capture`.
 
 ## Update and uninstall
@@ -20,7 +21,7 @@ clideo setup --skip-make --skip-pip         # later: refresh the engine only
 ## CLI (every command and flag)
 | Command | Script | Arguments and flags (defaults) |
 |---|---|---|
-| `setup` | `setup.mjs` | `[--openmontage DIR] [--skip-make] [--skip-pip]` |
+| `setup` | `setup.mjs` | `[--openmontage DIR] [--skip-make] [--skip-pip] [--skip-animate]` |
 | `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2 |
 | `check` | `check-plan.mjs` | `PLAN [--openmontage DIR]` — prints the card timeline; exit 1 on violations |
 | `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo` or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
@@ -30,6 +31,7 @@ clideo setup --skip-make --skip-pip         # later: refresh the engine only
 | `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md |
 | `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)]` — two-pass loudnorm, TP −1.5 target, H.264 yuv420p, AAC 192k, faststart |
 | `sheet` | `contact-sheet.sh` | `VIDEO OUT.png [every_n (10)] [crop_y:crop_h]` |
+| `animate` | `animate/tools/<tool>.mjs` | `TOOL [args]` — `build PIECE`, `still PIECE T1,T2 OUT.png [--scale 0.5]`, `tile PIECE OUT.png FRAMES...`, `export PIECE [--no-audio] [--no-captions] [--share] [--from N --to N]`, `review PIECE`, `storyboard`, `gallery`, `capture`, `beats`, `voice`, `textcheck`, `compare`, `framehash` (flags: each tool's header and `animate/ANIMATE.md`) |
 | `install` / `uninstall` | — | `[--agents-dir D] [--claude-dir D] [--codex-dir D]` |
 
 ## OpenMontage tools (Python)
@@ -52,6 +54,7 @@ components/
   CaptionCard         simple/editorial card          HookCard   glow/caps/serif/swap hooks
   SpeakerStage        full/split stage + top panels  PageBroll  page pan + spotlight highlight
   GitHubBadge         GitHub mark + owner/name       SafeSlot   overlay regions with face avoidance
+  PaperCard           drawn animation taped in the split panel (animated-broll.md §6)
 lib/
   stage           layout geometry (full/split poses, caption top)   captionTrack  blocks -> card timeline
   segmentation    card splitting, roles, rows                        language      connector lists per language

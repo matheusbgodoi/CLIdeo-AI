@@ -38,6 +38,12 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 > "Edita esse vídeo e deixa na minha mesa."
 - Same flow; transcription and caption spec set to `pt-BR`, English product names checked against their pages, captions as spoken (`pra`, `tá`), hand-off and file names in Portuguese (`references/language.md`).
 
-## 9. Restyle the hook
+## 9. Split screen with animation explaining what is said
+> "Edição viral tela dividida com animação explicando o que eu falo, estilo sketch." ("Viral split-screen edit with animation explaining what I say, sketch style.")
+- Same preset; at **Gate 1** each panel line is marked real (page, product, clip) or drawn, with what is drawn and the word each beat lands on.
+- Drawn panels: a piece per panel with `clideo animate` (sketchbook style, 1230×600 at 30 fps, cues from `words_cut.json`), stills checked, exported silent, taped in with `PaperCard`; whoosh/impact from the reel mix on the payoff word.
+- Example: "Eu dei superpoderes pro meu Claude Code" → the hero gets a cape on "poderes", five tokens and a circled 5 on "meus 5 repositórios" (`examples/animated-broll/superpoderes/`, `references/animated-broll.md`).
+
+## 10. Restyle the hook
 > "Make the hook red with the caps style."
 - Change the hook block (`style: "caps"`, `palette: "red"`, `serif` accent word), re-check, re-render only.

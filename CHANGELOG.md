@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-11-02
+- **Animated b-roll**: the procedural animation toolkit [cth9191/animate](https://github.com/cth9191/animate) (MIT, commit `7e5eb56`) is vendored in `skills/clideo/animate/` with its license (`UPSTREAM.md`; `SKILL.md` renamed `ANIMATE.md` so installers do not list it as a second skill). New `clideo animate <tool>` runs its tools; `clideo setup` installs `playwright-core` into `~/.cache/clideo/animate` and a shim drives the installed Chrome (`--skip-animate` to skip).
+- New engine component `PaperCard` (a drawn animation taped in the split panel, clear of the captions and the top dead zone; settle-in and bumps on payoff words).
+- New `references/animated-broll.md` (when, styles, gates inside a reel, geometry 1230×600 → 860×419 at top 428, timing to words, build, compose, QA); `viral-split.md` variant "with animation"; broll/workflow/engine/sources updated.
+- Example `examples/animated-broll/superpoderes/` — the "Eu dei superpoderes" panel approved by the author (2026-11-02); README section with GIF and beat strip; use case 9.
+- Tests: the vendored toolkit builds the example piece.
+
 ## 0.3.0 — 2026-11-01
 - **Languages**: the caption spec requires `language` (BCP-47); every block carries it and the engine picks connector lists per language (`lib/language.ts`: `pt`, `en`; other languages caption with the connector rules off). `check-plan` warns about languages without lists and pre-0.3 plans. New `references/language.md` (pt-BR specifics, English, adding a language).
 - **English option names**: mode `simple` (was `simples`), hook palettes `violet`/`red`/`mint`/`gold`/`orange`/`white`, `enterFrom` `bottom`/`top`/`left`/`right`; Portuguese values from 0.2 plans still render (`lib/legacyNames.ts`). Example renamed `examples/five-repos/` (panel `naked`).

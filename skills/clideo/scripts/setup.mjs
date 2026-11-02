@@ -2,7 +2,7 @@
 /**
  * Prepare the clideo engine on this machine (idempotent).
  *
- *   node scripts/setup.mjs [--openmontage <dir>] [--skip-make] [--skip-pip]
+ *   node scripts/setup.mjs [--openmontage <dir>] [--skip-make] [--skip-pip] [--skip-animate]
  *
  * 1. Ensures OpenMontage exists (clones it if missing) and is set up.
  * 2. Installs the extra Python deps the editing flow needs, with known pins.
@@ -11,12 +11,15 @@
  * 4. Copies licensed local fonts into remotion-composer/public/fonts-local/
  *    when they exist on this machine (never committed anywhere).
  * 5. Type-checks the composer.
+ * 6. Installs playwright-core for the animation toolkit (drawn b-roll) in the user cache,
+ *    unless it is already there; it drives the installed Chrome (no browser download).
  */
 import { spawnSync } from "node:child_process";
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PLAYWRIGHT_CORE, RUNTIME_DIR } from "./animate-runtime/runtime.mjs";
 
 const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ENGINE = join(SKILL_DIR, "engine", "remotion", "clideo");
@@ -118,6 +121,14 @@ for (const font of FONT_SOURCES) {
 
 step("Type-check");
 run("npx", ["tsc", "--noEmit", "-p", "."], COMPOSER);
+
+step(`Animation toolkit runtime (${PLAYWRIGHT_CORE}) -> ${RUNTIME_DIR}`);
+if (flag("--skip-animate")) console.log("--skip-animate: skipped");
+else if (existsSync(join(RUNTIME_DIR, "node_modules", "playwright-core", "package.json"))) console.log("playwright-core present");
+else {
+  mkdirSync(RUNTIME_DIR, { recursive: true });
+  run("npm", ["install", "--prefix", RUNTIME_DIR, "--no-audit", "--no-fund", "--silent", PLAYWRIGHT_CORE]);
+}
 
 console.log(`\nReady. Render with:
   cd "${COMPOSER}" && npx remotion render src/clideo/index.ts CaptionTrackVideo out.mp4 --props=plan.json`);

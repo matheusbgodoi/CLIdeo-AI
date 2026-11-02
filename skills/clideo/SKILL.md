@@ -1,6 +1,6 @@
 ---
 name: clideo
-description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, or check safe zones. Renders with Remotion through OpenMontage.
+description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones. Renders with Remotion through OpenMontage.
 ---
 
 # Clideo
@@ -17,7 +17,7 @@ Agent-first video editor. Engine: OpenMontage tools + a separate Remotion entry 
 
 ## Defaults
 **Default preset: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it unless the user names another style.
-Captions in the spoken language (`references/language.md`) · track `hook → simple → editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
+Captions in the spoken language (`references/language.md`) · track `hook → simple → editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" / sketch style → drawn panels (`references/animated-broll.md`, sketchbook style) · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
 0. **Preflight** — first time on a machine: `clideo setup` (clones OpenMontage if missing, Python venv, Remotion entry, fonts, type-check); afterwards `clideo setup --skip-make --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
@@ -25,7 +25,7 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan.
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
 4. **Re-time** — re-transcribe the cut → `words_cut.json`; build `spec.json`; `clideo plan` → `clideo check` (must print OK).
-5. **Assets** — `clideo key` (green/black/white), `clideo capture` (pages), music via the `youtube-downloader` MCP / yt-dlp, `clideo sfx`.
+5. **Assets** — `clideo key` (green/black/white), `clideo capture` (pages), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, `clideo sfx`.
 6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
 7. **Audio + deliver** — `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; contact sheet; copy to Desktop; open it.
 
@@ -40,6 +40,7 @@ clideo render <reel-id|CaptionTrackVideo> plan.json video.mp4 --muted --crf=16
 clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
+clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 ```
 Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`).
 
@@ -53,6 +54,7 @@ Every flag: `references/engine.md`. OpenMontage location: `$OPENMONTAGE_DIR` (de
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
 | Caption track, spec fields, modes, hook styles, fonts, word fixes | `references/captions.md` |
 | B-roll sources, keying, page captures, GitHub badges, clip timing | `references/broll.md` |
+| Drawn/animated b-roll in the split panel (styles, timing, `PaperCard`) | `references/animated-broll.md` |
 | Dead zones and verification | `references/safe-zones.md` |
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
 | Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |

@@ -1,0 +1,8 @@
+{
+  "name": "superpoderes",
+  "title": "Superpoderes (split panel b-roll, 5 repos reel)",
+  "format": { "width": 1230, "height": 600, "fps": 30, "bpm": 120, "duration": 3.5, "frames": 105 },
+  "storyFormat": "single shot, fixed hero",
+  "style": "sketchbook",
+  "review": { "safe": { "top": 30, "bottom": 30, "right": 30 }, "refs": {} }
+}

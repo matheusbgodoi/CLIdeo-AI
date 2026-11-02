@@ -18,6 +18,8 @@
  *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + ducked music + clips + SFX
  *   clideo finalize IN OUT.mp4 [lufs]              -14 LUFS, yuv420p, faststart
  *   clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
+ *   clideo animate TOOL [args...]                  drawn b-roll: the vendored animation toolkit's tools
+ *              (build, still, tile, export, review, storyboard, gallery...; see references/animated-broll.md)
  *   clideo uninstall
  *
  * Install options: --agents-dir, --claude-dir, --codex-dir.
@@ -25,10 +27,11 @@
  * default ~/Developer/OpenMontage.
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, lstatSync, mkdirSync, realpathSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { animateNodePath } from "./animate-runtime/runtime.mjs";
 
 const NAME = "clideo";
 const SOURCE_SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -62,11 +65,23 @@ const samePath = (a, b) => {
     return false;
   }
 };
-const run = (cmd, args, cwd) => {
-  const r = spawnSync(cmd, args, { stdio: "inherit", cwd });
+const run = (cmd, args, cwd, env) => {
+  const r = spawnSync(cmd, args, { stdio: "inherit", cwd, env });
   process.exit(r.status ?? 1);
 };
 const script = (file) => join(skillDir, "scripts", file);
+
+// The vendored animation toolkit (animate/, MIT, cth9191/animate) with Playwright supplied by setup.
+const animate = () => {
+  const [tool, ...args] = rest;
+  const tools = join(skillDir, "animate", "tools");
+  const file = join(tools, `${tool}.mjs`);
+  if (!tool || !existsSync(file)) {
+    const names = readdirSync(tools).filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4));
+    throw new Error(`usage: clideo animate <${names.join("|")}> [args]`);
+  }
+  run(process.execPath, [file, ...args], undefined, { ...process.env, NODE_PATH: animateNodePath() });
+};
 
 const install = () => {
   if (samePath(SOURCE_SKILL, installed)) {
@@ -113,10 +128,11 @@ const commands = {
   capture: () => run("bash", [script("capture-page.sh"), ...rest]),
   finalize: () => run("bash", [script("finalize.sh"), ...rest]),
   sheet: () => run("bash", [script("contact-sheet.sh"), ...rest]),
+  animate,
 };
 
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|plan|check|render|key|capture|sfx|mix|finalize|sheet|animate|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

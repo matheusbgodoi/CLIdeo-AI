@@ -30,7 +30,7 @@ One short document the user can approve in a minute:
 - **Cuts**: kept blocks (in/out, text), removed (reason), target duration.
 - **Stage**: segments `full`/`split` with panel ids and zooms; mode changes on cut points (layouts.md).
 - **Caption spec**: block ranges with modes — hook (style + palette + keyword), simple, editorial lines (hero/serif words), CTA (captions.md §1).
-- **B-roll per panel**: source, trim, key/capture, the word each key moment lands on (broll.md).
+- **B-roll per panel**: source, trim, key/capture, the word each key moment lands on (broll.md); for a drawn panel, what is drawn and the word each beat lands on (animated-broll.md).
 - **Overlays** (full-frame only): line → representation → timing class (motion-overlays.md).
 - **Audio**: music source/decision and drop target, SFX events, loudness target.
 - **Words to confirm**: low-confidence words that will appear in hook/editorial/CTA.
@@ -48,7 +48,7 @@ Write it in the user's language. Show it, end the turn.
 - `clideo check plan.json` must print `OK`; fix warnings about delayed cards, one-word cards and languages without connector lists.
 
 ## 5. Assets (broll.md, audio.md)
-`clideo key` for green/black/white backgrounds (check `--preview`), `clideo capture` for pages, music via the `youtube-downloader` MCP or `yt-dlp` (find the drop), `clideo sfx` for whooshes/impacts.
+`clideo key` for green/black/white backgrounds (check `--preview`), `clideo capture` for pages, `clideo animate` for drawn panels (animated-broll.md), music via the `youtube-downloader` MCP or `yt-dlp` (find the drop), `clideo sfx` for whooshes/impacts.
 
 ## 6. Compose + render
 - Captions over the plain take: render `CaptionTrackVideo` (no composition needed).

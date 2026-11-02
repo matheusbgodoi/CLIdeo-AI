@@ -35,3 +35,6 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 - The b-roll's key moment is timed to a spoken word (`startFrom = e − (w − p)`, broll.md), and the music drop shares that frame.
 - Real proof on every answer: the actual repo page or the tool's own output, with the badge naming it.
 - Captions never move and never cover the face, so the eye stays on one spot while panels change above.
+
+## 5. Variant — with animation (approved 2026-11-02)
+"Edição viral tela dividida com animação": the same shape, but a panel whose line is a metaphor or a count gets a drawn sketchbook animation taped over the blurred room instead of a stock clip (`PaperCard`, animated-broll.md). The draw-on lands on the setup word and the colour/payoff on the punch word (the cape flares on "poderes"); repos and products keep their real page captures and badges. Example: `examples/animated-broll/superpoderes/`.

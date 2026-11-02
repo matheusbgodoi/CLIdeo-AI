@@ -19,6 +19,7 @@ Clideo is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remo
 | Cut | Cuts only on speech-block edges or measured silence valleys (≤ −38 dB); frame-exact re-encode from the 4K source; optional Premiere XML |
 | Lay out | `full` on the problem, `split` (b-roll on top, gradient seam) when the speaker points up; mode changes land on cut points to hide jump cuts; punch-ins elsewhere |
 | B-roll | Green/black/white keying to transparent WebM, real page captures with a spotlight on the spoken line, GitHub mark + `owner / name` badges, the tool's own renders |
+| Animated b-roll | Hand-drawn animation that explains the line being said (sketchbook, crosshatch, cut paper, riso, math, pixel, isometric), drawn in code, landed on the spoken words and taped into the split panel |
 | Captions | The CRIAs caption track — colour **hook**, clean **simple** captions, **editorial** impact lines, **CTA** always editorial — word-synced, one fixed baseline |
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
@@ -26,6 +27,18 @@ Clideo is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remo
 ## Default preset: viral split-screen edit
 
 The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
+
+## Animated b-roll
+
+Ask for "split screen with animation explaining what I say" and the panels whose line is a metaphor or a count are drawn instead of filled with stock clips. Below, "Eu dei superpoderes pro meu Claude Code" ("I gave my Claude Code superpowers"): a pencil sketches a cape on "super", it flares red on "poderes", five power tokens are drawn on "esses aqui são meus", a circled 5 lands on "5".
+
+<p align="center">
+  <img src="docs/images/animated-broll.gif" width="480" alt="Sketchbook animation: a round terracotta hero gets a red cape, then five power tokens and a circled 5">
+</p>
+
+![The drawn panel inside the reel, beat by beat](docs/images/animated-broll.png)
+
+The drawing toolkit is [cth9191/animate](https://github.com/cth9191/animate) (MIT), vendored in `skills/clideo/animate/` and run through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](skills/clideo/references/animated-broll.md); the example: [`examples/animated-broll/superpoderes/`](skills/clideo/examples/animated-broll/superpoderes).
 
 ## Optimized for Instagram Reels
 
@@ -61,7 +74,7 @@ npx github:matheusbgodoi/clideo install
 node ~/.agents/skills/clideo/scripts/clideo.mjs setup
 ```
 
-Requirements: git, ffmpeg, Node ≥ 18, Python 3.12 (via `uv` or the system), Google Chrome/Chromium for page captures. macOS or Linux. OpenMontage location: `OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`; `setup` also takes `--openmontage <dir>`).
+Requirements: git, ffmpeg, Node ≥ 18, Python 3.12 (via `uv` or the system), Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. OpenMontage location: `OPENMONTAGE_DIR` (default `~/Developer/OpenMontage`; `setup` also takes `--openmontage <dir>`).
 
 Recommended MCP (downloads b-roll and music):
 
@@ -105,6 +118,7 @@ npx github:matheusbgodoi/clideo uninstall                     # removes the skil
 | **Keyed character b-roll** | Green-screen clip keyed (dark vignettes and flashes included), placed on the speaker's own blurred room, timed so its key moment lands on a word |
 | **Captions only** | Caption an already-edited reel with the fixed-place track |
 | **Long source → clips** | Score candidates (hook, coherence, value, energy, platform fit), cut each one |
+| **Animated explainer panels** | "Edição viral tela dividida com animação": the metaphor or count on each line is drawn (sketchbook by default), its beats landed on the spoken words, taped into the split panel |
 | **Safe-zone check** | QA render with dead zones painted, contact sheet, report |
 
 More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reel's composition, caption spec and audio plan: [`skills/clideo/examples/five-repos/`](skills/clideo/examples/five-repos).
@@ -124,6 +138,7 @@ clideo sfx whoosh|impact|pop OUT.wav [--dur S]
 clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
 clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
+clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
 ```
 
 Every flag and default: [`references/engine.md`](skills/clideo/references/engine.md).
@@ -140,6 +155,7 @@ Every flag and default: [`references/engine.md`](skills/clideo/references/engine
 | Full/split stage, face measurement, fixed caption place | [`layouts.md`](skills/clideo/references/layouts.md) |
 | Caption track and spec fields | [`captions.md`](skills/clideo/references/captions.md) |
 | B-roll, keying, page captures, badges | [`broll.md`](skills/clideo/references/broll.md) |
+| Drawn/animated b-roll | [`animated-broll.md`](skills/clideo/references/animated-broll.md) |
 | Safe zones | [`safe-zones.md`](skills/clideo/references/safe-zones.md) |
 | Motion overlays | [`motion-overlays.md`](skills/clideo/references/motion-overlays.md) |
 | Audio plan, voice, music, SFX, loudness | [`audio.md`](skills/clideo/references/audio.md) |
@@ -154,13 +170,15 @@ skills/clideo/
   SKILL.md                   entry point: hard rules, defaults, workflow, commands, reference map
   agents/openai.yaml         Codex display metadata
   references/                viral-split, workflow, language, cutting, layouts, captions, broll,
-                             safe-zones, motion-overlays, audio, qa, engine, sources
+                             animated-broll, safe-zones, motion-overlays, audio, qa, engine, sources
   engine/remotion/clideo/    Remotion entry: caption track, hook cards, stage (full/split),
-                             page b-roll, GitHub badge, safe slots, language lists
+                             page b-roll, GitHub badge, paper card, safe slots, language lists
+  animate/                   vendored cth9191/animate (MIT): canvas animation kit, 7 styles, tools
   scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, key-clip, capture-page,
-                             sfx, mix, finalize, contact-sheet
+                             sfx, mix, finalize, contact-sheet, animate-runtime (Playwright shim)
   templates/                 ReelWithOverlays.tsx
-  examples/                  spec.json, five-repos/ (composition + spec + audio plan)
+  examples/                  spec.json, five-repos/ (composition + spec + audio plan),
+                             animated-broll/superpoderes/ (drawn panel)
 bin/clideo.mjs               npm/npx entry, forwards to the skill's CLI
 docs/                        use cases, README images
 tests/                       node --test (plan, language, timeline, segmentation, stage)
@@ -172,6 +190,6 @@ tests/                       node --test (plan, language, timeline, segmentation
 
 ## Credits and license
 
-Caption look: CRIAs Captions (Premiere extension by the author). Engine: OpenMontage (AGPL-3.0), installed separately, not vendored. Motion and editing rules distilled from iart-ai/motion-skills (MIT) and other skills; provenance in [`references/sources.md`](skills/clideo/references/sources.md). GitHub mark from primer/octicons (MIT).
+Caption look: CRIAs Captions (Premiere extension by the author). Engine: OpenMontage (AGPL-3.0), installed separately, not vendored. Motion and editing rules distilled from iart-ai/motion-skills (MIT) and other skills; provenance in [`references/sources.md`](skills/clideo/references/sources.md). GitHub mark from primer/octicons (MIT). Animation toolkit: [cth9191/animate](https://github.com/cth9191/animate) (MIT, Copyright (c) 2026 cth9191), vendored with its license in `skills/clideo/animate/`.
 
-MIT for this repository's code and docs. The demo excerpt and images show the author's own reel.
+MIT for this repository's code and docs (the vendored `animate/` keeps its own MIT notice). The demo excerpt and images show the author's own reel.

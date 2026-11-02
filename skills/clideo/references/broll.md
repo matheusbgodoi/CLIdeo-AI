@@ -3,9 +3,10 @@
 ## 1. Sources (in order)
 1. **The user's own clips** (provided paths). Inspect each with a contact sheet (`clideo sheet clip.mp4 sheet.png 8`) before placing: find buggy first frames, the moment that carries the idea (a transformation, a before/after), the background type.
 2. **Real pages / product UI** — for tools, repos, apps: capture the real page (`clideo capture URL out.png`, dark mode, 2× density, temporary Chrome profile) and animate it with `PageBroll`. Honest and specific; a script line "show the repo" means this.
-3. **Your own renders** — e.g. a reel produced by the tool itself inside a phone frame when the speaker says "it becomes your video editor".
-4. **YouTube / web video** via the `youtube-downloader` MCP (`@kevinwatt/yt-dlp-mcp`, installed globally for Claude Code and Codex) or `yt-dlp` — only when the user owns or may use it; note rights in the hand-off.
-5. **Pinterest** (`pinterest` MCP) — references and moodboards only; images there are not cleared for publishing.
+3. **Drawn animation** — a metaphor, a count or a flow the speaker explains, drawn in code and taped into the panel (`references/animated-broll.md`). Real products stay real (2).
+4. **Your own renders** — e.g. a reel produced by the tool itself inside a phone frame when the speaker says "it becomes your video editor".
+5. **YouTube / web video** via the `youtube-downloader` MCP (`@kevinwatt/yt-dlp-mcp`, installed globally for Claude Code and Codex) or `yt-dlp` — only when the user owns or may use it; note rights in the hand-off.
+6. **Pinterest** (`pinterest` MCP) — references and moodboards only; images there are not cleared for publishing.
 
 ## 2. Keying (`clideo key`, `scripts/key-clip.py`)
 - `--mode green` keys by green **dominance** (g / max(r, b)), not YUV distance: it removes bright screens and dark green vignettes that ffmpeg `chromakey` misses, while black outlines and white highlights survive ("aggressive", like Premiere Ultra Key → Aggressive). Edges: smoothstep alpha + spill clamp.

@@ -1,0 +1,63 @@
+# Animated b-roll — drawn animation that explains what is said
+
+When the user asks for animation instead of (or besides) clips ("com animação explicando o que eu falo", "estilo sketch", "desenhado", "motion graphics no lugar do b-roll"), draw the panel content in code with the vendored animation toolkit (`animate/`, MIT, from cth9191/animate; see `animate/UPSTREAM.md`) and show it in the split panel as a taped sheet (`PaperCard`). Approved by the author on the "5 repos" reel (2026-11-02): `examples/animated-broll/superpoderes/`.
+
+![a drawn hero gets a cape on "superpoderes"](../../../docs/images/animated-broll.png)
+
+## 1. When
+- One panel per idea that a picture explains better than footage: a metaphor ("dei superpoderes" → the hero gets a cape), a count ("5 repositórios" → five tokens, a circled 5), a before/after, a flow.
+- Real things stay real: a repo, a site or a product is a page capture or its own footage (broll.md); never draw a fake product screen. Drawn and real panels mix freely in one reel.
+- No trademarked characters or logos you were not given: draw an original emblem (the example uses a lightning bolt, not a Superman "S").
+
+## 2. Style
+`animate/styles/`: **sketchbook** (graphite + one terracotta hero on a dotted page; proven in a reel, the default here), crosshatch (ink), cut-paper, riso, math (manim-like), pixel, isometric. A new look from the user's references: `animate/new-style.md`. Read the style's `STYLE.md` and its frame checklist before drawing; the toolkit's craft rules are in `animate/craft.md` and `animate/grammar/FRAME.md`.
+
+## 3. Gates inside a reel
+The toolkit's own three check-ins (story, look, storyboard) are for standalone videos. Inside a reel the Clideo gates apply:
+- **Gate 1 (edit plan)**: per animated panel — the spoken line, what is drawn, and the word each beat lands on. Add 2–3 stills (`clideo animate still`) when the user wants to see the look first.
+- End-to-end delivery: draw, check the stills yourself against the style checklist, keep going.
+
+## 4. Geometry and timing
+- Canvas **1230 × 600 at 30 fps** (the reel's rate), shown as an **860 × 419** card at top 428 (`PaperCard` defaults): between the top dead zone (420) and the caption seam, so white captions never sit on the paper. Keep drawing inside x 40–1190, y 60–560 (the spiral binding takes the top ~50 px).
+- Duration = the panel's segment length. `t = 0` is the segment's `fromMs`; a cue = `word.start − fromMs / 1000` from `words_cut.json`.
+- Land one gesture per spoken beat: something is pencilled in while the setup word is said and inked/coloured on the payoff word (the cape flares on "poderes", 0.42 s); counts land on the number word. Leave the last ~0.3 s calm before the cut.
+- The hero should read at phone size: radius ≥ 110 canvas px (≈ 77 px in the reel).
+
+## 5. Build
+```bash
+PIECE=$OPENMONTAGE_DIR/projects/<reel-id>/pieces/<name>
+mkdir -p "$PIECE" && cp -R <skill-dir>/examples/animated-broll/superpoderes/. "$PIECE"   # or animate/styles/<style>/demo/
+# edit piece.json (duration, frames), src/head.html (DURATION, cues), src/scenes.js (the drawing)
+clideo animate build "$PIECE"
+clideo animate still "$PIECE" 0.3,0.7,2.45,3.3 "$PIECE/look.png" --scale 0.5   # look at it; fix; repeat
+clideo animate export "$PIECE" --no-audio --no-captions                       # -> $PIECE/renders/final.mp4
+cp "$PIECE/renders/final.mp4" "$OPENMONTAGE_DIR/remotion-composer/public/clideo/<reel-id>/<name>.mp4"
+```
+- `clideo animate <tool>` runs any toolkit tool (`build`, `still`, `tile`, `export`, `review`, `storyboard`, `gallery`, `capture`, `beats`, `voice`…) with Playwright supplied by `clideo setup` (playwright-core driving the installed Chrome; `CHROME_BIN` overrides).
+- Use `still` for checks: `tile` draws 9:16 tiles and squashes a wide canvas.
+- Deterministic: seeded randomness only, never `Math.random()` or the clock (`animate/ANIMATE.md` non-negotiables). `tile` prints `deterministic: true`.
+- Sound comes from the reel's mix, not the piece: whoosh on the panel cut, an impact on the payoff word (`clideo sfx`, audio.md).
+
+## 6. Compose
+In the per-reel composition, the panel keeps the blurred room behind the card and the white flash that hides the swap from the previous panel:
+```tsx
+import { PaperCard } from "../components/PaperCard";
+
+const SketchPanel: PanelRenderer = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const flash = interpolate(frame, [0, 0.06 * fps, 0.5 * fps], [0.95, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  return (
+    <AbsoluteFill>
+      <RoomBackdrop fromMs={4200} />
+      <PaperCard src={A("superpoderes-sketch.mp4")} hitsS={[0.42]} />
+      <AbsoluteFill style={{ background: "#FFFFFF", opacity: flash }} />
+    </AbsoluteFill>
+  );
+};
+```
+`PaperCard` props: `src` (required), `width` 860, `height` 419 (keep the canvas aspect), `top` 428, `rotateDeg` −1.2, `tape` true, `enterS` 0.35 (settle-in), `hitsS` [] (2.5 % bumps on the payoff words, panel time). `RoomBackdrop` and `A` come from `examples/five-repos/five-repos.tsx`.
+
+## 7. QA
+- Render the segment with a second of context (`clideo render <id> plan.json seg.mp4 --frames=<from>-<to> --muted`) and a contact sheet: the card stays clear of the captions (editorial cards reach up to ≈ y 830 at the seam) and of the top dead zone; every beat lands on its word.
+- Report the checks you ran; the toolkit's `review` (text/sound checks) is optional for a silent panel.
