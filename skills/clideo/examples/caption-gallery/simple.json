@@ -1,0 +1,116 @@
+{
+ "blocks": [
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Você",
+     "startMs": 0,
+     "endMs": 160
+    },
+    {
+     "word": "sabe",
+     "startMs": 160,
+     "endMs": 400
+    },
+    {
+     "word": "a",
+     "startMs": 400,
+     "endMs": 520
+    },
+    {
+     "word": "diferença",
+     "startMs": 520,
+     "endMs": 760
+    },
+    {
+     "word": "de",
+     "startMs": 760,
+     "endMs": 1080
+    },
+    {
+     "word": "tristeza",
+     "startMs": 1080,
+     "endMs": 1620
+    },
+    {
+     "word": "e",
+     "startMs": 1620,
+     "endMs": 1780
+    },
+    {
+     "word": "depressão?",
+     "startMs": 1780,
+     "endMs": 2320,
+     "emphasis": "serif"
+    },
+    {
+     "word": "Equilíbrio",
+     "startMs": 2980,
+     "endMs": 3440
+    },
+    {
+     "word": "atrai",
+     "startMs": 3440,
+     "endMs": 3700
+    },
+    {
+     "word": "dinheiro.",
+     "startMs": 3700,
+     "endMs": 3960,
+     "emphasis": "serif"
+    },
+    {
+     "word": "Pare",
+     "startMs": 4620,
+     "endMs": 4880
+    },
+    {
+     "word": "de",
+     "startMs": 4880,
+     "endMs": 5000
+    },
+    {
+     "word": "fazer",
+     "startMs": 5000,
+     "endMs": 5200
+    },
+    {
+     "word": "isso",
+     "startMs": 5200,
+     "endMs": 5420
+    },
+    {
+     "word": "agora.",
+     "startMs": 5420,
+     "endMs": 5760
+    },
+    {
+     "word": "Legendas",
+     "startMs": 6320,
+     "endMs": 6740
+    },
+    {
+     "word": "automáticas,",
+     "startMs": 6740,
+     "endMs": 7420
+    },
+    {
+     "word": "profissionalismo",
+     "startMs": 7420,
+     "endMs": 8140
+    },
+    {
+     "word": "garantido.",
+     "startMs": 8140,
+     "endMs": 8800
+    }
+   ]
+  }
+ ],
+ "serifFont": "chamberi",
+ "backgroundColor": "#000000",
+ "fps": 30,
+ "durationInSeconds": 9.6
+}

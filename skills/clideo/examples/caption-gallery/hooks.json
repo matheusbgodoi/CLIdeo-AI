@@ -1,0 +1,270 @@
+{
+ "blocks": [
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "glow",
+   "words": [
+    {
+     "word": "Ninguém",
+     "startMs": 0,
+     "endMs": 260
+    },
+    {
+     "word": "te",
+     "startMs": 260,
+     "endMs": 460
+    },
+    {
+     "word": "conta",
+     "startMs": 460,
+     "endMs": 700
+    },
+    {
+     "word": "esse",
+     "startMs": 700,
+     "endMs": 940
+    },
+    {
+     "word": "segredo.",
+     "startMs": 940,
+     "endMs": 1580,
+     "emphasis": "hero"
+    }
+   ],
+   "palette": "violet"
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "caps",
+   "words": [
+    {
+     "word": "Últimas",
+     "startMs": 2240,
+     "endMs": 2580,
+     "emphasis": "hero"
+    },
+    {
+     "word": "vagas",
+     "startMs": 2580,
+     "endMs": 2960
+    },
+    {
+     "word": "dessa",
+     "startMs": 2960,
+     "endMs": 3220
+    },
+    {
+     "word": "nova",
+     "startMs": 3220,
+     "endMs": 3500,
+     "emphasis": "serif"
+    },
+    {
+     "word": "turma.",
+     "startMs": 3500,
+     "endMs": 4080
+    }
+   ]
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "glow",
+   "words": [
+    {
+     "word": "Chega",
+     "startMs": 4680,
+     "endMs": 4920
+    },
+    {
+     "word": "de",
+     "startMs": 4920,
+     "endMs": 5040
+    },
+    {
+     "word": "perder",
+     "startMs": 5040,
+     "endMs": 5260
+    },
+    {
+     "word": "clientes.",
+     "startMs": 5260,
+     "endMs": 5880,
+     "emphasis": "hero"
+    }
+   ],
+   "palette": "red"
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "swap",
+   "words": [
+    {
+     "word": "Edite",
+     "startMs": 6560,
+     "endMs": 6940,
+     "emphasis": "hero"
+    },
+    {
+     "word": "de",
+     "startMs": 6940,
+     "endMs": 7060,
+     "slot": "above"
+    },
+    {
+     "word": "verdade:",
+     "startMs": 7060,
+     "endMs": 7340,
+     "slot": "above"
+    },
+    {
+     "word": "rápido,",
+     "startMs": 7800,
+     "endMs": 8120,
+     "slot": "swap"
+    },
+    {
+     "word": "bonito,",
+     "startMs": 8440,
+     "endMs": 8740,
+     "slot": "swap"
+    },
+    {
+     "word": "lucrativo.",
+     "startMs": 9040,
+     "endMs": 9500,
+     "slot": "swap"
+    }
+   ]
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "glow",
+   "words": [
+    {
+     "word": "Quem",
+     "startMs": 10340,
+     "endMs": 10500
+    },
+    {
+     "word": "edita",
+     "startMs": 10500,
+     "endMs": 10760
+    },
+    {
+     "word": "vende",
+     "startMs": 10760,
+     "endMs": 11000,
+     "emphasis": "hero"
+    },
+    {
+     "word": "todo",
+     "startMs": 11000,
+     "endMs": 11180
+    },
+    {
+     "word": "dia.",
+     "startMs": 11180,
+     "endMs": 11540
+    }
+   ],
+   "palette": "mint"
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "serif",
+   "words": [
+    {
+     "word": "Isso",
+     "startMs": 12340,
+     "endMs": 12560
+    },
+    {
+     "word": "muda",
+     "startMs": 12560,
+     "endMs": 12840
+    },
+    {
+     "word": "tudo.",
+     "startMs": 12840,
+     "endMs": 13060,
+     "emphasis": "hero"
+    }
+   ],
+   "palette": "gold"
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "glow",
+   "palette": "orange",
+   "words": [
+    {
+     "word": "Seu",
+     "startMs": 14300,
+     "endMs": 14550
+    },
+    {
+     "word": "agente",
+     "startMs": 14550,
+     "endMs": 14850
+    },
+    {
+     "word": "parece",
+     "startMs": 14850,
+     "endMs": 15150
+    },
+    {
+     "word": "meio",
+     "startMs": 15150,
+     "endMs": 15400
+    },
+    {
+     "word": "burro,",
+     "startMs": 15400,
+     "endMs": 16000,
+     "emphasis": "hero"
+    }
+   ]
+  },
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "style": "glow",
+   "palette": "white",
+   "words": [
+    {
+     "word": "Isso",
+     "startMs": 17600,
+     "endMs": 17860
+    },
+    {
+     "word": "é",
+     "startMs": 17860,
+     "endMs": 18060
+    },
+    {
+     "word": "outro",
+     "startMs": 18060,
+     "endMs": 18360
+    },
+    {
+     "word": "nível.",
+     "startMs": 18360,
+     "endMs": 18960,
+     "emphasis": "hero"
+    }
+   ]
+  }
+ ],
+ "serifFont": "chamberi",
+ "backgroundColor": "#000000",
+ "hookKeywordSize": 230,
+ "fps": 30,
+ "durationInSeconds": 20.6
+}

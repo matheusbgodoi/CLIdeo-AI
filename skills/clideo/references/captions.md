@@ -113,6 +113,8 @@ Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
 
 ## 6. Hook styles
 
+Rendered examples of every style, palette and editorial variant: `examples/caption-gallery/` (props + README images).
+
 | `style` | CRIAs ref | Look |
 |---|---|---|
 | `glow` | Texto 98/100/101 | Small words spread across the keyword's width; keyword bold in a vertical colour gradient with bloom over a grainy spotlight; enters grey, then colours |

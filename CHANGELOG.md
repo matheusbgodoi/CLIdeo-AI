@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 2026-11-02
+- README: caption styles section (animated hooks GIF; the 4 hook styles × 6 palettes; editorial, accent and CTA cards; simple captions), a "Cut, voice and music" figure from the example reel's real audio, and a stage-moves strip (eased split transition, punch-ins, CTA close-up).
+- New `examples/caption-gallery/` (render props for every caption look on black).
+
 ## 0.4.1 — 2026-11-02
 - Display name **CLIdeo AI** (README, `SKILL.md` title, Codex `display_name`); the skill id, CLI and repository stay `clideo`, so installs and links keep working.
 - Repository renamed to **matheusbgodoi/CLIdeo-AI** (GitHub redirects the old `matheusbgodoi/clideo` URLs); install commands updated.

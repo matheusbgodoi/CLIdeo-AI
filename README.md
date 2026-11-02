@@ -28,6 +28,32 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
 
+## Caption styles
+
+One caption track, four modes, every card on the same baseline: a colour **hook** opens the loop, **simple** captions carry the speech, **editorial** cards land the impact lines, and the **CTA** is always editorial. All of these are real renders of the engine (`clideo render`, black background), from [`examples/caption-gallery/`](skills/clideo/examples/caption-gallery).
+
+<p align="center">
+  <img src="docs/images/caption-hooks.gif" width="480" alt="Hooks animating: a violet glow keyword, a caps hook drawn as outline then filled, a red glow keyword, a giant serif word with swapping words">
+</p>
+
+**Hooks**: four styles (`glow`, `caps`, `serif`, `swap`) and six palettes (`violet`, `red`, `mint`, `gold`, `orange`, `white`), one palette per video.
+
+![Hook styles and palettes](docs/images/caption-hooks.png)
+
+**Editorial and CTA**: stacked typographic blocks with a serif accent, a hero word, or a brand `accentColor`.
+
+![Editorial and CTA cards](docs/images/caption-editorial.png)
+
+**Simple**: one clean line per idea, word-synced.
+
+![Simple running captions](docs/images/caption-simple.png)
+
+## Cut, voice and music
+
+Measured on the example reel's real audio: where the raw take was cut, how even the voice gets, and how the music bed ducks under the speech.
+
+![Cut on measured silences, voice leveling before and after, music ducked under the voice](docs/images/cut-and-audio.png)
+
 ## Default preset: viral split-screen edit
 
 The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
@@ -53,6 +79,10 @@ The drawing toolkit is [cth9191/animate](https://github.com/cth9191/animate) (MI
 - Editorial cards grow upward only to just under the chin; only a hook may cross the face.
 
 ![B-roll and layouts](docs/images/broll-layouts.png)
+
+Camera moves inside the reel: an eased slide into the split screen, hard punch-ins on the cuts inside a mode, a close-up for the CTA.
+
+![Stage moves: full, eased transition, split, punch-in, close-up](docs/images/stage-moves.png)
 
 ## Languages
 
