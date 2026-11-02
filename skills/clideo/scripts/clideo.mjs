@@ -4,9 +4,9 @@
  *
  * Lives inside the skill so an installed copy runs on its own:
  *   node <skill-dir>/scripts/clideo.mjs <command>      (agents; <skill-dir> holds SKILL.md)
- *   clideo <command>                                    (after npm i -g github:matheusbgodoi/clideo)
+ *   clideo <command>                                    (after npm i -g github:matheusbgodoi/CLIdeo-AI)
  *
- *   npx github:matheusbgodoi/clideo install        skill -> ~/.agents/skills + Claude Code/Codex links
+ *   npx github:matheusbgodoi/CLIdeo-AI install        skill -> ~/.agents/skills + Claude Code/Codex links
  *   clideo setup [--openmontage DIR]               engine: OpenMontage + src/clideo + fonts + tsc
  *   clideo plan --words W --spec S --out P [--media M]   caption plan from word timestamps
  *   clideo check PLAN [--openmontage DIR]          validate the caption timeline
@@ -85,7 +85,7 @@ const animate = () => {
 
 const install = () => {
   if (samePath(SOURCE_SKILL, installed)) {
-    console.log(`already installed at ${installed}; to update, run install from the repository or npx github:matheusbgodoi/clideo install`);
+    console.log(`already installed at ${installed}; to update, run install from the repository or npx github:matheusbgodoi/CLIdeo-AI install`);
     return;
   }
   mkdirSync(agentsDir, { recursive: true });

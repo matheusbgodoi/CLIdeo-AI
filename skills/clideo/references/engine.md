@@ -2,11 +2,11 @@
 
 ## Setup
 ```bash
-npx github:matheusbgodoi/clideo install     # skill -> ~/.agents/skills/clideo + links in ~/.claude/skills and ~/.codex/skills
+npx github:matheusbgodoi/CLIdeo-AI install     # skill -> ~/.agents/skills/clideo + links in ~/.claude/skills and ~/.codex/skills
 clideo setup                                # first time: OpenMontage + venv + Remotion entry + fonts + tsc
 clideo setup --skip-make --skip-pip         # later: refresh the engine only (add --skip-animate to skip the animation runtime)
 ```
-- `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/clideo`.
+- `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/CLIdeo-AI`.
 - OpenMontage location: `$OPENMONTAGE_DIR` for every command (default `~/Developer/OpenMontage`); `setup` and `check` also take `--openmontage DIR`. `setup` clones it and runs `make setup PYTHON_VERSION=3.12` when it is missing.
 - Engine copied to `remotion-composer/src/clideo/` (separate Remotion entry; OpenMontage files never patched; listed in `.git/info/exclude`). `src/clideo/projects/` (per-reel compositions) is preserved on reinstall.
 - Python pins: `av==15.1.0` (av 19 breaks faster-whisper 1.2.x), plus yt-dlp, faster-whisper, youtube-transcript-api, opencv-python-headless. Python tools run with the OpenMontage venv (`.venv/bin/python -I`) when present, else `python3`.

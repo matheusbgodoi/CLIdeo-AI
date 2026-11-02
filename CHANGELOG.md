@@ -2,6 +2,7 @@
 
 ## 0.4.1 — 2026-11-02
 - Display name **CLIdeo AI** (README, `SKILL.md` title, Codex `display_name`); the skill id, CLI and repository stay `clideo`, so installs and links keep working.
+- Repository renamed to **matheusbgodoi/CLIdeo-AI** (GitHub redirects the old `matheusbgodoi/clideo` URLs); install commands updated.
 - Logo and README banner: an SD card with a pencil drawing the cut and an AI sparkle, drawn with the vendored sketchbook kit (`docs/logo/`, reproducible).
 
 ## 0.4.0 — 2026-11-02

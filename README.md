@@ -68,10 +68,10 @@ Details: [`references/language.md`](skills/clideo/references/language.md).
 
 ```bash
 # the skill, for any agent supported by the skills CLI
-npx skills add matheusbgodoi/clideo -g -y
+npx skills add matheusbgodoi/CLIdeo-AI -g -y
 
 # or the bundled installer: one copy in ~/.agents/skills, linked into ~/.claude/skills and ~/.codex/skills
-npx github:matheusbgodoi/clideo install
+npx github:matheusbgodoi/CLIdeo-AI install
 
 # then, once per machine: OpenMontage (cloned + set up if missing), pinned Python extras,
 # the Remotion entry (src/clideo), local fonts, type-check
@@ -108,9 +108,9 @@ The agent stops twice for approval — the edit plan and the finished reel — u
 ### Update and uninstall
 
 ```bash
-npx github:matheusbgodoi/clideo install                       # update: reinstall the skill
+npx github:matheusbgodoi/CLIdeo-AI install                       # update: reinstall the skill
 node ~/.agents/skills/clideo/scripts/clideo.mjs setup --skip-make --skip-pip   # refresh the engine
-npx github:matheusbgodoi/clideo uninstall                     # removes the skill and its links; OpenMontage stays
+npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the skill and its links; OpenMontage stays
 ```
 
 ## Use cases
@@ -129,7 +129,7 @@ More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The ex
 
 ## CLI
 
-The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` (agents use this form), or `clideo <command>` after `npm i -g github:matheusbgodoi/clideo`.
+The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` (agents use this form), or `clideo <command>` after `npm i -g github:matheusbgodoi/CLIdeo-AI`.
 
 ```bash
 clideo setup [--skip-make --skip-pip] [--openmontage DIR]
