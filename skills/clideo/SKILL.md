@@ -52,7 +52,7 @@ clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
 clideo post-caption post-caption.txt --lang pt   # the post caption's rules (length, ≤5 tags, one CTA, no hype)
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
-clideo create align|retime|extend_music|eleven_web|frames|finish|qc ...  # create mode (references/create.md)
+clideo create tts|eleven_web|music|align|retime|extend_music|frames|finish|qc ...  # create mode (references/create.md)
 ```
 Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`).
 

@@ -38,6 +38,8 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | `create align` | `scripts/create/align.py` | `TAKE SCRIPT.txt OUT.json [--lang pt] [--prompt TEXT] [--model REPO]` — script words with Whisper times (mlx-whisper, else openai-whisper) |
 | `create retime` | `scripts/create/retime.py` | `--take W --words J --out-wav W --out-words J [--lead .25] [--pads JSON] [--fit CMD] [--tail-take W --tail-words J --tail-from WORD] [--tail-gap .35] [--hold 3]` — silence only in existing pauses |
 | `create extend_music` | `scripts/create/extend_music.py` | `SRC OUT --end S [--bpm N] [--content-end S] [--at S] [--beats-per-bar 4]` |
+| `create tts` | `scripts/create/tts.py` | `--text FILE --out OUT [--engine elevenlabs\|say\|command] [--voice NAME\|ID] [--model eleven_v4] [--lang pt] [--list] [--stability .5 --similarity .75 --speed 1] [--format mp3_44100_128] [--cmd '…{text}…{out}']` |
+| `create music` | `scripts/create/music.py` | `--prompt TEXT --duration S --out DIR [--bpm N] [--seeds 11 22] [--host local\|SSH_HOST] [--wsl] [--home ~/ace-step] [--model xl-sft\|turbo] [--steps N] [--install] [--force]` — ACE-Step 1.5; aborts on a busy GPU |
 | `create eleven_web` | `scripts/create/eleven_web.py` | `--voice "Name - Description" --text FILE --out DIR [--v4] [--wait 40]` — macOS Safari, user's session; API key only for `/v1/history` |
 | `create frames` | `scripts/create/frames.py` | `URL OUTDIR --dur S [--w 1080 --h 1920] [--fps 240] [--scale 1] [--workers 3] [--fn seek] [--step 1]` — resumable; loop until `complete` |
 | `create finish` | `scripts/create/finish.sh` | `FRAMES FPS_IN MIX.wav OUT.mp4 [GRADE]` — tmix → 60 fps → grade → master + `_upload.mp4` |

@@ -21,8 +21,12 @@ async def worker(b, idx):
     if errs: print('PAGE ERRORS', errs[:3])
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=['--force-color-profile=srgb', '--font-render-hinting=none', '--allow-file-access-from-files',
-                                          '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'])
+        args = ['--force-color-profile=srgb', '--font-render-hinting=none', '--allow-file-access-from-files', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist']
+        b = None
+        for ch in (None, 'chromium', 'chrome'):   # headless shell → full Chromium → the installed Google Chrome
+            try: b = await p.chromium.launch(args=args, **({'channel': ch} if ch else {})); break
+            except Exception as e: last = e
+        if b is None: raise last
         k = max(1, a.workers); await asyncio.gather(*[worker(b, todo[j::k]) for j in range(k)]); await b.close()
 try: asyncio.run(main())
 except Exception as e: print('interrupted:', str(e)[:120])

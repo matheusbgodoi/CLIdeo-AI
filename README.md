@@ -146,10 +146,10 @@ No footage? Ask for an ad, a product film or "a Reels for X" and the agent switc
 | Stage | How |
 |---|---|
 | Brief → script | The brand's real claims only (its free-tier line kept verbatim), the product steps named in the order they happen on screen, a CTA per channel (comment keyword on Instagram, URL on YouTube, an action line on the site) on one shared body |
-| Voice | ElevenLabs (API, or the website in the user's own logged-in browser when the plan's API cannot reach the voice) or local TTS; each take transcribed and checked before use |
-| Picture | A deterministic HTML/Three.js timeline: 3D devices with screens as textures, the **real product** (captured app states played as a flat browser card with eased crops, a real cursor and a step row), kinetic type with blur-in, one stroke weight for every line |
+| Voice | `clideo create tts` (ElevenLabs API incl. v4, a macOS draft voice, or any local TTS) or `clideo create eleven_web` (the website in the user's own browser when the plan's API cannot reach the voice); each take transcribed and checked before use |
+| Picture | A deterministic HTML/Three.js timeline: 3D devices with screens as textures (`kit/devices.js`), the **real product** (captured app states played as a flat browser card with eased crops, a real cursor and a step row), kinetic type with blur-in, one stroke weight for every line |
 | Fit | The take is placed by adding silence **only in its own pauses** until each product step has its time on screen — the picture's schedule asks for each 0.1 s (`clideo create retime --fit`) |
-| Music + mix | A generated track extended by whole bars to the film, a constant bed 16 LU under the voice (no ducking), SFX on picture events, −14 LUFS |
+| Music + mix | `clideo create music` generates instrumental takes (ACE-Step 1.5) on this machine or a GPU box over ssh, installed only on request; the pick is extended by whole bars, mixed as a constant bed 16 LU under the voice (no ducking), SFX on picture events, −14 LUFS |
 | Deliver | 240 fps → motion blur → 60 fps, a soft grade, `_upload.mp4` per channel + the post caption as `.txt`; QC prints size, loudness, black stretches and transcribes the ending |
 
 Each format is composed on its own — on 16:9 the app card grows and zooms out to show as much of the page as the vertical cut:
@@ -242,7 +242,7 @@ clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, f
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo post-caption CAPTION.txt [--lang pt|en] [--keyword WORD]   # post caption rules: length, <=5 tags, one CTA, no hype
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
-clideo create TOOL [args]                           # create mode: align, retime, extend_music, eleven_web, frames, finish, qc
+clideo create TOOL [args]                           # create mode: tts, eleven_web, music, align, retime, extend_music, frames, finish, qc
 ```
 
 Every flag and default: [`references/engine.md`](skills/clideo/references/engine.md).

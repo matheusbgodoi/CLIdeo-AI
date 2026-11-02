@@ -20,6 +20,9 @@ html,body{margin:0;overflow:hidden;background:var(--paper)}
   <div class="lay" id="end"></div>
   <div id="guides" style="display:none"><div id="safe"></div></div>
 </div>
+<!-- 3D devices (kit/devices.js) need Three.js: an import map pointing at the engine workspace's copy (offline), e.g.
+<script type="importmap">{"imports":{"three":"file:///Users/<you>/Developer/clideo-engine/node_modules/three/build/three.module.js",
+ "three/addons/":"file:///Users/<you>/Developer/clideo-engine/node_modules/three/examples/jsm/"}}</script> -->
 <script type="module">
 import { clamp, seg, easeOut, easeInOut, words, wordsAt, Lines } from './kit/motion.js';
 // import { Walkthrough } from './kit/walkthrough.js'; import { AppCard } from './kit/appcard.js';

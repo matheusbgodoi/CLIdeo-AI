@@ -3,13 +3,19 @@
 ## Choosing the engine (ask once; the profile may already say)
 | Engine | When | Notes |
 |---|---|---|
-| ElevenLabs API | paid plan, or a premade voice is acceptable | Free plans: API refuses Voice Library voices ("free_users_not_allowed" / "paid_plan_required") and grant no commercial licence (sources.md). v4 models use the Text to Dialogue endpoint. |
+| ElevenLabs API (`clideo create tts`) | paid plan, or a premade voice is acceptable | Free plans: API refuses Voice Library voices ("free_users_not_allowed" / "paid_plan_required") and grant no commercial licence (sources.md). v4 models use the Text to Dialogue endpoint. |
 | ElevenLabs website (`clideo create eleven_web`) | the user wants a Library voice their API plan cannot reach | Drives the user's own logged-in Safari (macOS), downloads through `/v1/history`. Their plan's terms still apply — say so. Spends their characters: confirm the text first. |
-| Local TTS on a GPU host | no paid voice, or a voice the user designs | Install only when asked; one model on the GPU at a time; check the licence (some open models are non-commercial). |
+| Local TTS on a GPU host (`clideo create tts --engine command --cmd '…{text}…{out}'`) | no paid voice, or a voice the user designs | Install only when asked; one model on the GPU at a time; check the licence (some open models are non-commercial). |
 | User's own recording | always best when available | Then it is edit mode for the voice: level only. |
 
 Native accent matters more than "premium": a voice whose default accent matches the language beats a famous voice
 speaking it with an accent. Let the user pick by ear from 2–4 short samples when the voice is new.
+
+## Commands
+- `clideo create tts --list` — the voices this API key can use (premade + My Voices), with ids.
+- `clideo create tts --text script.txt --out take.mp3 --voice "Name" --model eleven_v4 [--lang pt]` — v4 goes through Text to Dialogue, older models through Text to Speech (`--stability --similarity --speed`). A refused Library voice prints the website route.
+- `clideo create eleven_web --v4 --voice "Name - Description" --text script.txt --out DIR` — the website in the user's Safari.
+- `clideo create tts --engine say --voice Luciana …` — a free macOS voice for timing drafts only.
 
 ## Writing for TTS
 - The brand name plainly first ("Acme", not a phonetic respelling); respell only if a take mispronounces it,

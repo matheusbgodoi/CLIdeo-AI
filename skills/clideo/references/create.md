@@ -25,8 +25,8 @@ already says publicly — a free tier, "no card" etc. go in verbatim) · real pr
   unless the user authorised end-to-end work.
 
 ## 2 · Voice (narrated cut) — `create-voice.md`
-Generate one continuous take per channel ending (same voice, same settings), transcribe it, check names and the
-CTA word, then `clideo create align`.
+Generate one continuous take per channel ending (same voice, same settings; `clideo create tts` or `eleven_web`),
+transcribe it, check names and the CTA word, then `clideo create align`.
 
 ## 3 · Picture
 - Start from `templates/create/timeline.html` + `create/kit/` (copy both into the project). Deterministic:
@@ -34,8 +34,10 @@ CTA word, then `clideo create align`.
 - Real product, never a reconstruction: capture the real app (a production build against a mock with plausible
   data) into state images + element boxes; play them with `Walkthrough` + `AppCard` (a flat browser card that lifts
   off the device screen, eased crops, real cursor targets, a step row with one progress line).
-- Devices: real 3D models only when licensed for the use (store/AR models are often not); screens as textures
-  *inside* the glass, never an HTML screen floating over a model.
+- Devices: `kit/devices.js` (`Studio`, `device(glb, {screen})`, `setFrame`, `point`, `shot`/`mix` camera) — real 3D
+  models only when licensed for the use (store/AR models are often not; never commit them); screens as textures
+  *inside* the glass, never an HTML screen floating over a model. Screen pages are captured per frame with
+  `clideo create frames PAGE frames/<device> --fn setT --fps 60 --scale 2`.
 - Safe zones in every format (Reels dead zones; YouTube overlay box) — the template draws them with `&guides=1`.
 - Captions for the narrated cut sit in the headline zone; the sound-only cut gets kinetic headlines instead.
 
