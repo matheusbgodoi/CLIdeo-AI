@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ease } from "../lib/easeWizz";
 import { typewriterFace, TypewriterFont } from "../lib/fonts";
-import { rng, typeText, TypeOptions } from "../lib/typewriter";
+import { PACK_TYPING, rng, typeText, TypeOptions } from "../lib/typewriter";
+import { carriageAt, packLayout } from "../lib/typewriterCarriage";
 import { resolveAsset } from "../lib/resolveAsset";
 
 /**
@@ -12,9 +13,11 @@ import { resolveAsset } from "../lib/resolveAsset";
  * - **pack** (`pack: "clideo/packs/<name>/pack.json"`, made by `clideo typewriter-pack` from the user's licensed template
  *   assets): the photographed machine across the bottom, one of its typebar sequences striking for every letter (the
  *   space bar's own sequence on spaces), the paper bail on top, paper and ink textures, a warm desaturated film grade,
- *   vignette, flicker, grain and gate weave — composed like the After Effects "Typewriter" opener it matches. Letters
- *   appear on the typebar's impact frame at a fixed strike point and the carriage (paper, text, bail) moves one column
- *   left per letter, so the line grows to the left and ends centred; a carriage return slides it back and feeds a line.
+ *   vignette, flicker, grain and gate weave — laid out with the geometry of the After Effects "Typewriter" opener it
+ *   matches (read from its project file). Each letter appears on its typebar's impact frame exactly where that typebar
+ *   meets the paper; the carriage (paper, text, bail) then moves one column left, so the line grows to the left. A
+ *   carriage return feeds a line and slides the paper back; after the last letter the paper feeds once more and slides
+ *   so the text ends centred. The type size keeps every typed letter inside the frame.
  * - **procedural** (no pack): the same layout drawn in code (paper noise, a dark platen, a type guide), for machines
  *   without a pack.
  * Letters strike on a fixed grid (a typewriter advances the same amount for every key), each a little off its baseline,
@@ -39,8 +42,10 @@ export interface TypewriterPack {
   paper?: string;
   ink?: string;
   bail?: string;
-  impactFrame: number; // 0-based frame of a strike sequence where the type meets the paper
-  guideX: number; // the strike point, as a fraction of the 16:9 frame width
+  impactFrame: number; // 0-based frame of a strike sequence where the type meets the paper (default for all)
+  impacts?: number[]; // the impact frame of each strike sequence, measured by `clideo typewriter-pack`
+  strikeX?: number; // where the typebar meets the paper, a fraction of the plate width (measured)
+  guideX?: number; // packs made before 0.14.3: an estimate, superseded by strikeX
 }
 
 export interface TypewriterProps extends TypeOptions {
@@ -52,7 +57,7 @@ export interface TypewriterProps extends TypeOptions {
   paper?: string;
   ink?: string;
   machineSrc?: string; // procedural look only: a picture of the machine's front over the bottom edge
-  follow?: boolean; // procedural look: move the carriage so the strike point stays fixed (default true)
+  follow?: boolean; // move the carriage so letters strike at a fixed point (default true); false keeps the text still
   film?: boolean; // grade, flicker, grain, weave (default: on with a pack)
   endBell?: boolean; // the bell after the last letter (sound cue; default true)
 }
@@ -91,61 +96,25 @@ const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ 
   const { fps, width: W, height: H, durationInFrames } = useVideoConfig();
   const t = f / fps;
   const face = typewriterFace(font);
-  const landscape = W >= H;
-  const typed = typeText(lines, { cps: 7, startS: 0.6, ...opts });
-
-  // machine plate: a 16:9 picture whose machine starts at 41.7 % of its height; the template frames it 22.8 % low, so
-  // only the ribbon band and the type guide show (measured on the template's render). Landscape fills the width as the
-  // template does; portrait scales it up so the visible machine is a band of ~30 % of the frame, the strike point centred
-  const MACHINE_TOP = 0.417, CROP = 0.228;
-  const scale = landscape ? W / 1920 : Math.max(W / 1920, (0.3 * H) / ((1 - CROP - MACHINE_TOP) * 1080));
-  const plateW = 1920 * scale, plateH = 1080 * scale;
-  const plateLeft = landscape ? 0 : W / 2 - data.guideX * plateW;
-  const plateTop = H - plateH + CROP * plateH;
-  const machineTop = plateTop + MACHINE_TOP * plateH;
+  const typed = typeText(lines, { ...PACK_TYPING, ...opts });
+  const fr = data.fps;
+  // the template's geometry (lib/typewriterCarriage.ts): plate, type size, the strike point every letter is printed on
+  const L = packLayout(lines, W, H, data.strikeX, fontPx);
+  const { plateW, plateH, plateLeft, plateTop, size, adv } = L;
 
   // which machine frame: the latest strike whose sequence is still running, else the machine at rest
-  const fr = data.fps;
   let src = data.strikes[0][0];
   for (const s of typed.strikes) {
     const isSpace = s.ch === " ";
-    const seq = isSpace && data.space.length ? data.space : data.strikes[Math.floor(rng(s.line * 97 + s.col * 13 + 5)() * data.strikes.length)];
-    const start = s.atS - (isSpace ? 0 : data.impactFrame / fr);
-    const k = Math.floor((t - start) * fr);
+    const si = Math.floor(rng(s.line * 97 + s.col * 13 + 5)() * data.strikes.length);
+    const seq = isSpace && data.space.length ? data.space : data.strikes[si];
+    const start = s.atS - (isSpace ? 0 : (data.impacts?.[si] ?? data.impactFrame) / fr);
+    const k = Math.floor((t - start) * fr + 1e-6); // the epsilon: 0.6 − (0.6 − 2/30) is 1.9999… frames
     if (k >= 0 && k < seq.length) src = seq[k];
   }
 
-  // text: Cutive Mono on a fixed grid, centred, sitting above the machine; earlier lines feed up on a return
-  const longestLine = Math.max(...lines.map((l) => l.length));
-  const size = fontPx ?? Math.min(landscape ? 0.047 * W : 0.1 * W, (0.86 * W) / (longestLine * 0.6));
-  const adv = size * 0.6;
-  const lead = size * 1.55;
-  const baseY = landscape ? 0.47 * H : machineTop - 0.13 * H;
-  // the carriage, as the template moves it: the paper (text and bail) slides left one column per letter while the
-  // machine stays; the line's end is a fixed strike point placed so the finished line is centred — the text grows to
-  // the left, readable the whole time. A carriage return slides the paper back and feeds a line. `follow: false` keeps
-  // the text still and centred.
-  const longest = Math.max(...lines.map((l) => l.length));
-  const strikeX = Math.min(0.94 * W, W / 2 + (longest * adv) / 2);
-  const last = typed.strikes.filter((s) => s.atS <= t).pop();
-  const ret = typed.returns.filter((r) => r.atS <= t).pop();
-  let line = 0, col = 0;
-  if (last) {
-    line = last.line;
-    col = last.col + ease("out", (t - last.atS) / 0.07);
-  }
-  if (ret && (!last || ret.atS >= last.atS)) {
-    const from = (typed.strikes.filter((s) => s.line === ret.line).pop()?.col ?? 0) + 1;
-    const p = ease("inOut", (t - ret.atS) / 0.45);
-    col = from * (1 - p);
-    line = ret.line + ease("expoOut", (t - ret.atS) / 0.4);
-  }
-  // never let a line already typed leave the frame (after a carriage return the paper would carry it off the right edge)
-  const typedWidth = Math.max(0, ...typed.strikes.filter((s) => s.atS <= t).map((s) => s.col + 1)) * adv;
-  const originX = follow ? Math.min(strikeX - col * adv, 0.96 * W - typedWidth) : W / 2 - (longest * adv) / 2;
-  const carriage = follow ? originX - (strikeX - longest * adv) : 0; // how far right of its final place the paper still is
-  const fed = follow ? line : typed.returns.reduce((n, r) => n + ease("expoOut", (t - r.atS) / 0.4), 0);
-  const lineY = (l: number) => baseY + (l - fed) * lead;
+  const { originX, fed } = carriageAt(typed, L, t, fr, follow);
+  const lineY = (l: number) => L.baseY + (l - fed) * L.lead;
 
   // a jolt on each impact, a slow push, flicker and gate weave
   const lastKey = typed.strikes.filter((s) => s.atS <= t && s.ch !== " ").pop();
@@ -156,10 +125,8 @@ const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ 
   const flicker = film ? 1 + (r() - 0.5) * 0.05 : 1;
   const weaveX = film ? (r() - 0.5) * 1.2 : 0, weaveY = film ? (r() - 0.5) * 1.2 : 0;
 
-  // the bail across the top, its knob at ~55 % of the width
-  const bailW = 1.72 * 1920 * (landscape ? scale : W / 1080);
-  const bailLeft = (landscape ? 0.546 : 0.5) * W - 0.4375 * bailW + carriage;
-  const bailTop = 100 * (bailW / 3302) - 117 * (bailW / 3302); // the knob's lower edge 100 px down (at 1920 wide)
+  // the paper bail rides the carriage (it moves as far as column 0 has moved from the strike point)
+  const bailLeft = L.bail.left0 + (originX - (L.strikeX - adv / 2));
 
   const glyphs = typed.strikes.filter((s) => s.atS <= t && s.ch !== " ");
   const textLayer = (ink: boolean) =>
@@ -211,7 +178,7 @@ const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ 
             if (kind === "marker") return <div key={i} style={{ position: "absolute", left: x - adv * 0.1, top: y - size * 0.85, width: w + adv * 0.2, height: size * 1.05, background: color, mixBlendMode: "multiply", transform: "rotate(-0.6deg)" }} />;
             return <div key={i} style={{ position: "absolute", left: x, top: kind === "strike" ? y - size * 0.32 : y + size * 0.14, width: w, height: Math.max(2, size * 0.05), background: color, transform: "rotate(-0.5deg)" }} />;
           })}
-          {data.bail ? <Img src={staticFile(data.bail)} style={{ position: "absolute", left: bailLeft, top: bailTop, width: bailW }} /> : null}
+          {data.bail ? <Img src={staticFile(data.bail)} style={{ position: "absolute", left: bailLeft, top: L.bail.top, width: L.bail.width }} /> : null}
         </AbsoluteFill>
         {/* the machine */}
         <Img src={staticFile(src)} style={{ position: "absolute", left: plateLeft, top: plateTop, width: plateW, height: plateH, filter: "brightness(0.72) contrast(1.08) saturate(0.85) blur(0.7px)" }} />

@@ -28,6 +28,12 @@ export interface Typed {
   endS: number; // last strike
 }
 
+/**
+ * Typing defaults with a template pack (the AE opener's pace): 7 letters a second, and 0.7 s per carriage return —
+ * the template's line feed (10 frames) followed by its carriage slide (10 frames). Picture and sound both use these.
+ */
+export const PACK_TYPING: TypeOptions = { cps: 7, startS: 0.6, returnS: 0.7 };
+
 /** mulberry32 — small seeded PRNG so a render is repeatable */
 export const rng = (seed: number) => () => {
   let t = (seed += 0x6d2b79f5);

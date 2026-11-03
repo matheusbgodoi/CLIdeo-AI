@@ -31,16 +31,18 @@ Five presets (`tilt-in`, `push-in`, `flyover`, `orbit`, `throw`) or your own key
 
 Words typed on paper by a real machine. With the user's typewriter template (the After Effects opener by soundeleon), the
 effect uses that template's own photographed typebar strikes, paper, ink texture and paper bail and matches its look
-frame for frame — measured on the template's render: paper tone, ink, vignette, where the machine sits, the impact
-frame — and moves like it: the line's end stays at a fixed strike point while the carriage (paper, text and bail) moves left
-letter by letter, so the text grows to the left and ends centred, readable the whole time. One key sound per letter on its impact, the space bar on spaces, the bell at the end — the template's own
-sounds through the SFX catalogue. 16:9 as the template, 9:16 for Reels (the machine scaled to a band, earlier lines
-feeding up on a carriage return).
+frame for frame — its geometry read from the template's own project file: where the machine sits, the print line, the
+type size and tracking, the carriage, the line feed and the final slide. Every letter appears exactly where its typebar
+meets the paper, on the impact frame; the carriage (paper, text and bail) then moves one column left, so the line grows
+to the left; after the last letter the paper feeds a line and slides back so the text ends centred. The type size keeps
+every letter inside the frame. One key sound per letter on its impact, the space bar on spaces, the bell at the end —
+the template's own sounds through the SFX catalogue. 16:9 as the template, 9:16 for Reels (the machine scaled to a band
+and slid sideways so the strike point sits where the text fits).
 
 <p align="center">
-  <img src="../images/typewriter.gif" width="420" alt="A typebar strikes for every letter of 'vídeo bom não é sorte.' on warm grey paper, the photographed typewriter across the bottom, the paper bail on top">
+  <img src="../images/typewriter.gif" width="420" alt="A typebar strikes for every letter of 'vídeo bom / não é sorte.' on warm grey paper, each letter appearing where the typebar hits, the photographed typewriter across the bottom">
 </p>
-<p align="center"><sub>With sound: <a href="../videos/typewriter-with-sound.mp4">typewriter-with-sound.mp4</a> (21 strikes, the bell; −14.3 LUFS, −2.8 dBTP).</sub></p>
+<p align="center"><sub>With sound: <a href="../videos/typewriter-with-sound.mp4">typewriter-with-sound.mp4</a> (21 strikes, a carriage return, the bell; −14.2 LUFS, −2.9 dBTP).</sub></p>
 
 ```bash
 clideo typewriter-pack "<the template's Assets folder>" --name typewriter-soundeleon   # once: a local pack, never shipped
