@@ -84,6 +84,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Drawn/animated b-roll in the split panel (styles incl. painted storybook, timing, `PaperCard`) | `references/animated-broll.md` |
 | 3D screen camera over a page capture (ease and wizz, highlights), typewriter titles (the AE opener look with the user's pack), their SFX | `references/broll-effects.md` |
 | Morph UI · Mono / · Flood: one shape morphing through app states on a beat grid (product demos, ads, b-roll) | `references/morph-ui.md` |
+| Golden Hour Anime: a hand-painted anime film look for character stories (library, look rules, example) | `references/golden-hour-anime.md` |
 | The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
 | LUTs: log vs normal, looks, strength | `references/lut.md` |
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |

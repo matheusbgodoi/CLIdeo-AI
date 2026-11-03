@@ -18,14 +18,15 @@ Ask for "split screen with animation explaining what I say" and the panels whose
 The same toolkit draws in eight looks — pick by what the line is about, or have it measure a new look from your references:
 
 <p align="center">
-  <img src="../images/animation-styles.gif" width="720" alt="Eleven animated styles: cut paper, crosshatch ink, risograph, sketchbook, a manim-style math explainer, pixel art, isometric line art light and dark, then painted storybook, Morph UI mono and Morph UI flood">
+  <img src="../images/animation-styles.gif" width="720" alt="Twelve animated styles: cut paper, crosshatch ink, risograph, sketchbook, a manim-style math explainer, pixel art, isometric line art light and dark, then painted storybook, golden hour anime, Morph UI mono and Morph UI flood">
 </p>
-<p align="center"><sub>Row 1: Cut Paper · Crosshatch · Riso · Sketchbook (default) — Row 2: Math · Pixel · Isometric · Isometric Dark — Row 3: Painted Storybook · Morph UI · Mono · Morph UI · Flood</sub></p>
+<p align="center"><sub>Row 1: Cut Paper · Crosshatch · Riso · Sketchbook (default) — Row 2: Math · Pixel · Isometric · Isometric Dark — Row 3: Painted Storybook · Golden Hour Anime · Morph UI · Mono · Morph UI · Flood</sub></p>
 
 | Style | What it is | Engine |
 |---|---|---|
 | Sketchbook · Crosshatch · Cut Paper · Riso · Math · Pixel · Isometric (light / dark) | drawn b-roll that explains the line being said, cued to the words | `clideo animate` (animate/ toolkit) |
 | **Painted Storybook** | hand-painted characters (p5.brush watercolour, boiling ink), little stories with emotions — bring your own characters | `clideo paint` |
+| **Golden Hour Anime** | a hand-painted anime film: low sun, painted cloud bands, multiplane haze, dab foliage, cel-shaded characters | Remotion (`lib/anime/`) |
 | **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | Remotion (`lib/morph.ts`) |
 | **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | Remotion (`lib/morph.ts`) |
 
@@ -47,6 +48,21 @@ And as b-roll inside a reel — the same take, one style per section: paper look
 | A whole explainer in one look | any | create mode renders the full 1080 × 1920 video with narration and captions |
 
 The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](../../skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](../../skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
+
+## Golden Hour Anime
+
+A hand-painted anime film look, "more realistic, but clearly animation": a low sun, skies in long painted cloud bands,
+multiplane depth with aerial haze, foliage made of hundreds of leaf dabs, cel-shaded characters with a warm wobbling
+ink line, bloom and film grain — painted per frame in code, deterministic, ~25 s for a 20 s film on an M5. Bring your
+own characters; the example stars Keymatic's robot and creator.
+
+<p align="center">
+  <img src="../images/golden-hour-anime.gif" width="270" alt="A golden-hour sky over a terracotta city; the creator buried in comment notes; the robot waking under ivy; orange origami birds; tea at sunset">
+</p>
+<p align="center"><sub>"Keymatic — golden hour", 20 s, 1080×1920. With its sound (a generated effect on every event): <a href="../videos/golden-hour-anime.mp4">golden-hour-anime.mp4</a>. The look was studied from the short film "The Moss Keeper"; all code is CLIdeo's.</sub></p>
+
+The painter library, the look rules and how to make a film: [`golden-hour-anime.md`](../../skills/clideo/references/golden-hour-anime.md),
+[`examples/golden-hour-anime/`](../../skills/clideo/examples/golden-hour-anime).
 
 ## Morph UI · Mono and · Flood
 
