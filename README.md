@@ -26,6 +26,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Animated b-roll | Hand-drawn animation that explains the line being said (sketchbook, crosshatch, cut paper, riso, math, pixel, isometric), drawn in code, landed on the spoken words and taped into the split panel |
 | Captions | The CRIAs caption track — colour **hook**, clean **simple** captions, **editorial** impact lines, **CTA** always editorial — word-synced, one fixed baseline |
 | Audio | Voice leveling (dynaudnorm + compressor + limiter, no clipping), music bed ducked under the voice with the drop on the biggest beat, synthesized whooshes/impacts, −14 LUFS |
+| Clean and reframe | AI noise reduction (DeepFilterNet3, local), a horizontal take turned vertical by a face-tracking virtual camera |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff of the final, loudness |
 | Post caption | The text to paste with the reel: a first line that holds the promise, the context the edit left out, one honest CTA, up to 5 topical hashtags — written from the transcript, checked by `clideo post-caption`, saved to the Desktop |
 
@@ -153,6 +154,41 @@ Captions show exactly what was said, in the language it was said — never a tra
 
 Details: [`references/language.md`](skills/clideo/references/language.md).
 
+## Before and after the edit: clean, reframe, measure, dub
+
+### Noise reduction
+`clideo denoise take.mp4 take-clean.mp4` removes room noise, hiss and hum with DeepFilterNet3, locally (≈ 6 s for a 3.5 min take on an M-series Mac). Gentle by default (12 dB) so the room still sounds like a room; a recording through a noise-cancelling mic usually needs nothing or the default.
+
+![Spectrogram of the same 7 s of speech with room noise, before and after](docs/images/denoise.jpg)
+
+<sub>Measured on the author's take with pink noise added: noise in the pauses −39.9 → −57.6 dB at 24 dB strength, speech level −1.1 dB. On the clean take at the default 12 dB: −10.7 dB of room noise, speech −0.3 dB.</sub>
+
+### Horizontal take → vertical reel
+`clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, the eyes held at a set height inside the Reels safe area, and a JSON path you can edit and re-render.
+
+![Left: the 16:9 frame with the moving 9:16 crop; right: the vertical result](docs/images/reframe.png)
+
+<sub>On a 30 s test with a pan, a fast move and 2 s without a face: eyes in frame 100 % of the time, 0.005 px/frame of jitter while the speaker is still, ~44 fps from 4K on an M5.</sub>
+
+### "Make it like this": measure the reference first
+`clideo analyze reference.mp4 ref/` turns a reference video into numbers before any planning: shots and pace (cuts per minute over time), palette, motion, on-screen text (macOS Vision), loudness and BPM, the transcript with its hook and CTA — `report.md`, `analysis.json`, a contact sheet and this timeline:
+
+![Timeline of the calendário 2030 reel: shots, cuts per minute, loudness, speech, captions and type](docs/images/analyze-timeline.png)
+
+<sub>Cut detection on two hand-labelled films: precision 0.93 / recall 0.87 (a 60 s launch film) and 0.89 / 0.93 (the calendário 2030 reel).</sub>
+
+### The same reel in another language
+`clideo dub` keeps the edit and swaps the voice: phrases are timed from the transcript, the agent translates each one to fit its slot, a voice reads it (ElevenLabs, a local engine or macOS), each line is fitted (tempo 0.9–1.12×, then neighbouring silence), the original music and effects stay, and captions are rebuilt in the new language.
+
+| t (s) | Spoken (pt-BR) | Dub (en) |
+|---|---|---|
+| 0.0 | Olha a diferença entre essas duas animações aqui. | Look at these two animations side by side. |
+| 5.3 | Essa aqui do robô foi o Claude Fable 5.5 que fez. | This robot one was made by Claude Fable 5.5. |
+| 29.8 | Era a melhor IA do mundo seis meses atrás. | World's best AI six months ago. |
+| 52.1 | Daqui um ano, em 2027, como que as coisas vão estar, cara? | In a year, in 2027, where will we be? |
+
+<sub>The calendário 2030 reel in English: 15 phrases, 2 needed a tempo change (max 1.12×), none too long; final mix −14.0 LUFS.</sub>
+
 ## Create mode: an ad from a brief
 
 No footage? Ask for an ad, a product film or "a Reels for X" and the agent switches to **create mode** — it infers edit vs create from the request and asks one short question when it is unclear. The example below is a 34 s product ad the author approved after three review rounds (Keymatic, an Instagram comment → DM automation): eight deliveries from one picture — Reels narrated and sound-only, YouTube narrated and sound-only, Shorts, site narrated, with sound and muted — each with its own CTA.
@@ -219,6 +255,10 @@ Edita ~/Movies/take-03.mov em um reel com a edição viral tela dividida e deixa
 
 The agent stops twice for approval — the edit plan and the finished reel — unless you ask for end-to-end delivery. Hand-offs and delivered file names follow your language.
 
+### Releases and updates
+
+Stable versions are published as [GitHub releases](https://github.com/matheusbgodoi/CLIdeo-AI/releases) with their notes. Once a day the CLI checks for a new one and prints a one-line notice; `clideo update` installs it and refreshes the engine. Agents running the skill check at the start of a session and offer the update. `CLIDEO_NO_UPDATE_CHECK=1` turns the check off.
+
 ### Update and uninstall
 
 ```bash
@@ -239,6 +279,10 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 | **Animated explainer panels** | "Edição viral tela dividida com animação": the metaphor or count on each line is drawn (sketchbook by default), its beats landed on the spoken words, taped into the split panel |
 | **Safe-zone check** | QA render with dead zones painted, contact sheet, report |
 | **Post caption ("legenda pro post")** | The Instagram text for a reel — edited here or not: promise, one primary goal, hook drafts, body checked against the video, one CTA that exists, ≤ 5 topical tags; plain text ready to paste, a 3-line diagnosis, A/B angles on request |
+| **Clean a noisy take** | `clideo denoise` before the voice chain; gentle by default |
+| **Horizontal take → vertical** | `clideo reframe` follows the face; edit the JSON path if a moment needs a different framing |
+| **"Make it like this"** | `clideo analyze` measures the reference (pace, palette, type, audio, hook) before the plan |
+| **Same reel, another language** | `clideo dub`: translated voice fitted to the timing, original music kept, captions rebuilt |
 | **Product ad from a brief (create mode)** | Script with the brand's claims, narration, the real app as a browser card on 3D devices, voice fitted in its own pauses, music bed, one picture → every channel with its own CTA, caption `.txt` |
 
 More, with the approval points: [`docs/use-cases.md`](docs/use-cases.md). The example reels' compositions, caption specs and audio plans: [`five-repos/`](skills/clideo/examples/five-repos) and [`calendario-2030/`](skills/clideo/examples/calendario-2030).
@@ -262,6 +306,11 @@ clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, f
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo post-caption CAPTION.txt [--lang pt|en] [--keyword WORD]   # post caption rules: length, <=5 tags, one CTA, no hype
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
+clideo denoise IN OUT [--strength 12]              # AI noise reduction
+clideo reframe IN OUT.mp4 [--aspect 9:16]           # face-tracking vertical crop
+clideo analyze VIDEO OUTDIR                         # measured breakdown of a reference
+clideo dub prepare|voice|words|mix ...              # localization
+clideo version --check · clideo update              # releases
 clideo create TOOL [args]                           # create mode: tts, eleven_web, music, align, retime, extend_music, frames, finish, qc
 ```
 
@@ -288,6 +337,8 @@ Every flag and default: [`references/engine.md`](skills/clideo/references/engine
 | Setup, CLI, components, props | [`engine.md`](skills/clideo/references/engine.md) |
 | Create mode (ads/product films from a brief) | [`create.md`](skills/clideo/references/create.md), [`create-direction.md`](skills/clideo/references/create-direction.md), [`create-voice.md`](skills/clideo/references/create-voice.md), [`create-music.md`](skills/clideo/references/create-music.md) |
 | User/brand profile | [`profiles.md`](skills/clideo/references/profiles.md) |
+| Noise reduction · reframing · reference analysis · dubbing | [`denoise.md`](skills/clideo/references/denoise.md), [`reframe.md`](skills/clideo/references/reframe.md), [`analyze.md`](skills/clideo/references/analyze.md), [`dub.md`](skills/clideo/references/dub.md) |
+| Releases and updates | [`releases.md`](skills/clideo/references/releases.md) |
 | Provenance of every rule | [`sources.md`](skills/clideo/references/sources.md) |
 
 ## Repository layout

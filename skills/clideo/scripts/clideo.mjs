@@ -24,6 +24,11 @@
  *              (build, still, tile, export, review, storyboard, gallery...; see references/animated-broll.md)
  *   clideo create TOOL [args...]                   create mode (references/create.md): align, retime, extend_music,
  *              frames, finish, qc, eleven_web
+ *   clideo denoise IN OUT [--engine deepfilter|rnnoise] [--strength 12]   AI voice noise reduction
+ *   clideo reframe IN OUT.mp4 [--aspect 9:16] [--zoom Z]          face-tracking 16:9 → vertical
+ *   clideo analyze VIDEO OUTDIR                                   measured breakdown of a reference video
+ *   clideo dub prepare|voice|words|mix ...                         dub an edit into another language
+ *   clideo version [--check] · clideo update [vX.Y.Z]             releases (references/releases.md)
  *   clideo uninstall
  *
  * Install options: --agents-dir, --claude-dir, --codex-dir.
@@ -37,6 +42,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { animateNodePath } from "./animate-runtime/runtime.mjs";
 import { ENGINE, python as clideoPython } from "./paths.mjs";
+import { notice, update, version } from "./update.mjs";
 
 const NAME = "clideo";
 const SOURCE_SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,6 +146,12 @@ const commands = {
   sfx: () => run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
   mix: () => run(python[0], [...python.slice(1), script("mix.py"), ...rest]),
   transcribe: () => run(python[0], [...python.slice(1), script("transcribe.py"), ...rest]),
+  denoise: () => run(python[0], [...python.slice(1), script("denoise.py"), ...rest]),
+  reframe: () => run(python[0], [...python.slice(1), script("reframe.py"), ...rest]),
+  dub: () => run(python[0], [...python.slice(1), script("dub.py"), ...rest]),
+  analyze: () => run(python[0], [...python.slice(1), script("analyze.py"), ...rest]),
+  version: () => version(rest),
+  update: () => update(rest[0]),
   silences: () => run(python[0], [...python.slice(1), script("silences.py"), ...rest]),
   capture: () => run("bash", [script("capture-page.sh"), ...rest]),
   finalize: () => run("bash", [script("finalize.sh"), ...rest]),
@@ -149,8 +161,9 @@ const commands = {
   create,
 };
 
+notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|plan|check|transcribe|silences|render|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|dub|render|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

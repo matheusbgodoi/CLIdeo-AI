@@ -77,3 +77,19 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 > "Make the panel about the price drop look like a printed flyer" / "draw the growth as a graph"
 - Choose from the eight shipped looks (`animated-broll.md` §2): sketchbook for metaphors, crosshatch for how it works inside, cut-paper for stories and history, riso for offers and products, math for numbers, pixel for evolutions, isometric (light/dark) for products and infrastructure — or measure a new look from the user's references.
 - Paper looks go on the taped sheet; dark or full-bleed looks go in the split panel as a clip or as a full-screen b-roll moment. One style per section, never alternating shot to shot.
+
+## 14. Clean a noisy take
+> "There's an air conditioner in the background."
+- `clideo denoise take.mp4 take-clean.mp4` (DeepFilterNet3, 12 dB by default; `--report` prints the noise-floor change). Repair clipping first, denoise, then the voice chain.
+
+## 15. A horizontal take for a vertical reel
+> "I recorded this in 16:9, make it a Reels."
+- `clideo reframe take.mp4 take-9x16.mp4 --zoom 1.4` before cutting; check the eye line against the safe area; edit `take-9x16.reframe.json` for a moment that needs a different framing and re-render with `--from-path`.
+
+## 16. "Make it like this"
+> "Use this video as a reference."
+- `clideo analyze ref.mp4 ref/` → read `report.md` (pace, shot lengths, palette, type behaviour, loudness/BPM, hook/CTA) and the contact sheet; plan the edit or the create-mode film from the numbers, not from impressions.
+
+## 17. The same reel in English (or Spanish)
+> "Make an English version of this reel."
+- `clideo dub prepare` → translate each phrase to its slot → `clideo dub voice` (ElevenLabs/local/macOS) → `clideo dub mix` with the edit's stems (or `--separate`) → `clideo dub words` → caption plan with `"language": "en-US"` → render. No lip sync: best for reels where the face is not in close-up the whole time, or as an audio-first version.

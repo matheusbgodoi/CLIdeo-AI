@@ -22,3 +22,6 @@ node skills/clideo/scripts/clideo.mjs render CaptionTrackVideo /tmp/plan.json /t
 bash skills/clideo/scripts/contact-sheet.sh /tmp/out.mp4 /tmp/sheet.png 10
 ```
 Look at the contact sheet (and a `showSafeZones` render) before claiming a visual change works. Record behaviour changes in `CHANGELOG.md`.
+
+## Releases
+Version in `package.json` and `skills/clideo/VERSION` (kept equal by `tests/update.test.mjs`); publish tagged GitHub releases with the CHANGELOG section as notes — the procedure is in `skills/clideo/references/releases.md`.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 — 2026-11-02 (first release)
+- **`clideo denoise`** — AI voice noise reduction, local: DeepFilterNet3 (MIT/Apache-2.0) in its own venv, RNNoise fallback; gentle 12 dB default, `--report` with measured noise-floor/speech changes; video in → video out. `references/denoise.md`.
+- **`clideo reframe`** — horizontal → vertical with a face-tracking virtual camera (YuNet, MIT): dead zone, eased pans, eyes at a set height in the safe area, hold-then-centre without a face, two-person modes, an editable JSON path, frame-accurate render. `references/reframe.md`.
+- **`clideo analyze`** — a measured breakdown of a reference video: shots and pace, palette, motion, on-screen text (macOS Vision), loudness/BPM, transcript with hook/CTA → report.md, analysis.json, contact sheet, timeline. `references/analyze.md`.
+- **`clideo dub`** — the same edit in another language: phrase timing, translation slots for the agent, TTS per phrase fitted to its slot, the original music kept (edit stems or MossFormer2 separation, Apache-2.0), captions rebuilt. `references/dub.md`.
+- **Releases and updates** — `clideo version [--check]`, `clideo update [vX.Y.Z]`, a daily non-blocking notice, the agent offers updates at preflight; `skills/clideo/VERSION`; `references/releases.md`.
+- **Eight drawing styles** documented with a gallery GIF and when to use each (`animated-broll.md` §2, README).
+- README: visual use cases for every new tool; `docs/use-cases.md` 13–17.
+
 ## 0.9.1 — 2026-11-02
 - `clideo silences`: `valleys` lists every clean gap (≤ −38 dB, ≥ 30 ms) with its deepest point, labelled with the words around it. Checked on the "calendário 2030" raw take: all 26 cut points of the posted edit fall inside gaps it reports (the 0.9.0 output covered 7). Whisper word edges can be ~0.3 s off, so the envelope decides the cut and the words only label it.
 

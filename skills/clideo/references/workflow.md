@@ -18,6 +18,7 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 
 ## 0. Preflight
 - First run on a machine: `clideo setup` (creates the engine workspace with its pinned Remotion dependencies, the Python venv, fonts, type-checks). Later runs: `clideo setup --skip-pip` (refreshes the engine only).
+- A horizontal (16:9) take for a vertical reel: `clideo reframe` first (reframe.md), before cutting. Audible room noise: `clideo denoise` before the voice chain (denoise.md). A reference video from the user: `clideo analyze` and read its report before planning (analyze.md).
 - Probe the take: `ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of json <take>`. Note rotation, fps, audio.
 - If the take already has burned captions or a watermark, stop and say so (captions would collide).
 

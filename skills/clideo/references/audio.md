@@ -1,5 +1,7 @@
 # Audio — voice, music, SFX, loudness
 
+Order for a recorded voice: repair clipping (`adeclip`, below) → `clideo denoise` when there is audible room noise or hiss (gentle: 12 dB; denoise.md) → the voice chain (leveling) → mix → −14 LUFS.
+
 Everything is mixed by `clideo mix audio-plan.json mix.wav` (`scripts/mix.py`, one ffmpeg graph), muxed under the muted render, then normalised once by `clideo finalize`.
 
 ## Audio plan (`audio-plan.json`)

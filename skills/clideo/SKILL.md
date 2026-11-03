@@ -27,7 +27,7 @@ Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/cl
 Captions in the spoken language (`references/language.md`) · track `hook → simple → editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" / sketch style → drawn panels (`references/animated-broll.md`, sketchbook style) · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
-0. **Preflight** — first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
+0. **Preflight** — `clideo version --check` (newer release → tell the user, offer `clideo update`; references/releases.md); first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
 1. **Understand** — transcribe with an explicit language; speech blocks from the personal-media MCP (`edit_plan`, `edit_transcribe_blocks`) when it is available, otherwise `clideo transcribe` + `clideo silences` (measured valleys, cutting.md); content model (hook, claims, payoffs, CTA, restarts, overlay cues); verify facts; measure the face (layouts.md §3).
 2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan.
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
@@ -42,6 +42,10 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 clideo setup [--skip-pip] [--engine DIR]
 clideo transcribe take.wav words_raw.json --lang pt --model medium
 clideo silences take.wav silences.json --words words_raw.json
+clideo denoise take.mp4 take-clean.mp4 [--strength 12]    # AI noise reduction, before the voice chain
+clideo reframe take-16x9.mp4 take-9x16.mp4 [--zoom 1.4]   # face-tracking crop of a horizontal take
+clideo analyze reference.mp4 ref/                          # measured breakdown of a reference video
+clideo dub prepare|voice|words|mix ...                     # the edit in another language
 clideo plan --words words_cut.json --spec spec.json --out plan.json --media cut_video.mp4
 clideo check plan.json
 clideo key clip.mp4 clip.webm --mode green --start 0.2 --preview check.png
@@ -78,6 +82,11 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |
 | Music generation, extending by bars, SFX, the constant-bed mix | `references/create-music.md` |
 | User/brand profile: where it lives, what it holds | `references/profiles.md` |
+| Noise reduction (when, strength, engines, licences) | `references/denoise.md` |
+| Horizontal take → vertical, face tracking | `references/reframe.md` |
+| A reference video ("make it like this"): measure it first | `references/analyze.md` |
+| Dubbing / localization of an edit | `references/dub.md` |
+| Versions, `clideo update`, cutting a release | `references/releases.md` |
 | Where each rule came from; resolved conflicts | `references/sources.md` |
 
 ## Output contract
