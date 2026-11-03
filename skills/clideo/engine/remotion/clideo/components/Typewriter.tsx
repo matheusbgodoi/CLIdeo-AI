@@ -12,9 +12,9 @@ import { resolveAsset } from "../lib/resolveAsset";
  * - **pack** (`pack: "clideo/packs/<name>/pack.json"`, made by `clideo typewriter-pack` from the user's licensed template
  *   assets): the photographed machine across the bottom, one of its typebar sequences striking for every letter (the
  *   space bar's own sequence on spaces), the paper bail on top, paper and ink textures, a warm desaturated film grade,
- *   vignette, flicker, grain and gate weave — composed like the After Effects "Typewriter" opener it matches. Every
- *   letter appears at the type guide on the typebar's impact frame and the carriage moves the paper one column; a
- *   carriage return slides it back and feeds a line; the bell after the last letter returns the carriage.
+ *   vignette, flicker, grain and gate weave — composed like the After Effects "Typewriter" opener it matches. Letters
+ *   appear on the typebar's impact frame at a fixed strike point and the carriage (paper, text, bail) moves one column
+ *   left per letter, so the line grows to the left and ends centred; a carriage return slides it back and feeds a line.
  * - **procedural** (no pack): the same layout drawn in code (paper noise, a dark platen, a type guide), for machines
  *   without a pack.
  * Letters strike on a fixed grid (a typewriter advances the same amount for every key), each a little off its baseline,
@@ -54,7 +54,7 @@ export interface TypewriterProps extends TypeOptions {
   machineSrc?: string; // procedural look only: a picture of the machine's front over the bottom edge
   follow?: boolean; // procedural look: move the carriage so the strike point stays fixed (default true)
   film?: boolean; // grade, flicker, grain, weave (default: on with a pack)
-  endBell?: boolean; // pack look: the bell and the carriage return after the last letter (default true; the SFX cue too)
+  endBell?: boolean; // the bell after the last letter (sound cue; default true)
 }
 
 const NOISE =
@@ -86,7 +86,7 @@ export const Typewriter: React.FC<TypewriterProps> = (props) => {
 
 // ---------------------------------------------------------------- pack look (matches the AE opener)
 
-const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ lines, data, font = "cutive", fontPx, marks = [], film = true, follow = true, endBell = true, ...opts }) => {
+const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ lines, data, font = "cutive", fontPx, marks = [], film = true, follow = true, ...opts }) => {
   const f = useCurrentFrame();
   const { fps, width: W, height: H, durationInFrames } = useVideoConfig();
   const t = f / fps;
@@ -121,10 +121,12 @@ const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ 
   const adv = size * 0.6;
   const lead = size * 1.55;
   const baseY = landscape ? 0.47 * H : machineTop - 0.13 * H;
-  // the carriage: every letter is struck at the type guide; after each impact the paper advances one column (~70 ms),
-  // a carriage return slides it back and feeds a line, and the bell after the last letter returns it so the line starts
-  // at the guide (the template's last frame). `follow: false` keeps the text still and centred instead.
-  const guideX = plateLeft + data.guideX * plateW;
+  // the carriage, as the template moves it: the paper (text and bail) slides left one column per letter while the
+  // machine stays; the line's end is a fixed strike point placed so the finished line is centred — the text grows to
+  // the left, readable the whole time. A carriage return slides the paper back and feeds a line. `follow: false` keeps
+  // the text still and centred.
+  const longest = Math.max(...lines.map((l) => l.length));
+  const strikeX = Math.min(0.94 * W, W / 2 + (longest * adv) / 2);
   const last = typed.strikes.filter((s) => s.atS <= t).pop();
   const ret = typed.returns.filter((r) => r.atS <= t).pop();
   let line = 0, col = 0;
@@ -138,16 +140,10 @@ const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ 
     col = from * (1 - p);
     line = ret.line + ease("expoOut", (t - ret.atS) / 0.4);
   }
-  const endReturn = typed.endS + 0.3;
-  if (endBell && t >= endReturn) {
-    // return to the margin (the line starting at the guide) — or only as far as keeps a long line inside the frame
-    const len = lines[Math.min(lines.length - 1, Math.round(line))].length;
-    const stop = Math.max(0, (guideX - adv / 2 + len * adv - 0.94 * W) / adv);
-    const p = ease("inOut", (t - endReturn) / 0.55);
-    col = col * (1 - p) + stop * p;
-  }
-  const longest = Math.max(...lines.map((l) => l.length));
-  const originX = follow ? guideX - adv / 2 - col * adv : W / 2 - (longest * adv) / 2;
+  // never let a line already typed leave the frame (after a carriage return the paper would carry it off the right edge)
+  const typedWidth = Math.max(0, ...typed.strikes.filter((s) => s.atS <= t).map((s) => s.col + 1)) * adv;
+  const originX = follow ? Math.min(strikeX - col * adv, 0.96 * W - typedWidth) : W / 2 - (longest * adv) / 2;
+  const carriage = follow ? originX - (strikeX - longest * adv) : 0; // how far right of its final place the paper still is
   const fed = follow ? line : typed.returns.reduce((n, r) => n + ease("expoOut", (t - r.atS) / 0.4), 0);
   const lineY = (l: number) => baseY + (l - fed) * lead;
 
@@ -162,7 +158,7 @@ const PackTypewriter: React.FC<TypewriterProps & { data: TypewriterPack }> = ({ 
 
   // the bail across the top, its knob at ~55 % of the width
   const bailW = 1.72 * 1920 * (landscape ? scale : W / 1080);
-  const bailLeft = (landscape ? 0.546 : 0.5) * W - 0.4375 * bailW;
+  const bailLeft = (landscape ? 0.546 : 0.5) * W - 0.4375 * bailW + carriage;
   const bailTop = 100 * (bailW / 3302) - 117 * (bailW / 3302); // the knob's lower edge 100 px down (at 1920 wide)
 
   const glyphs = typed.strikes.filter((s) => s.atS <= t && s.ch !== " ");

@@ -58,11 +58,11 @@ Composition (measured on the template's render): paper filling the frame with gr
 at 4.7 % of the width, centred at 47 % of the height, ink a soft grey (RGB ≈ 88 on paper ≈ 159) with the ink texture
 clipped to the letters; the bail's ribbed knob at the top (lower edge ~100 px down at 1920); the machine plate framed
 22.8 % low so only the ribbon band and the type guide show; for every letter one of the 3 typebar sequences plays,
-the letter appearing **at the type guide** on its impact frame (index 2) and the carriage then moving the paper one
-column (~70 ms), the space bar's sequence on spaces; a carriage return slides the paper back and feeds a line; the
-bell after the last letter returns the carriage so the line starts at the guide (the template's last frame), or only
-as far as keeps a long line inside the frame (`follow: false` keeps the text still and centred; `endBell: false` skips
-the return and its sound); a warm desaturated grade, a
+the letter appearing on its impact frame (index 2) at a **fixed strike point** while the carriage — paper, text and
+bail together — moves one column left per letter (~70 ms), so the line grows to the left and ends centred, readable the
+whole time (measured on the template's own playback: the line's end stays put, the text grows leftwards); the space
+bar's sequence on spaces; a carriage return slides the paper back and feeds a line, never carrying a typed line out of
+the frame; the machine stays still (`follow: false` keeps the text still and centred; `endBell: false` drops the bell); a warm desaturated grade, a
 strong vignette (corners ≈ 38 % of the centre), lifted blacks, flicker, grain and gate weave; a hair of paper jolt per
 key and a slow 2.5 % push. Portrait (9:16) keeps the look: the machine scaled up to a ~30 % band with the strike point
 centred, the text at 10 % of the width, earlier lines feeding up on a carriage return. Defaults with a pack:

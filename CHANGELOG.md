@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.2 — 2026-11-03
+- Typewriter (pack look) now moves exactly as the After Effects template does (measured on the template's own playback): the line's end stays at a fixed strike point while the carriage — paper, text and the bail together — moves one column left per letter, so the text grows to the left and ends centred, readable the whole time; the machine stays still. 0.14.1 struck every letter at the machine's type guide, which carried long lines off the screen (reported by the user). A carriage return never carries a typed line out of the frame; the final carriage return is gone (the bell stays).
+
 ## 0.14.1 — 2026-11-03
 - Typewriter (pack look): the carriage now follows the writing like the machine and the After Effects template — every letter is struck at the type guide and the paper moves one column after each impact; a carriage return slides it back and feeds a line; the bell after the last letter returns the carriage so the line starts at the guide (or only as far as keeps a long line inside the frame). Before, the letters appeared in their final place away from the striking typebar (reported by the user). `follow: false` keeps the old still, centred text; `endBell: false` skips the final return and its sound.
 
