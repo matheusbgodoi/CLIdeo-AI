@@ -32,9 +32,9 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan.
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
 4. **Re-time** — re-transcribe the cut → `words_cut.json`; build `spec.json`; `clideo plan` → `clideo check` (must print OK).
-5. **Assets** — `clideo key` (green/black/white), `clideo capture` (pages), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, `clideo sfx`.
+5. **Assets** — `clideo lut` (log → Rec.709 and looks, on the cut before compositing), `clideo key` (green/black/white), `clideo capture` (pages) → `Screen3D` 3D camera b-roll, `Typewriter` titles (broll-effects.md), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, SFX from the user's library (`clideo sfxlib`, sfx.md) or `clideo sfx`.
 6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`, or `examples/calendario-2030/` for drawn panels, full-screen b-roll and `BrushTitle`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
-7. **Audio + deliver** — `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; contact sheet; copy to Desktop; open it.
+7. **Audio + deliver** — `clideo broll-sfx` cues + `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; `clideo retention` (content-engineering check, retention.md); contact sheet; copy to Desktop; open it.
 8. **Post caption** — the text to paste with the reel (`references/post-caption.md`): one promise, one CTA that exists, ≤ 5 topical hashtags, nothing the video does not show; `clideo post-caption` must print OK; `~/Desktop/<title> - legenda.txt`, shown first in the hand-off.
 
 ## Commands
@@ -51,11 +51,17 @@ clideo check plan.json
 clideo key clip.mp4 clip.webm --mode green --start 0.2 --preview check.png
 clideo capture https://github.com/<owner>/<repo> page.png
 clideo render <reel-id|CaptionTrackVideo> plan.json video.mp4 --muted --crf=16
-clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx
+clideo lut apply cut.mp4 graded.mp4 --look Venice [--log apple] [--strength 0.8]   # LUT library (lut.md)
+clideo sfxlib index "<sfx folder>" · find "whoosh short" · stats                     # the user's SFX catalogue (sfx.md)
+clideo render Screen3D|Typewriter props.json clip.mp4 --muted                         # b-roll effects (broll-effects.md)
+clideo broll-sfx screen3d|typewriter props.json --at S --plan audio-plan.json         # their sound cues
+clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx (catalogue ids, aligned)
+clideo retention final.mp4 --words words_final.json --lang pt   # hook, pace, pauses, re-hook, length
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
 clideo post-caption post-caption.txt --lang pt   # the post caption's rules (length, ≤5 tags, one CTA, no hype)
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
+clideo paint new|render <piece-dir> ...              # painted storybook characters (paint/ kit)
 clideo create tts|eleven_web|music|align|retime|extend_music|frames|finish|qc ...  # create mode (references/create.md)
 ```
 Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`).
@@ -71,7 +77,11 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Caption track, spec fields, modes, hook styles, fonts, word fixes | `references/captions.md` |
 | The post caption ("legenda pro post"): facts vs practice, hook/CTA/hashtags, checker, evals | `references/post-caption.md` |
 | B-roll sources, keying, page captures, GitHub badges, clip timing | `references/broll.md` |
-| Drawn/animated b-roll in the split panel (styles, timing, `PaperCard`) | `references/animated-broll.md` |
+| Drawn/animated b-roll in the split panel (styles incl. painted storybook, timing, `PaperCard`) | `references/animated-broll.md` |
+| 3D screen camera over a page capture (ease and wizz, highlights), typewriter titles, their SFX | `references/broll-effects.md` |
+| The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
+| LUTs: log vs normal, looks, strength | `references/lut.md` |
+| Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |
 | Dead zones and verification | `references/safe-zones.md` |
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
 | Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |

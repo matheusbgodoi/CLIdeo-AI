@@ -93,3 +93,23 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 ## 17. The same reel in English (or Spanish)
 > "Make an English version of this reel."
 - `clideo dub prepare` → translate each phrase to its slot → `clideo dub voice` (ElevenLabs/local/macOS) → `clideo dub mix` with the edit's stems (or `--separate`) → `clideo dub words` → caption plan with `"language": "en-US"` → render. No lip sync: best for reels where the face is not in close-up the whole time, or as an audio-first version.
+
+## 18. A page shown in 3D, with highlights
+> "Mostra o site em 3D com zoom e grifa o preço."
+- `clideo capture URL page.png` → read the coordinates of the lines to show → `Screen3D` props (camera keys or a preset, highlights on the spoken words) → render the clip → `clideo broll-sfx screen3d … --plan audio-plan.json` → place it full-frame or in the split panel. Effects guide: [`guide/effects.md`](guide/effects.md).
+
+## 19. A typed title
+> "Abre com 'vídeo bom não é sorte' numa máquina de escrever, com som."
+- `Typewriter` props (lines, speed, a marker on the key word) → render → `clideo broll-sfx typewriter` (one key per letter from the user's library) → mix.
+
+## 20. Colour with my LUTs
+> "Aplica o Venice, gravei em Apple Log."
+- `clideo lut index` once → `clideo lut compare` with and without `--log apple` on a frame with skin (look at it) → `clideo lut apply` on the cut, before captions and graphics.
+
+## 21. Sound on a silent animation or b-roll
+> "Só adiciona som nessa animação."
+- Find the picture events (frames, `clideo analyze`, or the animation's own timeline) → pick from the catalogue (`clideo sfxlib find`), generate what is missing → audio plan with one cue per event (no voice) → `clideo mix` → mux → `clideo finalize` → measure that the loudest moments land on the events.
+
+## 22. Is it engineered for retention?
+> "Esse reel segura atenção?"
+- `clideo retention final.mp4 --words words_final.json` → report each rule with its number and source; propose concrete fixes (trim the head breath, a punch-in at the 4 s hold, a turn line at 45 %), never vague advice. Guide: [`guide/retention.md`](guide/retention.md).

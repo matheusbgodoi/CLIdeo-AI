@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.11.0 — 2026-11-03
+- **SFX library** — `clideo sfxlib index|find|pick|stats`: a private catalogue of the user's own sound packs (files stay in place; licensed packs are never copied), measured (onset, loudest 10 ms, attack, brightness, hits) and tagged; classified by file name, then folder, then the sound itself; music only when the name says so. `references/sfx.md`: what each category is for, alignment, levels, sources (library → ElevenLabs sound generation → synthesized).
+- **Mixer** — `sfx` entries by catalogue id or `find` query + category fallback + `seed`, landed on the picture event by their onset, peak or end (`align`), levelled by their loudest moment (`peakDb`), with `rate`, `durS` and fades; `voice` is optional (animations, b-roll).
+- **3D screen camera** — `Screen3D`: a page capture on a plane in 3D, camera keys or presets (`tilt-in`, `push-in`, `flyover`, `orbit`, `throw`), named eases incl. "whizz" (`lib/easeWizz.ts`), depth of field, browser frame, marker/underline/box/circle highlights drawn on the page.
+- **Typewriter** — `Typewriter`: letters struck on a fixed grid with seeded misalignment and ink, carriage and paper feed, marks afterwards; Special Elite (Apache 2.0) fetched by `setup`.
+- **`clideo broll-sfx screen3d|typewriter`** — sound cues computed from the same props as the render (whoosh at each camera move's fastest moment, marker/pop on highlights, one key per letter with rate jitter, bell on the carriage return), appended to the audio plan. `references/broll-effects.md`.
+- **`clideo lut`** — LUT library: index (log per camera vs normal looks), list, detect (a hint, not a verdict), compare (before | after still), apply with `--log CAMERA`, `--strength`, `--prores`. `references/lut.md`.
+- **`clideo retention`** — content-engineering check of a finished reel: first visual change, speech start, the first 3 s, words/s, longest stretch without an interrupt, cut bursts, pauses, a mid-reel turn, end after the last word, loop, length — each with its source tag. `references/retention.md` (platform facts vs creator heuristics, from a research pass on 2026-11-03).
+- **Painted storybook style** — `clideo paint new|render`: the ClaudeAnimationBase kit vendored in `paint/` (MIT, `paint/UPSTREAM.md`), runtime installed by `setup` (`--skip-paint`).
+- `clideo finalize`: spiky audio (SFX-only, typing) goes through an oversampled peak limiter before the linear loudnorm, up to 3 passes — a typewriter clip went from −16.7 LUFS / +3.3 dBTP to −14.3 / −1.5; `LC_ALL=C` so decimals survive a pt-BR locale.
+- **README reorganised**: a short overview with a gallery; one guide per topic in `docs/guide/` (captions, editing, effects, audio, animation, retention, create, CLI); short videos with sound in `docs/videos/`; use cases 18–22.
+- Tests: `broll`, `sfxlib`, `lut`, `retention` (64 pass).
+
 ## 0.10.1 — 2026-11-02
 - `examples/animation-styles/`: the eight drawing styles as split-screen b-roll in a real take (paper looks on `PaperCard`, dark looks as a panel band) and its README GIF.
 - `clideo update`: a 404 from the releases API (a release still propagating) is no longer cached for a day.

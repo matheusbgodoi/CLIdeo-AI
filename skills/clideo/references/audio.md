@@ -10,7 +10,7 @@ Paths are relative to the directory `clideo mix` runs in (the project folder). E
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `duration` | seconds | **required** | Length of the mix (the cut's duration) |
-| `voice.path` | path | **required** | Lossless voice of the cut (`cut_voice.wav`) |
+| `voice.path` | path | required when there is a voice | Lossless voice of the cut (`cut_voice.wav`); omit `voice` for animations and b-roll (silent base track) |
 | `voice.level` | bool | `true` | Voice chain below |
 | `music` | object | none | Omit for a no-music mix |
 | `music.path` | path | required with `music` | Track (WAV) |
@@ -21,7 +21,7 @@ Paths are relative to the directory `clideo mix` runs in (the project folder). E
 | `music.bedLuUnderVoice` | LU | unset | Constant bed instead of ducking: the gain is measured so the music sits this far under the voice (create mode uses 16; create-music.md) |
 | `music.fadeInS` / `music.fadeOutS` | seconds | `0.3` / `0.8` | Fades at the start and end of the mix |
 | `clips[]` | array | `[]` | B-roll audio: `{path, atS, durS, fromS = 0, gainDb = −18}` — `atS` reel time, `fromS` clip time, `durS` required |
-| `sfx[]` | array | `[]` | `{path, atS, gainDb = −14}` |
+| `sfx[]` | array | `[]` | `{path \| sfx (catalogue id) \| find + category + seed, atS, align?, peakDb? \| gainDb = −14, rate?, durS?, fadeInS?, fadeOutS?}` — sfx.md §4 |
 
 Output: 48 kHz stereo WAV, not loudness-normalised (`clideo finalize` does that once, at the end).
 
@@ -43,7 +43,12 @@ Extract the voice from the cut losslessly (`pcm_s24le`, 48 kHz) and keep it sepa
 ## B-roll audio
 `"clips": [{"path", "atS", "fromS", "durS", "gainDb": -16..-20}]` — only while the clip is visible, faded 80/150 ms; loud clips (−10 LUFS) at −20 dB.
 
-## SFX (`clideo sfx`, synthesized, royalty-free)
+## SFX
+The user's own library comes first — catalogue, categories, alignment (onset/peak/end) and levels: `sfx.md`. A plan
+entry can name a catalogue sound (`{"sfx": "whoosh-04", "atS": 4.33, "peakDb": -10}`) and the mixer lands it on the
+frame. Without a library, the synthesized set below.
+
+### Synthesized (`clideo sfx`, royalty-free)
 | Effect | Use | Level in plan |
 |---|---|---|
 | `whoosh` (0.45 s, peak at 55 %) | every layout change (full↔split); start 20 ms before the change so the peak lands mid-transition | −14 dB |

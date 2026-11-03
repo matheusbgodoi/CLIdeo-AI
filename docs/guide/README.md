@@ -1,0 +1,18 @@
+[← CLIdeo AI](../../README.md)
+
+# Guides
+
+One page per topic, with real renders. The agent-facing references (what the skill reads) live in
+[`skills/clideo/references/`](../../skills/clideo/references).
+
+| Guide | What's in it |
+|---|---|
+| [Captions](captions.md) | The caption track (hook, simple, editorial, CTA), styles and palettes, the post caption |
+| [Editing](editing.md) | The default viral split-screen preset, reframing 16:9 → 9:16, safe zones per platform, measuring a reference, languages |
+| [Effects](effects.md) | 3D screen camera over a page capture, typewriter titles, LUTs (log and looks) |
+| [Audio](audio.md) | Voice leveling, music bed, noise reduction, dubbing, sound effects from your own library |
+| [Animation](animation.md) | Drawn b-roll that explains each line, the drawing styles, the painted storybook style, a full example |
+| [Retention](retention.md) | Content engineering: what the platforms say, the rules with sources, the retention check |
+| [Create mode](create.md) | An ad or product film from a brief: script, voice, real UI, music, every channel |
+| [CLI](cli.md) | Every command, the agent references, the repository layout |
+| [Use cases](../use-cases.md) | What the agent does for each kind of request, and where it stops for approval |

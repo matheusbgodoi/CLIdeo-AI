@@ -17,6 +17,11 @@
  *              [--no-despill] [--black-until S] [--black-strength K] [--preview PNG]
  *   clideo capture URL OUT.png [css_height] [css_width] [light]
  *   clideo sfx whoosh|impact|pop OUT.wav [--dur S] [--seed N]
+ *   clideo sfxlib index DIR...|find QUERY|pick CATEGORY|stats   private catalogue of your own SFX library
+ *   clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   sound cues for a b-roll effect
+ *   clideo lut index DIR|list|apply IN OUT --look NAME [--log CAMERA]|compare   LUT library (log → Rec.709 + looks)
+ *   clideo paint new DIR | render DIR [--clip --out=…]   painted storybook animation (vendored p5.brush kit)
+ *   clideo retention VIDEO [--words W.json] [--lang pt] [--json OUT]   content-engineering check of a finished reel
  *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + ducked music + clips + SFX
  *   clideo finalize IN OUT.mp4 [lufs]              -14 LUFS, yuv420p, faststart
  *   clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
@@ -144,6 +149,11 @@ const commands = {
   },
   key: () => run(python[0], [...python.slice(1), script("key-clip.py"), ...rest]),
   sfx: () => run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
+  sfxlib: () => run(python[0], [...python.slice(1), script("sfxlib.py"), ...rest]),
+  "broll-sfx": () => run(process.execPath, [script("broll-sfx.mjs"), ...rest]),
+  lut: () => run(python[0], [...python.slice(1), script("lut.py"), ...rest]),
+  retention: () => run(python[0], [...python.slice(1), script("retention.py"), ...rest]),
+  paint: () => run(process.execPath, [script("paint.mjs"), ...rest]),
   mix: () => run(python[0], [...python.slice(1), script("mix.py"), ...rest]),
   transcribe: () => run(python[0], [...python.slice(1), script("transcribe.py"), ...rest]),
   denoise: () => run(python[0], [...python.slice(1), script("denoise.py"), ...rest]),

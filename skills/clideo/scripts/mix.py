@@ -12,8 +12,18 @@ plan.json
             "fadeInS": 0.3, "fadeOutS": 0.8, "duckRatio": 3, "duckThreshold": 0.05},
   (constant bed instead: "duck": false, "bedLuUnderVoice": 16 — gain measured so the music sits 16 LU under the voice)
   "clips": [{"path": "broll.mp4", "atS": 2.98, "fromS": 2.23, "durS": 1.3, "gainDb": -18}],
-  "sfx":   [{"path": "whoosh.wav", "atS": 7.68, "gainDb": -14}]
+  "sfx":   [{"path": "whoosh.wav", "atS": 7.68, "gainDb": -14},
+            {"sfx": "whoosh-04", "atS": 4.3, "peakDb": -10},              # from the private catalogue (sfxlib.py)
+            {"category": "pop", "seed": 3, "atS": 2.0, "align": "onset"}]
 }
+"voice" is optional (animations, b-roll): without it the mix is the music, clips and sfx alone.
+An sfx entry names a file ("path"), a catalogue id ("sfx") or a category + seed ("category", "seed").
+"find" (a search, e.g. "typewriter key") picks among the best matches by "seed" and falls back to "category".
+"rate" (e.g. 0.96) plays it slower/lower or faster/higher, so repeated cues don't sound identical.
+"atS" is the PICTURE EVENT: the sound is shifted so its "align" point lands there — onset (first audible
+sample), peak (loudest 10 ms: whooshes) or end (risers end on the drop); the catalogue sets the default.
+"peakDb" sets the level of that loudest moment (dBFS, measured), so sounds from different packs sit
+together; "gainDb" is a plain gain instead. Optional "durS", "fadeInS", "fadeOutS" (ambiences, long takes).
 Field reference (types, defaults, required): references/audio.md. Paths are
 relative to the current directory (run it from projects/<reel-id>/).
 
@@ -28,8 +38,12 @@ Loudness normalisation is NOT done here: run finalize.sh on the muxed video
 (-14 LUFS, TP <= -1) once, at the end.
 """
 import json
+import os
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sfxlib  # noqa: E402
 
 VOICE_CHAIN = (
     "highpass=f=80,"
@@ -53,6 +67,32 @@ def db(g):
     return f"{10 ** (g / 20):.6f}"
 
 
+def resolve_sfx(fx, lib=sfxlib.LIB):
+    """→ (path, start time in the mix, seconds trimmed off the head, gain dB) for one sfx entry"""
+    item = None
+    if fx.get("sfx"):
+        item = next((it for it in sfxlib.load(lib)["items"] if it["id"] == fx["sfx"]), None)
+        if not item:
+            sys.exit(f"sfx {fx['sfx']!r} is not in the catalogue {lib} (sfxlib.py find/stats)")
+    elif fx.get("find") or fx.get("category"):
+        hits = sfxlib.find(fx["find"], lib, n=6, best_only=True) if fx.get("find") else []
+        if hits:   # vary between the best few matches by seed, so repeated cues don't reuse one file
+            item = hits[fx.get("seed", 0) % min(len(hits), 3)]
+        elif fx.get("category"):
+            item = sfxlib.pick(fx["category"], lib, fx.get("seed", 0))
+        else:
+            sys.exit(f"no sound matches {fx['find']!r} in {lib} and no category fallback was given")
+    path = item["path"] if item else fx["path"]
+    plain = not item and "align" not in fx and "peakDb" not in fx   # a bare file: starts at atS, plain gain
+    m = {} if plain else (item or sfxlib.measure(path) or {})
+    align = fx.get("align") or (item or {}).get("align") or "onset"
+    point = 0.0 if plain else {"onset": m.get("onsetS", 0), "peak": m.get("peakS", 0), "end": m.get("durationS", 0)}[align]
+    start = fx["atS"] - point
+    head = max(0.0, -start)
+    gain = fx["peakDb"] - m["peakDb"] if "peakDb" in fx and m else fx.get("gainDb", -14)
+    return path, max(0.0, start), head, gain
+
+
 def main():
     plan_path, out = sys.argv[1], sys.argv[2]
     plan = json.load(open(plan_path))
@@ -67,19 +107,26 @@ def main():
         return len(inputs_list) - 1
 
     fmt = "aformat=sample_rates=48000:channel_layouts=stereo"
-    v = plan["voice"]
-    vi = inp(v["path"])
-    chain = f"[{vi}:a]{fmt},atrim=0:{dur},asetpts=PTS-STARTPTS"
-    if v.get("level", True):
-        chain += "," + VOICE_CHAIN
-    chains.append(chain + ",asplit=2[voice][key]")
-    mix.append("[voice]")
+    v = plan.get("voice")
+    if v:
+        vi = inp(v["path"])
+        chain = f"[{vi}:a]{fmt},atrim=0:{dur},asetpts=PTS-STARTPTS"
+        if v.get("level", True):
+            chain += "," + VOICE_CHAIN
+        chains.append(chain + ",asplit=2[voice][key]")
+        mix.append("[voice]")
+    else:   # silent base track of the full duration, so amix keeps the length
+        si = inp(f"anullsrc=r=48000:cl=stereo:d={dur}", ["-f", "lavfi"])
+        chains.append(f"[{si}:a]{fmt},asplit=2[base][key]")
+        mix.append("[base]")
 
     m = plan.get("music")
     if m:
         mi = inp(m["path"], ["-ss", str(m.get("offsetS", 0))])
         if m.get("bedLuUnderVoice") is not None:   # constant bed: no ducking, level set once from measured loudness
             m["duck"] = False
+            if not v:
+                sys.exit("bedLuUnderVoice needs a voice; set music gainDb instead")
             m["gainDb"] = round(lufs(v["path"]) - m["bedLuUnderVoice"] - lufs(m["path"], m.get("offsetS", 0), dur), 2)
             print(f"music bed gain {m['gainDb']} dB ({m['bedLuUnderVoice']} LU under the voice)")
         fade_out_start = max(0, dur - m.get("fadeOutS", 0.8))
@@ -104,9 +151,19 @@ def main():
         mix.append(f"[c{k}]")
 
     for k, fx in enumerate(plan.get("sfx", [])):
-        si = inp(fx["path"])
-        delay = int(round(fx["atS"] * 1000))
-        chains.append(f"[{si}:a]{fmt},volume={db(fx.get('gainDb', -14))},adelay={delay}|{delay}[s{k}]")
+        path, start, head, gain = resolve_sfx(fx)
+        si = inp(path)
+        delay = int(round(start * 1000))
+        c = f"[{si}:a]{fmt},atrim=start={head:.3f},asetpts=PTS-STARTPTS"
+        if fx.get("rate") and abs(fx["rate"] - 1) > 1e-3:   # pitch + speed together (tape-style), back to 48 kHz
+            c += f",asetrate={48000 * fx['rate']:.0f},aresample=48000"
+        if fx.get("durS"):
+            c += f",atrim=0:{fx['durS']}"
+        if fx.get("fadeInS"):
+            c += f",afade=t=in:d={fx['fadeInS']}"
+        if fx.get("fadeOutS") and fx.get("durS"):
+            c += f",afade=t=out:st={max(0, fx['durS'] - fx['fadeOutS'])}:d={fx['fadeOutS']}"
+        chains.append(c + f",volume={db(gain)},adelay={delay}|{delay}[s{k}]")
         mix.append(f"[s{k}]")
 
     graph = ";".join(chains) + ";" + "".join(mix) + \

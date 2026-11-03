@@ -56,3 +56,11 @@ export const serifFace = (font: SerifFont): SerifFace => {
   register("Playfair Display", playfairItalicUrl, "italic", "700", "bundled woff2");
   return { fontFamily: "Playfair Display", fontWeight: 700 };
 };
+
+// Special Elite (Apache 2.0), a typewriter face downloaded from Google Fonts by `clideo setup` into src/clideo/fonts/.
+import specialEliteUrl from "../fonts/SpecialElite-Regular.woff2";
+
+export const typewriterFace = (): SerifFace => {
+  register("Special Elite", specialEliteUrl, "normal", "400", "bundled woff2");
+  return { fontFamily: "Special Elite", fontWeight: 400 };
+};

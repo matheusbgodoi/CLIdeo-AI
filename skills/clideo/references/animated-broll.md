@@ -21,10 +21,19 @@ Eight looks ship in `animate/styles/` (each with `STYLE.md` + its frame checklis
 | math | manim-style: black stage, axes, graphs, colour-coded variables | numbers, growth, comparisons, formulas | on 1s | full panel (dark) |
 | pixel | low-res eras upscaled nearest-neighbour | gaming, "the evolution of X", retro → modern | on 1s/2s | full panel or full screen |
 | isometric (light / dark) | product line art, hairlines, white faces, one dark accent | products, infrastructure, "how it ships", SaaS | on 1s, spring settles | full panel |
+| **painted storybook** | p5.brush watercolour fills, boiling ink lines, a character turned through drawn key views, 31 emotions and painted emotes, iris and brush-wipe transitions, no text | a character story: a mascot or a brand's characters living the idea (swamped → helped → relieved), openers, short animated films | on 1s, eased | full screen or full panel |
 | custom | a look measured from the user's references (`animate/new-style.md`) | matching a brand or a reference video | either | depends |
 
 Paper looks sit naturally on the taped sheet; dark or full-bleed looks (math, pixel, isometric dark) go in the split panel as a plain b-roll clip or as a full-screen b-roll moment. One reel can mix styles only when each style owns a whole section (never alternate looks shot to shot).
 A whole video in one style (an explainer, a history, a product story) is create mode: build it with the toolkit at 1080 × 1920 and add narration/captions with CLIdeo (`create.md`).
+
+### Painted storybook (`clideo paint`)
+A separate kit (vendored in `paint/`, MIT — `paint/UPSTREAM.md`): `clideo paint new <piece>` copies it to a working
+folder; read the piece's `ANIMATION_GUIDE.md` first (storyboard → shot by shot → contact sheets → render), add the
+user's characters as new files next to `src/clawd.js` (keep a brand's approved identity: shapes, colours, proportions),
+`clideo paint render <piece> --sheet=… --out=…` to check, `--clip --out=out/video.mp4` to finish (1920×1080 by
+default; set the canvas for 1080×1920). The picture has no audio: add sound per event with the SFX catalogue
+(`sfx.md`, use case 21). Measured on an M5: 50–110 ms per frame for the demo scene.
 
 ## 3. Gates inside a reel
 The toolkit's own three check-ins (story, look, storyboard) are for standalone videos. Inside a reel the CLIdeo AI gates apply:

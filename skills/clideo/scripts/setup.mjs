@@ -2,17 +2,18 @@
 /**
  * Prepare the CLIdeo engine on this machine (idempotent; safe to re-run after every update).
  *
- *   node scripts/setup.mjs [--engine <dir>] [--skip-npm] [--skip-pip] [--skip-animate] [--from-old <dir>]
+ *   node scripts/setup.mjs [--engine <dir>] [--skip-npm] [--skip-pip] [--skip-animate] [--skip-paint] [--from-old <dir>]
  *
  * 1. Engine workspace (`$CLIDEO_ENGINE`, default ~/Developer/clideo-engine): a Remotion project made from
  *    engine/remotion/ (package.json, tsconfig.json) with the engine copied into src/clideo/ — per-reel
  *    compositions in src/clideo/projects/ and media in public/ are kept across updates. `npm install` when the
  *    dependencies changed.
- * 2. Playfair Display Italic (SIL OFL 1.1) downloaded from Google Fonts into src/clideo/fonts/ (once).
+ * 2. Playfair Display Italic (SIL OFL 1.1) and Special Elite (Apache 2.0) downloaded from Google Fonts into src/clideo/fonts/ (once).
  * 3. Licensed local fonts copied into public/fonts-local/ when they exist on this machine (never committed).
  * 4. Python venv (`$CLIDEO_VENV`, default ~/.cache/clideo/venv) with the transcription/keying/mixing deps.
  * 5. Type-check.
  * 6. playwright-core for the animation toolkit in the user cache (drives the installed Chrome).
+ * 7. The painted storybook kit's runtime (pinned p5, p5.brush, puppeteer-core) in the user cache.
  * --from-old DIR: copy compositions, media and fonts from a previous render workspace (an older remotion
  * project that had src/clideo/ and public/clideo/) — once, without touching the source.
  */
@@ -90,20 +91,23 @@ if (pkgChanged || !existsSync(join(ENGINE, "node_modules", "remotion"))) {
   else run("npm", ["install", "--no-audit", "--no-fund", "--silent"], ENGINE);
 } else console.log("dependencies up to date");
 
-step("Playfair Display Italic (SIL OFL 1.1, Google Fonts)");
-const playfair = join(target, "fonts", "PlayfairDisplay-Italic.woff2");
-if (existsSync(playfair)) console.log("present");
-else {
-  // the CSS API serves woff2 to a Chrome user agent; take the latin subset of the 700 italic face
+// Portable faces from Google Fonts, fetched once into src/clideo/fonts/ (the CSS API serves woff2 to a Chrome user
+// agent; take the latin subset of the requested face).
+const googleFont = async (label, query, file) => {
+  step(label);
+  const out = join(target, "fonts", file);
+  if (existsSync(out)) return console.log("present");
   const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36";
-  const css = await (await fetch("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap", { headers: { "user-agent": UA } })).text();
+  const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${query}&display=swap`, { headers: { "user-agent": UA } })).text();
   const latin = css.split("/*").find((b) => b.startsWith(" latin */")) || "";
   const url = latin.match(/url\((https:[^)]+\.woff2)\)/)?.[1];
-  if (!url) throw new Error("could not read the Google Fonts CSS for Playfair Display (offline?)");
-  mkdirSync(dirname(playfair), { recursive: true });
-  writeFileSync(playfair, Buffer.from(await (await fetch(url)).arrayBuffer()));
+  if (!url) throw new Error(`could not read the Google Fonts CSS for ${label} (offline?)`);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, Buffer.from(await (await fetch(url)).arrayBuffer()));
   console.log(`downloaded ${url}`);
-}
+};
+await googleFont("Playfair Display Italic (SIL OFL 1.1, Google Fonts)", "Playfair+Display:ital,wght@1,700", "PlayfairDisplay-Italic.woff2");
+await googleFont("Special Elite (Apache 2.0, Google Fonts) — typewriter b-roll", "Special+Elite", "SpecialElite-Regular.woff2");
 
 step("Local fonts (licensed, machine-only)");
 const fontsDir = join(ENGINE, "public", "fonts-local");
@@ -148,6 +152,10 @@ else {
   mkdirSync(RUNTIME_DIR, { recursive: true });
   run("npm", ["install", "--prefix", RUNTIME_DIR, "--no-audit", "--no-fund", "--silent", PLAYWRIGHT_CORE]);
 }
+
+step("Painted storybook kit runtime (pinned p5, p5.brush, puppeteer-core)");
+if (flag("--skip-paint")) console.log("--skip-paint: skipped");
+else run(process.execPath, [join(SKILL_DIR, "scripts", "paint.mjs"), "install"]);
 
 console.log(`\nReady. Render with:
   clideo render CaptionTrackVideo plan.json out.mp4      (runs in ${ENGINE})`);

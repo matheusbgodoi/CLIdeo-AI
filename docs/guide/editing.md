@@ -1,0 +1,48 @@
+[← CLIdeo AI](../../README.md) · [All guides](README.md)
+
+# Editing: cut, frame, reference, languages
+
+
+## Default preset: viral split-screen edit
+
+The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](../../skills/clideo/references/viral-split.md).
+
+## Horizontal take → vertical reel
+`clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, the eyes held at a set height inside the Reels safe area, and a JSON path you can edit and re-render.
+
+![Left: the 16:9 frame with the moving 9:16 crop; right: the vertical result](../images/reframe.png)
+
+<sub>On a 30 s test with a pan, a fast move and 2 s without a face: eyes in frame 100 % of the time, 0.005 px/frame of jitter while the speaker is still, ~44 fps from 4K on an M5.</sub>
+
+## Safe zones: Reels, TikTok and Shorts
+
+![Reels safe zones: full frame and split screen](../images/reels-safe-zones.png)
+
+- Dead zones on a 1080×1920 frame, measured from the author's reference sheets: **Reels** top 420, bottom 420, button rail x > 840 from y 1100 · **TikTok** top 252, bottom 704, sides 120, rail x > 840 from y 360 · **YouTube Shorts** top 240, bottom 380, left 60, right 120, rail x > 880 from y 720 · **`all-platforms`**, the intersection, for one render posted everywhere. Pick one with `"safeZone"` in the caption spec; nothing readable goes into red.
+- **One caption place**: every card sits on the same baseline (y 1000). In full frame that is just under the chin (the face is measured per take); in split screen it is the seam, captions resting on the gradient.
+- Editorial cards grow upward only to just under the chin; only a hook may cross the face.
+
+![The four presets over the same frame: instagram-reels, tiktok, youtube-shorts, all-platforms](../images/safe-zones-platforms.png)
+
+![B-roll and layouts](../images/broll-layouts.png)
+
+Camera moves inside the reel: an eased slide into the split screen, hard punch-ins on the cuts inside a mode, a close-up for the CTA.
+
+![Stage moves: full, eased transition, split, punch-in, close-up](../images/stage-moves.png)
+
+## "Make it like this": measure the reference first
+`clideo analyze reference.mp4 ref/` turns a reference video into numbers before any planning: shots and pace (cuts per minute over time), palette, motion, on-screen text (macOS Vision), loudness and BPM, the transcript with its hook and CTA — `report.md`, `analysis.json`, a contact sheet and this timeline:
+
+![Timeline of the calendário 2030 reel: shots, cuts per minute, loudness, speech, captions and type](../images/analyze-timeline.png)
+
+<sub>Cut detection on two hand-labelled films: precision 0.93 / recall 0.87 (a 60 s launch film) and 0.89 / 0.93 (the calendário 2030 reel).</sub>
+
+## Languages
+
+Captions show exactly what was said, in the language it was said — never a translation. The spoken language is set explicitly (transcriber + `"language": "pt-BR"` in the caption spec) and drives the caption layout rules: which words render small as connectors and which ones may not end a card ("no" is a connector in Portuguese and a negation in English).
+
+- **Brazilian Portuguese**: proven on the posted example reel, with notes on English product names inside Portuguese speech, colloquial forms (`pra`, `tá`, `né`), number format and accents in caps.
+- **English**: connector lists and tests; first real take still to come.
+- **Any other language**: captions work; connector rules are off until its word lists are added (one file, one test).
+
+Details: [`references/language.md`](../../skills/clideo/references/language.md).
