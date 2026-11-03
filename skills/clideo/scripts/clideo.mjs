@@ -167,7 +167,7 @@ const commands = {
   dub: () => run(python[0], [...python.slice(1), script("dub.py"), ...rest]),
   analyze: () => run(python[0], [...python.slice(1), script("analyze.py"), ...rest]),
   version: () => version(rest),
-  update: () => update(rest[0]),
+  update: () => update(rest[0]).catch((e) => { console.error(`clideo update: ${e.message}`); process.exit(1); }),
   silences: () => run(python[0], [...python.slice(1), script("silences.py"), ...rest]),
   capture: () => run("bash", [script("capture-page.sh"), ...rest]),
   finalize: () => run("bash", [script("finalize.sh"), ...rest]),
