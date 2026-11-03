@@ -69,7 +69,27 @@ Ask for "split screen with animation explaining what I say" and the panels whose
 
 ![The drawn panel inside the reel, beat by beat](docs/images/animated-broll.png)
 
-The drawing toolkit is [cth9191/animate](https://github.com/cth9191/animate) (MIT), vendored in `skills/clideo/animate/` and run through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
+### Eight drawing styles
+
+The same toolkit draws in eight looks — pick by what the line is about, or have it measure a new look from your references:
+
+<p align="center">
+  <img src="docs/images/animation-styles.gif" width="720" alt="Eight animated styles side by side: cut paper, crosshatch ink, risograph, sketchbook, a manim-style math explainer, pixel art, isometric line art light and dark">
+</p>
+<p align="center"><sub>cut paper · crosshatch · riso · sketchbook (default) — math · pixel · isometric · isometric dark</sub></p>
+
+| Use case | Style | Example line → drawing |
+|---|---|---|
+| A metaphor or a personal story beat | sketchbook | "I gave my Claude Code superpowers" → a hero gets a cape |
+| How something works inside | crosshatch | "the request goes through three servers" → an inked machine opens up |
+| A history or a playful story | cut-paper | "in 2015 it was impossible" → a torn-paper world morphs year by year |
+| A product, an offer, a price | riso | "3 for 1 this week" → a printed market stall |
+| Numbers, growth, a formula | math | "it grew 10× in six months" → an axis and a curve that takes off |
+| An evolution, gaming, retro → modern | pixel | "from 8-bit to 4K" → eras redrawn at their real resolution |
+| A product or infrastructure | isometric | "then it ships to the rack" → line-art hardware assembling |
+| A whole explainer in one look | any | create mode renders the full 1080 × 1920 video with narration and captions |
+
+The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
 
 ## Example: a comparison reel, drawn line by line
 

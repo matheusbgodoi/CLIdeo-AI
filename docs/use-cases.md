@@ -72,3 +72,8 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 > "Esse vídeo vai pro Reels, TikTok e Shorts." ("This video goes to Reels, TikTok and Shorts.")
 - Spec `"safeZone": "all-platforms"` (or `tiktok` / `youtube-shorts` for one platform): TikTok's deep bottom (704 px) and its button rail from y 360 narrow centred text to x 240–840; the QA render paints every platform's margins (`references/safe-zones.md`).
 - Same stage geometry (baseline y 1000, badges at y 446); check the contact sheet with `showSafeZones` before the final render.
+
+## 13. Pick the drawing style by the line
+> "Make the panel about the price drop look like a printed flyer" / "draw the growth as a graph"
+- Choose from the eight shipped looks (`animated-broll.md` §2): sketchbook for metaphors, crosshatch for how it works inside, cut-paper for stories and history, riso for offers and products, math for numbers, pixel for evolutions, isometric (light/dark) for products and infrastructure — or measure a new look from the user's references.
+- Paper looks go on the taped sheet; dark or full-bleed looks go in the split panel as a clip or as a full-screen b-roll moment. One style per section, never alternating shot to shot.

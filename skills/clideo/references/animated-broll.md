@@ -1,6 +1,6 @@
 # Animated b-roll — drawn animation that explains what is said
 
-When the user asks for animation instead of (or besides) clips ("com animação explicando o que eu falo", "estilo sketch", "desenhado", "motion graphics no lugar do b-roll"), draw the panel content in code with the vendored animation toolkit (`animate/`, MIT, from cth9191/animate; see `animate/UPSTREAM.md`) and show it in the split panel as a taped sheet (`PaperCard`). Approved by the author on the "5 repos" reel (2026-11-02): `examples/animated-broll/superpoderes/`; four more panels from the posted "calendário 2030" reel: `calendario` (a desk calendar on 2030 whose pages flip back to 2027 on the word), `codigo` (a laptop types code that assembles a robot), `resultados` (bars: "IA de vídeo" vs `</>` code, the code bar overtakes on "melhores"), `trofeu` (a #1 trophy that gathers dust on "seis meses atrás").
+When the user asks for animation instead of (or besides) clips ("com animação explicando o que eu falo", "estilo sketch", "desenhado", "motion graphics no lugar do b-roll"), draw the panel content in code with the bundled animation toolkit (`animate/`, MIT; `animate/UPSTREAM.md`) and show it in the split panel as a taped sheet (`PaperCard`). Approved by the author on the "5 repos" reel (2026-11-02): `examples/animated-broll/superpoderes/`; four more panels from the posted "calendário 2030" reel: `calendario` (a desk calendar on 2030 whose pages flip back to 2027 on the word), `codigo` (a laptop types code that assembles a robot), `resultados` (bars: "IA de vídeo" vs `</>` code, the code bar overtakes on "melhores"), `trofeu` (a #1 trophy that gathers dust on "seis meses atrás").
 
 ![a drawn hero gets a cape on "superpoderes"](../../../docs/images/animated-broll.png)
 
@@ -9,8 +9,22 @@ When the user asks for animation instead of (or besides) clips ("com animação 
 - Real things stay real: a repo, a site or a product is a page capture or its own footage (broll.md); never draw a fake product screen. Drawn and real panels mix freely in one reel.
 - No trademarked characters or logos you were not given: draw an original emblem (the example uses a lightning bolt, not a Superman "S").
 
-## 2. Style
-`animate/styles/`: **sketchbook** (graphite + one terracotta hero on a dotted page; proven in a reel, the default here), crosshatch (ink), cut-paper, riso, math (manim-like), pixel, isometric. A new look from the user's references: `animate/new-style.md`. Read the style's `STYLE.md` and its frame checklist before drawing; the toolkit's craft rules are in `animate/craft.md` and `animate/grammar/FRAME.md`.
+## 2. Style — pick by what the line is about
+Eight looks ship in `animate/styles/` (each with `STYLE.md` + its frame checklist, `kit.js`, `sample.png` and a demo that builds and renders in ~8 s). Read the style's `STYLE.md` before drawing; craft rules: `animate/craft.md`, `animate/grammar/FRAME.md`.
+
+| Style | Look | Best for | Motion | In a reel |
+|---|---|---|---|---|
+| **sketchbook** (default) | graphite + one accent colour on a dotted page, hand lettering | metaphors, "I did X", counts, before/after — the author's approved look | on 2s | taped sheet (`PaperCard`) |
+| crosshatch | boiling ink with hatch shading; warm paper / navy "inside the machine" | how something works inside, tech explainers | on 2s | taped sheet or full panel |
+| cut-paper | torn paper, drop shadows, crayon, characters with faces | stories, history, playful topics | on 2s | full panel or full screen |
+| riso | three-ink risograph print, halftones, misregistration | retail, products, offers, bold editorial beats | on 2s | full panel |
+| math | manim-style: black stage, axes, graphs, colour-coded variables | numbers, growth, comparisons, formulas | on 1s | full panel (dark) |
+| pixel | low-res eras upscaled nearest-neighbour | gaming, "the evolution of X", retro → modern | on 1s/2s | full panel or full screen |
+| isometric (light / dark) | product line art, hairlines, white faces, one dark accent | products, infrastructure, "how it ships", SaaS | on 1s, spring settles | full panel |
+| custom | a look measured from the user's references (`animate/new-style.md`) | matching a brand or a reference video | either | depends |
+
+Paper looks sit naturally on the taped sheet; dark or full-bleed looks (math, pixel, isometric dark) go in the split panel as a plain b-roll clip or as a full-screen b-roll moment. One reel can mix styles only when each style owns a whole section (never alternate looks shot to shot).
+A whole video in one style (an explainer, a history, a product story) is create mode: build it with the toolkit at 1080 × 1920 and add narration/captions with CLIdeo (`create.md`).
 
 ## 3. Gates inside a reel
 The toolkit's own three check-ins (story, look, storyboard) are for standalone videos. Inside a reel the CLIdeo AI gates apply:
