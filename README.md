@@ -50,17 +50,89 @@ One caption track, four modes, every card on the same baseline: a colour **hook*
 
 ![Simple running captions](docs/images/caption-simple.png)
 
-## Cut, voice and music
+### Post caption
+
+The reel ships with the text that goes under it. Instagram's own guidance is the frame — keywords in the caption text for search, at most five hashtags, no caption that "hacks" distribution — and the rest is editorial practice from a research dossier, kept apart from the facts: a first line that holds the promise when everything else is hidden, one action that actually exists, nothing the video does not show. `clideo post-caption` checks what a script can (2,200 characters, ≤ 5 topical tags, no `#viral`/`#fyp`, no Markdown, no reach promises, one CTA, the first line's length).
+
+The caption of the posted "calendário 2030" reel:
+
+```text
+6 meses separam essas duas animações feitas pelo Claude.
+
+O cavalo é do Claude Sonnet 4.6, que era o estado da arte. O robô é do Claude Fable 5.5, feito com programação, não com IA de vídeo: tem história, troca de cena e de câmera, som e roteiro.
+
+Se em 6 meses foi isso, como vai estar em 2027? Me conta nos comentários.
+
+#ClaudeAI #InteligenciaArtificial #Animacao #Programacao #Tecnologia
+```
+
+```
+$ clideo post-caption post-caption.txt
+391 chars (321 without hashtags), first line 56, 5 hashtags, CTA: comment, emojis 0
+OK
+```
+
+How it is written (facts vs practice, the procedure, the rubric, evals): [`references/post-caption.md`](skills/clideo/references/post-caption.md).
+
+## Cut and frame
+
+### Default preset: viral split-screen edit
+
+The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
+
+### Horizontal take → vertical reel
+`clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, the eyes held at a set height inside the Reels safe area, and a JSON path you can edit and re-render.
+
+![Left: the 16:9 frame with the moving 9:16 crop; right: the vertical result](docs/images/reframe.png)
+
+<sub>On a 30 s test with a pan, a fast move and 2 s without a face: eyes in frame 100 % of the time, 0.005 px/frame of jitter while the speaker is still, ~44 fps from 4K on an M5.</sub>
+
+### Safe zones: Reels, TikTok and Shorts
+
+![Reels safe zones: full frame and split screen](docs/images/reels-safe-zones.png)
+
+- Dead zones on a 1080×1920 frame, measured from the author's reference sheets: **Reels** top 420, bottom 420, button rail x > 840 from y 1100 · **TikTok** top 252, bottom 704, sides 120, rail x > 840 from y 360 · **YouTube Shorts** top 240, bottom 380, left 60, right 120, rail x > 880 from y 720 · **`all-platforms`**, the intersection, for one render posted everywhere. Pick one with `"safeZone"` in the caption spec; nothing readable goes into red.
+- **One caption place**: every card sits on the same baseline (y 1000). In full frame that is just under the chin (the face is measured per take); in split screen it is the seam, captions resting on the gradient.
+- Editorial cards grow upward only to just under the chin; only a hook may cross the face.
+
+![The four presets over the same frame: instagram-reels, tiktok, youtube-shorts, all-platforms](docs/images/safe-zones-platforms.png)
+
+![B-roll and layouts](docs/images/broll-layouts.png)
+
+Camera moves inside the reel: an eased slide into the split screen, hard punch-ins on the cuts inside a mode, a close-up for the CTA.
+
+![Stage moves: full, eased transition, split, punch-in, close-up](docs/images/stage-moves.png)
+
+## Audio: voice, music, noise and other languages
+
+### Cut, voice and music
 
 Measured on the example reel's real audio: where the raw take was cut, how even the voice gets, and how the music bed ducks under the speech.
 
 ![Cut on measured silences, voice leveling before and after, music ducked under the voice](docs/images/cut-and-audio.png)
 
-## Default preset: viral split-screen edit
+### Noise reduction
+`clideo denoise take.mp4 take-clean.mp4` removes room noise, hiss and hum with DeepFilterNet3, locally (≈ 6 s for a 3.5 min take on an M-series Mac). Gentle by default (12 dB) so the room still sounds like a room; a recording through a noise-cancelling mic usually needs nothing or the default.
 
-The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](skills/clideo/references/viral-split.md).
+![Spectrogram of the same 7 s of speech with room noise, before and after](docs/images/denoise.jpg)
 
-## Animated b-roll
+<sub>Measured on the author's take with pink noise added: noise in the pauses −39.9 → −57.6 dB at 24 dB strength, speech level −1.1 dB. On the clean take at the default 12 dB: −10.7 dB of room noise, speech −0.3 dB.</sub>
+
+### The same reel in another language
+`clideo dub` keeps the edit and swaps the voice: phrases are timed from the transcript, the agent translates each one to fit its slot, a voice reads it (ElevenLabs, a local engine or macOS), each line is fitted (tempo 0.9–1.12×, then neighbouring silence), the original music and effects stay, and captions are rebuilt in the new language.
+
+| t (s) | Spoken (pt-BR) | Dub (en) |
+|---|---|---|
+| 0.0 | Olha a diferença entre essas duas animações aqui. | Look at these two animations side by side. |
+| 5.3 | Essa aqui do robô foi o Claude Fable 5.5 que fez. | This robot one was made by Claude Fable 5.5. |
+| 29.8 | Era a melhor IA do mundo seis meses atrás. | World's best AI six months ago. |
+| 52.1 | Daqui um ano, em 2027, como que as coisas vão estar, cara? | In a year, in 2027, where will we be? |
+
+<sub>The calendário 2030 reel in English: 15 phrases, 2 needed a tempo change (max 1.12×), none too long; final mix −14.0 LUFS.</sub>
+
+## Animation
+
+### Animated b-roll
 
 Ask for "split screen with animation explaining what I say" and the panels whose line is a metaphor or a count are drawn instead of filled with stock clips. Below, "Eu dei superpoderes pro meu Claude Code" ("I gave my Claude Code superpowers"): a pencil sketches a cape on "super", it flares red on "poderes", five power tokens are drawn on "esses aqui são meus", a circled 5 lands on "5".
 
@@ -98,7 +170,7 @@ And as b-roll inside a reel — the same take, one style per section: paper look
 
 The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
 
-## Example: a comparison reel, drawn line by line
+### Example: a comparison reel, drawn line by line
 
 "Calendário 2030", posted by the author: Claude's robot animation against a horse made six months earlier. After the hook the two clips play alone for 3 s; from then on something on screen explains every line — split panels that open with their content, four sketchbook panels cued to words, the official marks of the models named, a full-screen montage cut on each spoken item, and one cinematic title painted with a dry brush. The story was reordered so the hook's answer ("six months") lands at 60 % of the reel, breaths were trimmed and clipped camera audio repaired.
 
@@ -110,45 +182,12 @@ The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs throug
 
 Beat table, the notes that shaped it and the files: [`examples/calendario-2030/`](skills/clideo/examples/calendario-2030). The rules it added to the preset: [`viral-split.md` §6](skills/clideo/references/viral-split.md).
 
-## Post caption
+## "Make it like this": measure the reference first
+`clideo analyze reference.mp4 ref/` turns a reference video into numbers before any planning: shots and pace (cuts per minute over time), palette, motion, on-screen text (macOS Vision), loudness and BPM, the transcript with its hook and CTA — `report.md`, `analysis.json`, a contact sheet and this timeline:
 
-The reel ships with the text that goes under it. Instagram's own guidance is the frame — keywords in the caption text for search, at most five hashtags, no caption that "hacks" distribution — and the rest is editorial practice from a research dossier, kept apart from the facts: a first line that holds the promise when everything else is hidden, one action that actually exists, nothing the video does not show. `clideo post-caption` checks what a script can (2,200 characters, ≤ 5 topical tags, no `#viral`/`#fyp`, no Markdown, no reach promises, one CTA, the first line's length).
+![Timeline of the calendário 2030 reel: shots, cuts per minute, loudness, speech, captions and type](docs/images/analyze-timeline.png)
 
-The caption of the posted "calendário 2030" reel:
-
-```text
-6 meses separam essas duas animações feitas pelo Claude.
-
-O cavalo é do Claude Sonnet 4.6, que era o estado da arte. O robô é do Claude Fable 5.5, feito com programação, não com IA de vídeo: tem história, troca de cena e de câmera, som e roteiro.
-
-Se em 6 meses foi isso, como vai estar em 2027? Me conta nos comentários.
-
-#ClaudeAI #InteligenciaArtificial #Animacao #Programacao #Tecnologia
-```
-
-```
-$ clideo post-caption post-caption.txt
-391 chars (321 without hashtags), first line 56, 5 hashtags, CTA: comment, emojis 0
-OK
-```
-
-How it is written (facts vs practice, the procedure, the rubric, evals): [`references/post-caption.md`](skills/clideo/references/post-caption.md).
-
-## Safe zones: Reels, TikTok and Shorts
-
-![Reels safe zones: full frame and split screen](docs/images/reels-safe-zones.png)
-
-- Dead zones on a 1080×1920 frame, measured from the author's reference sheets: **Reels** top 420, bottom 420, button rail x > 840 from y 1100 · **TikTok** top 252, bottom 704, sides 120, rail x > 840 from y 360 · **YouTube Shorts** top 240, bottom 380, left 60, right 120, rail x > 880 from y 720 · **`all-platforms`**, the intersection, for one render posted everywhere. Pick one with `"safeZone"` in the caption spec; nothing readable goes into red.
-- **One caption place**: every card sits on the same baseline (y 1000). In full frame that is just under the chin (the face is measured per take); in split screen it is the seam, captions resting on the gradient.
-- Editorial cards grow upward only to just under the chin; only a hook may cross the face.
-
-![The four presets over the same frame: instagram-reels, tiktok, youtube-shorts, all-platforms](docs/images/safe-zones-platforms.png)
-
-![B-roll and layouts](docs/images/broll-layouts.png)
-
-Camera moves inside the reel: an eased slide into the split screen, hard punch-ins on the cuts inside a mode, a close-up for the CTA.
-
-![Stage moves: full, eased transition, split, punch-in, close-up](docs/images/stage-moves.png)
+<sub>Cut detection on two hand-labelled films: precision 0.93 / recall 0.87 (a 60 s launch film) and 0.89 / 0.93 (the calendário 2030 reel).</sub>
 
 ## Languages
 
@@ -159,41 +198,6 @@ Captions show exactly what was said, in the language it was said — never a tra
 - **Any other language**: captions work; connector rules are off until its word lists are added (one file, one test).
 
 Details: [`references/language.md`](skills/clideo/references/language.md).
-
-## Before and after the edit: clean, reframe, measure, dub
-
-### Noise reduction
-`clideo denoise take.mp4 take-clean.mp4` removes room noise, hiss and hum with DeepFilterNet3, locally (≈ 6 s for a 3.5 min take on an M-series Mac). Gentle by default (12 dB) so the room still sounds like a room; a recording through a noise-cancelling mic usually needs nothing or the default.
-
-![Spectrogram of the same 7 s of speech with room noise, before and after](docs/images/denoise.jpg)
-
-<sub>Measured on the author's take with pink noise added: noise in the pauses −39.9 → −57.6 dB at 24 dB strength, speech level −1.1 dB. On the clean take at the default 12 dB: −10.7 dB of room noise, speech −0.3 dB.</sub>
-
-### Horizontal take → vertical reel
-`clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, the eyes held at a set height inside the Reels safe area, and a JSON path you can edit and re-render.
-
-![Left: the 16:9 frame with the moving 9:16 crop; right: the vertical result](docs/images/reframe.png)
-
-<sub>On a 30 s test with a pan, a fast move and 2 s without a face: eyes in frame 100 % of the time, 0.005 px/frame of jitter while the speaker is still, ~44 fps from 4K on an M5.</sub>
-
-### "Make it like this": measure the reference first
-`clideo analyze reference.mp4 ref/` turns a reference video into numbers before any planning: shots and pace (cuts per minute over time), palette, motion, on-screen text (macOS Vision), loudness and BPM, the transcript with its hook and CTA — `report.md`, `analysis.json`, a contact sheet and this timeline:
-
-![Timeline of the calendário 2030 reel: shots, cuts per minute, loudness, speech, captions and type](docs/images/analyze-timeline.png)
-
-<sub>Cut detection on two hand-labelled films: precision 0.93 / recall 0.87 (a 60 s launch film) and 0.89 / 0.93 (the calendário 2030 reel).</sub>
-
-### The same reel in another language
-`clideo dub` keeps the edit and swaps the voice: phrases are timed from the transcript, the agent translates each one to fit its slot, a voice reads it (ElevenLabs, a local engine or macOS), each line is fitted (tempo 0.9–1.12×, then neighbouring silence), the original music and effects stay, and captions are rebuilt in the new language.
-
-| t (s) | Spoken (pt-BR) | Dub (en) |
-|---|---|---|
-| 0.0 | Olha a diferença entre essas duas animações aqui. | Look at these two animations side by side. |
-| 5.3 | Essa aqui do robô foi o Claude Fable 5.5 que fez. | This robot one was made by Claude Fable 5.5. |
-| 29.8 | Era a melhor IA do mundo seis meses atrás. | World's best AI six months ago. |
-| 52.1 | Daqui um ano, em 2027, como que as coisas vão estar, cara? | In a year, in 2027, where will we be? |
-
-<sub>The calendário 2030 reel in English: 15 phrases, 2 needed a tempo change (max 1.12×), none too long; final mix −14.0 LUFS.</sub>
 
 ## Create mode: an ad from a brief
 
