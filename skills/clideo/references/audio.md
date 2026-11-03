@@ -59,6 +59,6 @@ frame. Without a library, the synthesized set below.
 Never on every jump cut; thin them out during dense speech. Every SFX belongs to a visual event.
 
 ## Loudness and delivery
-- `clideo finalize in.mov out.mp4`: two-pass loudnorm to **−14 LUFS**, true-peak target −1.5 (AAC overshoots; delivered peak ≤ −1), H.264 yuv420p (Remotion renders yuvj420p), AAC 192k, faststart.
+- `clideo finalize in.mov out.mp4`: a measured gain to **−14 LUFS**; when that gain would push peaks past −1.6 dBFS (spiky audio: typewriter keys, clicks, SFX-only clips) a tanh soft clip and a 4×-oversampled limiter follow it; the encoded AAC is measured and gain/ceiling corrected until true peak ≤ −1 dBTP (≤ 5 rounds, best kept). H.264 yuv420p (Remotion renders yuvj420p), AAC 256k — macOS AudioToolbox `aac_at` when ffmpeg has it (on a typewriter clip: −2.7 dBTP where ffmpeg's `aac` gave −0.8), faststart. Voice/music reels need no limiting and get a pure gain.
 - Verify: `ffmpeg -i out.mp4 -af ebur128=peak=true -f null -` → I ≈ −14.0, peak ≤ −1.
 - Re-transcribe the final and diff against the cut transcript: same words, timing offset ≈ 0 (example: median 0 ms, max 140 ms).

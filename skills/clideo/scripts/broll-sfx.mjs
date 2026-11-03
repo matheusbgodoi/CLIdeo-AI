@@ -48,7 +48,7 @@ const at = Number(opt("--at", 0));
 let cues =
   kind === "screen3d"
     ? lib.screen3dCues(props.keys ?? lib.presetKeys(props.preset ?? "tilt-in", props.durationInSeconds ?? 4, props.focus, props.zoom), props.highlights, at)
-    : lib.typewriterCues(lib.typeText(props.lines, props), at, props.sfxSeed);
+    : lib.typewriterCues(lib.typeText(props.lines, { ...(props.pack ? { cps: 7, startS: 0.6 } : {}), ...props }), at, props.sfxSeed, props.endBell === false ? null : 0.3);
 
 const round = (v) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v);
 for (const c of cues) for (const k of Object.keys(c)) c[k] = round(c[k]);

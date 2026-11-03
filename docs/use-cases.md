@@ -120,3 +120,11 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 ## 25. Is it engineered for retention?
 > "Esse reel segura atenção?"
 - `clideo retention final.mp4 --words words_final.json` → report each rule with its number and source; propose concrete fixes (trim the head breath, a punch-in at the 4 s hold, a turn line at 45 %), never vague advice. Guide: [`guide/retention.md`](guide/retention.md).
+
+## 26. An app shown working, as motion design
+> "Faz uma animação de UI da Keymatic, uma forma virando várias telas, mais clean." ("Make a Keymatic UI animation, one shape turning into several screens, cleaner.")
+- Morph UI (`references/morph-ui.md`): Mono for clean, Flood for full and colourful. The real product's states on the song's beat grid (`clideo beatgrid`), shown to the user before any code; one frame per beat checked; rendered at 240 fps and blended to 60 fps; music on the grid, UI sounds only when asked.
+
+## 27. A typed title exactly like the After Effects template
+> "Typewriter igual ao template do After Effects, com som." ("A typewriter exactly like the After Effects template, with sound.")
+- `clideo typewriter-pack` on the template's assets (once, local), `Typewriter` with `pack`, `clideo broll-sfx typewriter` (the template's own key, space and bell sounds), `clideo mix`, `clideo finalize`. Both 16:9 and 9:16.

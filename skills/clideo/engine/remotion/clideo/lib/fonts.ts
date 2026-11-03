@@ -57,10 +57,29 @@ export const serifFace = (font: SerifFont): SerifFace => {
   return { fontFamily: "Playfair Display", fontWeight: 700 };
 };
 
-// Special Elite (Apache 2.0), a typewriter face downloaded from Google Fonts by `clideo setup` into src/clideo/fonts/.
+// Typewriter faces downloaded from Google Fonts by `clideo setup` into src/clideo/fonts/:
+// Cutive Mono (OFL) — the classic office typewriter (the face of the AE "Typewriter" opener the effect matches),
+// Special Elite (Apache 2.0) — a worn, inky typewriter.
+import cutiveMonoUrl from "../fonts/CutiveMono-Regular.woff2";
 import specialEliteUrl from "../fonts/SpecialElite-Regular.woff2";
 
-export const typewriterFace = (): SerifFace => {
-  register("Special Elite", specialEliteUrl, "normal", "400", "bundled woff2");
-  return { fontFamily: "Special Elite", fontWeight: 400 };
+export type TypewriterFont = "cutive" | "special-elite";
+
+export const typewriterFace = (font: TypewriterFont = "cutive"): SerifFace => {
+  if (font === "special-elite") {
+    register("Special Elite", specialEliteUrl, "normal", "400", "bundled woff2");
+    return { fontFamily: "Special Elite", fontWeight: 400 };
+  }
+  register("Cutive Mono", cutiveMonoUrl, "normal", "400", "bundled woff2");
+  return { fontFamily: "Cutive Mono", fontWeight: 400 };
+};
+
+// Geist and Geist Mono (OFL) — the Morph UI style's one clean UI face (lib/morph.ts).
+import geistUrl from "../fonts/Geist.woff2";
+import geistMonoUrl from "../fonts/GeistMono.woff2";
+
+export const uiFaces = () => {
+  register("Geist", geistUrl, "normal", "100 900", "bundled woff2");
+  register("Geist Mono", geistMonoUrl, "normal", "100 900", "bundled woff2");
+  return { sans: '"Geist", system-ui, sans-serif', mono: '"Geist Mono", ui-monospace, monospace' };
 };

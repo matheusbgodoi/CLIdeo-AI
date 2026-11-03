@@ -8,7 +8,7 @@
  *    engine/remotion/ (package.json, tsconfig.json) with the engine copied into src/clideo/ — per-reel
  *    compositions in src/clideo/projects/ and media in public/ are kept across updates. `npm install` when the
  *    dependencies changed.
- * 2. Playfair Display Italic (SIL OFL 1.1) and Special Elite (Apache 2.0) downloaded from Google Fonts into src/clideo/fonts/ (once).
+ * 2. Playfair Display Italic, Cutive Mono, Geist and Geist Mono (SIL OFL 1.1) and Special Elite (Apache 2.0) downloaded from Google Fonts into src/clideo/fonts/ (once).
  * 3. Licensed local fonts copied into public/fonts-local/ when they exist on this machine (never committed).
  * 4. Python venv (`$CLIDEO_VENV`, default ~/.cache/clideo/venv) with the transcription/keying/mixing deps.
  * 5. Type-check.
@@ -108,6 +108,9 @@ const googleFont = async (label, query, file) => {
 };
 await googleFont("Playfair Display Italic (SIL OFL 1.1, Google Fonts)", "Playfair+Display:ital,wght@1,700", "PlayfairDisplay-Italic.woff2");
 await googleFont("Special Elite (Apache 2.0, Google Fonts) — typewriter b-roll", "Special+Elite", "SpecialElite-Regular.woff2");
+await googleFont("Cutive Mono (SIL OFL 1.1, Google Fonts) — typewriter b-roll, the classic typewriter face", "Cutive+Mono", "CutiveMono-Regular.woff2");
+await googleFont("Geist (SIL OFL 1.1, Google Fonts) — Morph UI", "Geist:wght@100..900", "Geist.woff2");
+await googleFont("Geist Mono (SIL OFL 1.1, Google Fonts) — Morph UI", "Geist+Mono:wght@100..900", "GeistMono.woff2");
 
 step("Local fonts (licensed, machine-only)");
 const fontsDir = join(ENGINE, "public", "fonts-local");
