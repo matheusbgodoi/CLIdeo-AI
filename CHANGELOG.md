@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.1 — 2026-11-03
+- Typewriter (pack look): the carriage now follows the writing like the machine and the After Effects template — every letter is struck at the type guide and the paper moves one column after each impact; a carriage return slides it back and feeds a line; the bell after the last letter returns the carriage so the line starts at the guide (or only as far as keeps a long line inside the frame). Before, the letters appeared in their final place away from the striking typebar (reported by the user). `follow: false` keeps the old still, centred text; `endBell: false` skips the final return and its sound.
+
 ## 0.14.0 — 2026-11-03
 - **Golden Hour Anime** — a new animation style approved by the user: a hand-painted golden-hour anime film painted per frame in code (low sun, painted cloud bands, multiplane depth with aerial haze, foliage of leaf dabs, cel-shaded characters with a warm wobbling ink line, bloom, split tone, grain), deterministic and cached per render worker (~25 s for a 20 s 1080×1920 film on an M5). `engine/remotion/clideo/lib/anime/` (the generic painter library: sky, clouds, town, foliage, brush, cel, ink, light, camera, fx, finish), `references/golden-hour-anime.md` (look rules, techniques, how to make a film), `examples/golden-hour-anime/` ("Keymatic — golden hour": the robot and the creator, 7 shots). The look was studied from the short film "The Moss Keeper"; no code, frames or assets were copied.
 - Docs: 12 named animation styles (grid GIF with Golden Hour Anime, table, guide section with a GIF and the film with sound), README gallery tiles for Golden Hour Anime and Painted Storybook, a use case.
