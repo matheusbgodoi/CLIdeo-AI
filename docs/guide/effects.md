@@ -29,15 +29,24 @@ Five presets (`tilt-in`, `push-in`, `flyover`, `orbit`, `throw`) or your own key
 
 ## Typewriter titles
 
-Words typed on paper: letters strike on a fixed grid like a real machine, each a little off its baseline and inked
-unevenly; the carriage moves, the paper jolts on every key and feeds up on a return, and the text settles in the
-centre. A marker, underline or strike-through can follow. One key sound per letter, the space bar on spaces, the bell
-on the carriage return — from your own sound library when it has them.
+Words typed on paper by a real machine. With the user's typewriter template (the After Effects opener by soundeleon), the
+effect uses that template's own photographed typebar strikes, paper, ink texture and paper bail and matches its look
+frame for frame — measured on the template's render: paper tone, ink, vignette, where the machine sits, the impact
+frame. One key sound per letter on its impact, the space bar on spaces, the bell at the end — the template's own
+sounds through the SFX catalogue. 16:9 as the template, 9:16 for Reels (the machine scaled to a band, earlier lines
+feeding up on a carriage return).
 
 <p align="center">
-  <img src="../images/typewriter.gif" width="360" alt="'vídeo bom não / é sorte.' typed letter by letter on cream paper above a dark roller, then highlighted in red">
+  <img src="../images/typewriter.gif" width="420" alt="A typebar strikes for every letter of 'vídeo bom não é sorte.' on warm grey paper, the photographed typewriter across the bottom, the paper bail on top">
 </p>
-<p align="center"><sub>With sound: <a href="../videos/typewriter-with-sound.mp4">typewriter-with-sound.mp4</a> (22 key cues, a carriage return).</sub></p>
+<p align="center"><sub>With sound: <a href="../videos/typewriter-with-sound.mp4">typewriter-with-sound.mp4</a> (21 strikes, the bell; −14.3 LUFS, −2.8 dBTP).</sub></p>
+
+```bash
+clideo typewriter-pack "<the template's Assets folder>" --name typewriter-soundeleon   # once: a local pack, never shipped
+clideo render Typewriter type.json type.mp4 --muted        # {"lines": [...], "pack": "clideo/packs/typewriter-soundeleon/pack.json"}
+clideo broll-sfx typewriter type.json --plan audio-plan.json
+```
+Without a pack the same layout is drawn in code (paper noise, platen, type guide).
 
 ## LUTs: log conversion and looks
 

@@ -50,7 +50,7 @@ export const screen3dCues = (
   return cues.sort((a, b) => a.atS - b.atS);
 };
 
-export const typewriterCues = (typed: Typed, offsetS = 0, seed = 11): SfxCue[] => {
+export const typewriterCues = (typed: Typed, offsetS = 0, seed = 11, endBellAfterS: number | null = 0.3): SfxCue[] => {
   const r = rng(seed);
   const cues: SfxCue[] = typed.strikes.map((s) => ({
     atS: offsetS + s.atS,
@@ -64,5 +64,7 @@ export const typewriterCues = (typed: Typed, offsetS = 0, seed = 11): SfxCue[] =
   typed.returns.forEach((ret) =>
     cues.push({ atS: offsetS + ret.atS, find: "typewriter ending", category: "notification", align: "onset", peakDb: -14, note: "carriage return" }),
   );
+  if (endBellAfterS !== null)
+    cues.push({ atS: offsetS + typed.endS + endBellAfterS, find: "typewriter ending", category: "notification", align: "onset", peakDb: -13, note: "end of line: bell and return" });
   return cues.sort((a, b) => a.atS - b.atS);
 };

@@ -1,6 +1,6 @@
 ---
 name: clideo
-description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the video for each target platform — Instagram Reels and TikTok (description, hook line, one CTA, topical hashtags, TikTok search wording — "legenda pro post", "legenda do TikTok", "legenda viral", copy). Renders with its own Remotion engine. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
+description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the video for each target platform — Instagram Reels and TikTok (description, hook line, one CTA, topical hashtags, TikTok search wording — "legenda pro post", "legenda do TikTok", "legenda viral", copy). Renders with its own Remotion engine. Also makes UI motion graphics where one shape morphs through app states on the beat (Morph UI · Mono / · Flood) and typewriter titles in the look of the user's After Effects template. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
 ---
 
 # CLIdeo AI
@@ -62,6 +62,8 @@ clideo sheet final.mp4 sheet.png 10
 clideo post-caption post-caption-tiktok.txt --platform tiktok --search "repositórios do GitHub"   # per-platform caption rules
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 clideo paint new|render <piece-dir> ...              # painted storybook characters (paint/ kit)
+clideo beatgrid song.mp3 --json beats.json           # BPM, first beat, bars (Morph UI, beat edits)
+clideo typewriter-pack "<template assets>" --name typewriter-x   # a typewriter template → a local pack
 clideo create tts|eleven_web|music|align|retime|extend_music|frames|finish|qc ...  # create mode (references/create.md)
 ```
 Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`).
@@ -80,7 +82,8 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | TikTok caption: For You vs Search, hooks, TikTok SEO, hashtags, CTAs, rubric, analytics, sources | `references/post-caption-tiktok.md` (+ `post-caption-tiktok-evals.md`) |
 | B-roll sources, keying, page captures, GitHub badges, clip timing | `references/broll.md` |
 | Drawn/animated b-roll in the split panel (styles incl. painted storybook, timing, `PaperCard`) | `references/animated-broll.md` |
-| 3D screen camera over a page capture (ease and wizz, highlights), typewriter titles, their SFX | `references/broll-effects.md` |
+| 3D screen camera over a page capture (ease and wizz, highlights), typewriter titles (the AE opener look with the user's pack), their SFX | `references/broll-effects.md` |
+| Morph UI · Mono / · Flood: one shape morphing through app states on a beat grid (product demos, ads, b-roll) | `references/morph-ui.md` |
 | The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
 | LUTs: log vs normal, looks, strength | `references/lut.md` |
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |

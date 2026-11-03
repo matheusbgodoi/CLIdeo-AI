@@ -21,6 +21,8 @@
  *   clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   sound cues for a b-roll effect
  *   clideo lut index DIR|list|apply IN OUT --look NAME [--log CAMERA]|compare   LUT library (log → Rec.709 + looks)
  *   clideo paint new DIR | render DIR [--clip --out=…]   painted storybook animation (vendored p5.brush kit)
+ *   clideo beatgrid SONG [--min 90] [--max 150] [--json OUT]   tempo, first beat, bar starts (Morph UI, beat edits)
+ *   clideo typewriter-pack SOURCE_DIR [--name typewriter]       a template's typewriter assets → a local pack
  *   clideo retention VIDEO [--words W.json] [--lang pt] [--json OUT]   content-engineering check of a finished reel
  *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + ducked music + clips + SFX
  *   clideo finalize IN OUT.mp4 [lufs]              -14 LUFS, yuv420p, faststart
@@ -154,6 +156,8 @@ const commands = {
   lut: () => run(python[0], [...python.slice(1), script("lut.py"), ...rest]),
   retention: () => run(python[0], [...python.slice(1), script("retention.py"), ...rest]),
   paint: () => run(process.execPath, [script("paint.mjs"), ...rest]),
+  beatgrid: () => run(python[0], [...python.slice(1), script("beatgrid.py"), ...rest]),
+  "typewriter-pack": () => run(python[0], [...python.slice(1), script("typewriter-pack.py"), ...rest]),
   mix: () => run(python[0], [...python.slice(1), script("mix.py"), ...rest]),
   transcribe: () => run(python[0], [...python.slice(1), script("transcribe.py"), ...rest]),
   denoise: () => run(python[0], [...python.slice(1), script("denoise.py"), ...rest]),

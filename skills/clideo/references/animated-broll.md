@@ -22,6 +22,7 @@ Eight looks ship in `animate/styles/` (each with `STYLE.md` + its frame checklis
 | pixel | low-res eras upscaled nearest-neighbour | gaming, "the evolution of X", retro → modern | on 1s/2s | full panel or full screen |
 | isometric (light / dark) | product line art, hairlines, white faces, one dark accent | products, infrastructure, "how it ships", SaaS | on 1s, spring settles | full panel |
 | **painted storybook** | p5.brush watercolour fills, boiling ink lines, a character turned through drawn key views, 31 emotions and painted emotes, iris and brush-wipe transitions, no text | a character story: a mascot or a brand's characters living the idea (swamped → helped → relieved), openers, short animated films | on 1s, eased | full screen or full panel |
+| **Morph UI · Mono / · Flood** | one UI shape morphing through app states, cursor-driven, on a beat grid; Mono clean (warm grey, black/white), Flood full and colourful | showing an app or a flow working, product b-roll, ads | springs, every beat | full screen or full panel — `morph-ui.md` |
 | custom | a look measured from the user's references (`animate/new-style.md`) | matching a brand or a reference video | either | depends |
 
 Paper looks sit naturally on the taped sheet; dark or full-bleed looks (math, pixel, isometric dark) go in the split panel as a plain b-roll clip or as a full-screen b-roll moment. One reel can mix styles only when each style owns a whole section (never alternate looks shot to shot).

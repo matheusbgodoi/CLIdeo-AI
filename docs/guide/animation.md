@@ -13,14 +13,21 @@ Ask for "split screen with animation explaining what I say" and the panels whose
 
 ![The drawn panel inside the reel, beat by beat](../images/animated-broll.png)
 
-## Drawing styles
+## Animation styles
 
 The same toolkit draws in eight looks — pick by what the line is about, or have it measure a new look from your references:
 
 <p align="center">
-  <img src="../images/animation-styles.gif" width="720" alt="Eight animated styles side by side: cut paper, crosshatch ink, risograph, sketchbook, a manim-style math explainer, pixel art, isometric line art light and dark">
+  <img src="../images/animation-styles.gif" width="720" alt="Eleven animated styles: cut paper, crosshatch ink, risograph, sketchbook, a manim-style math explainer, pixel art, isometric line art light and dark, then painted storybook, Morph UI mono and Morph UI flood">
 </p>
-<p align="center"><sub>cut paper · crosshatch · riso · sketchbook (default) — math · pixel · isometric · isometric dark</sub></p>
+<p align="center"><sub>Row 1: Cut Paper · Crosshatch · Riso · Sketchbook (default) — Row 2: Math · Pixel · Isometric · Isometric Dark — Row 3: Painted Storybook · Morph UI · Mono · Morph UI · Flood</sub></p>
+
+| Style | What it is | Engine |
+|---|---|---|
+| Sketchbook · Crosshatch · Cut Paper · Riso · Math · Pixel · Isometric (light / dark) | drawn b-roll that explains the line being said, cued to the words | `clideo animate` (animate/ toolkit) |
+| **Painted Storybook** | hand-painted characters (p5.brush watercolour, boiling ink), little stories with emotions — bring your own characters | `clideo paint` |
+| **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | Remotion (`lib/morph.ts`) |
+| **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | Remotion (`lib/morph.ts`) |
 
 And as b-roll inside a reel — the same take, one style per section: paper looks as a taped sheet, dark looks as a full panel ([`examples/animation-styles/`](../../skills/clideo/examples/animation-styles)):
 
@@ -41,7 +48,28 @@ And as b-roll inside a reel — the same take, one style per section: paper look
 
 The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](../../skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](../../skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
 
-## Painted storybook
+## Morph UI · Mono and · Flood
+
+One element, never cut, becomes a dozen app states — a button, a loader, a player, a slider that stretches past its
+max, a toggle flipped on the beat, a liquid tab indicator, a chart that draws itself, a command palette, a toast —
+driven by a cursor with real clicks and drags, on a song's beat grid, looping. **Mono** is the clean one (warm grey,
+black and white); **Flood** is the full, colourful one (every section floods a new colour from the cursor). For product
+demos, ads and b-roll that shows an app working.
+
+<p align="center">
+  <img src="../images/morph-ui.gif" width="600" alt="Left: a black-and-white shape morphing between app states on warm grey. Right: the Keymatic flow on colour floods: keyword chip, Direct message with a button">
+</p>
+<p align="center"><sub>Left: Mono (button → player → slider → toggle → tabs → chart → ⌘K → toast). Right: Flood, Keymatic's flow "Do comentário ao Direct" ("from the comment to the Direct"). Watch Mono with its music: <a href="../videos/morph-ui-mono.mp4">morph-ui-mono.mp4</a>.</sub></p>
+
+```bash
+clideo beatgrid song.mp3 --json beats.json      # BPM and downbeats: everything lands on the grid
+# states on the grid → one frame per beat to check → render at 240 fps → 4 subframes blended to 60 fps
+```
+How it is built, the rules and both examples: [`morph-ui.md`](../../skills/clideo/references/morph-ui.md),
+[`examples/morph-ui/`](../../skills/clideo/examples/morph-ui). The look follows the open prompt template
+"one shape, a dozen UI states" by @twoclipping; all code is CLIdeo's.
+
+## Painted Storybook
 
 A ninth look, for when the idea is a little story with a character: watercolour fills and boiling ink painted with
 p5.brush, a character turned through drawn key views with 31 emotions and painted reactions (!, ?, sweat, hearts, a

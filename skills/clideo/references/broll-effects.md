@@ -38,17 +38,41 @@ draws, throw to the next (whizz ~0.6 s), pull back to end. Highlight 0.05–0.3 
 line is said.
 
 ## 2. `Typewriter` — words typed on paper
-Letters strike on a fixed grid like a real machine (same advance per key), each a little off its baseline, tilted and
-inked unevenly; the carriage moves so the strike point stays put, the paper jolts on every key and feeds up on a
-carriage return; when the typing ends the text glides to the centre. Marks afterwards: marker, underline, strike.
+Two looks; both put letters on a fixed grid like a real machine (same advance per key), each a little off its baseline,
+tilted and inked unevenly, appearing on the typebar's impact; marks afterwards (marker, underline, strike).
+
+**Pack look — matches the After Effects "Typewriter" opener** (soundeleon, Videohive) **frame for frame**, using that
+template's own assets when the user owns them (licensed: they stay on the machine, never in a repository):
+```bash
+clideo typewriter-pack "<…/Typewriter - AE Opener (soundeleon)/Assets>" --name typewriter-soundeleon   # once
+clideo sfxlib index "<…/Assets/Audio>"                                                                  # its key sounds
+```
+The importer finds the strike sequences ("Key 01…03": the photographed machine with a typebar striking, 6–7 frames at
+30 fps; "Key Space"), the paper and ink textures and the paper bail, scales them to 1920 px and writes
+`$CLIDEO_ENGINE/public/clideo/packs/<name>/pack.json`. Then:
+```json
+{"lines": ["vídeo bom não é sorte."], "pack": "clideo/packs/typewriter-soundeleon/pack.json", "seed": 4,
+ "durationInSeconds": 6.8, "width": 1920, "height": 1080, "fps": 30}
+```
+Composition (measured on the template's render): paper filling the frame with grain; Cutive Mono (the template's face)
+at 4.7 % of the width, centred at 47 % of the height, ink a soft grey (RGB ≈ 88 on paper ≈ 159) with the ink texture
+clipped to the letters; the bail's ribbed knob at the top (lower edge ~100 px down at 1920); the machine plate framed
+22.8 % low so only the ribbon band and the type guide show; for every letter one of the 3 typebar sequences plays,
+the letter appearing on its impact frame (index 2), the space bar's sequence on spaces; a warm desaturated grade, a
+strong vignette (corners ≈ 38 % of the centre), lifted blacks, flicker, grain and gate weave; a hair of paper jolt per
+key and a slow 2.5 % push. Portrait (9:16) keeps the look: the machine scaled up to a ~30 % band with the strike point
+centred, the text at 10 % of the width, earlier lines feeding up on a carriage return. Defaults with a pack:
+`cps` 7, `startS` 0.6, `film` on, `font` "cutive".
+
+**Procedural look** (no pack): the same layout drawn in code (paper noise, a dark platen, a type guide), the carriage
+moving so the strike point stays put (`follow`), the text gliding to the centre at the end.
 ```json
 {"lines": ["vídeo bom não", "é sorte."], "cps": 10, "startS": 0.4, "seed": 7, "durationInSeconds": 4.2,
  "marks": [{"atS": 3.2, "line": 1, "from": 0, "to": 7, "kind": "marker"}]}
 ```
-`cps` (13; ~8 reads as deliberate), `pauseAfterPunctS` (0.22), `returnS` (0.55), `fontPx` (9 % of the width),
-`paper`, `ink`, `follow` (true), `machineSrc` (optional picture of a typewriter front over the bottom edge — the
-user's licensed pack can supply one locally). Font: Special Elite (Apache 2.0), fetched by `clideo setup`.
-Timing is seeded: the same `seed` gives the same rhythm and the same misalignments, so picture and sound agree.
+Common props: `cps` (13 procedural / 7 pack), `pauseAfterPunctS` (0.22), `returnS` (0.55), `fontPx`, `font`
+("cutive" | "special-elite"), `marks`, `film`. Timing is seeded: the same `seed` gives the same rhythm and the same
+misalignments, so picture and sound agree.
 
 ## 3. Sound cues
 ```bash
@@ -58,6 +82,9 @@ clideo broll-sfx typewriter type-props.json --at 3.0 --out cues.json
 - Screen3D: a whoosh on every camera move of size ≥ 18 (rotation degrees + 60 per zoom doubling + 90 per picture
   width travelled; ≥ 45 = big), **peak** on the move's fastest moment; marker/underline → marker scribble; box/circle
   → pop. Drifts stay silent.
-- Typewriter: one key per strike (`typewriter key`, ±6 % rate and ±1.5 dB jitter), the space bar on spaces, the
-  carriage-return/bell (`typewriter ending`) between lines; falls back to `keyboard` when the library has no typewriter.
+- Typewriter: one key per strike on the letter's impact (`typewriter key`, ±6 % rate and ±1.5 dB jitter), the space bar
+  on spaces, the carriage return (`typewriter ending`) between lines and the bell 0.3 s after the last letter (props
+  `endBell: false` to drop it); falls back to `keyboard` when the library has no typewriter. With the soundeleon pack
+  indexed these are its own Key.wav, Space Key.wav and Ending.wav. SFX-only clips this spiky are what `clideo
+  finalize`'s soft clip + limiter path is for (measured: −14.3 LUFS, −2.8 dBTP on the 16:9 render).
 - `--at` is where the clip starts in the reel. Then `clideo mix` places them (sfx.md §4).
