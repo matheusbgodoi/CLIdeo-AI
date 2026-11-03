@@ -1,0 +1,76 @@
+# SFX — the user's library, what each sound is for, and placing it on the frame
+
+Sound effects are attention cues: each one marks a picture event (a cut, a panel, a word appearing, a reveal). A sound
+with no event on screen is noise. Placement and level matter more than the file.
+
+## 1. Where sounds come from (in this order)
+1. **The user's own library**, through a private catalogue (`clideo sfxlib`). The files stay where they are and are
+   never copied into the skill or a repo: Epidemic Sound, Mountain Audio, SoundJay, Videohive/AE packs and the CRIAs
+   extension's SFX allow use in videos, not redistribution.
+2. **Generated on demand** when the library lacks a sound (a snore, a robot beep, a magic sparkle): ElevenLabs
+   sound generation (`POST /v1/sound-generation`, `{"text", "duration_seconds" ≤ 22, "prompt_influence"}`, works on
+   the free plan, measured 2026-11-03). Keep generated files in `~/.config/clideo/sfx-generated/`; index that folder.
+3. **Synthesized** (`clideo sfx whoosh|impact|pop`): own, royalty-free, shippable — the fallback with no library.
+
+## 2. The catalogue
+```bash
+clideo sfxlib index "<folder>" ["<folder>" ...]   # measure + tag every audio file (re-run after adding sounds)
+clideo sfxlib stats                               # counts per category
+clideo sfxlib find "whoosh short -scribble" --n 8 # words score on category (3), tag (2), name (1); "-word" excludes
+clideo sfxlib pick riser --seed 2
+```
+`$CLIDEO_SFX_LIB` (default `~/.config/clideo/sfx-library.json`). Each entry: `id` (`whoosh-04`), `path`, `category`,
+`tags` (length: very-short/short/medium/long; attack: hard/soft; brightness: bright/mid/dark; multi-hit; words from
+the name), `kind` (one-shot, long-take > 8 s, loop for ambiences, music), `durationS`, `onsetS` (first sample within
+30 dB of the peak), `peakS` (loudest 10 ms), `peakDb`, `attackMs`, `brightness` (spectral centroid, Hz), `align`.
+
+Classification: the **file name** decides first (`Appear Enter` in a "UI Cliques" folder is a pop), then the
+**folder** ("Risers e Drops", "Typewriter"), then the **sound** (a level that keeps rising → riser; < 0.35 s →
+click/pop by brightness; > 8 s → ambience). Music only when the name says so (Epidemic tracks credited to an artist,
+"instrumental version"), never by length — a 43 s keyboard take is a keyboard take. A pack made of one instrument
+(the typewriter opener) keeps its keys in its own category.
+
+## 3. What each category is for
+| Category | Picture event | Align | Level (peakDb) |
+|---|---|---|---|
+| whoosh / swoosh | layout change, camera throw, panel or card flying in, a whip | **peak** on the fastest frame | −10 big, −15 small |
+| riser | the 1–4 s **before** a reveal or the drop (the "suspense" build) | **end** on the reveal | −14, rising into it |
+| drop / boom / braam | the reveal itself, the biggest beat, the hook's payoff | onset | −8 to −10 |
+| impact / hit | a slam, a stamp, a number landing | onset | −10 |
+| pop / appear | a word, sticker, badge or card appearing | onset | −13 to −17 |
+| click / mouse-click | a cursor click on a UI, a toggle | onset | −16 |
+| keyboard / typewriter | typing on screen — one strike per character | onset | −15 ± 1.5, rate ±6 % |
+| notification / ding | a DM, a message, a lightbulb idea | onset | −13 |
+| scribble / marker | a highlight being drawn, a drawn panel appearing | onset | −16 |
+| rewind / tape | going back in time, a "wait — rewind" beat | onset | −12 |
+| cash / camera shutter | money, a sale; a screenshot, a photo | onset | −13 |
+| glitch | a digital error, a hard tech transition | onset | −14 |
+| ambience | under a scene with no voice (night, café) | — | −20 to −24, faded |
+
+Viral-edit conventions behind the table ([H] creator practice, not platform rules): whoosh on transitions, pop on
+text, click on cursor, keys on typing, riser → drop on the reveal, tape rewind for flashbacks.
+
+## 4. Placing them — the mixer does the arithmetic
+In the audio plan (`audio.md`), an `sfx` entry names a sound and the **picture time** it belongs to:
+```json
+{"sfx": "whoosh-04", "atS": 4.33, "peakDb": -10}
+{"find": "typewriter key -space", "category": "keyboard", "seed": 3, "atS": 1.21, "peakDb": -15, "rate": 0.97}
+{"category": "riser", "atS": 8.0, "align": "end", "peakDb": -14}
+{"path": "/abs/night.mp3", "atS": 0, "gainDb": -20, "durS": 11, "fadeInS": 0.6, "fadeOutS": 1.0}
+```
+`mix.py` shifts each sound so its **onset / peak / end** lands on `atS` (a whoosh peaking 0.36 s into its file starts
+0.36 s early), trims what would fall before 0 s, and sets the level of its loudest moment to `peakDb` — so sounds from
+different packs sit together. `find` picks among the best matches by `seed` (varied, never the same file twice in a
+row) and falls back to `category`; `rate` changes speed and pitch together.
+
+B-roll effects write their own cues from the same props the render uses: `clideo broll-sfx screen3d|typewriter
+props.json --at S --plan audio-plan.json` (`broll-effects.md`).
+
+## 5. Rules
+- Every sound belongs to an event you can point at on screen; verify after the mix (the loudest moments of the mix
+  land on the event times — measure, don't trust the plan).
+- Vary: no identical file back-to-back; repeated strikes get `rate` and level jitter.
+- Density: at most about one SFX per ~2 s under speech ([H]); a burst is fine when the picture bursts (typing).
+- Under a voice, SFX sit below it: whooshes peak ≥ 6 dB under the voice peaks.
+- Deliver with `clideo finalize`: spiky SFX-only mixes go through a peak limiter first so they reach −14 LUFS without
+  clipping (measured: a typewriter clip came out −16.7 LUFS / +3.3 dBTP before, −14.3 / −1.5 after).

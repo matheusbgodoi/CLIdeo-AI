@@ -31,15 +31,20 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | `analyze` | `analyze.py` | `VIDEO OUTDIR [--lang en] [--no-transcript] [--no-ocr] [--model medium] [--cut-score 0.2] [--sample-fps 2]` — shots, pace, palette, motion, on-screen text, loudness/BPM, transcript → report.md + analysis.json + sheets (analyze.md) |
 | `dub` | `dub.py` | `prepare VOICE segments.json --lang pt --to en` · `voice segments.json OUTDIR --engine say\|elevenlabs\|command [--voice] [--lang]` · `words dub.wav words_dub.json --lang en --segments segments.json` · `mix ORIGINAL dub.wav OUT.wav [--separate \| --plan audio-plan.json --root DIR]` (dub.md) |
 | `version` / `update` | `update.mjs` | `version [--check]` · `update [vX.Y.Z]` — releases (releases.md) |
-| `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo` or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
+| `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo`, `Screen3D`, `Typewriter` (b-roll clips sized by their props) or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
 | `key` | `key-clip.py` | `IN OUT.webm [--mode green\|white\|black (green)] [--start S (0)] [--end S] [--strength K (1.0)] [--no-despill] [--black-until S (0)] [--black-strength K (2.0)] [--preview PNG]` |
 | `capture` | `capture-page.sh` | `URL OUT.png [css_height (3600)] [css_width (1100)] [light]` — 2× density, dark unless `light`; Chrome from `$CHROME_BIN`, else Google Chrome / chromium on PATH |
 | `sfx` | `sfx.py` | `whoosh\|impact\|pop OUT.wav [--dur S (0.45 / 0.7 / 0.12)] [--seed N (1)]` |
-| `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md |
-| `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)]` — two-pass loudnorm, TP −1.5 target, H.264 yuv420p, AAC 192k, faststart |
+| `sfxlib` | `sfxlib.py` | `index DIR...` · `find QUERY [--n 8] [--max-dur S]` (`-word` excludes) · `pick CATEGORY [--seed N]` · `stats` · `[--lib PATH]` — private catalogue of the user's SFX (sfx.md) |
+| `broll-sfx` | `broll-sfx.mjs` | `screen3d\|typewriter PROPS.json [--at S] [--out CUES.json \| --plan AUDIO_PLAN.json]` — sound cues from a b-roll effect's props (broll-effects.md) |
+| `lut` | `lut.py` | `index DIR...` · `list [--kind log\|normal] [--camera C]` · `detect IN` · `apply IN OUT --look NAME [--log CAMERA] [--strength 1] [--prores]` · `compare IN OUT.png --look NAME [--log CAMERA] [--strength S] [--at 1]` (lut.md) |
+| `retention` | `retention.py` | `VIDEO [--words W.json] [--lang pt] [--json OUT]` — content-engineering check of a finished reel (retention.md) |
+| `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md; `voice` optional; `sfx` entries by `path`, catalogue `sfx` id, or `find`/`category` + `seed`, aligned by `align` with `peakDb`, `rate`, `durS`, fades (sfx.md §4) |
+| `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)]` — two-pass loudnorm, TP −1.5 target (spiky audio goes through an oversampled peak limiter first, up to 3 passes), H.264 yuv420p, AAC 192k, faststart |
 | `sheet` | `contact-sheet.sh` | `VIDEO OUT.png [every_n (10)] [crop_y:crop_h]` |
 | `post-caption` | `post-caption.mjs` | `CAPTION.txt [--lang pt\|en (pt)] [--keyword WORD] [--json]` — post-caption rules (post-caption.md §7); exit 1 on errors |
 | `animate` | `animate/tools/<tool>.mjs` | `TOOL [args]` — `build PIECE`, `still PIECE T1,T2 OUT.png [--scale 0.5]`, `tile PIECE OUT.png FRAMES...`, `export PIECE [--no-audio] [--no-captions] [--share] [--from N --to N]`, `review PIECE`, `storyboard`, `gallery`, `capture`, `beats`, `voice`, `textcheck`, `compare`, `framehash` (flags: each tool's header and `animate/ANIMATE.md`) |
+| `paint` | `paint.mjs` | `new PIECE_DIR` · `render PIECE_DIR [--clip --out=… \| --sheet=T,… --out=… \| --stills=… \| --strip=A:B \| --frames --workers=N \| --encode] [--range=A:B] [--fps=24] [--audio=F] [--chrome=PATH]` · `install` — painted storybook kit (paint/ANIMATION_GUIDE.md); runtime `$CLIDEO_PAINT_RUNTIME` (default `~/.cache/clideo/paint`) |
 | `create align` | `scripts/create/align.py` | `TAKE SCRIPT.txt OUT.json [--lang pt] [--prompt TEXT] [--model REPO]` — script words with Whisper times (mlx-whisper, else openai-whisper) |
 | `create retime` | `scripts/create/retime.py` | `--take W --words J --out-wav W --out-words J [--lead .25] [--pads JSON] [--fit CMD] [--tail-take W --tail-words J --tail-from WORD] [--tail-gap .35] [--hold 3]` — silence only in existing pauses |
 | `create extend_music` | `scripts/create/extend_music.py` | `SRC OUT --end S [--bpm N] [--content-end S] [--at S] [--beats-per-bar 4]` |

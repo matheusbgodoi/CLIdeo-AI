@@ -8,8 +8,9 @@ This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use*
 - The CLI is `skills/clideo/scripts/clideo.mjs` (inside the skill, so installed copies run on their own); `bin/clideo.mjs` only forwards to it. A new command or flag goes there and into the `references/engine.md` CLI table.
 - `SKILL.md` is the router: keep it short (≈ 100 lines), rules and commands only; details go to `references/*.md`, one topic per file, linked from the "Read when" table.
 - Every number in a reference states its source in `references/sources.md` or is marked as a heuristic.
-- Everything here is original CLIdeo AI code (MIT). Never copy code from other projects into it; depend only on npm/pip packages pinned in `engine/remotion/package.json` and `scripts/setup.mjs`. The one vendored exception is `animate/` (below), whose license must stay with it.
+- Everything here is original CLIdeo AI code (MIT). Never copy code from other projects into it; depend only on npm/pip packages pinned in `engine/remotion/package.json`, `paint/package.json` and `scripts/setup.mjs`. The vendored exceptions are `animate/` and `paint/` (below), whose licenses must stay with them.
 - `skills/clideo/animate/` is vendored from cth9191/animate (MIT): keep its `LICENSE`, change nothing there except what `animate/UPSTREAM.md` lists, and update it by copying upstream again. CLIdeo AI code that drives it lives outside (`scripts/animate-runtime/`, `PaperCard`, `references/animated-broll.md`).
+- `skills/clideo/paint/` is vendored from JohnHeibel/ClaudeAnimationBase (MIT): keep its `LICENSE`, change nothing there except what `paint/UPSTREAM.md` lists. CLIdeo code that drives it is `scripts/paint.mjs`.
 - The engine is a standalone Remotion project: `engine/remotion/` (package.json, tsconfig.json, `clideo/` → the workspace's `src/clideo/`). Keep `projects/` and the workspace's `public/` preserved by `setup.mjs`; machine paths come from `scripts/paths.mjs` (`$CLIDEO_ENGINE`, `$CLIDEO_VENV`).
 
 ## Validate a change

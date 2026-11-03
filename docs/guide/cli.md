@@ -1,0 +1,86 @@
+[← CLIdeo AI](../../README.md) · [All guides](README.md)
+
+# CLI, agent references and repository layout
+
+
+The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` (agents use this form), or `clideo <command>` after `npm i -g github:matheusbgodoi/CLIdeo-AI`.
+
+```bash
+clideo setup [--skip-pip] [--engine DIR]
+clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
+clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
+clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
+clideo check P                                      # validate the caption timeline
+clideo render COMPOSITION P OUT [remotion flags]    # CaptionTrackVideo, Screen3D, Typewriter or a per-reel composition
+clideo key IN OUT.webm [--mode green|white|black] [--start S] [--black-until S] [--preview PNG]
+clideo capture URL OUT.png [css_height] [css_width] [light]
+clideo sfx whoosh|impact|pop OUT.wav [--dur S]
+clideo sfxlib index DIR... | find QUERY | pick CATEGORY | stats   # private catalogue of your SFX library
+clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   # sound cues for a b-roll effect
+clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA] | compare IN OUT.png --look NAME
+clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
+clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
+clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
+clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
+clideo post-caption CAPTION.txt [--lang pt|en] [--keyword WORD]   # post caption rules: length, <=5 tags, one CTA, no hype
+clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
+clideo denoise IN OUT [--strength 12]              # AI noise reduction
+clideo reframe IN OUT.mp4 [--aspect 9:16]           # face-tracking vertical crop
+clideo analyze VIDEO OUTDIR                         # measured breakdown of a reference
+clideo dub prepare|voice|words|mix ...              # localization
+clideo version --check · clideo update              # releases
+clideo create TOOL [args]                           # create mode: tts, eleven_web, music, align, retime, extend_music, frames, finish, qc
+```
+
+Every flag and default: [`references/engine.md`](../../skills/clideo/references/engine.md).
+
+## Documentation map
+
+| Topic | File |
+|---|---|
+| Entry point for agents (hard rules, defaults, workflow, commands) | [`SKILL.md`](../../skills/clideo/SKILL.md) |
+| Default preset | [`viral-split.md`](../../skills/clideo/references/viral-split.md) |
+| Stage-by-stage workflow and delivery | [`workflow.md`](../../skills/clideo/references/workflow.md) |
+| Spoken language, pt-BR, adding a language | [`language.md`](../../skills/clideo/references/language.md) |
+| Cutting rules and pacing | [`cutting.md`](../../skills/clideo/references/cutting.md) |
+| Full/split stage, face measurement, fixed caption place | [`layouts.md`](../../skills/clideo/references/layouts.md) |
+| Caption track and spec fields | [`captions.md`](../../skills/clideo/references/captions.md) |
+| Post caption: facts vs practice, hook/CTA/hashtags, checker, evals | [`references/post-caption.md`](../../skills/clideo/references/post-caption.md) |
+| B-roll, keying, page captures, badges | [`broll.md`](../../skills/clideo/references/broll.md) |
+| Drawn/animated b-roll | [`animated-broll.md`](../../skills/clideo/references/animated-broll.md) |
+| 3D screen camera, typewriter, their SFX cues | [`broll-effects.md`](../../skills/clideo/references/broll-effects.md) |
+| SFX library: catalogue, categories, alignment, levels | [`sfx.md`](../../skills/clideo/references/sfx.md) |
+| LUTs: log vs normal, looks | [`lut.md`](../../skills/clideo/references/lut.md) |
+| Content engineering: retention rules and the check | [`retention.md`](../../skills/clideo/references/retention.md) |
+| Safe zones | [`safe-zones.md`](../../skills/clideo/references/safe-zones.md) |
+| Motion overlays | [`motion-overlays.md`](../../skills/clideo/references/motion-overlays.md) |
+| Audio plan, voice, music, SFX, loudness | [`audio.md`](../../skills/clideo/references/audio.md) |
+| QA and hand-off | [`qa.md`](../../skills/clideo/references/qa.md) |
+| Setup, CLI, components, props | [`engine.md`](../../skills/clideo/references/engine.md) |
+| Create mode (ads/product films from a brief) | [`create.md`](../../skills/clideo/references/create.md), [`create-direction.md`](../../skills/clideo/references/create-direction.md), [`create-voice.md`](../../skills/clideo/references/create-voice.md), [`create-music.md`](../../skills/clideo/references/create-music.md) |
+| User/brand profile | [`profiles.md`](../../skills/clideo/references/profiles.md) |
+| Noise reduction · reframing · reference analysis · dubbing | [`denoise.md`](../../skills/clideo/references/denoise.md), [`reframe.md`](../../skills/clideo/references/reframe.md), [`analyze.md`](../../skills/clideo/references/analyze.md), [`dub.md`](../../skills/clideo/references/dub.md) |
+| Releases and updates | [`releases.md`](../../skills/clideo/references/releases.md) |
+| Provenance of every rule | [`sources.md`](../../skills/clideo/references/sources.md) |
+
+## Repository layout
+
+```
+skills/clideo/
+  SKILL.md                   entry point: hard rules, defaults, workflow, commands, reference map
+  agents/openai.yaml         Codex display metadata
+  references/                one topic per file: viral-split, workflow, cutting, layouts, captions, broll,
+                             broll-effects, animated-broll, audio, sfx, lut, retention, create*, engine, sources…
+  engine/remotion/clideo/    Remotion entry: caption track, hook cards, stage (full/split), page b-roll,
+                             Screen3D, Typewriter, GitHub badge, paper card, safe slots, eases, language lists
+  animate/                   vendored cth9191/animate (MIT): canvas animation kit, 7 styles, tools
+  scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, transcribe, silences, key-clip,
+                             capture-page, sfx, sfxlib, broll-sfx, mix, finalize, lut, retention, analyze,
+                             denoise, reframe, dub, create/, contact-sheet, animate-runtime
+  templates/                 ReelWithOverlays.tsx
+  examples/                  spec.json, five-repos/ and calendario-2030/ (composition + spec + audio plan),
+                             animated-broll/ (superpoderes, calendario, codigo, resultados, trofeu: drawn panels)
+bin/clideo.mjs               npm/npx entry, forwards to the skill's CLI
+docs/                        guide/ (one page per topic), use cases, images, short videos with sound
+tests/                       node --test (plan, timeline, stage, create, broll, sfxlib, lut, retention, …)
+```

@@ -1,6 +1,7 @@
 node_modules/
 .DS_Store
 *.mp4
+!docs/videos/*.mp4
 *.mov
 *.wav
 *.otf
