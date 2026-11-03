@@ -46,7 +46,7 @@ export function notice(command) {
     try { spawn(process.execPath, [fileURLToPath(import.meta.url), "--refresh"], { detached: true, stdio: "ignore" }).unref(); } catch {}
   }
   if (c?.tag && newer(c.tag, localVersion())) {
-    if (process.env.CLIDEO_AUTO_UPDATE === "1") { update(c.tag); return; }
+    if (process.env.CLIDEO_AUTO_UPDATE === "1") { update(c.tag).catch(() => {}); return; }
     console.error(`CLIdeo ${c.tag} is available (installed ${localVersion()}) — run \`clideo update\` (notes: ${c.url})`);
   }
 }
@@ -61,11 +61,22 @@ export async function version(args) {
   else console.log(`${v} — up to date (latest release ${r.tag})`);
 }
 
-export function update(tag) {
-  const ref = tag ? `#${tag.startsWith("v") ? tag : "v" + tag}` : "";
+/**
+ * Which release `clideo update` installs: the one asked for; else the latest release read from GitHub now
+ * (the background cache can be days old), the cache only when GitHub cannot be reached; never one older than
+ * or equal to the installed version unless asked for explicitly (null = nothing to do).
+ */
+export function updateTarget({ asked, latest, cached, installed }) {
+  if (asked) return asked.startsWith("v") ? asked : `v${asked}`;
+  const tag = latest?.tag || cached?.tag;
+  return tag && newer(tag, installed) ? tag : null;
+}
+
+export async function update(tag) {
   const run = (cmd, a) => { console.log(`$ ${cmd} ${a.join(" ")}`); const r = spawnSync(cmd, a, { stdio: "inherit" }); if (r.status !== 0) throw new Error(`${cmd} exited with ${r.status}`); };
-  const target = ref || (readCache()?.tag ? `#${readCache().tag}` : "");
-  run("npx", ["-y", `github:${REPO}${target}`, "install"]);
+  const target = updateTarget({ asked: tag, latest: tag ? null : await latestRelease(), cached: readCache(), installed: localVersion() });
+  if (!target) { console.log(`${localVersion()} — up to date`); return; }
+  run("npx", ["-y", `github:${REPO}#${target}`, "install"]);
   const installed = join(process.env.CLIDEO_AGENTS_DIR || join(homedir(), ".agents", "skills"), "clideo", "scripts", "clideo.mjs");
   if (existsSync(installed)) run(process.execPath, [installed, "setup", "--skip-pip"]);
   console.log("updated — new sessions of your agent load the new skill");
