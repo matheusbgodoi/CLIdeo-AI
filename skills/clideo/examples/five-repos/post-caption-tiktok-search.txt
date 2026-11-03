@@ -1,0 +1,7 @@
+5 repositórios do GitHub que deixam o Claude Code mais útil.
+
+Tem skill que tira a cara de IA genérica do design, scraping com manual de captcha, edição de vídeo, segurança oficial da Cloudflare e a legislação brasileira em markdown.
+
+Qual você instalaria primeiro?
+
+#GitHub #ClaudeCode #OpenSource #DevBrasil

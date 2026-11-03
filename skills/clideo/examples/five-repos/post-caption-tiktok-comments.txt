@@ -1,0 +1,7 @@
+Seu agente de código não é burro. Ele só está sem ferramenta.
+
+Esses são os 5 repositórios do GitHub que eu uso no Claude Code: design, scraping, vídeo, segurança e legislação.
+
+Qual deles faz mais falta no seu projeto hoje?
+
+#ClaudeCode #GitHub #AgentesDeIA

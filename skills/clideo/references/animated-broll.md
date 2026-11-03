@@ -33,7 +33,7 @@ folder; read the piece's `ANIMATION_GUIDE.md` first (storyboard → shot by shot
 user's characters as new files next to `src/clawd.js` (keep a brand's approved identity: shapes, colours, proportions),
 `clideo paint render <piece> --sheet=… --out=…` to check, `--clip --out=out/video.mp4` to finish (1920×1080 by
 default; set the canvas for 1080×1920). The picture has no audio: add sound per event with the SFX catalogue
-(`sfx.md`, use case 21). Measured on an M5: 50–110 ms per frame for the demo scene.
+(`sfx.md`; `docs/use-cases.md` "Sound on a silent animation or b-roll"). Measured on an M5: 50–110 ms per frame for the demo scene.
 
 ## 3. Gates inside a reel
 The toolkit's own three check-ins (story, look, storyboard) are for standalone videos. Inside a reel the CLIdeo AI gates apply:

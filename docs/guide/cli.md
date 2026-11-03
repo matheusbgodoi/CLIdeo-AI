@@ -22,8 +22,9 @@ clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check
 clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
 clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
-clideo post-caption CAPTION.txt [--lang pt|en] [--keyword WORD]   # post caption rules: length, <=5 tags, one CTA, no hype
+clideo post-caption CAPTION.txt [--platform instagram|tiktok] [--lang pt|en] [--keyword WORD] [--search "TERM"]   # per-platform caption rules
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
+clideo paint new|render PIECE [render flags]         # painted storybook characters
 clideo denoise IN OUT [--strength 12]              # AI noise reduction
 clideo reframe IN OUT.mp4 [--aspect 9:16]           # face-tracking vertical crop
 clideo analyze VIDEO OUTDIR                         # measured breakdown of a reference
@@ -45,7 +46,9 @@ Every flag and default: [`references/engine.md`](../../skills/clideo/references/
 | Cutting rules and pacing | [`cutting.md`](../../skills/clideo/references/cutting.md) |
 | Full/split stage, face measurement, fixed caption place | [`layouts.md`](../../skills/clideo/references/layouts.md) |
 | Caption track and spec fields | [`captions.md`](../../skills/clideo/references/captions.md) |
-| Post caption: facts vs practice, hook/CTA/hashtags, checker, evals | [`references/post-caption.md`](../../skills/clideo/references/post-caption.md) |
+| Post caption: which platform gets which caption, shared method, delivery | [`post-caption.md`](../../skills/clideo/references/post-caption.md) |
+| Instagram Reels caption | [`post-caption-instagram.md`](../../skills/clideo/references/post-caption-instagram.md) |
+| TikTok caption, its acceptance cases and pt-BR examples | [`post-caption-tiktok.md`](../../skills/clideo/references/post-caption-tiktok.md), [`post-caption-tiktok-evals.md`](../../skills/clideo/references/post-caption-tiktok-evals.md) |
 | B-roll, keying, page captures, badges | [`broll.md`](../../skills/clideo/references/broll.md) |
 | Drawn/animated b-roll | [`animated-broll.md`](../../skills/clideo/references/animated-broll.md) |
 | 3D screen camera, typewriter, their SFX cues | [`broll-effects.md`](../../skills/clideo/references/broll-effects.md) |

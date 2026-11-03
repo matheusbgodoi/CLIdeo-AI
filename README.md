@@ -19,7 +19,8 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 |---|---|---|
 | Understand the take | Word-level transcript in the spoken language + speech blocks; finds the hook, claims, payoffs, CTA, restarts; checks spoken facts | [Editing](docs/guide/editing.md) |
 | Cut and frame | Cuts only on speech-block edges or measured silence valleys (≤ −38 dB), frame-exact; `full` on the problem, `split` with b-roll on top when the speaker points up; face-tracking 16:9 → 9:16 | [Editing](docs/guide/editing.md) |
-| Captions | The CRIAs caption track — colour **hook**, **simple**, **editorial**, **CTA** — word-synced on one fixed baseline inside each platform's safe zones; the post caption to paste | [Captions](docs/guide/captions.md) |
+| Captions | The CRIAs caption track — colour **hook**, **simple**, **editorial**, **CTA** — word-synced on one fixed baseline inside each platform's safe zones | [Captions](docs/guide/captions.md) |
+| Post captions | The text to paste, written per platform: **Instagram Reels** (≤ 5 tags, comment → DM) and **TikTok** (For You + Search wording, relevant tags, no untested DM promise), checked by `clideo post-caption` | [Captions](docs/guide/captions.md#post-captions-for-instagram-and-tiktok) |
 | B-roll and effects | Keyed clips, real page captures, GitHub badges; a **3D screen camera** over a page with highlights drawn on it; **typewriter** titles; **LUTs** for log footage and looks | [Effects](docs/guide/effects.md) |
 | Animation | Hand-drawn animation that explains the line being said, in nine looks, cued to the spoken words | [Animation](docs/guide/animation.md) |
 | Audio | Voice leveling, AI noise reduction, a music bed under the voice, **SFX from your own library** landed on picture events, dubbing into another language, −14 LUFS | [Audio](docs/guide/audio.md) |
@@ -31,7 +32,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 
 | | |
 |:---:|:---:|
-| <img src="docs/images/caption-hooks.gif" width="360" alt="Caption hooks animating"><br><sub>**Caption hooks** — four styles, six palettes · [Captions](docs/guide/captions.md)</sub> | <img src="docs/images/animated-broll.gif" width="360" alt="Sketchbook animation drawing a cape and five tokens"><br><sub>**Drawn b-roll** cued to the words · [Animation](docs/guide/animation.md)</sub> |
+| <img src="docs/images/caption-hooks.gif" width="360" alt="Caption hooks animating"><br><sub>**Caption hooks** — four styles, six palettes; post captions for Instagram and TikTok · [Captions](docs/guide/captions.md)</sub> | <img src="docs/images/animated-broll.gif" width="360" alt="Sketchbook animation drawing a cape and five tokens"><br><sub>**Drawn b-roll** cued to the words · [Animation](docs/guide/animation.md)</sub> |
 | <img src="docs/images/screen3d.gif" width="300" alt="A GitHub page filmed in 3D with highlights"><br><sub>**3D screen camera** with highlights · [Effects](docs/guide/effects.md)</sub> | <img src="docs/images/typewriter.gif" width="300" alt="Words typed on paper"><br><sub>**Typewriter** titles with a key sound per letter · [Effects](docs/guide/effects.md)</sub> |
 | <img src="docs/images/animation-styles.gif" width="360" alt="Eight drawing styles side by side"><br><sub>**Drawing styles** · [Animation](docs/guide/animation.md)</sub> | <img src="docs/images/create-walkthrough.gif" width="360" alt="The real app as a browser card"><br><sub>**Create mode**: a product ad from a brief · [Create](docs/guide/create.md)</sub> |
 | <img src="docs/images/lut-looks.jpg" width="360" alt="Original and three LUT looks"><br><sub>**LUTs** from your own packs · [Effects](docs/guide/effects.md)</sub> | <img src="docs/images/reframe.png" width="360" alt="16:9 frame with a moving vertical crop"><br><sub>**Reframe** 16:9 → 9:16 following the face · [Editing](docs/guide/editing.md)</sub> |
@@ -93,7 +94,7 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 
 ## Use cases
 
-Raw take → finished reel · list videos ("5 repos that…") · captions only · long source → clips · animated explainer panels · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · "does it hold attention?". Each one, with what the agent does and where it stops for approval: [`docs/use-cases.md`](docs/use-cases.md).
+Raw take → finished reel · list videos ("5 repos that…") · captions only · post captions for Instagram and TikTok · long source → clips · animated explainer panels · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · "does it hold attention?". Each one, with what the agent does and where it stops for approval: [`docs/use-cases.md`](docs/use-cases.md).
 
 ## Documentation
 

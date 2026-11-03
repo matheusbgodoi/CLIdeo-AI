@@ -69,6 +69,9 @@ props.json --at S --plan audio-plan.json` (`broll-effects.md`).
 ## 5. Rules
 - Every sound belongs to an event you can point at on screen; verify after the mix (the loudest moments of the mix
   land on the event times — measure, don't trust the plan).
+- The sound must be the same kind of thing as the event: never a stand-in from another family (UI clicks as footsteps,
+  a phone notification for an idea) — when the library lacks it, generate the right foley (§1). Feedback on the first
+  painted demo, 2026-11-03: two such stand-ins were the weak spots.
 - Vary: no identical file back-to-back; repeated strikes get `rate` and level jitter.
 - Density: at most about one SFX per ~2 s under speech ([H]); a burst is fine when the picture bursts (typing).
 - Under a voice, SFX sit below it: whooshes peak ≥ 6 dB under the voice peaks.
