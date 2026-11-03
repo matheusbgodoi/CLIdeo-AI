@@ -35,3 +35,21 @@ test("finds strike sequences, the space bar, textures and the bail; writes a pac
   for (const k of ["paper", "ink", "bail"]) assert.ok(existsSync(join(engine, "public", pack[k])), k);
   assert.equal(pack.impactFrame, 2);
 });
+
+test("measures each sequence's impact frame and the strike point (where the typebar shows on impact)", () => {
+  const src = join(TMP, "Measured", "Assets");
+  const rest = "color=c=black@0.5:s=384x216,format=rgba";
+  const bar = `${rest},drawbox=x=115:y=86:w=10:h=24:color=white@1:t=fill`; // centre x 120 → 0.3125 of the width, inside the ribbon band
+  for (const [n, f] of [[1, rest], [2, rest], [3, bar], [4, rest]]) img(join(src, "Video", "Key 01", `Key 01_00${n}.png`), f);
+  for (const n of [1, 2]) img(join(src, "Video", "Key 02", `Key 02_00${n}.png`), rest);
+  const engine = join(TMP, "engine2");
+  const [cmd, ...pre] = python();
+  const r = spawnSync(cmd, [...pre, join(ROOT, "skills/clideo/scripts/typewriter-pack.py"), src, "--name", "m", "--width", "384"], { encoding: "utf8", env: { ...process.env, CLIDEO_ENGINE: engine } });
+  assert.equal(r.status, 0, r.stderr);
+  const pack = JSON.parse(readFileSync(join(engine, "public/clideo/packs/m/pack.json"), "utf8"));
+  assert.deepEqual(pack.impacts, [2, 2], "the bar's frame; a still sequence falls back to frame 2");
+  assert.ok(Math.abs(pack.strikeX - 0.3125) < 0.01, `strike point ${pack.strikeX}`);
+  const forced = spawnSync(cmd, [...pre, join(ROOT, "skills/clideo/scripts/typewriter-pack.py"), src, "--name", "m", "--width", "384", "--strike-x", "0.4"], { encoding: "utf8", env: { ...process.env, CLIDEO_ENGINE: engine } });
+  assert.equal(forced.status, 0, forced.stderr);
+  assert.equal(JSON.parse(readFileSync(join(engine, "public/clideo/packs/m/pack.json"), "utf8")).strikeX, 0.4);
+});

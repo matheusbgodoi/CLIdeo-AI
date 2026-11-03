@@ -48,25 +48,41 @@ clideo typewriter-pack "<…/Typewriter - AE Opener (soundeleon)/Assets>" --name
 clideo sfxlib index "<…/Assets/Audio>"                                                                  # its key sounds
 ```
 The importer finds the strike sequences ("Key 01…03": the photographed machine with a typebar striking, 6–7 frames at
-30 fps; "Key Space"), the paper and ink textures and the paper bail, scales them to 1920 px and writes
+30 fps; "Key Space"), the paper and ink textures and the paper bail, scales them to 1920 px, measures each sequence's
+impact frame (the frame that differs most from the machine at rest: 2, 2, 3) and the **strike point** — the column where
+the typebar shows on its impact frame (0.325 of the width, x ≈ 625 at 1920; `--strike-x` overrides) — and writes
 `$CLIDEO_ENGINE/public/clideo/packs/<name>/pack.json`. Then:
 ```json
-{"lines": ["vídeo bom não é sorte."], "pack": "clideo/packs/typewriter-soundeleon/pack.json", "seed": 4,
- "durationInSeconds": 6.8, "width": 1920, "height": 1080, "fps": 30}
+{"lines": ["vídeo bom", "não é sorte."], "pack": "clideo/packs/typewriter-soundeleon/pack.json", "seed": 4,
+ "durationInSeconds": 7.0, "width": 1920, "height": 1080, "fps": 30}
 ```
-Composition (measured on the template's render): paper filling the frame with grain; Cutive Mono (the template's face)
-at 4.7 % of the width, centred at 47 % of the height, ink a soft grey (RGB ≈ 88 on paper ≈ 159) with the ink texture
-clipped to the letters; the bail's ribbed knob at the top (lower edge ~100 px down at 1920); the machine plate framed
-22.8 % low so only the ribbon band and the type guide show; for every letter one of the 3 typebar sequences plays,
-the letter appearing on its impact frame (index 2) at a **fixed strike point** while the carriage — paper, text and
-bail together — moves one column left per letter (~70 ms), so the line grows to the left and ends centred, readable the
-whole time (measured on the template's own playback: the line's end stays put, the text grows leftwards); the space
-bar's sequence on spaces; a carriage return slides the paper back and feeds a line, never carrying a typed line out of
-the frame; the machine stays still (`follow: false` keeps the text still and centred; `endBell: false` drops the bell); a warm desaturated grade, a
-strong vignette (corners ≈ 38 % of the centre), lifted blacks, flicker, grain and gate weave; a hair of paper jolt per
-key and a slow 2.5 % push. Portrait (9:16) keeps the look: the machine scaled up to a ~30 % band with the strike point
-centred, the text at 10 % of the width, earlier lines feeding up on a carriage return. Defaults with a pack:
-`cps` 7, `startS` 0.6, `film` on, `font` "cutive".
+Geometry — read from the template's project file (`Typewriter CC (16.x).aep`, 3840×2160 comps; see sources.md),
+as fractions of the machine plate:
+- the machine frames sit 22.2 % (480/2160) low, so only the ribbon band and the type guide show; they stay still;
+- **each letter appears on its typebar's impact frame, centred on the strike point, on the print line** (Cutive Mono's
+  baseline 34.1 % (736/2160) below the plate's top, where the typebar meets the paper — the lifted ribbon covers the
+  foot of the line being typed, as in the template);
+- the carriage — paper, text and bail — moves one column left per letter (the escapement runs as the typebar falls,
+  1.5 frames after the impact, done 0.1 s after it), so the line grows to the left from the strike point;
+- a carriage return feeds one line (10 frames, eased) and then slides the paper back to column 0 (10 frames, linear);
+  after the last letter the paper feeds once more (starting 10 frames after its impact) and slides so the text ends
+  centred — the template's "Text Ending Position" move;
+- type: Cutive Mono, advance 0.5805 em (the face's 0.6055 with the template's −25 tracking), line feed 1.667 type sizes;
+  the template's size (8.33 % of the plate height, 90 px at 1080p) is the ceiling. The size shrinks so that **no typed
+  letter ever leaves the frame**: the longest line, growing left from the strike point, stays inside a 4 % margin, and a
+  line already typed, slid back to the margin by a return, fits to the right of it. The template itself lets long lines
+  run off the left edge; keep lines short (≤ 12 characters at 1080p keeps the template's size) — split longer text into
+  `lines`;
+- the strike point stays where the photograph has it: landscape fills the width with the plate (strike at 32.5 % of
+  the frame); portrait scales the plate to a ~30 % band and slides it sideways (never past an edge) to put the strike
+  point where the text fits;
+- the paper bail (Typewriter-Part, 172 % of the plate width) rides the carriage but not the line feed;
+- a warm desaturated grade, a strong vignette (corners ≈ 38 % of the centre), lifted blacks, flicker, grain and gate
+  weave; a hair of paper jolt per key and a slow 2.5 % push. Ink a soft grey with the ink texture clipped to the letters.
+
+`follow: false` keeps the text still and centred; `endBell: false` drops the bell. Defaults with a pack: `cps` 7,
+`startS` 0.6, `returnS` 0.7 (the feed plus the slide), `film` on, `font` "cutive". The clip needs ~1.0 s after the
+last letter for the final feed and slide, plus a hold.
 
 **Procedural look** (no pack): the same layout drawn in code (paper noise, a dark platen, a type guide), the carriage
 moving so the strike point stays put (`follow`), the text gliding to the centre at the end.
@@ -74,7 +90,7 @@ moving so the strike point stays put (`follow`), the text gliding to the centre 
 {"lines": ["vídeo bom não", "é sorte."], "cps": 10, "startS": 0.4, "seed": 7, "durationInSeconds": 4.2,
  "marks": [{"atS": 3.2, "line": 1, "from": 0, "to": 7, "kind": "marker"}]}
 ```
-Common props: `cps` (13 procedural / 7 pack), `pauseAfterPunctS` (0.22), `returnS` (0.55), `fontPx`, `font`
+Common props: `cps` (13 procedural / 7 pack), `pauseAfterPunctS` (0.22), `returnS` (0.55 procedural / 0.7 pack), `fontPx`, `font`
 ("cutive" | "special-elite"), `marks`, `film`. Timing is seeded: the same `seed` gives the same rhythm and the same
 misalignments, so picture and sound agree.
 
@@ -90,5 +106,5 @@ clideo broll-sfx typewriter type-props.json --at 3.0 --out cues.json
   on spaces, the carriage return (`typewriter ending`) between lines and the bell 0.3 s after the last letter (props
   `endBell: false` to drop it); falls back to `keyboard` when the library has no typewriter. With the soundeleon pack
   indexed these are its own Key.wav, Space Key.wav and Ending.wav. SFX-only clips this spiky are what `clideo
-  finalize`'s soft clip + limiter path is for (measured: −14.3 LUFS, −2.8 dBTP on the 16:9 render).
+  finalize`'s soft clip + limiter path is for (measured: −14.2 LUFS, −2.9 dBTP on the 16:9 and 9:16 renders).
 - `--at` is where the clip starts in the reel. Then `clideo mix` places them (sfx.md §4).

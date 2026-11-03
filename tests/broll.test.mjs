@@ -89,6 +89,58 @@ t("typing is repeatable per seed, one key cue per strike, a return cue between l
   assert.ok(Math.abs(cues[0].atS - (2 + a.strikes[0].atS)) < 1e-9);
 });
 
+t("pack typing: a carriage return leaves the template's line feed and slide (0.7 s) before the next line", () => {
+  const { typeText, PACK_TYPING } = load();
+  const a = typeText(["ab", "cd"], { ...PACK_TYPING, seed: 2 });
+  assert.equal(a.strikes[0].atS, 0.6);
+  assert.ok(Math.abs(a.strikes[2].atS - a.returns[0].atS - 0.7) < 1e-9);
+});
+
+// every typed letter, sampled through a whole clip, in frame coordinates
+const sweep = (lib, lines, W, H, strikeX) => {
+  const { typeText, PACK_TYPING, packLayout, carriageAt } = lib;
+  const typed = typeText(lines, { ...PACK_TYPING, seed: 4 });
+  const L = packLayout(lines, W, H, strikeX);
+  const fps = 30;
+  return { typed, L, at: (t) => ({ ...carriageAt(typed, L, t, fps), shown: typed.strikes.filter((s) => s.atS <= t && s.ch !== " ") }), end: typed.endS + 1.1 };
+};
+
+for (const [name, W, H, lines] of [
+  ["16:9, two lines", 1920, 1080, ["vídeo bom", "não é sorte."]],
+  ["16:9, one long line", 1920, 1080, ["vídeo bom não é sorte."]],
+  ["9:16, two lines", 1080, 1920, ["vídeo bom", "não é sorte."]],
+  ["9:16, three lines", 1080, 1920, ["o segredo", "de um vídeo", "bom"]],
+]) {
+  t(`typewriter pack (${name}): every letter is printed on the strike point, none leaves the frame, the text ends centred`, () => {
+    const lib = load();
+    const { typed, L, at, end } = sweep(lib, lines, W, H, 0.325);
+    for (const s of typed.strikes) {
+      const { originX } = at(s.atS);
+      assert.ok(Math.abs(originX + (s.col + 0.5) * L.adv - L.strikeX) < 1e-6, `"${s.ch}" (line ${s.line}, col ${s.col}) centred on the strike point`);
+    }
+    const margin = lib.TEMPLATE.marginW * W;
+    for (let t = 0; t <= end; t += 1 / 60) {
+      const { originX, shown } = at(t);
+      for (const s of shown) {
+        const left = originX + s.col * L.adv;
+        assert.ok(left >= margin - 1e-6 && left + L.adv <= W - margin + L.adv / 2 + 1e-6, `"${s.ch}" inside the frame at ${t.toFixed(3)} s (left ${left.toFixed(1)})`);
+      }
+    }
+    const { originX, fed } = at(end);
+    const longest = Math.max(...lines.map((l) => [...l].length));
+    assert.ok(Math.abs(originX + (longest * L.adv) / 2 - W / 2) < 1e-6, "the block ends centred");
+    assert.equal(fed, lines.length, "one feed per return and one after the last letter");
+    assert.ok(L.plateLeft <= 1e-6 && L.plateLeft + L.plateW >= W - 1e-6, "the machine covers the width");
+    assert.ok(Math.abs(L.plateLeft + 0.325 * L.plateW - L.strikeX) < 1e-6, "the strike point is where the photographed typebar hits");
+    if (W > H) assert.ok(Math.abs(L.strikeX - 0.325 * W) < 1e-6, "landscape keeps the photograph's strike point");
+  });
+}
+
+t("typewriter pack: short lines keep the template's type size (8.33 % of the plate height)", () => {
+  const { packLayout } = load();
+  assert.ok(Math.abs(packLayout(["your text"], 1920, 1080).size - 90) < 1e-6);
+});
+
 t("Morph UI tracks are pure and cyclic: the loop's last instant equals its first, value and speed", () => {
   const { track, step } = load();
   const g = { beats: 8, beat: 0.5 };
