@@ -7,6 +7,7 @@ This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use*
 - Language-dependent behaviour lives in `engine/remotion/clideo/lib/language.ts` (connector lists per language); add a language there with a case in `tests/plan.test.mjs`. Renamed option values keep working through `lib/legacyNames.ts`.
 - The CLI is `skills/clideo/scripts/clideo.mjs` (inside the skill, so installed copies run on their own); `bin/clideo.mjs` only forwards to it. A new command or flag goes there and into the `references/engine.md` CLI table.
 - `SKILL.md` is the router: keep it short (≈ 100 lines), rules and commands only; details go to `references/*.md`, one topic per file, linked from the "Read when" table.
+- Docs are written for agents first: one topic per reference file, a fact's evidence level stated (official / historical / ads guidance / practice), commands and flags exactly as the CLI accepts them. Platform-specific rules get their own file (e.g. `post-caption-instagram.md`, `post-caption-tiktok.md`) behind a shared router file.
 - Every number in a reference states its source in `references/sources.md` or is marked as a heuristic.
 - Everything here is original CLIdeo AI code (MIT). Never copy code from other projects into it; depend only on npm/pip packages pinned in `engine/remotion/package.json`, `paint/package.json` and `scripts/setup.mjs`. The vendored exceptions are `animate/` and `paint/` (below), whose licenses must stay with them.
 - `skills/clideo/animate/` is vendored from cth9191/animate (MIT): keep its `LICENSE`, change nothing there except what `animate/UPSTREAM.md` lists, and update it by copying upstream again. CLIdeo AI code that drives it lives outside (`scripts/animate-runtime/`, `PaperCard`, `references/animated-broll.md`).
@@ -15,7 +16,7 @@ This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use*
 
 ## Validate a change
 ```bash
-npm test                                                               # plan, timeline, stage, create (timeline tests use the engine workspace's esbuild)
+npm test                                                               # all suites, incl. docs.test.mjs (every CLI command documented, every reference reachable from SKILL.md, no dead links); engine-bundled tests use the workspace's esbuild
 node skills/clideo/scripts/setup.mjs --skip-pip                   # refreshes the engine workspace and runs tsc
 node skills/clideo/scripts/make-plan.mjs --words <words.json> --spec skills/clideo/examples/spec.json --out /tmp/plan.json --media <take.mp4>
 node skills/clideo/scripts/check-plan.mjs /tmp/plan.json          # must print OK

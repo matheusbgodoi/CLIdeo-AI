@@ -1,6 +1,6 @@
 [← CLIdeo AI](../../README.md) · [All guides](README.md)
 
-# Captions and the post caption
+# Captions and post captions
 
 ![Caption track: hook, simple, editorial, CTA](../images/caption-track.png)
 
@@ -23,11 +23,21 @@ One caption track, four modes, every card on the same baseline: a colour **hook*
 
 ![Simple running captions](../images/caption-simple.png)
 
-## Post caption
+## Post captions for Instagram and TikTok
 
-The reel ships with the text that goes under it. Instagram's own guidance is the frame — keywords in the caption text for search, at most five hashtags, no caption that "hacks" distribution — and the rest is editorial practice from a research dossier, kept apart from the facts: a first line that holds the promise when everything else is hidden, one action that actually exists, nothing the video does not show. `clideo post-caption` checks what a script can (2,200 characters, ≤ 5 topical tags, no `#viral`/`#fyp`, no Markdown, no reach promises, one CTA, the first line's length).
+The video ships with the text that goes under it, written for the platform it was edited for: a Reels edit gets an
+Instagram caption, a TikTok edit a TikTok caption, an `all-platforms` edit one of each — never the same text pasted
+twice. Each platform's own statements are the frame and are kept apart from editorial practice: a first line that
+holds the promise, one action that actually exists there, nothing the video does not show.
 
-The caption of the posted "calendário 2030" reel:
+| | Instagram Reels | TikTok |
+|---|---|---|
+| Discovery | Reels feed + search over the caption text | For You (watch behaviour) + Search (the caption names the subject the way people type it) |
+| Hashtags | ≤ 5 — a platform limit | 2–5 relevant — an editorial default, not a TikTok rule; `#fyp` gets no privilege (TikTok's own words) |
+| Comment → DM | allowed when the automation is live | only when it exists and was tested on TikTok |
+| Checker | `clideo post-caption FILE` | `clideo post-caption FILE --platform tiktok --search "TERM"` |
+
+The caption of the posted "calendário 2030" reel (Instagram):
 
 ```text
 6 meses separam essas duas animações feitas pelo Claude.
@@ -38,11 +48,30 @@ Se em 6 meses foi isso, como vai estar em 2027? Me conta nos comentários.
 
 #ClaudeAI #InteligenciaArtificial #Animacao #Programacao #Tecnologia
 ```
+<sub>(6 months separate these two animations made by Claude… how will it be in 2027? Tell me in the comments.)</sub>
+
+The "5 repos" reel on TikTok, written for search (one of three goal-specific versions in
+[`examples/five-repos/`](../../skills/clideo/examples/five-repos)):
+
+```text
+5 repositórios do GitHub que deixam o Claude Code mais útil.
+
+Tem skill que tira a cara de IA genérica do design, scraping com manual de captcha, edição de vídeo, segurança oficial da Cloudflare e a legislação brasileira em markdown.
+
+Qual você instalaria primeiro?
+
+#GitHub #ClaudeCode #OpenSource #DevBrasil
+```
+<sub>(5 GitHub repos that make Claude Code more useful: de-slop design, scraping with CAPTCHA manuals, video editing, Cloudflare's official security, Brazilian law in Markdown. Which would you install first?)</sub>
 
 ```
-$ clideo post-caption post-caption.txt
-391 chars (321 without hashtags), first line 56, 5 hashtags, CTA: comment, emojis 0
+$ clideo post-caption post-caption-tiktok-search.txt --platform tiktok --search "repositórios do GitHub"
+tiktok: 309 chars (265 without hashtags), first line 60, 4 hashtags, CTA: comment, emojis 0
 OK
 ```
 
-How it is written (facts vs practice, the procedure, the rubric, evals): [`references/post-caption.md`](../../skills/clideo/references/post-caption.md).
+How they are written — the shared method and routing, then each platform's facts, hooks, search, hashtags, CTAs,
+rubric and evals: [`post-caption.md`](../../skills/clideo/references/post-caption.md),
+[`post-caption-instagram.md`](../../skills/clideo/references/post-caption-instagram.md),
+[`post-caption-tiktok.md`](../../skills/clideo/references/post-caption-tiktok.md),
+[`post-caption-tiktok-evals.md`](../../skills/clideo/references/post-caption-tiktok-evals.md).

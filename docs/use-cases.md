@@ -62,54 +62,61 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 - **Gate 2**: the `_upload.mp4` per channel + caption `.txt`, QC numbers, licence notes (voice plan, SFX, 3D models).
 - Example and the notes of each review round: [`examples/create-ad/`](../skills/clideo/examples/create-ad).
 
-## 12. The post caption for a reel
+## 13. The post caption for a reel
 > "Preciso de uma legenda viral pro vídeo que você editou." ("I need a viral caption for the video you edited.")
 - "Legenda" here is the post text, not the burned captions (`references/language.md`). From the transcript and the edit plan: the promise in one sentence, one primary goal (a comparison reel that ends on a question → comments), 6–10 hook drafts, a body checked against the video, the reel's own question as the CTA, five topical hashtags, no "viral" promise.
-- `clideo post-caption` prints OK; the text goes to `~/Desktop/<title> - legenda.txt` and leads the hand-off, ready to paste, with a 3-line diagnosis and one alternative angle.
+- `clideo post-caption artifacts/post-caption-instagram.txt` prints OK; the text goes to `~/Desktop/<title> - legenda instagram.txt` and leads the hand-off, ready to paste, with a 3-line diagnosis and one alternative angle.
 - Example: `examples/calendario-2030/post-caption.txt` (`references/post-caption.md`).
 
-## 13. One reel for TikTok and YouTube Shorts too
+## 14. The TikTok caption
+> "Edita pro TikTok e faz a legenda." ("Edit it for TikTok and write the caption.") · "Adapta a legenda do Reels pro TikTok." ("Adapt the Reels caption for TikTok.")
+- The target is TikTok (`"safeZone": "tiktok"`), so the caption follows `references/post-caption-tiktok.md`: the subject named the way people search it in the first ~80–140 characters, value checked against the video, one CTA that exists on TikTok (no comment → DM promise unless that automation was tested there), 2–5 relevant hashtags as an editorial default, no `#fyp`.
+- `clideo post-caption artifacts/post-caption-tiktok.txt --platform tiktok --search "TERM"` prints OK → `~/Desktop/<title> - legenda tiktok.txt`, first in the hand-off. "Só a legenda" ("caption only") → only the text. Variants → search / saves / comments versions with the same facts.
+- Example: the three versions in `examples/five-repos/post-caption-tiktok-*.txt` and the pick explained in `references/post-caption-tiktok-evals.md` §4.
+
+## 15. One reel for TikTok and YouTube Shorts too
 > "Esse vídeo vai pro Reels, TikTok e Shorts." ("This video goes to Reels, TikTok and Shorts.")
 - Spec `"safeZone": "all-platforms"` (or `tiktok` / `youtube-shorts` for one platform): TikTok's deep bottom (704 px) and its button rail from y 360 narrow centred text to x 240–840; the QA render paints every platform's margins (`references/safe-zones.md`).
 - Same stage geometry (baseline y 1000, badges at y 446); check the contact sheet with `showSafeZones` before the final render.
+- Post captions: one for Instagram and one for TikTok, each written for its platform (`references/post-caption.md` §1); Shorts gets a title and description marked as not following platform research.
 
-## 13. Pick the drawing style by the line
+## 16. Pick the drawing style by the line
 > "Make the panel about the price drop look like a printed flyer" / "draw the growth as a graph"
 - Choose from the eight shipped looks (`animated-broll.md` §2): sketchbook for metaphors, crosshatch for how it works inside, cut-paper for stories and history, riso for offers and products, math for numbers, pixel for evolutions, isometric (light/dark) for products and infrastructure — or measure a new look from the user's references.
 - Paper looks go on the taped sheet; dark or full-bleed looks go in the split panel as a clip or as a full-screen b-roll moment. One style per section, never alternating shot to shot.
 
-## 14. Clean a noisy take
+## 17. Clean a noisy take
 > "There's an air conditioner in the background."
 - `clideo denoise take.mp4 take-clean.mp4` (DeepFilterNet3, 12 dB by default; `--report` prints the noise-floor change). Repair clipping first, denoise, then the voice chain.
 
-## 15. A horizontal take for a vertical reel
+## 18. A horizontal take for a vertical reel
 > "I recorded this in 16:9, make it a Reels."
 - `clideo reframe take.mp4 take-9x16.mp4 --zoom 1.4` before cutting; check the eye line against the safe area; edit `take-9x16.reframe.json` for a moment that needs a different framing and re-render with `--from-path`.
 
-## 16. "Make it like this"
+## 19. "Make it like this"
 > "Use this video as a reference."
 - `clideo analyze ref.mp4 ref/` → read `report.md` (pace, shot lengths, palette, type behaviour, loudness/BPM, hook/CTA) and the contact sheet; plan the edit or the create-mode film from the numbers, not from impressions.
 
-## 17. The same reel in English (or Spanish)
+## 20. The same reel in English (or Spanish)
 > "Make an English version of this reel."
 - `clideo dub prepare` → translate each phrase to its slot → `clideo dub voice` (ElevenLabs/local/macOS) → `clideo dub mix` with the edit's stems (or `--separate`) → `clideo dub words` → caption plan with `"language": "en-US"` → render. No lip sync: best for reels where the face is not in close-up the whole time, or as an audio-first version.
 
-## 18. A page shown in 3D, with highlights
+## 21. A page shown in 3D, with highlights
 > "Mostra o site em 3D com zoom e grifa o preço."
 - `clideo capture URL page.png` → read the coordinates of the lines to show → `Screen3D` props (camera keys or a preset, highlights on the spoken words) → render the clip → `clideo broll-sfx screen3d … --plan audio-plan.json` → place it full-frame or in the split panel. Effects guide: [`guide/effects.md`](guide/effects.md).
 
-## 19. A typed title
+## 22. A typed title
 > "Abre com 'vídeo bom não é sorte' numa máquina de escrever, com som."
 - `Typewriter` props (lines, speed, a marker on the key word) → render → `clideo broll-sfx typewriter` (one key per letter from the user's library) → mix.
 
-## 20. Colour with my LUTs
+## 23. Colour with my LUTs
 > "Aplica o Venice, gravei em Apple Log."
 - `clideo lut index` once → `clideo lut compare` with and without `--log apple` on a frame with skin (look at it) → `clideo lut apply` on the cut, before captions and graphics.
 
-## 21. Sound on a silent animation or b-roll
+## 24. Sound on a silent animation or b-roll
 > "Só adiciona som nessa animação."
 - Find the picture events (frames, `clideo analyze`, or the animation's own timeline) → pick from the catalogue (`clideo sfxlib find`), generate what is missing → audio plan with one cue per event (no voice) → `clideo mix` → mux → `clideo finalize` → measure that the loudest moments land on the events.
 
-## 22. Is it engineered for retention?
+## 25. Is it engineered for retention?
 > "Esse reel segura atenção?"
 - `clideo retention final.mp4 --words words_final.json` → report each rule with its number and source; propose concrete fixes (trim the head breath, a punch-in at the 4 s hold, a turn line at 45 %), never vague advice. Guide: [`guide/retention.md`](guide/retention.md).

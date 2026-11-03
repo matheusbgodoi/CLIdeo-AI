@@ -58,8 +58,10 @@ events. −14 LUFS integrated, ≤ −1 dBTP.
 - `clideo create qc OUT.mp4 …`: size/fps/duration, LUFS/true peak, black stretches, the last 9 s transcribed.
   Look at a contact sheet of every format before reporting.
 - Deliver: only the `_upload.mp4` files in the channel folders; masters and alternates in `others/`. For
-  Instagram/TikTok also write the caption as a `.txt` next to the video (profile tone; claims from the brand only),
-  following `post-caption.md` and checked with `clideo post-caption`.
+  Instagram and TikTok also write each channel's own caption as a `.txt` next to its video (profile tone; claims from
+  the brand only), following `post-caption.md` (routes to `post-caption-instagram.md` / `post-caption-tiktok.md`) and
+  checked with `clideo post-caption --platform instagram|tiktok`. A comment → DM CTA goes only where that automation
+  exists (TikTok: only when tested there).
 - Hand-off: paths, duration, numbers from qc, what was checked, licences that limit use (voice plan, SFX,
   models) and 2–3 optional changes.
 

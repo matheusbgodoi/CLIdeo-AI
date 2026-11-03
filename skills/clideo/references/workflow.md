@@ -14,7 +14,7 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 | 5 | Assets | keyed WebMs, page captures, music, SFX (under `public/clideo/<reel-id>/` and `assets/`) | — |
 | 6 | Compose + render | `src/clideo/projects/<reel-id>.tsx`, `renders/video-muted.mp4` | — |
 | 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `renders/final-no-music.mp4`, `review/` | **Gate 2: approve the reel** |
-| 8 | Post caption | `artifacts/post-caption.txt` (checked), `~/Desktop/<title> - legenda.txt` | shown with the reel |
+| 8 | Post caption(s), one per target platform | `artifacts/post-caption-<platform>.txt` (checked), `~/Desktop/<title> - legenda <platform>.txt` | shown first with the video |
 
 ## 0. Preflight
 - First run on a machine: `clideo setup` (creates the engine workspace with its pinned Remotion dependencies, the Python venv, fonts, type-checks). Later runs: `clideo setup --skip-pip` (refreshes the engine only).
@@ -64,10 +64,11 @@ Write it in the user's language. Show it, end the turn.
 - Re-transcribe `final.mp4` and diff against `words_cut.json`; measure loudness; contact sheet into `review/`.
 - Deliver: `~/Desktop/<title> - final.mp4` plus the no-music version whenever the reel has music (file names in the user's language: Matheus gets `<title> - sem musica.mp4`). Open the final for the user. Hand-off in the user's language (SKILL.md output contract). End the turn.
 
-## 8. Post caption (post-caption.md)
-- From the transcript and the edit plan: promise → one primary goal → 6–10 hook drafts → body checked against the video → one CTA that exists → keywords in the prose + ≤ 5 topical hashtags.
-- `clideo post-caption artifacts/post-caption.txt [--lang pt|en] [--keyword WORD]` must print OK; copy to `~/Desktop/<title> - legenda.txt`.
-- In the hand-off the caption comes first, as it will be pasted (plain text), then ≤ 3 lines of diagnosis and one alternative angle. When the user asks only for the caption (any reel, even one not edited here), run only this stage.
+## 8. Post caption per target platform (post-caption.md)
+- Which caption(s): from the request or the spec's `"safeZone"` — `instagram-reels` → Instagram (`post-caption-instagram.md`), `tiktok` → TikTok (`post-caption-tiktok.md`), `all-platforms` → both, each written for its platform (post-caption.md §1).
+- From the transcript and the edit plan: promise → one primary goal → 6–10 hook drafts → body checked against the video → one CTA that exists on that platform → the subject in searchable words + topical hashtags (Instagram ≤ 5, a platform limit; TikTok 2–5 relevant, an editorial default).
+- `clideo post-caption artifacts/post-caption-<platform>.txt --platform <platform> [--lang pt|en] [--keyword WORD] [--search "TERM"]` must print OK; copy to `~/Desktop/<title> - legenda <platform>.txt`.
+- In the hand-off each caption comes first, labelled by platform, as it will be pasted (plain text), then ≤ 3 lines of diagnosis and one alternative angle. When the user asks only for a caption (any video, even one not edited here), run only this stage.
 
 ## Shortcuts
 - **Captions only** (user hands an already-edited reel): stages 1 → 4 → 6 with `CaptionTrackVideo` rendered **without** `--muted` (the take's own audio plays) → `clideo finalize` → QA. Gate 1 = the caption spec only.

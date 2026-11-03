@@ -1,6 +1,6 @@
 ---
 name: clideo
-description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the reel (Instagram description, hook line, one CTA, up to 5 hashtags — "legenda pro post", "legenda viral", copy). Renders with its own Remotion engine. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
+description: Edit talking-head footage into finished vertical reels (Instagram Reels, TikTok, Shorts) in any spoken language, Brazilian Portuguese included — understand the take from its transcript, cut to the best moments on measured silences, lay it out full-frame or split-screen with b-roll on top (keyed clips, real page captures, GitHub repo badges, or hand-drawn animation that explains what is said), burn the CRIAs caption track (colour hook, clean running captions, editorial impact lines, editorial CTA) in one fixed place inside the Reels safe zones, level the voice, add a synced music bed and whooshes, and verify. Use when the user asks to edit, cut or tighten a video, make a reel/short/clip from footage, add captions or "legendas", split screen / "tela dividida" / "edição viral", b-roll, chroma key, motion graphics, animated or sketch-style b-roll ("animação"), or check safe zones; and write the post caption that goes with the video for each target platform — Instagram Reels and TikTok (description, hook line, one CTA, topical hashtags, TikTok search wording — "legenda pro post", "legenda do TikTok", "legenda viral", copy). Renders with its own Remotion engine. Also CREATES videos from a brief (create mode): product ads, launch films and explainers with real product screens, 3D devices, kinetic type, narration (ElevenLabs API or website, or local TTS), generated music and per-channel CTAs — use when the user asks to make an ad, "fazer um ad", animate a product, a promo, a Reels for a product, or a video from scratch.
 ---
 
 # CLIdeo AI
@@ -35,7 +35,7 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 5. **Assets** — `clideo lut` (log → Rec.709 and looks, on the cut before compositing), `clideo key` (green/black/white), `clideo capture` (pages) → `Screen3D` 3D camera b-roll, `Typewriter` titles (broll-effects.md), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, SFX from the user's library (`clideo sfxlib`, sfx.md) or `clideo sfx`.
 6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`, or `examples/calendario-2030/` for drawn panels, full-screen b-roll and `BrushTitle`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
 7. **Audio + deliver** — `clideo broll-sfx` cues + `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; `clideo retention` (content-engineering check, retention.md); contact sheet; copy to Desktop; open it.
-8. **Post caption** — the text to paste with the reel (`references/post-caption.md`): one promise, one CTA that exists, ≤ 5 topical hashtags, nothing the video does not show; `clideo post-caption` must print OK; `~/Desktop/<title> - legenda.txt`, shown first in the hand-off.
+8. **Post caption, per target platform** (`references/post-caption.md` routes): Reels → Instagram caption (`post-caption-instagram.md`); TikTok → TikTok caption (`post-caption-tiktok.md`: search wording, 2–5 relevant tags as an editorial default, no DM promise unless tested on TikTok); `all-platforms` → both, each written for its platform. One promise, one CTA that exists there, nothing the video does not show; `clideo post-caption FILE --platform instagram|tiktok` must print OK; `~/Desktop/<title> - legenda <platform>.txt`, shown first in the hand-off.
 
 ## Commands
 ```bash
@@ -59,7 +59,7 @@ clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clip
 clideo retention final.mp4 --words words_final.json --lang pt   # hook, pace, pauses, re-hook, length
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
-clideo post-caption post-caption.txt --lang pt   # the post caption's rules (length, ≤5 tags, one CTA, no hype)
+clideo post-caption post-caption-tiktok.txt --platform tiktok --search "repositórios do GitHub"   # per-platform caption rules
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 clideo paint new|render <piece-dir> ...              # painted storybook characters (paint/ kit)
 clideo create tts|eleven_web|music|align|retime|extend_music|frames|finish|qc ...  # create mode (references/create.md)
@@ -75,7 +75,9 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Choosing moments, cut rules, pacing, cut engines | `references/cutting.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
 | Caption track, spec fields, modes, hook styles, fonts, word fixes | `references/captions.md` |
-| The post caption ("legenda pro post"): facts vs practice, hook/CTA/hashtags, checker, evals | `references/post-caption.md` |
+| The post caption ("legenda pro post"): which platform gets which caption, shared method, delivery | `references/post-caption.md` |
+| Instagram Reels caption: facts, shape, ≤ 5 hashtags, comment → DM, rubric, evals | `references/post-caption-instagram.md` |
+| TikTok caption: For You vs Search, hooks, TikTok SEO, hashtags, CTAs, rubric, analytics, sources | `references/post-caption-tiktok.md` (+ `post-caption-tiktok-evals.md`) |
 | B-roll sources, keying, page captures, GitHub badges, clip timing | `references/broll.md` |
 | Drawn/animated b-roll in the split panel (styles incl. painted storybook, timing, `PaperCard`) | `references/animated-broll.md` |
 | 3D screen camera over a page capture (ease and wizz, highlights), typewriter titles, their SFX | `references/broll-effects.md` |
@@ -100,4 +102,4 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Where each rule came from; resolved conflicts | `references/sources.md` |
 
 ## Output contract
-`$CLIDEO_ENGINE/reels/<reel-id>/`: `artifacts/` (words_raw.json, words_cut.json, edit-plan.md, spec.json, plan.json, audio-plan.json, Premiere XML), `assets/` (cut_video.mp4, audio/cut_voice.wav, b-roll, music, sfx), `renders/` (final.mp4, final-no-music.mp4), `review/` (contact sheets), `artifacts/post-caption.txt`. Final: H.264 yuv420p 1080×1920, AAC, −14 LUFS. Hand-off, in the user's language: the post caption first (ready to paste), then path (opened), duration, what was cut and why, layout/b-roll per segment, caption highlights, audio numbers, facts checked, what was not verified, 2–3 optional changes.
+`$CLIDEO_ENGINE/reels/<reel-id>/`: `artifacts/` (words_raw.json, words_cut.json, edit-plan.md, spec.json, plan.json, audio-plan.json, Premiere XML), `assets/` (cut_video.mp4, audio/cut_voice.wav, b-roll, music, sfx), `renders/` (final.mp4, final-no-music.mp4), `review/` (contact sheets), `artifacts/post-caption-<platform>.txt`. Final: H.264 yuv420p 1080×1920, AAC, −14 LUFS. Hand-off, in the user's language: the post caption(s) first (ready to paste, labelled by platform), then path (opened), duration, what was cut and why, layout/b-roll per segment, caption highlights, audio numbers, facts checked, what was not verified, 2–3 optional changes.

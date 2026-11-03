@@ -1,0 +1,5 @@
+Salva essa lista para o próximo projeto com Claude Code.
+
+5 repositórios do GitHub para etapas diferentes: design sem clichê de IA, scraping, edição de vídeo, segurança e termos e LGPD do seu projeto.
+
+#GitHub #ClaudeCode #FerramentasDev
