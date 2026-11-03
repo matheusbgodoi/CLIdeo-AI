@@ -29,7 +29,7 @@ export async function latestRelease() {
   const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 4000);
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { accept: "application/vnd.github+json", "user-agent": "clideo" }, signal: ctrl.signal });
-    if (r.status === 404) return { tag: null, none: true, checkedAt: Date.now() };
+    if (r.status === 404) return { tag: null, none: true };   // not cached: a first release may still be propagating
     if (!r.ok) return null;
     const j = await r.json();
     const out = { tag: j.tag_name, url: j.html_url, notes: (j.body || "").slice(0, 4000), checkedAt: Date.now() };
