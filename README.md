@@ -79,6 +79,12 @@ The same toolkit draws in eight looks — pick by what the line is about, or hav
 </p>
 <p align="center"><sub>cut paper · crosshatch · riso · sketchbook (default) — math · pixel · isometric · isometric dark</sub></p>
 
+And as b-roll inside a reel — the same take, one style per section: paper looks as a taped sheet, dark looks as a full panel ([`examples/animation-styles/`](skills/clideo/examples/animation-styles)):
+
+<p align="center">
+  <img src="docs/images/animation-styles-reel.gif" width="720" alt="Eight split-screen reel moments: the speaker below and, above, a sketchbook, crosshatch, cut paper, riso, math, pixel, isometric and isometric dark animation">
+</p>
+
 | Use case | Style | Example line → drawing |
 |---|---|---|
 | A metaphor or a personal story beat | sketchbook | "I gave my Claude Code superpowers" → a hero gets a cape |

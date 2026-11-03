@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 — 2026-11-02
+- `examples/animation-styles/`: the eight drawing styles as split-screen b-roll in a real take (paper looks on `PaperCard`, dark looks as a panel band) and its README GIF.
+- `clideo update`: a 404 from the releases API (a release still propagating) is no longer cached for a day.
+
 ## 0.10.0 — 2026-11-02 (first release)
 - **`clideo denoise`** — AI voice noise reduction, local: DeepFilterNet3 (MIT/Apache-2.0) in its own venv, RNNoise fallback; gentle 12 dB default, `--report` with measured noise-floor/speech changes; video in → video out. `references/denoise.md`.
 - **`clideo reframe`** — horizontal → vertical with a face-tracking virtual camera (YuNet, MIT): dead zone, eased pans, eyes at a set height in the safe area, hold-then-centre without a face, two-person modes, an editable JSON path, frame-accurate render. `references/reframe.md`.
