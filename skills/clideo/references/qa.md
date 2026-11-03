@@ -12,6 +12,7 @@ Report only checks you actually ran, with numbers. Write findings, not verdicts 
 | Cuts | no clipped word, false start or dangling phrase; no flash frame; no same-scale jump | re-transcribe `final.mp4` and diff against the plan; stills at each cut −0.1 / 0 / +0.1 s |
 | Overlays | face never covered; facts correct; literalness pass; under captions | stills at each anchor −0.12 / +0.06 / +0.30 s |
 | Audio | −14 LUFS ±1, TP ≤ −1, no clicks at cuts, music under voice | `ffmpeg -i final.mp4 -af ebur128 -f null -` (read the summary) |
+| Retention | the retention map of the edit plan holds: every rule PASS, or its WARN explained (a deliberate beat) | `clideo retention final.mp4 --words words_final.json --lang pt` — put its table in the Gate 2 report (retention.md §3) |
 | Phone pass | readable at ~390 px wide | scale a contact sheet to 390 px width and look |
 
 Rounds: fix one or two concrete issues per round (frame, problem, fix), two to four rounds. If a check fails, fix it in the stage that owns it (cut → stage 3, words → plan, overlay → project composition, audio → mix).

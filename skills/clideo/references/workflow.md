@@ -35,6 +35,7 @@ One short document the user can approve in a minute:
 - **B-roll per panel**: source, trim, key/capture, the word each key moment lands on (broll.md); for a drawn panel, what is drawn and the word each beat lands on (animated-broll.md).
 - **Overlays** (full-frame only): line → representation → timing class (motion-overlays.md).
 - **Audio**: music source/decision and drop target, SFX events, loudness target.
+- **Retention map** (retention.md §2), each with its planned time in the cut: the topic said by 3 s and the hook complete by 6 s (first frame already content); the longest planned stretch without an interrupt (≤ 3 s: cut, punch-in, b-roll, panel or graphic) and no bursts of 3+ cuts under 0.8 s; the re-hook line (a turn, ~40–55 %) and the payoff of the hook's promise (60–85 %); the one "send moment"; the ending (≤ 1.5 s after the last word; loop back into the first line or frame when the material allows); the target length (25–45 s for a talking head). A rule the take cannot meet is named in the plan with the reason (e.g. a deliberate silent hook hold).
 - **Words to confirm**: low-confidence words that will appear in hook/editorial/CTA.
 Write it in the user's language. Show it, end the turn.
 
