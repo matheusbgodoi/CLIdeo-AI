@@ -128,3 +128,7 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 ## 27. A typed title exactly like the After Effects template
 > "Typewriter igual ao template do After Effects, com som." ("A typewriter exactly like the After Effects template, with sound.")
 - `clideo typewriter-pack` on the template's assets (once, local), `Typewriter` with `pack`, `clideo broll-sfx typewriter` (the template's own key, space and bell sounds), `clideo mix`, `clideo finalize`. Both 16:9 and 9:16.
+
+## 28. A short character film in the anime look
+> "Quero uma animação do robô e da menina da Keymatic, mais realista mas bem animação." ("An animation of the Keymatic robot and girl, more realistic but clearly animation.")
+- Golden Hour Anime (`references/golden-hour-anime.md`): a storyboard with times first (cause → reaction per shot, no text), the cast built in the library's shape language from the brand's approved references (head traced from the official vector), sets and shots from the example, stills and face crops checked against the look rules, ~25 s render; one generated sound per event, ambience, a low bed; `clideo finalize`, `clideo retention`.
