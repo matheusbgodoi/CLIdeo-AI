@@ -1,10 +1,10 @@
 [← CLIdeo AI](../../README.md) · [All guides](README.md)
 
-# Effects: 3D screen camera, typewriter and LUTs
+# Effects: 3D screen camera, typewriter, 3D b-roll in Blender and LUTs
 
 Edit-ready b-roll rendered by the engine from a few lines of JSON, each with its own sound cues computed from the same
 props, so every whoosh, marker and key strike lands on its frame. Agent reference:
-[`broll-effects.md`](../../skills/clideo/references/broll-effects.md), [`lut.md`](../../skills/clideo/references/lut.md).
+[`broll-effects.md`](../../skills/clideo/references/broll-effects.md), [`lut.md`](../../skills/clideo/references/lut.md), [`blender-broll.md`](../../skills/clideo/references/blender-broll.md).
 
 ## 3D screen camera over a page capture
 
@@ -50,6 +50,30 @@ clideo render Typewriter type.json type.mp4 --muted        # {"lines": [...], "p
 clideo broll-sfx typewriter type.json --plan audio-plan.json
 ```
 Without a pack the same layout is drawn in code (paper noise, platen, type guide).
+
+## 3D b-roll in Blender
+
+Realistic hardware and product shots rendered in Blender Cycles with a transparent background and laid over your take:
+a graphics card that explodes into its layers, a close-up of its memory chips, a PC that assembles itself part by part
+and turns. Every model, light and move is written in a Python scene script, so a change is an edit and a re-render. It
+renders on the best GPU of the machine it runs on (NVIDIA OptiX/CUDA, AMD HIP, Apple Metal) and needs nothing but
+Blender; the studio HDRI comes from Poly Haven (CC0).
+
+<p align="center">
+  <img src="../images/blender-broll.gif" width="260" alt="A three-fan graphics card explodes into its layers, the camera closes on the memory chips, then a PC assembles part by part in a glass case and turns">
+</p>
+<p align="center"><img src="../images/blender-broll-strip.jpg" width="760" alt="Seven frames of the 3D b-roll over the speaker's take"></p>
+<p align="center"><sub>Over the take, with sound: <a href="../videos/blender-broll-with-sound.mp4">blender-broll-with-sound.mp4</a> (18 s, 540 frames; 35 min on an RTX 3090).</sub></p>
+
+```bash
+clideo blender probe                                                   # Blender version and the GPU Cycles will use
+clideo blender render scene.py prev/ --preview --frames 20,60,175     # stills to check against the take
+clideo blender render scene.py frames/                                 # the full render (resumable: --resume)
+clideo blender encode frames/ overlay.mov --audio sfx.wav             # ProRes 4444 with alpha
+clideo blender comp take.mp4 overlay.mov comp.mov --at 3 --audio sfx.wav && clideo finalize comp.mov final.mp4
+```
+Start from [`examples/blender-broll/`](../../skills/clideo/examples/blender-broll/README.md): a starter scene and the
+approved "servidor de IA local" build.
 
 ## LUTs: log conversion and looks
 
