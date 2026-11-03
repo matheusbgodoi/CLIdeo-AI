@@ -1,0 +1,92 @@
+// node --test tests/*.test.mjs — scripts/blender.mjs: the pure job builders, and encode/comp through real ffmpeg
+// on RGBA frames generated here (Blender itself is exercised by `clideo blender render`, not by this suite).
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { after, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { blenderCandidates, compArgs, encodeArgs, frameArgs, framePattern, hdriSource, parseArgs } from "../skills/clideo/scripts/blender.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const CLI = join(ROOT, "skills/clideo/scripts/clideo.mjs");
+const TMP = mkdtempSync(join(tmpdir(), "clideo-blender-test-"));
+after(() => rmSync(TMP, { recursive: true, force: true }));
+
+test("frame specs become Blender's flags; anything else is refused", () => {
+  assert.deepEqual(frameArgs(undefined), ["-a"]);
+  assert.deepEqual(frameArgs("1-540"), ["-s", "1", "-e", "540", "-a"]);
+  assert.deepEqual(frameArgs("20,60,175"), ["-f", "20,60,175"]);
+  assert.deepEqual(frameArgs("30"), ["-f", "30"]);
+  assert.throws(() => frameArgs("540-1"), /start after end/);
+  assert.throws(() => frameArgs("1..10"), /A-B or N,N,N/);
+});
+
+test("Poly Haven HDRIs resolve to their CC0 download and a cache file; paths stay paths", () => {
+  const ph = hdriSource("polyhaven:studio_small_09");
+  assert.equal(ph.url, "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/studio_small_09_4k.exr");
+  assert.ok(ph.file.endsWith(join("hdri", "studio_small_09_4k.exr")));
+  assert.match(hdriSource("polyhaven:studio_small_09@2k").url, /\/2k\/studio_small_09_2k\.exr$/);
+  assert.deepEqual(hdriSource("my.exr"), { file: resolve("my.exr") });
+});
+
+test("Blender's usual install paths per platform", () => {
+  assert.deepEqual(blenderCandidates("darwin"), ["/Applications/Blender.app/Contents/MacOS/Blender"]);
+  assert.ok(blenderCandidates("linux").includes("/usr/bin/blender"));
+  assert.deepEqual(blenderCandidates("win32", { ProgramFiles: join(TMP, "no-such-dir") }), []);
+});
+
+test("flags and positionals", () => {
+  assert.deepEqual(parseArgs(["a.py", "out", "--preview", "--frames", "1-9", "--hdri", "x.exr"]), {
+    pos: ["a.py", "out"],
+    opts: { preview: true, frames: "1-9", hdri: "x.exr" },
+  });
+});
+
+const ff = (args) => {
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+};
+
+test("encode → ProRes 4444 with alpha, comp → the overlay over a background, sized to it", () => {
+  const frames = join(TMP, "frames");
+  mkdirSync(frames);
+  // 9 RGBA frames numbered from 5: a transparent field with an opaque white square
+  ff(["-f", "lavfi", "-i", "color=c=white:s=64x96:r=30:d=0.3,format=rgba,geq=r=255:g=255:b=255:a='255*between(X,16,47)*between(Y,24,55)'", "-start_number", "5", join(frames, "f_%04d.png")]);
+  assert.deepEqual(framePattern(frames), { pattern: join(frames, "f_%04d.png"), start: 5, count: 9, contiguous: true });
+  assert.deepEqual(encodeArgs({ frames, out: "o.mov" }).slice(0, 11), ["-v", "error", "-y", "-framerate", "30", "-start_number", "5", "-i", join(frames, "f_%04d.png"), "-map", "0:v"]);
+
+  const mov = join(TMP, "overlay.mov");
+  const enc = spawnSync(process.execPath, [CLI, "blender", "encode", frames, mov], { encoding: "utf8" });
+  assert.equal(enc.status, 0, enc.stderr);
+  assert.match(enc.stdout, /9 frames, ProRes 4444 \+ alpha/);
+  assert.match(enc.stdout, /alpha \(frame 4\): min 0, max \d+ — ok/);
+  const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_name,pix_fmt", "-of", "csv=p=0", mov], { encoding: "utf8" });
+  assert.match(probe.stdout.trim(), /^prores,yuva444p1[02]le$/); // ffprobe reports the decoder's 12-bit view
+
+  const bg = join(TMP, "bg.mp4");
+  ff(["-f", "lavfi", "-i", "color=c=0x204060:s=128x192:r=30:d=1", "-f", "lavfi", "-i", "sine=d=1", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", bg]);
+  const out = join(TMP, "comp.mp4");
+  const comp = spawnSync(process.execPath, [CLI, "blender", "comp", bg, mov, out, "--keep-audio"], { encoding: "utf8" });
+  assert.equal(comp.status, 0, comp.stderr);
+  const info = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,width,height", "-of", "csv=p=0", out], { encoding: "utf8" }).stdout;
+  assert.match(info, /video,128,192/);
+  assert.match(info, /audio/);
+  // the square is white over the blue background, its surroundings stay blue
+  const px = spawnSync("ffmpeg", ["-v", "error", "-i", out, "-vf", "select=eq(n\\,4),crop=2:2:64:96", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]);
+  assert.ok(px.stdout[0] > 220 && px.stdout[2] > 220, `centre ${[...px.stdout]}`);
+  const edge = spawnSync("ffmpeg", ["-v", "error", "-i", out, "-vf", "select=eq(n\\,4),crop=2:2:4:4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]);
+  assert.ok(edge.stdout[2] > edge.stdout[0] + 40, `edge ${[...edge.stdout]}`);
+});
+
+test("comp arguments: frames folder input, mixed audio, no audio", () => {
+  const frames = join(TMP, "frames");
+  const a = compArgs({ background: "bg.mp4", overlay: frames, overlayIsFrames: true, out: "o.mp4", at: 3, width: 1080, height: 1920, audio: "sfx.wav", keepAudio: true });
+  assert.deepEqual(a.slice(3, 7), ["-ss", "3", "-i", "bg.mp4"]);
+  assert.ok(a.join(" ").includes("[0:a][2:a]amix=inputs=2:normalize=0"));
+  assert.ok(a.includes("aac"));
+  const b = compArgs({ background: "bg.mp4", overlay: "o.mov", out: "o.mov", width: 10, height: 20 });
+  assert.ok(b.includes("-an"));
+  assert.ok(b.join(" ").includes("[1:v]scale=10:20[o]"));
+});

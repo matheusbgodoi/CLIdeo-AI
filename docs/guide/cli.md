@@ -18,6 +18,7 @@ clideo sfx whoosh|impact|pop OUT.wav [--dur S]
 clideo sfxlib index DIR... | find QUERY | pick CATEGORY | stats   # private catalogue of your SFX library
 clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   # sound cues for a b-roll effect
 clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA] | compare IN OUT.png --look NAME
+clideo blender probe | render SCENE.py FRAMES/ [--preview] [--frames A-B] | encode FRAMES/ OUT.mov | comp TAKE OVERLAY OUT [--at S]   # 3D b-roll in Blender
 clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
 clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
 clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
