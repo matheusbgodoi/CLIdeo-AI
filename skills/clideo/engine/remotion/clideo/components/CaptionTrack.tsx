@@ -30,6 +30,8 @@ export type CaptionTrackProps = {
   openingHook?: OpeningHookSpec;
   /** Extra measured caption space; never reduces the computed reservation. */
   captionReservedHeight?: number;
+  /** "outline" adds a thin dark outline under the words (contrast on light panels); default "soft". */
+  contrast?: "soft" | "outline";
   /**
    * Anchored layout (one fixed caption place): every card's bottom edge sits on
    * `baselineY`; editorial/CTA cards may grow up to `minTopAt(showStartMs)` (e.g.
@@ -71,6 +73,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
   sansFont = DEFAULT_CAPTION_SANS,
   enterFrom = "bottom",
   shadow = true,
+  contrast = "soft",
   anchor,
   openingHook,
   captionReservedHeight,
@@ -133,6 +136,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
                 sansFont={sansFont}
                 placement={card.variant === "simple" ? running : centredAt(card.showStartMs)}
                 shadow={shadow}
+                contrast={contrast}
                 exitFrame={exitFrame}
                 originMs={card.showStartMs}
               />

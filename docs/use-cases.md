@@ -132,3 +132,7 @@ Each case lists what the agent does and where it stops for approval (Gate 1 = ed
 ## 28. A short character film in the anime look
 > "Quero uma animação do robô e da menina da Keymatic, mais realista mas bem animação." ("An animation of the Keymatic robot and girl, more realistic but clearly animation.")
 - Golden Hour Anime (`references/golden-hour-anime.md`): a storyboard with times first (cause → reaction per shot, no text), the cast built in the library's shape language from the brand's approved references (head traced from the official vector), sets and shots from the example, stills and face crops checked against the look rules, ~25 s render; one generated sound per event, ambience, a low bed; `clideo finalize`, `clideo retention`.
+
+## 29. A tech/AI news reel with animation
+> "Edição viral com animação" on a take about AI news ("O GPT fez uma cirurgia em outra IA").
+- Spot Ink (`references/spot-ink.md`): cut the gaps without speeding up, split from the first frame with the speaker in the lower half, one ink scene per idea (each scene file briefed to its own agent with the cue table from the cut), real pages on the same paper sheet, `ScalpelTitle` on the "weights" line and `ImpactTitle` on the reaction; CRIAs captions with punch cards on a few words only, very few frame-exact SFX, a constant music bed. Example: `examples/spot-ink/gpt-cirurgia-ia/`.

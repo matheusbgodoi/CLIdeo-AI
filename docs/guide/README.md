@@ -12,7 +12,7 @@ One page per topic, with real renders. The agent-facing references (what the ski
 | [Editing](editing.md) | The default viral split-screen preset, reframing 16:9 → 9:16, safe zones per platform, measuring a reference, languages |
 | [Effects](effects.md) | 3D screen camera over a page capture, typewriter titles, LUTs (log and looks) |
 | [Audio](audio.md) | Voice leveling, music bed, noise reduction, dubbing, sound effects from your own library |
-| [Animation](animation.md) | 12 named styles: drawn b-roll that explains each line (8 looks), Painted Storybook, Golden Hour Anime, Morph UI · Mono / · Flood, a full example |
+| [Animation](animation.md) | 14 named styles: drawn b-roll that explains each line (8 looks), Spot Ink (tech/AI), Painted Storybook, Golden Hour Anime, Morph UI · Mono / · Flood, Noir Cut / Noir, and examples |
 | [Approved motion](approved-motion.md) | Autonomous selection by narrative purpose; approved scenes, private source assets, sound events and approval scope |
 | [Retention](retention.md) | Content engineering: what the platforms say, the rules with sources, the retention check |
 | [Create mode](create.md) | An ad or product film from a brief: script, voice, real UI, music, every channel |

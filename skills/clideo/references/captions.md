@@ -103,7 +103,7 @@ Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
 - Rows: connectors glue to the next word; hero/serif own their row; two short words (≤ 5 letters) may share a row. Rows overlap (line-height 0.8) and cascade to the right (0.24 × hero per row, less for tall stacks).
 - Size: `heroSize` (default 170 px at 1080 wide) is a maximum; each card shrinks to fit the safe band in width (incl. cascade) and height.
 - `simple`: hero × 0.44 (≈ 75 px), weight 700, line-height 1.05, wraps within the band.
-- Colour: pure white, no box, no stroke; soft shadow only over footage. `accentColor` (block) for a single accent; a per-word `color` exists only for hand-written blocks in a per-reel composition (the spec has no field for it).
+- Colour: pure white, no box, no stroke by default; soft shadow only over footage. Over light panels (white paper sheets, page captures) pass `contrast: "outline"` to `CaptionTrack`: a thin dark outline under the fill and a denser shadow — the look stays CRIAs and the words read on white (the user's fix on "GPT cirurgia" v3, 2026-11-04, instead of switching to cartoon captions). `accentColor` (block) for a single accent; a per-word `color` exists only for hand-written blocks in a per-reel composition (the spec has no field for it).
 
 ## 5. Motion and timing
 

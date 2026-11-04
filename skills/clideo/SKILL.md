@@ -6,12 +6,12 @@ description: Edit talking-head footage into finished vertical reels (Instagram R
 # CLIdeo AI
 
 Agent-first video editor and maker. Engine: its own Remotion workspace (`$CLIDEO_ENGINE`, entry `src/clideo/`) + Python tools. Every command below is `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>`, where `<skill-dir>` is the folder of this file (normally `~/.agents/skills/clideo`).
-
 ## Mode — decide first
 - **Edit** — the user brings footage/takes to cut, caption, reframe or turn into a reel → the workflow below.
 - **Create** — no footage: an ad, a product/launch film, an explainer, "a Reels for X" → `references/create.md`.
 - **Mixed** — their take plus created scenes → create the scenes, then edit them in as b-roll.
 Infer mode and editing intent from the request/profile (`references/edit-intent.md`): viral short, long-form, ad or standard. Explicit requests win; clarify only material ambiguity. Viral Reels/TikTok/Shorts use a complementary visual headline + faithful spoken captions (`references/dual-hook.md`) unless overridden.
+For **Noir Cut / Noir**, use `references/noir-cut.md` and `clideo noir-cut`: its native backend has its own preflight and does not use `clideo setup`.
 Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/clideo/profile.md`, `references/profiles.md`): it sets defaults (brand, voice, CTAs, tone), never permissions.
 
 ## Hard rules
@@ -23,8 +23,8 @@ Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/cl
 6. **The recording is not altered** beyond cuts, reframes and punch-ins; voice processing is leveling/compression only. Report only checks you ran; surface tool errors verbatim.
 
 ## Defaults
-**Default preset for viral talking-head shorts: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it for that intent unless the user names another style; ads and long-form follow their own brief. Its retention rules (§6, from the posted "calendário 2030" reel): when a demonstration needs it, what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; one `BrushTitle` for the title phrase; no dead air (breaths at block heads trimmed).
-Captions in the spoken language (`references/language.md`) · viral opening `openingHook` + `simple` speech; explicit verbatim/legacy track `hook → simple`; then `editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" / sketch style → drawn panels (`references/animated-broll.md`, sketchbook style) · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
+**Default preset for viral talking-head shorts: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it for that intent unless the user names another style; ads and long-form follow their own brief. Its retention rules (§6, from the posted "calendário 2030" reel): when a demonstration needs it, what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; `BrushTitle` for a sketchbook title phrase, `ScalpelTitle` for Spot Ink model-internals lines (`references/spot-ink.md`); no dead air (breaths at block heads trimmed).
+Captions in the spoken language (`references/language.md`) · viral opening `openingHook` + `simple` speech; explicit verbatim/legacy track `hook → simple`; then `editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" ("com animação") → drawn panels: on tech/AI topics **Spot Ink v2** (isometric 3D in boiling ink, two spot colours, energy entities, ease-and-whizz cameras; `references/spot-ink.md`, approved 2026-11-03), otherwise sketchbook (`references/animated-broll.md`); an explicitly requested sketch style keeps sketchbook · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
 0. **Preflight** — `clideo version --check` (newer release → tell the user, offer `clideo update`; references/releases.md); first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
@@ -63,6 +63,7 @@ clideo sheet final.mp4 sheet.png 10
 clideo post-caption post-caption-tiktok.txt --platform tiktok --search "repositórios do GitHub"   # per-platform caption rules
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 clideo paint new|render <piece-dir> ...              # painted storybook characters (paint/ kit)
+clideo noir-cut check|render|sound ...               # native 16:9 Noir Cut title/b-roll style, no browser
 clideo beatgrid song.mp3 --json beats.json           # BPM, first beat, bars (Morph UI, beat edits)
 clideo blender render scene.py frames/ · encode frames/ overlay.mov · comp take.mp4 overlay.mov out.mov   # 3D b-roll (blender-broll.md)
 clideo typewriter-pack "<template assets>" --name typewriter-x   # a typewriter template → a local pack
@@ -74,10 +75,9 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Need | Read |
 |---|---|
 | Prompt intent, autonomous capability choice, complementary opening and automatic protected placement | `references/edit-intent.md` → `references/dual-hook.md` (+ `references/dual-hook-evidence.md`) |
-| The default edit recipe (beats, values, how to start from the example) | `references/viral-split.md` |
-| Stage-by-stage procedure, artifacts, delivery | `references/workflow.md` |
+| Default edit recipe; stage-by-stage procedure, artifacts and delivery | `references/viral-split.md`; `references/workflow.md` |
 | Spoken language, pt-BR specifics, adding a language | `references/language.md` |
-| Choosing moments, cut rules, pacing, cut engines | `references/cutting.md` |
+| Choosing moments, cut rules, pacing; horizontal take → vertical face tracking | `references/cutting.md`; `references/reframe.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
 | Caption track, spec fields, modes, hook styles, fonts, word fixes | `references/captions.md` |
 | The post caption ("legenda pro post"): which platform gets which caption, shared method, delivery | `references/post-caption.md` |
@@ -89,13 +89,15 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | 3D b-roll in Blender: scene contract, look rules (ease and whizz, lighting black hardware, 9:16 frame), render settings, the approved example | `references/blender-broll.md` |
 | Morph UI · Mono / · Flood: one shape morphing through app states on a beat grid (product demos, ads, b-roll) | `references/morph-ui.md` |
 | Golden Hour Anime: a hand-painted anime film look for character stories (library, look rules, example) | `references/golden-hour-anime.md` |
+| Noir Cut / Noir: dark grainy paper, brief opening burst and focused organic morphs (native 16:9) | `references/noir-cut.md` |
+| Spot Ink: the "com animação" look for tech/AI reels — look, rig, motion, panel geometry, scene contract, parallel scene agents, `ScalpelTitle`/`ImpactTitle`, his caption/SFX/music rules | `references/spot-ink.md` (+ `spot-ink-api.md`) |
 | The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
 | LUTs: log vs normal, looks, strength | `references/lut.md` |
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |
 | Dead zones and verification | `references/safe-zones.md` |
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
 | Automatically choose approved search, comment, title, shutter and typing/click treatments: what, why, when, specs and pending families | `references/approved-motion.md` |
-| Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |
+| Voice chain, audio plan, music/drop sync and loudness; noise reduction engines and strength | `references/audio.md`; `references/denoise.md` |
 | QA checklist and hand-off | `references/qa.md` |
 | Setup, every CLI flag, transcription, components, props | `references/engine.md` |
 | Create mode: intake → script → voice → picture → fit → music → render → deliver | `references/create.md` |
@@ -103,8 +105,6 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |
 | Music generation, extending by bars, SFX, the constant-bed mix | `references/create-music.md` |
 | User/brand profile: where it lives, what it holds | `references/profiles.md` |
-| Noise reduction (when, strength, engines, licences) | `references/denoise.md` |
-| Horizontal take → vertical, face tracking | `references/reframe.md` |
 | A reference video ("make it like this"): measure it first | `references/analyze.md` |
 | Dubbing / localization of an edit | `references/dub.md` |
 | Versions, `clideo update`, cutting a release | `references/releases.md` |

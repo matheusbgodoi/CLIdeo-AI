@@ -100,11 +100,13 @@ export const CaptionCard: React.FC<{
   sansFont: string;
   placement: CardPlacement;
   shadow: boolean;
+  /** "outline": a thin dark outline under the fill + a denser shadow, so white words read on white paper panels too. */
+  contrast?: "soft" | "outline";
   exitFrame: number | null;
   // When the card appeared, if later than its first word (words already
   // spoken are shown at once).
   originMs?: number;
-}> = ({ caption, variant, enterFrom, heroSize: maxHeroSize, color, serif, sansFont, placement, shadow, exitFrame, originMs }) => {
+}> = ({ caption, variant, enterFrom, heroSize: maxHeroSize, color, serif, sansFont, placement, shadow, contrast = "soft", exitFrame, originMs }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const heroSize =
@@ -128,6 +130,8 @@ export const CaptionCard: React.FC<{
           extrapolateRight: "clamp",
         });
 
+  const OUTLINE_SHADOW =
+    "0 0 0.035em rgba(0,0,0,0.85), 0 0.05em 0.02em rgba(0,0,0,0.55), 0 0.06em 0.28em rgba(0,0,0,0.6)";
   const renderWord = (index: number) => {
     const w = caption.words[index];
     const role: WordRole = variant === "simple" ? "content" : w.role;
@@ -151,7 +155,9 @@ export const CaptionCard: React.FC<{
           opacity: p,
           filter: p < 1 ? `blur(${(1 - p) * size * 0.12}px)` : undefined,
           transform: `translate(${dx * travel}px, ${dy * travel}px) scale(${role === "hero" ? 1.1 - 0.1 * p : 1})`,
-          textShadow: shadow ? "0 0.04em 0.2em rgba(0,0,0,0.35)" : undefined,
+          textShadow: !shadow ? undefined : contrast === "outline" ? OUTLINE_SHADOW : "0 0.04em 0.2em rgba(0,0,0,0.35)",
+          WebkitTextStroke: shadow && contrast === "outline" ? "0.045em rgba(8,8,12,0.9)" : undefined,
+          paintOrder: shadow && contrast === "outline" ? "stroke fill" : undefined,
         }}
       >
         {w.word}

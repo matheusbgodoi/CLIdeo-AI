@@ -41,6 +41,7 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | `lut` | `lut.py` | `index DIR...` · `list [--kind log\|normal] [--camera C]` · `detect IN` · `apply IN OUT --look NAME [--log CAMERA] [--strength 1] [--prores]` · `compare IN OUT.png --look NAME [--log CAMERA] [--strength S] [--at 1]` (lut.md) |
 | `beatgrid` | `beatgrid.py` | `SONG [--min 90] [--max 150] [--json OUT]` — BPM, first beat, bar starts, full-level start (morph-ui.md §3) |
 | `blender` | `blender.mjs` | `probe` · `render SCENE.py OUT_DIR [--hdri FILE\|polyhaven:NAME[@2k]] [--preview] [--frames A-B\|N,N] [--resume]` · `encode FRAMES_DIR OUT.mov [--fps 30] [--audio F]` · `comp BACKGROUND OVERLAY OUT [--at S] [--audio F] [--keep-audio] [--crf 16]` — 3D b-roll in Blender Cycles on this machine's best GPU (OptiX/CUDA/HIP/Metal), RGBA frames → ProRes 4444 with alpha → over the take (blender-broll.md) |
+| `noir-cut` | `noir-cut.mjs` | `check` · `render --out FILE [--scene title\|demo\|story\|pulse] [--word TEXT] [--width 1920] [--frames N] [--still SECONDS]` · `sound --out DIR [--scene title\|demo\|story\|pulse] [--seed N] [--duration S]` — native 16:9 at 24 fps; seed unavailable for demo, duration only for title; interpreter/font overrides and pinned packages in noir-cut.md |
 | `typewriter-pack` | `typewriter-pack.py` | `SOURCE_DIR [--name typewriter] [--width 1920] [--strike-x F]` — a typewriter template's assets → `$CLIDEO_ENGINE/public/clideo/packs/<name>/pack.json`, with each strike sequence's impact frame and the strike point measured (`--strike-x` overrides it; broll-effects.md §2) |
 | `retention` | `retention.py` | `VIDEO [--words W.json] [--lang pt] [--json OUT]` — content-engineering check of a finished reel (retention.md) |
 | `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md; `voice` optional; `sfx` entries by `path`, catalogue `sfx` id, or `find`/`category` + `seed`, aligned by `align` with `peakDb`, `rate`, `durS`, fades (sfx.md §4) |
@@ -77,10 +78,14 @@ components/
   GitHubBadge         GitHub mark + owner/name       SafeSlot   overlay regions with face avoidance
   PaperCard           drawn animation taped in the split panel (animated-broll.md §6)
   BrushTitle          cinematic title card: blurred frame, dry-brush strokes, serif words on their spoken times (viral-split.md §6)
+  SpotCanvas          canvas repainted every frame by a Spot Ink scene (spot-ink.md)
+  ScalpelTitle        title made of weights, cut by a scalpel of light (tech lines)   ImpactTitle  manga impact title drop
+  PunchCaptions       cartoon caption cards for a few attention-grabbing words (Akira / Big Shoulders)
 lib/
   stage           layout geometry (full/split poses, caption top)   captionTrack  blocks -> card timeline
   segmentation    card splitting, roles, rows                        language      connector lists per language
   legacyNames     Clideo 0.2 Portuguese option names -> English      safeZones, fonts, metadata, resolveAsset
+  spotink, spotink3d, spotinkEnergy, spotinkMotion   the Spot Ink kit v2 (spot-ink-api.md)   displayFonts  Akira / Big Shoulders / Bebas
 projects/  per-reel compositions (agent-written, preserved): index.ts registers them
 ```
 Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx remotion render src/clideo/index.ts …` in the engine workspace). Media paths in props are relative to the workspace's `public/` (use `public/clideo/<reel-id>/…`) or absolute.

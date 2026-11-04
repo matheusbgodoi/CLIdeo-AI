@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { after, test } from "node:test";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir, tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -12,6 +12,7 @@ const ENGINE = process.env.CLIDEO_ENGINE || join(homedir(), "Developer", "clideo
 const ESBUILD = join(ENGINE, "node_modules/.bin/esbuild");
 const t = existsSync(ESBUILD) ? test : test.skip;
 const temp = mkdtempSync(join(tmpdir(), "clideo-opening-hook-"));
+symlinkSync(join(ENGINE, "node_modules"), join(temp, "node_modules"), "dir");
 after(() => rmSync(temp, { recursive: true, force: true }));
 const require = createRequire(join(ENGINE, "package.json"));
 let serial = 0;
@@ -193,4 +194,40 @@ t("actual headline component renders complete accented copy from its first frame
   assert.match(first, /font-family:&quot;Geist&quot;/);
   assert.notEqual(first, render(40));
   assert.equal(render(120), "");
+});
+
+t("the real caption track keeps the independent headline and spoken words when Ink outline is enabled", async () => {
+  const React = require("react");
+  const { renderToStaticMarkup } = require("react-dom/server");
+  const { Internals } = require("remotion");
+  const out = join(temp, "caption-track.cjs");
+  // Use the actual pinned Remotion contexts and installed fonts; no hook or
+  // component mocks, and no browser or additional dependency is needed.
+  await require("esbuild").build({
+    entryPoints: [join(ROOT, "skills/clideo/engine/remotion/clideo/components/CaptionTrack.tsx")],
+    outfile: out, bundle: true, platform: "node", format: "cjs", logLevel: "silent",
+    external: ["react", "react/*", "remotion"], loader: { ".woff2": "dataurl" },
+    plugins: [{ name: "installed-fonts", setup(build) {
+      build.onResolve({ filter: /\.woff2$/ }, (args) => ({ path: join(ENGINE, "src/clideo/fonts", basename(args.path)) }));
+    } }],
+  });
+  const { CaptionTrack } = require(out);
+  const composition = { id: "headline-and-ink", width: 1080, height: 1920, fps: 30, durationInFrames: 180, defaultProps: {} };
+  const blocks = [{ mode: "simple", language: "pt-BR", words: [{ word: "Eu", startMs: 0, endMs: 300 }, { word: "quase", startMs: 300, endMs: 1200 }] }];
+  const render = (contrast) => renderToStaticMarkup(React.createElement(Internals.CompositionManager.Provider, {
+    value: { compositions: [composition], folders: [], canvasContent: { type: "composition", compositionId: composition.id }, currentCompositionMetadata: null },
+  }, React.createElement(Internals.TimelineContext.Provider, {
+    value: { frame: { [composition.id]: 30 }, playing: false, imperativePlaying: { current: false }, rootId: "test" },
+  }, React.createElement(Internals.CanUseRemotionHooksProvider, null,
+    React.createElement(CaptionTrack, { blocks, contrast, shadow: true, openingHook: { text: "Teste antes de descartar" } }),
+  ))));
+  const outline = render("outline");
+  const soft = render("soft");
+  for (const markup of [outline, soft]) {
+    assert.match(markup, /data-clideo-opening-hook="true"/);
+    assert.match(markup, /aria-label="Teste antes de descartar"/);
+    assert.deepEqual([...markup.matchAll(/<span\b[^>]*>([^<]*)<\/span>/g)].map((match) => match[1]), ["Eu", "quase"]);
+  }
+  assert.match(outline, /-webkit-text-stroke:0\.045em/);
+  assert.doesNotMatch(soft, /-webkit-text-stroke/);
 });
