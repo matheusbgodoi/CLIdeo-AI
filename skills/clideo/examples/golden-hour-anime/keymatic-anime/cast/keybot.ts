@@ -223,34 +223,62 @@ export function drawKeybot(ctx: Ctx, pose: BotPose): void {
   ctx.restore();
 }
 
+/**
+ * Rig v2 arm: one continuous cream limb (upper arm and forearm share ONE outline — stroke the ink first, fill the
+ * union on top), the dark shoulder socket, a dark band at the elbow instead of a separate ball, and the orange
+ * mitten growing out of a dark cuff with the thumb on the side towards the body.
+ */
 function drawArm(ctx: Ctx, pen: Pen, sh: P, limb: Limb, side: number): void {
   const C = BOT_COLORS;
   const L = pen.L;
   const el = add(sh, dir(limb.a), 220);
   const wr = add(el, dir(limb.a + limb.b), 165);
-  const upper = capsule(sh, el, 66, 62, 8);
-  cel(ctx, path(upper), { base: C.cream, shade: C.creamShade, shadeDepth: 40, rim: C.creamRim, rimWidth: 11, light: L });
-  line(ctx, pen, upper, 0.9, `arm${side}u`);
-  const fore = capsule(el, wr, 60, 58, 8);
-  cel(ctx, path(fore), { base: C.cream, shade: C.creamShade, shadeDepth: 36, rim: C.creamRim, rimWidth: 10, light: L });
-  line(ctx, pen, fore, 0.9, `arm${side}f`);
-  for (const [p, r] of [[sh, 72], [el, 58]] as [P, number][]) {
-    const j = ellipse(p[0], p[1], r, r, 24);
-    cel(ctx, path(j), { base: C.dark, shade: C.darkShade, shadeDepth: r * 0.45, rim: "#6d4f40", rimWidth: 7, light: L });
-  }
-  // mitten hand, thumb on the inner side
+  const upper = capsule(sh, el, 64, 60, 10);
+  const fore = capsule(el, wr, 60, 56, 10);
+  const elbow = ellipse(el[0], el[1], 61, 61, 24);
+  const parts = [upper, fore, elbow];
+  parts.forEach((p, i) => ink(ctx, p, { width: pen.LW * 1.8, color: C.ink, light: L, heavy: 0.7, vary: 0.18, seed: `arm${side}${i}`, step: 5 * pen.u, px: pen.s }));
+  const u = new Path2D();
+  for (const p of parts) u.addPath(path(p));
+  cel(ctx, u, { base: C.cream, shade: C.creamShade, shadeDepth: 38, rim: C.creamRim, rimWidth: 10, light: L });
+  // the elbow band, clipped to the limb
+  ctx.save();
+  ctx.clip(u);
+  const bd = dir(limb.a + limb.b / 2);
+  const bn: P = [bd[1], -bd[0]];
+  ctx.strokeStyle = C.dark;
+  ctx.lineWidth = 34;
+  ctx.beginPath();
+  ctx.moveTo(el[0] + bn[0] * 90, el[1] + bn[1] * 90);
+  ctx.lineTo(el[0] - bn[0] * 90, el[1] - bn[1] * 90);
+  ctx.stroke();
+  ctx.restore();
+  const j = ellipse(sh[0], sh[1], 72, 72, 24);
+  cel(ctx, path(j), { base: C.dark, shade: C.darkShade, shadeDepth: 32, rim: "#6d4f40", rimWidth: 7, light: L });
+  // mitten hand, thumb towards the body's midline
   const hd = dir(limb.a + limb.b);
-  const perp: P = [hd[1] * -side, -hd[0] * -side];
+  let perp: P = [-hd[1], hd[0]];
+  if (perp[0] * (BOT.neck[0] - wr[0]) < 0) perp = [-perp[0], -perp[1]];
   const hc = add(wr, hd, 82);
   const hand = transform(ellipse(0, 0, 100, 86, 28), { x: hc[0], y: hc[1], rot: Math.atan2(hd[1], hd[0]) });
-  const tb = add(hc, perp, 62);
-  const thumb = capsule(add(tb, hd, -30), add(add(tb, perp, 38), hd, 10), 34, 30, 6);
-  for (const [part, key] of [[thumb, "t"], [hand, "h"]] as [Poly, string][]) {
-    cel(ctx, smooth(part), { base: C.orange, shade: C.orangeShade, shadeDepth: 30, rim: C.orangeRim, rimWidth: 10, light: L });
-    line(ctx, pen, part, 0.85, `hand${side}${key}`);
-  }
-  const cuff = capsule(add(wr, hd, -6), add(wr, hd, 22), 58, 58, 6);
+  const tb = add(hc, perp, 58);
+  const thumb = capsule(add(tb, hd, -34), add(add(tb, perp, 34), hd, 14), 34, 28, 8);
+  for (const [i, p] of [hand, thumb].entries()) ink(ctx, p, { width: pen.LW * 1.7, color: C.ink, light: L, heavy: 0.7, vary: 0.18, seed: `hand${side}${i}`, step: 5 * pen.u, px: pen.s });
+  const hu = new Path2D();
+  hu.addPath(smooth(hand));
+  hu.addPath(smooth(thumb));
+  cel(ctx, hu, { base: C.orange, shade: C.orangeShade, shadeDepth: 30, rim: C.orangeRim, rimWidth: 10, light: L });
+  const cuff = capsule(add(wr, hd, -8), add(wr, hd, 20), 57, 57, 6);
   cel(ctx, path(cuff), { base: C.dark, shade: C.darkShade, shadeDepth: 20, light: L });
+}
+
+/**
+ * Rig v2 wave for the robot: the upper arm out to the side at shoulder height, the forearm angled UP AND OUT (~45°)
+ * so the mitten stays outside the big head (straight up hides it behind the head and reads as scratching), and the
+ * wave rocks the forearm around the elbow.
+ */
+export function botWaveArm(side: -1 | 1, t: number, k = 1): Limb {
+  return { a: side * (0.3 + 1.32 * k), b: side * (0.8 * k) + Math.sin(t * 9) * 0.3 * k };
 }
 
 function drawLeg(ctx: Ctx, pen: Pen, hip: P, limb: Limb, side: number, sit: number): void {

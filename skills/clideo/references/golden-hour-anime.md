@@ -57,6 +57,55 @@ lifted warm blacks, light vignette, a static paper tooth and film grain stepped 
 **Timing.** Camera moves on ones with eased starts and stops (pans, tilts, push-ins, pull-backs). Character acting
 on twos (`onFrames(t, fps, 2)`). Holds are holds.
 
+## Character rig rules (rig v2, from the user's review of "agendados", 2026-11-03)
+The user approved the second film but listed what looked like a puppet; every new film starts from rig v2 (the
+example cast) and is checked against these rules on the rig sheet BEFORE animating (`keymatic-rig-sheet.tsx`, frame
+N = panel N: wave, phone in hand, sitting; render stills of it and look at the hands at full resolution).
+
+- **Limbs are continuous.** Shoulder → elbow → wrist → hand is ONE silhouette with ONE outline: stroke the ink of
+  every part first, then fill the union on top (`unionCel` in `cast/creator.ts`). Never draw upper arm, forearm and
+  hand as separate outlined capsules — the seams read as a jointed doll. Sleeves grow out of the tee: the cap over the
+  shoulder is filled, not inked (ink only the sides and hem).
+- **Shade unions with a nonzero clip,** never with `cel()` on overlapping parts: its even-odd crescents leave stripes
+  inside fingers and a ring at the wrist.
+- **Hands are hands:** palm, four fingers of different lengths (middle longest, pinky shortest) with ROUND tips, a
+  two-segment thumb on the side towards the body, soft creases between fingers; poses `rest` (arm hanging, loosely
+  curled), `open`, `wave` (spread, palm to camera), `grip`. Hand length ≈ half the forearm. Never blobs or ellipses.
+- **Props live in the hand, not on a layer.** A held phone/card is drawn after the palm and before the thumb and
+  fingers that wrap its edges (`holdL/holdR` + `grip` width). The wrist turns the hand to the object (`holdAngle`,
+  default upright): the thumb lies along one edge, three fingers (phalanges, nails) curl round the other, the screen
+  stays clear and the forearm never crosses it. A fist on a rope or handle is aligned with it (`holdAngle` along the
+  rope) and the fingers wrap all the way round. The user approved these grips on 2026-11-03.
+- **Proportions stay as approved** (the first film's cute ~4.5-head figure). A "realistic" ~6.5-head redesign (longer
+  body and legs, short wide neck, wider shoulders, tucked tee, front-view walk cycle) was tried on 2026-11-03 and
+  REJECTED as "animalesco" / not a woman's body — do not change her body proportions, torso, legs or neck unless the
+  user asks for that specifically, and then show a rig sheet first.
+- **Hand map — check it in EVERY shot, whatever the context** (user review, 2026-11-03: "o dedão tá do lado
+  errado", "o dedão sempre envolve a coisa"). Her right hand is the screen-LEFT arm. The thumb side follows anatomy,
+  never where the hand is (`thumbSide` in `cast/creator.ts`): palm to the camera + fingers up → the thumb points to
+  her midline (right hand: screen-right); palm to the camera + fingers down → away from it; the left hand mirrors;
+  the back of the hand to the camera flips it. Palm to camera: wave, open, a phone shown to us. Back of the hand:
+  hanging at rest, a fist on a rope, a pinch, a hand palm-down on a surface (`flat`: squaring a stack, resting on a
+  table — the thumb towards her body), a phone seen from its back held to type (`cradle`: the fingers across its
+  back, the thumb hidden on the screen side; draw the phone first).
+- **The thumb always wraps what the hand holds:** a phone → the thumb lies ON the near edge (over the screen a little),
+  three fingers curl round the far edge; a rope → the four fingers cross the rope with the tips past it, the thumb
+  closes OVER the index, and the rope passes THROUGH the fist (visible above and below); a card or a stack →
+  `pinch`: the thumb on the front face at the edge, the fingers behind. A fist floating on the face of an object, a
+  thumb sticking out beside it, or an object beside the hand are anomalies.
+- **QA:** render the rig sheet's hand matrix (frame 4: right × left hand, wave / phone / rope / rest) after any rig
+  change, and zoom on every hand that holds something in the film's stills before delivering.
+- **Sitting, front view:** lap first, then knees and shins IN FRONT of it (the knees are the nearest point). A seat
+  (bench, swing plank, parapet) goes behind the lap, never across the knees.
+- **Wave:** upper arm out to the side about shoulder height, forearm up from the elbow, palm to camera, the wave rocks
+  the FOREARM around the elbow (`waveArm`). The robot's head is wider than its reach: its forearm goes up AND out
+  (~45°) so the mitten stays outside the head (`botWaveArm`); straight up hides it and reads as scratching its head.
+- **Holding ropes (swing):** fists on the ropes just under the hat brim, the ropes OUTSIDE the brim (or they cut
+  through the hat), elbows bent out — hands at the hips read as hands on hips, hands at shoulder height fold the arms
+  into sticks. `herReach(..., { elbow: "down" })` for hands resting on the lap.
+- **IK sanity:** a reach target closer than ~⅓ of the arm length to the shoulder folds the arm sideways; move the
+  target or the pose instead of accepting it.
+
 ## Techniques (where they live)
 
 | Need | Function | Notes |
@@ -82,7 +131,7 @@ on twos (`onFrames(t, fps, 2)`). Holds are holds.
   speech-bubble frame with its tail, lightning crack at the top, triangular notch on the right, antenna ball, side
   discs, pill eyes. It is never mirrored: the rig turns the gaze (`lookX/lookY`), not the head. Extra states: `power`,
   `boot` (scan band), `eyeOpen`, `happy` (^ ^), `ivy` (dormant overgrowth), `sprout`.
-- **Creator** (`…/cast/creator.ts`): brown skin, dark-brown curls (scalloped silhouette + ringlet springs + a curly
+- **Creator** (`…/cast/creator.ts`, rig v2 — see the rig rules above): brown skin, dark-brown curls (scalloped silhouette + ringlet springs + a curly
   fringe), gold hoops, cream oversized tee, wide orange trousers, cream sneakers. `herReach()` is two-bone IK for
   hands on props; `layer: "body" | "arms"` lets props sit between her body and her hands.
 
