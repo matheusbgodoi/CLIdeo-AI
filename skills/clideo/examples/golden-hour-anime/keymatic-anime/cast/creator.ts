@@ -1062,7 +1062,7 @@ function drawMouth(ctx: Ctx, pen: Pen, tx: number, f: Face): void {
   }
 }
 
-/* -------- extras for the "agendados" film -------- */
+/* -------- extras for the "scheduled posts" film (keymatic-scheduled) -------- */
 
 /** Draw with another person's colours (a second character on the same rig); restores her palette afterwards. */
 export function withLook<T>(look: Partial<typeof HER>, fn: () => T): T {

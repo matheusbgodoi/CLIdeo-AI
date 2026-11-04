@@ -14,12 +14,15 @@ engine/remotion/clideo/lib/anime/          the painter library (generic: knows n
 examples/golden-hour-anime/keymatic-anime.tsx               the film: timeline (shots + times) and the <canvas>
 examples/golden-hour-anime/keymatic-anime/cast/             characters and story props (Keymatic robot, the creator)
 examples/golden-hour-anime/keymatic-anime/shots/            sets (sky, town, glasshouse, interior) and one painter per shot
+examples/golden-hour-anime/keymatic-scheduled.tsx           the second film (30 s, scheduled posts): timeline with dissolves
+examples/golden-hour-anime/keymatic-scheduled/shots/        its seven shots and the clothesline of post cards (reuses the cast and sets)
+examples/golden-hour-anime/keymatic-rig-sheet.tsx           the rig sheet: wave, phone in hand, sitting, swing, right × left hand matrix
 ```
 
 ## Making a film
 1. Story first (cause → reaction per shot, no text on screen, reactions as drawn marks), a storyboard with times.
-2. Copy the example into the engine workspace (`src/clideo/projects/`), register it in `projects/index.ts`, replace the
-   cast and the shots; keep the library untouched (improve it in the repo when a film needs something generic).
+2. Copy the example into the engine workspace (`src/clideo/projects/`), register it in `projects/index.ts`, render the
+   rig sheet and check the hands, then replace the cast and the shots; keep the library untouched (improve it in the repo when a film needs something generic).
 3. Determinism: seeded randomness only (`Rand`, `hashString`), never `Math.random`; static paintings through
    `cached()` — parallel workers must paint identical frames.
 4. Check stills and contact sheets against the look rules below, faces at full resolution, before the full render:

@@ -61,7 +61,24 @@ own characters; the example stars Keymatic's robot and creator.
 </p>
 <p align="center"><sub>"Keymatic — golden hour", 20 s, 1080×1920. With its sound (a generated effect on every event): <a href="../videos/golden-hour-anime.mp4">golden-hour-anime.mp4</a>. The look was studied from the short film "The Moss Keeper"; all code is CLIdeo's.</sub></p>
 
-The painter library, the look rules and how to make a film: [`golden-hour-anime.md`](../../skills/clideo/references/golden-hour-anime.md),
+The second film, "Keymatic — no horário certo" ("right on time"): scheduled posts pegged on a line under the glass, each
+flying out as a paper bird at its hour while she is away; seven shots and three dissolves over 30 s.
+
+<p align="center">
+  <img src="../images/golden-hour-anime-agendados.gif" width="270" alt="Post cards pegged on a line; the robot waves her goodbye; a clock races and a card flies out as a paper bird; she swings over the valley; a neighbour at a window watches the birds">
+</p>
+<p align="center"><sub>30 s, 1080×1920, with its effects (music bed not shipped): <a href="../videos/golden-hour-anime-agendados.mp4">golden-hour-anime-agendados.mp4</a>.</sub></p>
+
+Characters are one silhouette from the shoulder to the fingertips, the thumb sits on its anatomical side and every
+grip wraps what it holds — a phone upright in the hand, a fist round a rope, a card in a pinch. The rig sheet checks it
+before a film is animated:
+
+<p align="center">
+  <img src="../images/golden-hour-anime-hands.png" width="720" alt="Rig sheet: the creator and the robot waving; a phone held upright, thumb on the near edge; fists on swing ropes; a right × left hand matrix">
+</p>
+
+The painter library, the look rules, the character rig rules and how to make a film:
+[`golden-hour-anime.md`](../../skills/clideo/references/golden-hour-anime.md),
 [`examples/golden-hour-anime/`](../../skills/clideo/examples/golden-hour-anime).
 
 ## Morph UI · Mono and · Flood
