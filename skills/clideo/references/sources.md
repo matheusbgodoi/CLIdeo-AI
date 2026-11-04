@@ -43,6 +43,10 @@
 | Content-engineering research, 2026-11-03 (`retention.md`): Mosseri on watch time/likes/sends (Social Media Today 2025-01-22), Instagram skip rate (Social Media Today 2025-08-24), TikTok "Creative best practices for performance ads" (2025-06), TikTok Newsroom "How TikTok recommends videos" (2020-06), Meta "Capturing Attention in Feed" (2016-04-20), Verizon Media/Publicis captions study (2019), YouTube Shorts view counting (TechCrunch 2025-03-26), Shorts/Reels 3-minute limits (YouTube Help 2024-10-15; 2025-01), Xue et al. "Message Sensation Value" (arXiv 2604.19995, 2026-04-21) | Platform facts and the inverted-U finding | official / published / secondary as tagged |
 | Creator heuristics: Kane Kallaway (hooks, re-hook), Jenny Hoyos (loop, ~34 s), Bernardo Precht (@beprecht; Substack 2026-05 → 08: repertoire × specificity, "delegate execution, keep judgement") | `retention.md` rules tagged [H] | heuristics — calibrate on the user's own retention graphs |
 | 3D b-roll in Blender (`blender-broll.md`, 2026-11-03) | Practice, measured on the approved "servidor de IA local" example: render times (RTX 3090 OptiX 3.9 s/frame, M5 Metal ≈ 7.4× slower on a benchmark scene), sampling (adaptive 0.03, max 384), the lighting and 9:16 framing rules (each from a rejected preview), fan speed (0.37 rev/frame avoids wagon-wheel stalls at 30 fps — computed). Models procedural, written here | HDRI `studio_small_09` by Poly Haven: CC0 |
+| Spot Ink (`spot-ink.md`, `spot-ink-api.md`, 2026-11-03/04) | Practice on the approved reel "O GPT fez uma cirurgia em outra IA": the look, rig, motion and geometry rules and every number in them (sheet edge y ≈ 900, safe band x 60–1020 / y 430–820, the speaker framing, ~16–25 ms/frame on an M5, 0.09 s joins) were measured on it or set by the author's reviews (v1 → v2 → v3, quoted in the reference); the curve/stagger/anticipation ranges in `spotinkMotion.ts` follow the animation-principles skill [heuristics]. All code written here | own work |
+| *Avengers: Age of Ultron* (Marvel Studios, 2015), the lab hologram scene | The look of the energy entities (filament cloud, orb, tendrils), redrawn in ink | reference only (homage): no frames or assets in the repo; the film clip in the example reel is the user's and is not shipped |
+| OpenAI and Qwen marks (`openaiMark`, `qwenMark` in `lib/spotink.ts`) | The official outlines, filled in the spot colours to name the subject of the news on its robot | trademarks of their owners, used only to identify them; never altered or mirrored |
+| Akira Expanded (commercial, the user's licence) · Big Shoulders Display and Bebas Neue (Google Fonts) | Display faces of `ImpactTitle` and `PunchCaptions` (`lib/displayFonts.ts`), copied by `clideo setup` from the machine's font folders, never committed | user's licence · SIL OFL 1.1 |
 
 ## Approved Envato motion evidence (2026-11-04)
 
@@ -57,6 +61,14 @@
 | Private font specimens and source-audio comparison | Portuguese glyph checks, 369 byte-unique loose/archived TTF/OTF files across 55 family names; 117 source audio hashes already active and 110 unmatched byte identities | observed; hash uniqueness is not visual/sonic novelty; font preview is not installation or redistribution approval |
 
 The deployed motion spec defaults and numerical validation bounds in `approved-motion.md` §4 are implementation contracts. The source archive, extracted vendor projects, commercial fonts/audio/video and private review renders are not repository assets. Original CLIdeo code and source/approval identities are the portable knowledge.
+
+## Complementary opening and intent (2026-11-04)
+
+Matheus requested complementary written/spoken openings by default for viral Reels, TikToks and Shorts, with explicit overrides and distinct treatment for ads/long-form. This operator preference supersedes the earlier identical-hook heuristic. The fixed speech-caption baseline, faithful transcript, early useful answer and existing production tools remain in place.
+
+`edit-intent.md` records selection and scope; `dual-hook.md` records the additive plan/render contract. `dual-hook-evidence.md` links five primary sources and their limits (Mayer et al. 2001, Gruber et al. 2014, Thorpe et al. 1996, Wessel & Aron 2013, WCAG 2.2). The supplied creator Reel and claimed view totals were not independently inspected. No universal 80/20 ratio, thumb inhibition, dopamine effect or guaranteed reach is adopted as fact.
+
+Headline timing/word limits are editorial starting points; geometry margins, type bounds, enum values and input limits are implementation contracts. Headline glyph-width data are measured from the existing setup-installed Geist Bold font; actual final-frame QA remains required.
 
 ## Resolved conflicts
 | Topic | Chosen default | Alternatives |

@@ -1,0 +1,9 @@
+O GPT-6 Astra mexeu direto nos pesos de outra IA, sem retreinar, e ela acertou 6x mais em matemática.
+
+Pesquisadores do MIT CSAIL deram ao Astra um modelo pequeno do Qwen (Qwen3.5-0.8B) que vivia preso em loops de raciocínio. Ele investigou, testou mudanças e alterou só 0,016% dos pesos. No MATH-500, os acertos foram de 7,9% para 48,1%.
+
+Ainda é um experimento inicial, com as condições do próprio estudo. Fonte: "Sparks of Weight-Space Programming" (Takehi, Teoh, Zhang e Khattab, 2026).
+
+Uma IA consertando outra por dentro: quanto isso acelera a evolução das IAs? Me conta nos comentários.
+
+#InteligenciaArtificial #GPT6 #Qwen #MachineLearning #MIT

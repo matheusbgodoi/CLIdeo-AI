@@ -27,6 +27,7 @@ clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo post-caption CAPTION.txt [--platform instagram|tiktok] [--lang pt|en] [--keyword WORD] [--search "TERM"]   # per-platform caption rules
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...
 clideo paint new|render PIECE [render flags]         # painted storybook characters
+clideo noir-cut check|render|sound [flags]          # approved native 16:9 paper-cut animation; no browser
 clideo beatgrid SONG [--min 90] [--max 150] [--json OUT]   # BPM, first beat, bar starts (Morph UI, beat edits)
 clideo typewriter-pack SOURCE_DIR [--name typewriter]      # a typewriter template's assets → a local pack
 clideo denoise IN OUT [--strength 12]              # AI noise reduction
@@ -57,6 +58,7 @@ Every flag and default: [`references/engine.md`](../../skills/clideo/references/
 | Drawn/animated b-roll | [`animated-broll.md`](../../skills/clideo/references/animated-broll.md) |
 | 3D screen camera, typewriter, their SFX cues | [`broll-effects.md`](../../skills/clideo/references/broll-effects.md) |
 | Morph UI · Mono / · Flood (one shape through app states) | [`morph-ui.md`](../../skills/clideo/references/morph-ui.md) |
+| Noir Cut (dark paper, electric fragments and organic type) | [`noir-cut.md`](../../skills/clideo/references/noir-cut.md) |
 | SFX library: catalogue, categories, alignment, levels | [`sfx.md`](../../skills/clideo/references/sfx.md) |
 | LUTs: log vs normal, looks | [`lut.md`](../../skills/clideo/references/lut.md) |
 | Content engineering: retention rules and the check | [`retention.md`](../../skills/clideo/references/retention.md) |

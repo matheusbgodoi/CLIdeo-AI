@@ -22,8 +22,8 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | Command | Script | Arguments and flags (defaults) |
 |---|---|---|
 | `setup` | `setup.mjs` | `[--engine DIR] [--from-old DIR] [--skip-npm] [--skip-pip] [--skip-animate]` |
-| `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2 |
-| `check` | `check-plan.mjs` | `PLAN` — prints the card timeline; exit 1 on violations |
+| `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2; resolved intent and independent opening: dual-hook.md |
+| `check` | `check-plan.mjs` | `PLAN` — prints caption/headline timing and validates supplied headline geometry; exit 1 on violations |
 | `transcribe` | `transcribe.py` | `IN OUT.json --lang pt [--model medium] [--prompt TEXT] [--engine faster\|mlx]` — `[{word, start, end, probability}]`; lists words under 0.5 probability |
 | `silences` | `silences.py` | `IN OUT.json [--db -35] [--min 0.5] [--pad 0.08] [--words words.json]` — silences with their measured valley (`cutAt`), every clean gap ≤ −38 dB from 30 ms (`valleys`, labelled with the words around) and speech blocks; never inside a word |
 | `denoise` | `denoise.py` | `IN OUT [--engine deepfilter\|rnnoise] [--strength 12] [--report]` / `--install` — AI voice noise reduction (DeepFilterNet3 in its own venv `$CLIDEO_DENOISE_VENV`, default `~/.cache/clideo/venv-denoise`; RNNoise fallback); video in → video out with the cleaned voice (denoise.md) |
@@ -41,6 +41,7 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | `lut` | `lut.py` | `index DIR...` · `list [--kind log\|normal] [--camera C]` · `detect IN` · `apply IN OUT --look NAME [--log CAMERA] [--strength 1] [--prores]` · `compare IN OUT.png --look NAME [--log CAMERA] [--strength S] [--at 1]` (lut.md) |
 | `beatgrid` | `beatgrid.py` | `SONG [--min 90] [--max 150] [--json OUT]` — BPM, first beat, bar starts, full-level start (morph-ui.md §3) |
 | `blender` | `blender.mjs` | `probe` · `render SCENE.py OUT_DIR [--hdri FILE\|polyhaven:NAME[@2k]] [--preview] [--frames A-B\|N,N] [--resume]` · `encode FRAMES_DIR OUT.mov [--fps 30] [--audio F]` · `comp BACKGROUND OVERLAY OUT [--at S] [--audio F] [--keep-audio] [--crf 16]` — 3D b-roll in Blender Cycles on this machine's best GPU (OptiX/CUDA/HIP/Metal), RGBA frames → ProRes 4444 with alpha → over the take (blender-broll.md) |
+| `noir-cut` | `noir-cut.mjs` | `check` · `render --out FILE [--scene title\|demo\|story\|pulse] [--word TEXT] [--width 1920] [--frames N] [--still SECONDS]` · `sound --out DIR [--scene title\|demo\|story\|pulse] [--seed N] [--duration S]` — native 16:9 at 24 fps; seed unavailable for demo, duration only for title; interpreter/font overrides and pinned packages in noir-cut.md |
 | `typewriter-pack` | `typewriter-pack.py` | `SOURCE_DIR [--name typewriter] [--width 1920] [--strike-x F]` — a typewriter template's assets → `$CLIDEO_ENGINE/public/clideo/packs/<name>/pack.json`, with each strike sequence's impact frame and the strike point measured (`--strike-x` overrides it; broll-effects.md §2) |
 | `retention` | `retention.py` | `VIDEO [--words W.json] [--lang pt] [--json OUT]` — content-engineering check of a finished reel (retention.md) |
 | `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md; `voice` optional; `sfx` entries by `path`, catalogue `sfx` id, or `find`/`category` + `seed`, aligned by `align` with `peakDb`, `rate`, `durS`, fades (sfx.md §4) |
@@ -77,10 +78,14 @@ components/
   GitHubBadge         GitHub mark + owner/name       SafeSlot   overlay regions with face avoidance
   PaperCard           drawn animation taped in the split panel (animated-broll.md §6)
   BrushTitle          cinematic title card: blurred frame, dry-brush strokes, serif words on their spoken times (viral-split.md §6)
+  SpotCanvas          canvas repainted every frame by a Spot Ink scene (spot-ink.md)
+  ScalpelTitle        title made of weights, cut by a scalpel of light (tech lines)   ImpactTitle  manga impact title drop
+  PunchCaptions       cartoon caption cards for a few attention-grabbing words (Akira / Big Shoulders)
 lib/
   stage           layout geometry (full/split poses, caption top)   captionTrack  blocks -> card timeline
   segmentation    card splitting, roles, rows                        language      connector lists per language
   legacyNames     Clideo 0.2 Portuguese option names -> English      safeZones, fonts, metadata, resolveAsset
+  spotink, spotink3d, spotinkEnergy, spotinkMotion   the Spot Ink kit v2 (spot-ink-api.md)   displayFonts  Akira / Big Shoulders / Bebas
 projects/  per-reel compositions (agent-written, preserved): index.ts registers them
 ```
 Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx remotion render src/clideo/index.ts …` in the engine workspace). Media paths in props are relative to the workspace's `public/` (use `public/clideo/<reel-id>/…`) or absolute.
@@ -92,7 +97,7 @@ Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx
    import { Reel as MyReel } from "./<reel-id>";
    export const PROJECTS: ProjectComposition[] = [{ id: "<reel-id>", component: MyReel }];
    ```
-3. Render that id with the caption `plan.json`. A composition receives every plan prop but uses only what it passes on: the example forwards `videoSrc`, `blocks`, `serifFont`, `showSafeZones` to `SpeakerStage`/`CaptionTrack` — forward `heroSize`, `sansFont`, `enterFrom`, `color` too when the plan sets them. Stage and panel props: layouts.md §5; `PageBroll`/`GitHubBadge`: broll.md; `SafeSlot`: motion-overlays.md §5.
+3. Render that id with the caption `plan.json`. A composition receives every plan prop but uses only what it passes on: the current starter examples forward the plan to `CaptionTrack`, including `openingHook`, `captionReservedHeight`, `safeZone`, `heroSize`, `sansFont`, `enterFrom` and `color`. Older custom compositions that destructure a subset must forward these props explicitly, or a requested headline will not render. Their stage-specific anchor remains authoritative; measure exclusions after that stage transform. Stage and panel props: layouts.md §5; `PageBroll`/`GitHubBadge`: broll.md; `SafeSlot`: motion-overlays.md §5.
 
 ## Delivery pipeline (what produced the example reel)
 1. Cut (personal-media `edit_build_sequence` frames) → frame-exact FFmpeg trim from the 4K source → `cut_video.mp4` 1620×2880 (zoom headroom) + `cut_voice.wav` (pcm_s24le).
@@ -115,6 +120,8 @@ Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx
 | `enterFrom` | `bottom` | `top`, `left`, `right` (word entrance direction) |
 | `shadow` | on when there is a video | soft text shadow over footage |
 | `anchor` | none | `{baselineY, minTopAt?(ms)}` — the fixed caption place (layouts.md §2); compositions set it |
-| `fps` / `durationInSeconds` | 30 / last word + 1 s | `clideo plan --media` sets the duration from the take |
+| `openingHook` / `captionReservedHeight` | absent | independent visual headline and protected placement (`dual-hook.md`); absent keeps legacy behavior |
+| `editingIntent` / `hookStrategy` | legacy when absent | planning metadata: viral-short/long-form/ad/standard; complementary/verbatim/none (`dual-hook.md`) |
+| `fps` / `durationInSeconds` | 30 / max(last word + 1 s, headline end) | `clideo plan --media` sets the duration from the take |
 
 Option names are English; plans written by Clideo 0.2 with Portuguese values (`simples`, `laranja`, `baixo`…) still render (`lib/legacyNames.ts`).

@@ -5,7 +5,9 @@
 ![Caption track: hook, simple, editorial, CTA](../images/caption-track.png)
 
 
-One caption track, four modes, every card on the same baseline: a colour **hook** opens the loop, **simple** captions carry the speech, **editorial** cards land the impact lines, and the **CTA** is always editorial. All of these are real renders of the engine (`clideo render`, black background), from [`examples/caption-gallery/`](../../skills/clideo/examples/caption-gallery).
+New narrated viral shorts use an [independent complementary headline](edit-intent.md) beside faithful speech captions. The gallery below shows the existing caption modes, including the legacy/verbatim spoken-hook treatment.
+
+One spoken-caption track, four modes, every card on the same baseline: a colour **hook** opens the loop, **simple** captions carry the speech, **editorial** cards land the impact lines, and the **CTA** is always editorial. All of these are real renders of the engine (`clideo render`, black background), from [`examples/caption-gallery/`](../../skills/clideo/examples/caption-gallery).
 
 <p align="center">
   <img src="../images/caption-hooks.gif" width="480" alt="Hooks animating: a violet glow keyword, a caps hook drawn as outline then filled, a red glow keyword, a giant serif word with swapping words">

@@ -7,9 +7,10 @@ Report only checks you actually ran, with numbers. Write findings, not verdicts 
 | Spec | 1080×1920, H.264, yuv420p, audio present, fps as planned, duration ±5% of plan | `ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate:format=duration -of json final.mp4` |
 | Timeline | `check-plan.mjs` prints OK; no delayed card > 1.5 s; no one-word running cards | `node scripts/check-plan.mjs plan.json` |
 | Safe zones | nothing readable touches a dead zone or the button rail on fully-built cards | render once with `"showSafeZones": true`; `scripts/contact-sheet.sh qa.mp4 sheet.png 10` |
-| Caption text | every hook/editorial/CTA word is what is said; low-confidence words confirmed | read `plan.json` blocks against the re-transcription |
+| Caption text | every spoken-caption word is what is said; independent headline checked separately against its promise/source; low-confidence words confirmed | read `plan.json` blocks against the re-transcription |
 | Caption sync | each card appears on its first word (±0.1 s) unless delayed by a hold | stills at word starts (`ffmpeg -ss <t> -i final.mp4 -frames:v 1`) |
 | Cuts | no clipped word, false start or dangling phrase; no flash frame; no same-scale jump | re-transcribe `final.mp4` and diff against the plan; stills at each cut −0.1 / 0 / +0.1 s |
+| Opening headline | same truthful topic, complementary angle (unless explicitly overridden); visible/readable at frame 0 and throughout hold; no collision with captions, face or proof | `clideo check plan.json`, muted/audio-only/together review, measured final-frame rectangles; `dual-hook.md` |
 | Overlays | face never covered; facts correct; literalness pass; under captions | stills at each anchor −0.12 / +0.06 / +0.30 s |
 | Audio | −14 LUFS ±1, TP ≤ −1, no clicks at cuts, music under voice | `ffmpeg -i final.mp4 -af ebur128 -f null -` (read the summary) |
 | Retention | the retention map of the edit plan holds: every rule PASS, or its WARN explained (a deliberate beat) | `clideo retention final.mp4 --words words_final.json --lang pt` — put its table in the Gate 2 report (retention.md §3) |

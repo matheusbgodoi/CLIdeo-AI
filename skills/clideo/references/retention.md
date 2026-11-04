@@ -24,17 +24,19 @@ Two warnings from the research (2026-11-03, sources in `sources.md`):
 - YouTube Shorts count a view on every start **and replay** (2025-03-31) [S] — a loop that invites a replay counts.
 
 ## 2. The rules Clideo applies
+
+Scope: viral short-form (`edit-intent.md`), not a compulsory template for ads or long YouTube videos. Numerical timings are review prompts, not neurological thresholds. The operator’s 2026-11-04 complementary-hook preference supersedes the old “same words” rule; science and its limits are in `dual-hook-evidence.md`.
 | # | Rule | Value | Source | Where |
 |---|---|---|---|---|
 | 1 | Frame 0 is content: no fade from black, logo or intro; first visual change | ≤ 0.5 s | [P] Meta + [H] | edit, `retention` |
 | 2 | Speech starts (no breath or silence at the head) | ≤ 0.3 s | [P] skip rate + [H] | cutting, `retention` |
 | 3 | The promise/topic said by 3 s; the hook complete by 6 s; no generic opener ("oi gente", "hoje vou falar") | 3 s / 6 s | [P] TikTok | edit plan, `retention` |
-| 4 | Visual, spoken and text hook say the same thing; hook text on screen from 0 s for ≥ 2 s, ≤ 8 words | — | [H] Kallaway | captions (hook card) |
+| 4 | Spoken hook and independent headline offer complementary angles on one truthful promise; faithful speech captions stay readable. Visible from frame 0, usually about 3 s and ≤ 8 headline words; explicit verbatim/none overrides | editorial starting points | [H] operator preference, 2026-11-04 | `dual-hook.md`, `openingHook` |
 | 5 | Burned captions, ≤ 10 words/s, 1–4 words per block, inside the safe zones | ≤ 10 w/s | [P] TikTok, Meta | captions, `retention` |
 | 6 | No stretch over 3 s without an interrupt (cut, punch-in, b-roll, panel, graphic); median shot 1.5–3 s; no bursts of 3+ cuts under 0.8 s | 3 s | [P] TikTok + arXiv, values [H] | edit plan, `retention` |
 | 7 | Pauses over 0.25 s inside speech removed; restarts and repeats cut — except a deliberate beat (the hook's "watch this" hold) | 0.25 s | [H] | cutting, `retention` |
-| 8 | Open loop: the hook's question/promise is paid off at 60–85 % of the runtime | 60–85 % | [H] Hoyos, Kallaway | edit plan |
-| 9 | Re-hook at ~40–55 %: a turn ("mas…", "o problema é…") with an editorial card and an SFX | 40–55 % | [H] Kallaway | edit plan, `retention` |
+| 8 | Give the first useful answer early; deepen with proof/examples. Delay a full reveal only when the actual story earns it, never to satisfy a percentage | by the promise | [H] operator’s posted reference + current intent | edit plan |
+| 9 | A real turn can renew interest; choose a card/SFX only when it explains that turn. Do not manufacture a pivot or noise at a fixed fraction | ~40–55 % is a review heuristic | [H] Kallaway | edit plan, `retention` |
 | 10 | End ≤ 1.5 s after the last word; no end card, no "é isso, pessoal" | 1.5 s | [H] Hoyos | cutting, `retention` |
 | 11 | Loop: the last line or frame leads back into the first | — | [S] + [H] | edit plan, `retention` (similarity) |
 | 12 | Length 25–45 s for a talking head; over 60 s only when the retention graph holds | ~34 s | [H] Hoyos | edit plan, `retention` |
@@ -51,4 +53,4 @@ Measures rules 1, 2, 3 (prints the first 3 s for you to judge; flags generic ope
 middle), 10, 11, 12 on the finished reel — shots and changes from `analyze.py`, speech from the transcript. Output:
 `PASS / WARN / INFO / CHECK` per rule with the measured value and the source tag. A WARN on a heuristic is a question
 to answer in the hand-off ("the 2.6 s silent hold at 4 s is the hook's beat, kept on purpose"), not a failure.
-Run it before the second gate and report its table with the QA numbers.
+Run it before the second gate for viral shorts and report its table with the QA numbers. The checker does not understand the headline’s meaning or measure causal retention gains. Review `openingHook` with `clideo check`; inspect the final visual and auditory opening separately and together. Purposeful longer holds may correctly receive a pacing warning.

@@ -1,0 +1,72 @@
+{
+ "source": "~/Desktop/C0106.MP4",
+ "segments": [
+  {
+   "label": "hook",
+   "in": 6.78,
+   "out": 10.57,
+   "reelStart": 0.0
+  },
+  {
+   "label": "vingadores",
+   "in": 40.01,
+   "out": 43.93,
+   "reelStart": 3.79
+  },
+  {
+   "label": "mit",
+   "in": 43.93,
+   "out": 51.605,
+   "reelStart": 7.71
+  },
+  {
+   "label": "pesos",
+   "in": 54.68,
+   "out": 57.48,
+   "reelStart": 15.385
+  },
+  {
+   "label": "mexeram",
+   "in": 59.16,
+   "out": 62.79,
+   "reelStart": 18.185
+  },
+  {
+   "label": "resultado",
+   "in": 92.21,
+   "out": 98.54,
+   "reelStart": 21.815
+  },
+  {
+   "label": "seis",
+   "in": 114.795,
+   "out": 118.105,
+   "reelStart": 28.145
+  },
+  {
+   "label": "insano",
+   "in": 118.105,
+   "out": 119.3,
+   "reelStart": 31.455
+  },
+  {
+   "label": "inicial",
+   "in": 126.98,
+   "out": 131.915,
+   "reelStart": 32.65
+  },
+  {
+   "label": "fonte",
+   "in": 131.915,
+   "out": 134.21,
+   "reelStart": 37.585
+  },
+  {
+   "label": "imagina",
+   "in": 142.21,
+   "out": 145.635,
+   "reelStart": 39.88
+  }
+ ],
+ "duration": 43.305
+}

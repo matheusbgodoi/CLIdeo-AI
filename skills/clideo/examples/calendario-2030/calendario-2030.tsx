@@ -463,11 +463,13 @@ const Window: React.FC<{ from: number; to: number; children: React.ReactNode }> 
 );
 
 /** Caption track; hidden where there is no speech (the duo) or where the brush title is the caption. */
-const Captions: React.FC<CaptionTrackVideoProps> = ({ blocks, serifFont, showSafeZones }) => {
+const Captions: React.FC<CaptionTrackVideoProps> = (props) => {
   const frame = useCurrentFrame();
+  const ms = frame / FPS * 1000;
+  const headlineVisible = props.openingHook && ms >= (props.openingHook.startMs ?? 0) && ms < (props.openingHook.endMs ?? 3000);
   return (
-    <AbsoluteFill style={{ opacity: inside(NO_CAPTIONS, frame / FPS) ? 0 : 1 }}>
-      <CaptionTrack blocks={blocks} serifFont={serifFont} showSafeZones={showSafeZones} shadow anchor={{ baselineY: GEO.seamY, minTopAt: captionTop }} />
+    <AbsoluteFill style={{ opacity: inside(NO_CAPTIONS, frame / FPS) && !headlineVisible ? 0 : 1 }}>
+      <CaptionTrack {...props} shadow anchor={{ baselineY: GEO.seamY, minTopAt: captionTop }} />
     </AbsoluteFill>
   );
 };

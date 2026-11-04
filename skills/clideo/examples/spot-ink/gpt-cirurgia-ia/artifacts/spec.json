@@ -1,0 +1,66 @@
+{
+ "language": "pt-BR",
+ "videoSrc": "clideo/gpt-cirurgia-ia/cut_video.mp4",
+ "serifFont": "chamberi",
+ "fps": 30,
+ "safeZone": "instagram-reels",
+ "fixesAt": {
+  "15": "tipo",
+  "16": "",
+  "18": "Era",
+  "26": "GPT-",
+  "28": "Astra",
+  "37": "Qwen,",
+  "67": "dos",
+  "111": "cara.",
+  "20": "Ultron."
+ },
+ "join": [
+  15,
+  26,
+  59,
+  73,
+  78
+ ],
+ "blocks": [
+  {
+   "mode": "hook",
+   "from": 0,
+   "to": 11,
+   "style": "glow",
+   "palette": "violet",
+   "hero": [
+    "cirurgia"
+   ]
+  },
+  {
+   "mode": "editorial",
+   "from": 11,
+   "to": 21,
+   "hero": [
+    "Vingadores"
+   ],
+   "serif": [
+    "Ultron."
+   ],
+   "accentColor": "#7C5CFF"
+  },
+  {
+   "mode": "simple",
+   "from": 21,
+   "to": 112
+  },
+  {
+   "mode": "cta",
+   "from": 112,
+   "to": 123,
+   "hero": [
+    "evolução"
+   ],
+   "serif": [
+    "IAs."
+   ],
+   "accentColor": "#7C5CFF"
+  }
+ ]
+}

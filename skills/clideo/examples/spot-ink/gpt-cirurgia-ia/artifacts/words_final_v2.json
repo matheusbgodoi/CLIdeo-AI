@@ -1,0 +1,734 @@
+[
+{
+"word": "O",
+"start": 0.0,
+"end": 0.26,
+"probability": 0.627
+},
+{
+"word": "GPT",
+"start": 0.26,
+"end": 0.7,
+"probability": 0.959
+},
+{
+"word": "acabou",
+"start": 0.7,
+"end": 0.92,
+"probability": 0.978
+},
+{
+"word": "de",
+"start": 0.92,
+"end": 1.16,
+"probability": 0.997
+},
+{
+"word": "fazer",
+"start": 1.16,
+"end": 1.28,
+"probability": 0.998
+},
+{
+"word": "uma",
+"start": 1.28,
+"end": 1.54,
+"probability": 0.993
+},
+{
+"word": "cirurgia",
+"start": 1.54,
+"end": 1.98,
+"probability": 0.998
+},
+{
+"word": "em",
+"start": 1.98,
+"end": 2.16,
+"probability": 0.93
+},
+{
+"word": "outra",
+"start": 2.16,
+"end": 2.42,
+"probability": 0.938
+},
+{
+"word": "inteligência",
+"start": 2.42,
+"end": 2.84,
+"probability": 0.876
+},
+{
+"word": "artificial.",
+"start": 2.84,
+"end": 3.36,
+"probability": 0.996
+},
+{
+"word": "Cara,",
+"start": 3.62,
+"end": 3.76,
+"probability": 0.915
+},
+{
+"word": "isso",
+"start": 3.84,
+"end": 3.96,
+"probability": 0.96
+},
+{
+"word": "foi",
+"start": 3.96,
+"end": 4.2,
+"probability": 0.983
+},
+{
+"word": "muito",
+"start": 4.2,
+"end": 4.48,
+"probability": 0.945
+},
+{
+"word": "tipo",
+"start": 4.48,
+"end": 4.7,
+"probability": 0.84
+},
+{
+"word": "o",
+"start": 4.7,
+"end": 4.82,
+"probability": 0.413
+},
+{
+"word": "Vingadores",
+"start": 4.82,
+"end": 5.2,
+"probability": 0.921
+},
+{
+"word": "era",
+"start": 5.2,
+"end": 5.42,
+"probability": 0.362
+},
+{
+"word": "de",
+"start": 5.42,
+"end": 5.64,
+"probability": 0.671
+},
+{
+"word": "Ultron.",
+"start": 5.64,
+"end": 5.88,
+"probability": 0.775
+},
+{
+"word": "Pesquisadores",
+"start": 6.98,
+"end": 7.46,
+"probability": 0.97
+},
+{
+"word": "do",
+"start": 7.46,
+"end": 7.64,
+"probability": 0.959
+},
+{
+"word": "MIT",
+"start": 7.64,
+"end": 7.98,
+"probability": 0.993
+},
+{
+"word": "usaram",
+"start": 7.98,
+"end": 8.34,
+"probability": 0.903
+},
+{
+"word": "o",
+"start": 8.34,
+"end": 8.5,
+"probability": 0.896
+},
+{
+"word": "GPT",
+"start": 8.5,
+"end": 8.86,
+"probability": 0.996
+},
+{
+"word": "6",
+"start": 8.86,
+"end": 9.12,
+"probability": 0.587
+},
+{
+"word": "-Astra",
+"start": 9.12,
+"end": 9.48,
+"probability": 0.695
+},
+{
+"word": "para",
+"start": 9.48,
+"end": 9.7,
+"probability": 0.531
+},
+{
+"word": "mudar",
+"start": 9.7,
+"end": 10.08,
+"probability": 0.996
+},
+{
+"word": "pesos",
+"start": 10.08,
+"end": 10.46,
+"probability": 0.507
+},
+{
+"word": "de",
+"start": 10.46,
+"end": 10.68,
+"probability": 0.985
+},
+{
+"word": "um",
+"start": 10.68,
+"end": 10.84,
+"probability": 0.992
+},
+{
+"word": "modelo",
+"start": 10.84,
+"end": 11.02,
+"probability": 0.998
+},
+{
+"word": "pequeno",
+"start": 11.02,
+"end": 11.42,
+"probability": 0.994
+},
+{
+"word": "do",
+"start": 11.42,
+"end": 11.66,
+"probability": 0.953
+},
+{
+"word": "Quain,",
+"start": 11.66,
+"end": 11.88,
+"probability": 0.551
+},
+{
+"word": "que",
+"start": 11.94,
+"end": 12.1,
+"probability": 0.837
+},
+{
+"word": "ele",
+"start": 12.1,
+"end": 12.24,
+"probability": 0.9
+},
+{
+"word": "estava",
+"start": 12.24,
+"end": 12.42,
+"probability": 0.637
+},
+{
+"word": "travado",
+"start": 12.42,
+"end": 12.92,
+"probability": 0.99
+},
+{
+"word": "no",
+"start": 12.92,
+"end": 13.1,
+"probability": 0.799
+},
+{
+"word": "looping",
+"start": 13.1,
+"end": 13.46,
+"probability": 0.968
+},
+{
+"word": "de",
+"start": 13.46,
+"end": 13.6,
+"probability": 0.986
+},
+{
+"word": "raciocínio.",
+"start": 13.6,
+"end": 14.12,
+"probability": 0.992
+},
+{
+"word": "Os",
+"start": 14.22,
+"end": 14.42,
+"probability": 0.991
+},
+{
+"word": "pesos",
+"start": 14.42,
+"end": 14.64,
+"probability": 0.991
+},
+{
+"word": "são",
+"start": 14.64,
+"end": 14.88,
+"probability": 0.995
+},
+{
+"word": "como",
+"start": 14.88,
+"end": 15.2,
+"probability": 0.989
+},
+{
+"word": "os",
+"start": 15.2,
+"end": 15.6,
+"probability": 0.987
+},
+{
+"word": "neurônios",
+"start": 15.6,
+"end": 16.32,
+"probability": 0.986
+},
+{
+"word": "da",
+"start": 16.32,
+"end": 16.56,
+"probability": 0.946
+},
+{
+"word": "IA.",
+"start": 16.56,
+"end": 16.8,
+"probability": 0.851
+},
+{
+"word": "E",
+"start": 16.9,
+"end": 17.04,
+"probability": 0.942
+},
+{
+"word": "eles",
+"start": 17.04,
+"end": 17.26,
+"probability": 0.995
+},
+{
+"word": "mexeram",
+"start": 17.26,
+"end": 17.88,
+"probability": 0.995
+},
+{
+"word": "menos",
+"start": 17.88,
+"end": 18.26,
+"probability": 0.88
+},
+{
+"word": "de",
+"start": 18.26,
+"end": 18.62,
+"probability": 0.997
+},
+{
+"word": "0",
+"start": 18.62,
+"end": 18.82,
+"probability": 0.984
+},
+{
+"word": ",02%.",
+"start": 18.82,
+"end": 20.22,
+"probability": 0.924
+},
+{
+"word": "E",
+"start": 20.22,
+"end": 20.44,
+"probability": 0.964
+},
+{
+"word": "com",
+"start": 20.44,
+"end": 20.58,
+"probability": 0.967
+},
+{
+"word": "menos",
+"start": 20.58,
+"end": 20.8,
+"probability": 0.995
+},
+{
+"word": "travamento,",
+"start": 20.8,
+"end": 21.3,
+"probability": 0.982
+},
+{
+"word": "os",
+"start": 21.52,
+"end": 21.66,
+"probability": 0.998
+},
+{
+"word": "acertos",
+"start": 21.66,
+"end": 21.96,
+"probability": 0.971
+},
+{
+"word": "dos",
+"start": 21.96,
+"end": 22.18,
+"probability": 0.598
+},
+{
+"word": "testes",
+"start": 22.18,
+"end": 22.42,
+"probability": 0.992
+},
+{
+"word": "de",
+"start": 22.42,
+"end": 22.68,
+"probability": 0.993
+},
+{
+"word": "matemática",
+"start": 22.68,
+"end": 23.08,
+"probability": 0.981
+},
+{
+"word": "saíram",
+"start": 23.08,
+"end": 23.6,
+"probability": 0.98
+},
+{
+"word": "de",
+"start": 23.6,
+"end": 23.94,
+"probability": 0.992
+},
+{
+"word": "8",
+"start": 23.94,
+"end": 24.22,
+"probability": 0.99
+},
+{
+"word": "%",
+"start": 24.22,
+"end": 24.6,
+"probability": 0.988
+},
+{
+"word": "para",
+"start": 24.6,
+"end": 24.78,
+"probability": 0.893
+},
+{
+"word": "mais",
+"start": 24.78,
+"end": 24.96,
+"probability": 0.997
+},
+{
+"word": "de",
+"start": 24.96,
+"end": 25.12,
+"probability": 0.995
+},
+{
+"word": "40",
+"start": 25.12,
+"end": 25.48,
+"probability": 0.997
+},
+{
+"word": "%",
+"start": 25.48,
+"end": 25.82,
+"probability": 0.996
+},
+{
+"word": "de",
+"start": 25.82,
+"end": 26.06,
+"probability": 0.994
+},
+{
+"word": "resultado.",
+"start": 26.06,
+"end": 26.38,
+"probability": 0.87
+},
+{
+"word": "Isso",
+"start": 26.64,
+"end": 26.84,
+"probability": 0.988
+},
+{
+"word": "foi",
+"start": 26.84,
+"end": 26.98,
+"probability": 0.999
+},
+{
+"word": "uma",
+"start": 26.98,
+"end": 27.2,
+"probability": 0.999
+},
+{
+"word": "melhoria",
+"start": 27.2,
+"end": 27.62,
+"probability": 0.969
+},
+{
+"word": "de",
+"start": 27.62,
+"end": 27.98,
+"probability": 0.997
+},
+{
+"word": "6",
+"start": 27.98,
+"end": 28.26,
+"probability": 0.68
+},
+{
+"word": "vezes,",
+"start": 28.26,
+"end": 28.6,
+"probability": 0.986
+},
+{
+"word": "cara.",
+"start": 28.76,
+"end": 28.8,
+"probability": 0.988
+},
+{
+"word": "Insano",
+"start": 29.42,
+"end": 29.96,
+"probability": 0.498
+},
+{
+"word": "isso.",
+"start": 29.96,
+"end": 30.28,
+"probability": 0.963
+},
+{
+"word": "Ainda",
+"start": 30.64,
+"end": 30.8,
+"probability": 0.947
+},
+{
+"word": "é",
+"start": 30.8,
+"end": 31.0,
+"probability": 0.81
+},
+{
+"word": "o",
+"start": 31.0,
+"end": 31.0,
+"probability": 0.875
+},
+{
+"word": "experimento",
+"start": 31.0,
+"end": 31.44,
+"probability": 0.986
+},
+{
+"word": "inicial,",
+"start": 31.44,
+"end": 31.7,
+"probability": 0.987
+},
+{
+"word": "mas",
+"start": 31.9,
+"end": 32.02,
+"probability": 0.987
+},
+{
+"word": "pensa,",
+"start": 32.02,
+"end": 32.38,
+"probability": 0.995
+},
+{
+"word": "uma",
+"start": 32.58,
+"end": 32.74,
+"probability": 0.856
+},
+{
+"word": "IA",
+"start": 32.74,
+"end": 32.96,
+"probability": 0.603
+},
+{
+"word": "resolvendo",
+"start": 32.96,
+"end": 33.44,
+"probability": 0.973
+},
+{
+"word": "os",
+"start": 33.44,
+"end": 33.64,
+"probability": 0.989
+},
+{
+"word": "problemas",
+"start": 33.64,
+"end": 34.0,
+"probability": 0.992
+},
+{
+"word": "de",
+"start": 34.0,
+"end": 34.3,
+"probability": 0.987
+},
+{
+"word": "outra",
+"start": 34.3,
+"end": 34.44,
+"probability": 0.943
+},
+{
+"word": "IA",
+"start": 34.44,
+"end": 35.0,
+"probability": 0.995
+},
+{
+"word": "direto",
+"start": 35.0,
+"end": 35.88,
+"probability": 0.947
+},
+{
+"word": "na",
+"start": 35.88,
+"end": 36.14,
+"probability": 0.929
+},
+{
+"word": "fonte,",
+"start": 36.14,
+"end": 36.58,
+"probability": 0.997
+},
+{
+"word": "cara.",
+"start": 36.94,
+"end": 36.94,
+"probability": 0.985
+},
+{
+"word": "Imagina",
+"start": 37.18,
+"end": 37.46,
+"probability": 0.967
+},
+{
+"word": "quanto",
+"start": 37.46,
+"end": 37.66,
+"probability": 0.901
+},
+{
+"word": "que",
+"start": 37.66,
+"end": 37.84,
+"probability": 0.688
+},
+{
+"word": "isso",
+"start": 37.84,
+"end": 37.96,
+"probability": 0.988
+},
+{
+"word": "pode",
+"start": 37.96,
+"end": 38.14,
+"probability": 0.987
+},
+{
+"word": "acelerar",
+"start": 38.14,
+"end": 38.58,
+"probability": 0.998
+},
+{
+"word": "a",
+"start": 38.58,
+"end": 38.6,
+"probability": 0.986
+},
+{
+"word": "evolução",
+"start": 38.6,
+"end": 39.0,
+"probability": 0.998
+},
+{
+"word": "das",
+"start": 39.0,
+"end": 39.24,
+"probability": 0.994
+},
+{
+"word": "próprias",
+"start": 39.24,
+"end": 39.6,
+"probability": 0.947
+},
+{
+"word": "IAs.",
+"start": 39.6,
+"end": 39.9,
+"probability": 0.834
+}
+]

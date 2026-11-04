@@ -8,7 +8,7 @@ The method comes from a product ad the author approved after three review rounds
 rule below replaced something a draft got wrong. Quality bar and motion values: `create-direction.md`.
 
 ## 0 · Intake (ask only what changes the film)
-Read the user profile first (`profiles.md`): it may already answer brand, voice, CTA per channel, tone and tools.
+Resolve intent first (`edit-intent.md`): a narrated generated viral short defaults to a complementary opening unless overridden; a sound-only film has a visual opening without a fictional spoken channel, and an ad or long-form film follows its own brief. For generated speech the script may be rewritten before TTS; an existing recording’s words stay faithful. Read the user profile first (`profiles.md`): it may already answer brand, voice, CTA per channel, tone and tools.
 Then settle, in as few questions as possible: product + the one thing the film proves · audience · channels and
 formats (9:16 Reels/TikTok/Shorts, 16:9 YouTube/site) · narrated, sound-only or both · length (a range is fine:
 the picture and the voice decide the exact length) · CTA per channel · approved claims (only what the brand

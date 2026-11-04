@@ -9,17 +9,20 @@
  * timeline printed is exactly what the render will show.
  */
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ENGINE } from "./paths.mjs";
+import { applyEditingIntent } from "./edit-intent.mjs";
 
 const args = process.argv.slice(2);
 const propsPath = args.find((a) => !a.startsWith("--"));
 if (!propsPath) throw new Error("usage: check-plan.mjs props.json");
 const composer = ENGINE;
-const bundle = join(mkdtempSync(join(tmpdir(), "clideo-plan-")), "captionTrack.cjs");
+const temporary = mkdtempSync(join(tmpdir(), "clideo-plan-"));
+process.on("exit", () => rmSync(temporary, { recursive: true, force: true }));
+const bundle = join(temporary, "captionTrack.cjs");
 
 const esbuild = spawnSync(
   join(composer, "node_modules", ".bin", "esbuild"),
@@ -33,6 +36,31 @@ const props = JSON.parse(readFileSync(propsPath, "utf8"));
 const cards = buildCaptionTrack(props.blocks);
 const errors = [];
 const warnings = [];
+
+try {
+  const intent = applyEditingIntent(props);
+  warnings.push(...intent.warnings);
+  if (intent.props.blocks.some((block, index) => block.mode !== props.blocks[index]?.mode)) {
+    throw new Error("Plan caption modes contradict its hook strategy; rebuild with clideo plan before checking or rendering");
+  }
+  if (props.openingHook) {
+    const source = join(composer, "src", "clideo", "lib", "openingHook.ts");
+    if (!existsSync(source)) throw new Error("The engine lacks openingHook support; refresh this engine from the matching skill before rendering");
+    const target = join(temporary, "openingHook.cjs");
+    const compiled = spawnSync(join(composer, "node_modules", ".bin", "esbuild"), [source, "--bundle", "--platform=node", "--format=cjs", `--outfile=${target}`, "--log-level=warning"], { encoding: "utf8" });
+    if (compiled.status !== 0) throw new Error(compiled.stderr || "openingHook validation bundle failed");
+    const { resolveOpeningHook } = createRequire(import.meta.url)(target);
+    const headline = resolveOpeningHook(props.openingHook, {
+      width: 1080, height: 1920, safeZone: props.safeZone, captions: cards,
+      language: props.language ?? props.blocks[0]?.language,
+      heroSize: props.heroSize, sansFont: props.sansFont, captionBaselineY: props.anchor?.baselineY,
+      captionHeight: props.captionReservedHeight,
+    });
+    console.log(`headline     ${headline.startMs} -> ${headline.endMs} ms  ${headline.text}`);
+    console.log(`headline slot ${JSON.stringify(headline.rect)}; font ${headline.fontSize}px; ${headline.lines.length} lines`);
+    warnings.push("Headline placement uses supplied final-frame exclusions; inspect the actual face, proof, glyphs and crop in a safe-zone render");
+  }
+} catch (error) { errors.push(error.message); }
 
 const text = (c) => (c.kind === "hook" ? c.spec.words : c.caption.words).map((w) => w.word).join(" ");
 for (const c of cards) {
@@ -55,7 +83,7 @@ for (const language of new Set(props.blocks.map((b) => b.language))) {
   if (language === undefined) warnings.push("blocks have no language (plan from Clideo <= 0.2): read as pt-BR; rebuild with make-plan");
   else if (!hasWordLists(language)) warnings.push(`no connector lists for "${language}": captions render, connector rules are off (add them in lib/language.ts)`);
 }
-if (cards.length && cards[0].kind !== "hook") warnings.push("plan does not open with a hook");
+if (cards.length && cards[0].kind !== "hook" && !props.openingHook && props.hookStrategy !== "none") warnings.push("plan does not open with a hook");
 const last = cards[cards.length - 1];
 if (!last || last.kind !== "caption" || last.mode !== "cta") warnings.push("plan does not end with a cta block (CTA is always editorial)");
 
