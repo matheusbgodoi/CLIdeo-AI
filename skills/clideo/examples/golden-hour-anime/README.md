@@ -42,3 +42,9 @@ clothes-peg clicks, a time-lapse clock, a rope creak, hilltop wind, phone typing
 Not a film: frame N renders panel N — the wave (her and the robot), a phone held upright, sitting (hands on the lap,
 a phone), the swing (fists on the ropes) and a right × left hand matrix (wave / phone / rope / rest). Render it after
 any change to the cast and zoom on the hands (`references/golden-hour-anime.md`, Character rig rules).
+
+Panels 5 and 6 cover the reusable contact and cup actions in `keymatic-anime/cast/gestures.ts`. The low greeting
+uses `herFistBumpArm(pose, side, fistCentre, amount)`; the handle-side cup lift uses
+`holdCoffee(pose, lift, time, sip)`. Both preserve the accepted proportions. Copy the current shared cast before a
+new film and import these actions instead of copying an old film's local pose code. Character corrections must
+return to this repository with a regression test; see the reference's correction-persistence workflow.
