@@ -13,9 +13,9 @@ Give every transcript line one treatment plus a one-sentence reason:
 - **B — Overlay**: one concrete thing on a transparent layer: counting number, object/logo, list building, arrow, product UI.
 - **C — Cover**: opaque full-frame scene: numbers that compare, processes, how-it-works, UI walkthrough, anything with 3+ parts.
 
-Rhythm: open on A and close on A · no A stretch > ~8 s · a cover lasts 3–8 s · never two covers back to back · a speaker sliver < 1 s between scenes reads as a flicker (make the scenes meet) · change treatment only at line boundaries · overlays ≤ ~20% of runtime (3–6 per minute at 3–5 s each).
+Rhythm for this speaker-led treatment: usually open on A and close on A · no A stretch > ~8 s · a cover lasts 3–8 s · never two covers back to back · a speaker sliver < 1 s between scenes reads as a flicker (make the scenes meet) · change treatment only at line boundaries · overlays ≤ ~20% of runtime (3–6 per minute at 3–5 s each).
 
-Coexistence with the caption track: overlays and covers run under **`simple`** cards only. Hook, editorial and CTA cards own the screen — no overlay while they show.
+Coexistence with the caption track: overlays and covers run under **`simple`** cards only. Legacy spoken-hook, editorial and CTA cards own the screen — no overlay while they show. A complementary `openingHook` is a separately planned headline beside simple speech captions; select A/B/C from the opening’s purpose (`edit-intent.md`) and reserve both headline and proof regions.
 
 ## 3. Choosing the representation — show, don't label
 | Spoken pattern | Representation |
@@ -35,7 +35,7 @@ Coexistence with the caption track: overlays and covers run under **`simple`** c
 ## 4. Timing against word timestamps
 - **Lead ~6 frames (200 ms @30)**: structure the eye prepares (card, axes, skeleton).
 - **Sync to the word**: new facts must be *readable/settled* at the word onset — start the entrance early enough.
-- **Gated**: punchlines, negations, withheld answers wait for the reveal word. Never reveal early.
+- **Gated**: an intentional punchline or negation waits for its actual reveal word. This is not a reason to delay the main useful answer; give value early and use later proof to deepen it.
 - One new element per phrase. Text holds ≥ words/3 + 1 s. In a band, the outgoing element ends ≥ 0.55 s before the next one enters.
 
 | Element | Timing |

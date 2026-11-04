@@ -239,13 +239,11 @@ const PANELS: Record<string, PanelRenderer> = {
   leis: LeisPanel,
 };
 
-export const Reel: React.FC<CaptionTrackVideoProps> = ({ videoSrc, blocks, serifFont, showSafeZones }) => (
+export const Reel: React.FC<CaptionTrackVideoProps> = (props) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <SpeakerStage src={videoSrc ?? A("cut_video.mp4")} segments={SEGMENTS} geometry={GEO} panels={PANELS} />
+    <SpeakerStage src={props.videoSrc ?? A("cut_video.mp4")} segments={SEGMENTS} geometry={GEO} panels={PANELS} />
     <CaptionTrack
-      blocks={blocks}
-      serifFont={serifFont}
-      showSafeZones={showSafeZones}
+      {...props}
       shadow
       anchor={{ baselineY: GEO.seamY, minTopAt: (ms) => captionTopAt(SEGMENTS, ms, GEO) }}
     />

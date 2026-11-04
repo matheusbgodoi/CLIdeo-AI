@@ -17,6 +17,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 
 | Stage | How | Guide |
 |---|---|---|
+| Resolve the intention | Viral short, long-form, ad or standard; complementary written/spoken opening, faithful captions and measured automatic placement | [Editing intent](docs/guide/edit-intent.md) |
 | Understand the take | Word-level transcript in the spoken language + speech blocks; finds the hook, claims, payoffs, CTA, restarts; checks spoken facts | [Editing](docs/guide/editing.md) |
 | Cut and frame | Cuts only on speech-block edges or measured silence valleys (≤ −38 dB), frame-exact; `full` on the problem, `split` with b-roll on top when the speaker points up; face-tracking 16:9 → 9:16 | [Editing](docs/guide/editing.md) |
 | Captions | The CRIAs caption track — colour **hook**, **simple**, **editorial**, **CTA** — word-synced on one fixed baseline inside each platform's safe zones | [Captions](docs/guide/captions.md) |

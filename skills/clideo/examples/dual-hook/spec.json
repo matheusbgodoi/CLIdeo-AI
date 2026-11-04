@@ -1,0 +1,28 @@
+{
+  "language": "pt-BR",
+  "editingIntent": "viral-short",
+  "hookStrategy": "complementary",
+  "intentNotes": "Illustrative narrative: a near-mistake motivates a small test; this is not a real performance claim.",
+  "safeZone": "all-platforms",
+  "serifFont": "playfair",
+  "backgroundColor": "#142128",
+  "durationInSeconds": 6.7,
+  "openingHook": {
+    "text": "Teste antes de descartar",
+    "startMs": 0,
+    "endMs": 3000,
+    "avoidRects": []
+  },
+  "blocks": [
+    {
+      "mode": "simple",
+      "from": 0,
+      "to": 16
+    },
+    {
+      "mode": "cta",
+      "from": 16,
+      "to": 21
+    }
+  ]
+}

@@ -22,8 +22,8 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | Command | Script | Arguments and flags (defaults) |
 |---|---|---|
 | `setup` | `setup.mjs` | `[--engine DIR] [--from-old DIR] [--skip-npm] [--skip-pip] [--skip-animate]` |
-| `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2 |
-| `check` | `check-plan.mjs` | `PLAN` — prints the card timeline; exit 1 on violations |
+| `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2; resolved intent and independent opening: dual-hook.md |
+| `check` | `check-plan.mjs` | `PLAN` — prints caption/headline timing and validates supplied headline geometry; exit 1 on violations |
 | `transcribe` | `transcribe.py` | `IN OUT.json --lang pt [--model medium] [--prompt TEXT] [--engine faster\|mlx]` — `[{word, start, end, probability}]`; lists words under 0.5 probability |
 | `silences` | `silences.py` | `IN OUT.json [--db -35] [--min 0.5] [--pad 0.08] [--words words.json]` — silences with their measured valley (`cutAt`), every clean gap ≤ −38 dB from 30 ms (`valleys`, labelled with the words around) and speech blocks; never inside a word |
 | `denoise` | `denoise.py` | `IN OUT [--engine deepfilter\|rnnoise] [--strength 12] [--report]` / `--install` — AI voice noise reduction (DeepFilterNet3 in its own venv `$CLIDEO_DENOISE_VENV`, default `~/.cache/clideo/venv-denoise`; RNNoise fallback); video in → video out with the cleaned voice (denoise.md) |
@@ -92,7 +92,7 @@ Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx
    import { Reel as MyReel } from "./<reel-id>";
    export const PROJECTS: ProjectComposition[] = [{ id: "<reel-id>", component: MyReel }];
    ```
-3. Render that id with the caption `plan.json`. A composition receives every plan prop but uses only what it passes on: the example forwards `videoSrc`, `blocks`, `serifFont`, `showSafeZones` to `SpeakerStage`/`CaptionTrack` — forward `heroSize`, `sansFont`, `enterFrom`, `color` too when the plan sets them. Stage and panel props: layouts.md §5; `PageBroll`/`GitHubBadge`: broll.md; `SafeSlot`: motion-overlays.md §5.
+3. Render that id with the caption `plan.json`. A composition receives every plan prop but uses only what it passes on: the current starter examples forward the plan to `CaptionTrack`, including `openingHook`, `captionReservedHeight`, `safeZone`, `heroSize`, `sansFont`, `enterFrom` and `color`. Older custom compositions that destructure a subset must forward these props explicitly, or a requested headline will not render. Their stage-specific anchor remains authoritative; measure exclusions after that stage transform. Stage and panel props: layouts.md §5; `PageBroll`/`GitHubBadge`: broll.md; `SafeSlot`: motion-overlays.md §5.
 
 ## Delivery pipeline (what produced the example reel)
 1. Cut (personal-media `edit_build_sequence` frames) → frame-exact FFmpeg trim from the 4K source → `cut_video.mp4` 1620×2880 (zoom headroom) + `cut_voice.wav` (pcm_s24le).
@@ -115,6 +115,8 @@ Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx
 | `enterFrom` | `bottom` | `top`, `left`, `right` (word entrance direction) |
 | `shadow` | on when there is a video | soft text shadow over footage |
 | `anchor` | none | `{baselineY, minTopAt?(ms)}` — the fixed caption place (layouts.md §2); compositions set it |
-| `fps` / `durationInSeconds` | 30 / last word + 1 s | `clideo plan --media` sets the duration from the take |
+| `openingHook` / `captionReservedHeight` | absent | independent visual headline and protected placement (`dual-hook.md`); absent keeps legacy behavior |
+| `editingIntent` / `hookStrategy` | legacy when absent | planning metadata: viral-short/long-form/ad/standard; complementary/verbatim/none (`dual-hook.md`) |
+| `fps` / `durationInSeconds` | 30 / max(last word + 1 s, headline end) | `clideo plan --media` sets the duration from the take |
 
 Option names are English; plans written by Clideo 0.2 with Portuguese values (`simples`, `laranja`, `baixo`…) still render (`lib/legacyNames.ts`).

@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Intent-driven authoring: viral short, long-form, ad and standard workflows have explicit precedence and capability routing. New narrated viral shorts use a complementary visual headline while speech captions remain faithful; explicit verbatim/none requests override that default.
+- Additive `editingIntent`, `hookStrategy` and `openingHook` plan support, stable automatic placement around platform UI/captions/measured protected regions, readable type bounds and real timeline/geometry checks. Starter compositions forward the new fields; old specs retain their behavior.
+- Retention guidance now favors an early useful answer and motivated changes, with a primary-source evidence note separating cognitive findings from unsupported viral claims. Shared-engine coordination is documented for parallel agents.
 - Approved motion selection: an agent-facing guide and catalog map narrative intent to eight explicitly reviewed choices, with use/avoid examples, provenance and pending variants kept separate. The existing viral-split default remains in place.
 - `clideo motion list|render|import|resolve|cues`: five original configurable scenes rendered natively with Pillow/FFmpeg, private exact-hash media resolution, and frame-derived typing/click cues for the existing mixer. Commercial source files stay private; the shutter approval covers picture only.
 - Native scenes validate text fit, protected rectangles and dimensions; deterministic frame rendering supports contact-sheet QA. Private imports lock their registry, and cue output preserves its input. Setup installs Pillow 12.2.0.

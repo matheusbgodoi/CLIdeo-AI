@@ -4,12 +4,12 @@ The author asks for it in Portuguese as "edição viral tela dividida".
 
 Tags: [H] heuristic; every other number is measured in the reference reel (sources.md).
 
-Status: **default preset** for Matheus's talking-head reels. Approved and posted by him on 2026-11-01 ("ficou PERFEITO! postei" — "it came out PERFECT! I posted it"). Reference reel: "5 repos" — composition, spec and audio plan in `examples/five-repos/`. When a request does not name another style, edit with this recipe; deviate only where the take forces it, and say where.
+Status: **default preset** for Matheus's talking-head reels. Approved and posted by him on 2026-11-01 ("ficou PERFEITO! postei" — "it came out PERFECT! I posted it"). Reference reel: "5 repos" — composition, spec and audio plan in `examples/five-repos/`. For viral talking-head shorts (`edit-intent.md`), when a request does not name another style, edit with this recipe; deviate only where the take forces it, and say where.
 
 ## 1. Shape
 | Beat | Stage | Captions | Audio |
 |---|---|---|---|
-| **Hook** (first ~3 s) | `full`, zoom 1.15, face + text on frame 1 | `hook` glow, one palette, keyword as hero | voice only, or music intro |
+| **Hook** (first ~3 s) | Motivated full/split/cover composition; topic on frame 0, protected face/proof | Independent complementary `openingHook` + faithful `simple` speech; explicit verbatim keeps legacy `hook` | voice intelligible, restrained music if useful |
 | **Visual payoff** (right after the hook) | `split` with the most striking b-roll (keyed character, reveal) | `simple`; the punchline `editorial` | whoosh in; **music drop on the reveal**, impact SFX |
 | **Each item: problem** | `full`, punch-in alternating 1.15 / 1.25 | `simple` | — |
 | **Each item: answer** ("use esse aqui" — "use this one", pointing up) | `split`: page / product / clip on top, GitHub badge `owner / name` | `simple`; the claim with a number or a contrast → `editorial` | whoosh on every mode change |
@@ -33,7 +33,7 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 3. Run the normal workflow (workflow.md): plan → check → QA render with `showSafeZones` → full render → mix → finalize → re-transcribe and diff → contact sheet.
 
 ## 4. What made it work (keep these)
-- The split appears on the first concrete visual promise, right after the hook card leaves — never under the hook.
+- With the legacy full-screen hook card, split starts after that card leaves. A complementary `openingHook` can share a deliberately reserved region with simple captions and proof; do not blindly overlap a new panel with the headline.
 - The b-roll's key moment is timed to a spoken word (`startFrom = e − (w − p)`, broll.md), and the music drop shares that frame.
 - Real proof on every answer: the actual repo page or the tool's own output, with the badge naming it.
 - Captions never move and never cover the face, so the eye stays on one spot while panels change above.
@@ -43,7 +43,7 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 
 ## 6. Retention rules (approved and posted, "calendário 2030", 2026-11-02)
 The author's notes on the first cut of that reel, now part of the preset ("esse sim é uma edit viral"):
-- **Show what the hook promises, alone.** When the hook points at something ("olha a diferença entre essas duas animações aqui"), cut to it full screen for ~3 s with no speaker (insert a silent gap in the cut; music enters there), then bring the speaker back.
+- **Show what the hook promises, alone when the demonstration needs it.** This is the approved example’s treatment, not a required silent gap for every opening. When the hook points at something ("olha a diferença entre essas duas animações aqui"), cut to it full screen for ~3 s with no speaker (insert a silent gap in the cut; music enters there), then bring the speaker back.
 - **Something on screen always explains the line.** After the hook the speaker is never alone: split panels, drawn sketch panels (one per idea: code → robot, a results chart, a trophy that gathers dust, a calendar flipping back), logos, full-screen b-roll. Full-frame speaker is for the hook only, or for a short reaction.
 - **Panels open with their content.** Never slide a panel in and wait for the word: open it when the content is there, or give it something from the first frame (column headers and empty slots that the logos then fill).
 - **One title card per reel.** The phrase that should feel like a title ("estado da arte") gets `BrushTitle`: the frame blurs, dry-brush strokes paint in, the words land in the serif italic; captions hide meanwhile.

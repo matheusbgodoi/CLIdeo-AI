@@ -59,10 +59,10 @@ Set it in the caption spec: `"safeZone": "tiktok" | "youtube-shorts" | "all-plat
 
 ## Face box (talking heads)
 
-Captions may cross the speaker's chest; hook and editorial cards may briefly cover the lower face. **Overlays** (motion graphics) must never enter the face box: measure the head (hair + margin) on stills at several timestamps and keep overlays to the side away from the face or in the top/bottom of the safe band (see `motion-overlays.md`).
+Captions may cross the speaker's chest; only an explicitly chosen legacy hook card may briefly cover the lower face. Editorial captions and automatic complementary headlines must preserve the measured face box. **Overlays** (motion graphics) must never enter the face box: measure the head (hair + margin) on stills at several timestamps and keep overlays to the side away from the face or in the top/bottom of the safe band (see `motion-overlays.md`).
 
 ## Verifying
 
 - Render with `"showSafeZones": true` (red dead zones drawn over the video) and build a contact sheet: `scripts/contact-sheet.sh out.mp4 sheet.png 10`.
 - Check the frames where each card is fully built (not only mid-entrance): nothing readable may touch red.
-- `scripts/check-plan.mjs` validates timing, not geometry — geometry is checked on frames.
+- `scripts/check-plan.mjs` validates timing and, when present, `openingHook` geometry against supplied protected rectangles. It cannot detect an unmeasured face or changed crop; verify the actual frames. Other overlays still need their own frame checks.

@@ -58,6 +58,14 @@
 
 The deployed motion spec defaults and numerical validation bounds in `approved-motion.md` §4 are implementation contracts. The source archive, extracted vendor projects, commercial fonts/audio/video and private review renders are not repository assets. Original CLIdeo code and source/approval identities are the portable knowledge.
 
+## Complementary opening and intent (2026-11-04)
+
+Matheus requested complementary written/spoken openings by default for viral Reels, TikToks and Shorts, with explicit overrides and distinct treatment for ads/long-form. This operator preference supersedes the earlier identical-hook heuristic. The fixed speech-caption baseline, faithful transcript, early useful answer and existing production tools remain in place.
+
+`edit-intent.md` records selection and scope; `dual-hook.md` records the additive plan/render contract. `dual-hook-evidence.md` links five primary sources and their limits (Mayer et al. 2001, Gruber et al. 2014, Thorpe et al. 1996, Wessel & Aron 2013, WCAG 2.2). The supplied creator Reel and claimed view totals were not independently inspected. No universal 80/20 ratio, thumb inhibition, dopamine effect or guaranteed reach is adopted as fact.
+
+Headline timing/word limits are editorial starting points; geometry margins, type bounds, enum values and input limits are implementation contracts. Headline glyph-width data are measured from the existing setup-installed Geist Bold font; actual final-frame QA remains required.
+
 ## Resolved conflicts
 | Topic | Chosen default | Alternatives |
 |---|---|---|
