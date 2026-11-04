@@ -1,0 +1,200 @@
+[
+  {
+    "id": "AE-01-search-bar",
+    "source": "Search Bar-RadiantFX-Ae/After Effects/Search Bar 4K-RadiantFX.aep",
+    "project_copy_sha256": "a4569f270181744d8fc83d9be080b52616d1a61745dba15fb628d4065eacc143",
+    "comp": "Search Bar 4K 04",
+    "render_settings": {
+      "resolution": "Half",
+      "reuse_live_instance": false,
+      "close": "DO_NOT_SAVE_CHANGES"
+    },
+    "review_frames": [
+      0,
+      149
+    ],
+    "file": "ae-renders/AE-01-search-bar.mp4",
+    "sha256": "9c43520bec0de8ad4ca1cf81e8033c515f83abbabef0872c8f28e70e1ebf69fa",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30000/1001",
+          "nb_frames": "150"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "236"
+        }
+      ],
+      "format": {
+        "duration": "5.005000"
+      }
+    },
+    "warnings": [],
+    "limitations": [],
+    "status": "native AE render; selected composition only"
+  },
+  {
+    "id": "AE-02-countdown",
+    "source": "countdown-and-timer-2026-02-06-03-10-10-utc/2. Main File/Countdown & Timer.aep",
+    "project_copy_sha256": "70d40a1a8e564fdbf55f92c4e5234317544219e49f32a82ec75a4038e5f5b473",
+    "comp": "Scene 3",
+    "render_settings": {
+      "resolution": "Half",
+      "reuse_live_instance": false,
+      "close": "DO_NOT_SAVE_CHANGES"
+    },
+    "review_frames": [
+      0,
+      149
+    ],
+    "file": "ae-renders/AE-02-countdown.mp4",
+    "sha256": "207bf236aae0af32cfc35fec4477adc5aeb59f7823e87935bb32a885c1ec46f7",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "30000/1001",
+          "nb_frames": "150"
+        }
+      ],
+      "format": {
+        "duration": "5.005000"
+      }
+    },
+    "warnings": [
+      "WARNING:Aviso do After Effects: O projeto tem fontes ausentes."
+    ],
+    "limitations": [
+      "AE reported missing fonts; rendered fallback typography is not verified against the author font."
+    ],
+    "status": "native AE render; selected composition only"
+  },
+  {
+    "id": "AE-03-neon-check",
+    "source": "text-animation-2026-02-06-03-20-47-utc/After Effects/Text Animation.aep",
+    "project_copy_sha256": "302c8e57094be14f0dd88807e1d32998347b7c5f54f6750598a49fe2d9fb6726",
+    "comp": "Big Titles_Lower Thirds 1",
+    "render_settings": {
+      "resolution": "Half",
+      "reuse_live_instance": false,
+      "close": "DO_NOT_SAVE_CHANGES"
+    },
+    "review_frames": [
+      0,
+      91
+    ],
+    "file": "ae-renders/AE-03-neon-check.mp4",
+    "sha256": "f8f35bbf0fc1eeb34221589fb39be5d8be5c57cc17a35d5abf9565757171820a",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "30/1",
+          "nb_frames": "92"
+        }
+      ],
+      "format": {
+        "duration": "3.066667"
+      }
+    },
+    "warnings": [
+      "WARNING:Aviso do After Effects: Um timeSpanDuration de 5 segundos far\"� com que a renderiza\"�\"�o tenha quadros fora do intervalo definido por displayStartTime da composi\"�\"�o (0) e pelo final da dura\"�\"�o da composi\"�\"�o (3,07). A renderiza\"�\"�o ser\"� bem-sucedida, mas pode ter quadros em branco."
+    ],
+    "limitations": [
+      "Initial 150-frame render exceeded composition length; review deliverable re-encoded to 92 frames / 3.067 seconds, retaining original motion."
+    ],
+    "status": "native AE render; selected composition only"
+  },
+  {
+    "id": "AE-04-tiktok-comments",
+    "source": "comments-2026-02-06-04-13-58-utc.zip::Comments/After Effects/Comments.aep",
+    "project_copy_sha256": "1b5e036f8899943a38ec999a7e33a2091eaef6788ffc341b6c060e04a5a2ecaa",
+    "comp": "03. TikTok Comments",
+    "render_settings": {
+      "resolution": "Half",
+      "reuse_live_instance": false,
+      "close": "DO_NOT_SAVE_CHANGES"
+    },
+    "review_frames": [
+      0,
+      149
+    ],
+    "file": "ae-renders/AE-04-tiktok-comments.mp4",
+    "sha256": "fa869d46e6be7ae6bd1283bcfbc16d602ec375466e9a49365b126d2a70bc7d3f",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60/1",
+          "nb_frames": "150"
+        }
+      ],
+      "format": {
+        "duration": "2.500000"
+      }
+    },
+    "warnings": [
+      "WARNING:Aviso do After Effects: O projeto tem fontes ausentes."
+    ],
+    "limitations": [
+      "AE reported missing fonts; fallback typography is not verified against the author font. Native composition is 60 fps; 150 selected frames equal 2.5 seconds."
+    ],
+    "status": "native AE render; selected composition only"
+  },
+  {
+    "id": "AE-05-text-animator",
+    "source": "MOGRT_Text Animator Pro.mogrt::project.aegraphic::Text Animator Pro.aep",
+    "project_copy_sha256": "b138a4b084167b6deba257c356bec558c32590c7135542f2cddb8bfc9c7dc944",
+    "comp": "Text Animator Pro",
+    "render_settings": {
+      "resolution": "Half",
+      "reuse_live_instance": false,
+      "close": "DO_NOT_SAVE_CHANGES"
+    },
+    "review_frames": [
+      0,
+      149
+    ],
+    "file": "ae-renders/AE-05-text-animator.mp4",
+    "sha256": "1630251dcdc3e2cafc67ff2360f613a9beef11820de1281586c863a1c59b4ed1",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30000/1001",
+          "nb_frames": "150"
+        }
+      ],
+      "format": {
+        "duration": "5.005000"
+      }
+    },
+    "warnings": [],
+    "limitations": [],
+    "status": "native AE render; selected composition only"
+  }
+]

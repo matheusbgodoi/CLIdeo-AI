@@ -1,0 +1,19 @@
+{
+  "effect": "search-answer",
+  "query": "como editar um reel?",
+  "results": [
+    {
+      "title": "Corte na fala"
+    },
+    {
+      "title": "Legenda com foco"
+    },
+    {
+      "title": "Imagem que explica"
+    }
+  ],
+  "duration": 6,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

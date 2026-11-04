@@ -27,7 +27,7 @@ import { ENGINE as DEFAULT_ENGINE, VENV, venvPython } from "./paths.mjs";
 
 const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TEMPLATE = join(SKILL_DIR, "engine", "remotion");
-const PIP = ["numpy", "faster-whisper", "yt-dlp", "opencv-python-headless", "av==15.1.0"];
+const PIP = ["Pillow==12.2.0", "numpy", "faster-whisper", "yt-dlp", "opencv-python-headless", "av==15.1.0"];
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);

@@ -23,6 +23,9 @@ already says publicly — a free tier, "no card" etc. go in verbatim) · real pr
   picture serves every variant.
 - Beat map: one row per beat — time range, picture, motion, text on screen, voice, SFX. Show it before building
   unless the user authorised end-to-end work.
+- Select approved motion by the beat's meaning (`approved-motion.md`): record the catalog ID, why it helps,
+  content source, reserved caption/face areas and sound event. Choose none when the picture already explains
+  the line. Approval of a reusable effect does not establish that a depicted result or audience comment is true.
 
 ## 2 · Voice (narrated cut) — `create-voice.md`
 Generate one continuous take per channel ending (same voice, same settings; `clideo create tts` or `eleven_web`),
@@ -39,6 +42,9 @@ transcribe it, check names and the CTA word, then `clideo create align`.
   *inside* the glass, never an HTML screen floating over a model. Screen pages are captured per frame with
   `clideo create frames PAGE frames/<device> --fn setT --fps 60 --scale 2`.
 - Safe zones in every format (Reels dead zones; YouTube overlay box) — the template draws them with `&guides=1`.
+- For an approved reusable scene, `clideo motion render SPEC OUT.mp4` produces an opaque, silent clip plus
+  frame-derived events. Composite it as a scene or cropped panel, then use `clideo motion cues` for the approved
+  sounds in the existing mix; see `approved-motion.md` for placement, trimming and private asset resolution.
 - Captions for the narrated cut sit in the headline zone; the sound-only cut gets kinetic headlines instead.
 
 ## 4 · Fit the voice to the picture

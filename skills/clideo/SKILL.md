@@ -29,10 +29,10 @@ Captions in the spoken language (`references/language.md`) · track `hook → si
 ## Workflow (details: references/workflow.md)
 0. **Preflight** — `clideo version --check` (newer release → tell the user, offer `clideo update`; references/releases.md); first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
 1. **Understand** — transcribe with an explicit language; speech blocks from the personal-media MCP (`edit_plan`, `edit_transcribe_blocks`) when it is available, otherwise `clideo transcribe` + `clideo silences` (measured valleys, cutting.md); content model (hook, claims, payoffs, CTA, restarts, overlay cues); verify facts; measure the face (layouts.md §3).
-2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan, retention map (hook by 3 s, ≤ 3 s without an interrupt, re-hook ~40–55 %, payoff 60–85 %, send moment, ending/loop, length — `references/retention.md` §2).
+2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan, retention map (hook by 3 s, ≤ 3 s without an interrupt, re-hook ~40–55 %, payoff 60–85 %, send moment, ending/loop, length — `references/retention.md` §2). Choose approved motion from narrative function (`references/approved-motion.md`), record what/why/when; no extra effect is a valid choice.
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
 4. **Re-time** — re-transcribe the cut → `words_cut.json`; build `spec.json`; `clideo plan` → `clideo check` (must print OK).
-5. **Assets** — `clideo lut` (log → Rec.709 and looks, on the cut before compositing), `clideo key` (green/black/white), `clideo capture` (pages) → `Screen3D` 3D camera b-roll, `Typewriter` titles (broll-effects.md), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, SFX from the user's library (`clideo sfxlib`, sfx.md) or `clideo sfx`.
+5. **Assets** — `clideo lut` (log → Rec.709 and looks, on the cut before compositing), `clideo key` (green/black/white), `clideo capture` (pages) → `Screen3D` 3D camera b-roll, `Typewriter` titles (broll-effects.md), `clideo animate` (drawn panels), `clideo motion` (approved scenes/private assets; approved-motion.md), music via the `youtube-downloader` MCP / yt-dlp, SFX from the user's library (`clideo sfxlib`, sfx.md) or `clideo sfx`.
 6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`, or `examples/calendario-2030/` for drawn panels, full-screen b-roll and `BrushTitle`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
 7. **Audio + deliver** — `clideo broll-sfx` cues + `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; `clideo retention` (content-engineering check, retention.md); contact sheet; copy to Desktop; open it.
 8. **Post caption, per target platform** (`references/post-caption.md` routes): Reels → Instagram caption (`post-caption-instagram.md`); TikTok → TikTok caption (`post-caption-tiktok.md`: search wording, 2–5 relevant tags as an editorial default, no DM promise unless tested on TikTok); `all-platforms` → both, each written for its platform. One promise, one CTA that exists there, nothing the video does not show; `clideo post-caption FILE --platform instagram|tiktok` must print OK; `~/Desktop/<title> - legenda <platform>.txt`, shown first in the hand-off.
@@ -55,6 +55,7 @@ clideo lut apply cut.mp4 graded.mp4 --look Venice [--log apple] [--strength 0.8]
 clideo sfxlib index "<sfx folder>" · find "whoosh short" · stats                     # the user's SFX catalogue (sfx.md)
 clideo render Screen3D|Typewriter props.json clip.mp4 --muted                         # b-roll effects (broll-effects.md)
 clideo broll-sfx screen3d|typewriter props.json --at S --plan audio-plan.json         # their sound cues
+clideo motion list · render SPEC OUT · import ID SOURCE · resolve ID · cues EVENTS --out CUES   # approved motion (approved-motion.md)
 clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx (catalogue ids, aligned)
 clideo retention final.mp4 --words words_final.json --lang pt   # hook, pace, pauses, re-hook, length
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
@@ -92,6 +93,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |
 | Dead zones and verification | `references/safe-zones.md` |
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
+| Automatically choose approved search, comment, title, shutter and typing/click treatments: what, why, when, specs and pending families | `references/approved-motion.md` |
 | Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |
 | QA checklist and hand-off | `references/qa.md` |
 | Setup, every CLI flag, transcription, components, props | `references/engine.md` |
