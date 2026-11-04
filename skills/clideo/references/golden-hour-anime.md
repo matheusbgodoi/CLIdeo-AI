@@ -22,7 +22,7 @@ examples/golden-hour-anime/keymatic-rig-sheet.tsx           the rig sheet: wave,
 ## Making a film
 1. Story first (cause → reaction per shot, no text on screen, reactions as drawn marks), a storyboard with times.
 2. Copy the example into the engine workspace (`src/clideo/projects/`), register it in `projects/index.ts`, render the
-   rig sheet and check the hands, then replace the cast and the shots; keep the library untouched (improve it in the repo when a film needs something generic).
+   rig sheet and check the hands, then replace the cast and the shots. Reuse `cast/gestures.ts` for cup lifts and lateral fist bumps. Apply character fixes to the repository as described below; generic painter improvements belong in the repository library.
 3. Determinism: seeded randomness only (`Rand`, `hashString`), never `Math.random`; static paintings through
    `cached()` — parallel workers must paint identical frames.
 4. Check stills and contact sheets against the look rules below, faces at full resolution, before the full render:
@@ -98,6 +98,44 @@ N = panel N: wave, phone in hand, sitting; render stills of it and look at the h
   thumb sticking out beside it, or an object beside the hand are anomalies.
 - **QA:** render the rig sheet's hand matrix (frame 4: right × left hand, wave / phone / rope / rest) after any rig
   change, and zoom on every hand that holds something in the film's stills before delivering.
+
+## Reusable actions and correction persistence
+
+Operator requirement, 2026-11-04: every correction to character animation, arm/hand positioning or grips must update
+the repository so later films inherit it. A patch only inside `reels/<film>/source/` is incomplete.
+
+1. Reproduce the rejected pose and inspect the full approach → contact → release, including the shoulder and elbow.
+   Test the observable defect at the action's call site. Bone length and hand contact alone do not establish natural
+   articulation: the rejected low greeting passed both while its elbow folded inward across the shoulder.
+2. Put the reusable fix in `examples/golden-hour-anime/keymatic-anime/cast/` (or `lib/anime/` for generic geometry).
+   Keep existing proportions and previously accepted poses. Use the shared action in the current film instead of
+   keeping a second implementation in the film.
+3. Run `node --test tests/anime-rig.test.mjs` and the repository checks. Render the hand matrix and the affected
+   gesture panel; inspect complete motion from the actual film, at its camera angle and character scale. Geometric
+   checks supplement visual review; they do not replace it.
+4. Record the cause, regression and reuse instructions here and in the changelog. Commit the owned changes on the
+   working branch, following the user's repository workflow. Compare installed files with the known base before
+   updating only the owned cast/reference files; preserve other agents' changes and approved media.
+5. Deliver a revised video and identify the repository change. User approval of the revised video is separate from
+   publishing a package or promoting a repository branch.
+
+Current shared actions (`cast/gestures.ts`):
+
+- `holdCoffee(pose, lift, time, sip = 0)` updates and returns the pose. `lift`/`sip` are 0–1. Uses her left arm
+  (screen right) on the handle side, depth-foreshortened joints, `hand: "cup"`, fingers around the handle and thumb
+  over the index. The cup rim meets the mouth at full lift. This is the accepted coffee correction, backported
+  from its film; it leaves phone, rope and wave grips unchanged.
+- `herFistBumpArm(pose, side, contact, amount)` returns an arm for a low lateral greeting. `side = -1` is screen
+  left; `1` is screen right. `contact` is the desired fist centre in world space: reserve the other character's
+  knuckle radius instead of overlapping the fist centres. `amount` is 0–1. Its authored projected elbow remains
+  outside and below the shoulder; unreachable or opposite-side targets raise an error instead of stretching the
+  arm. Adjust character placement for a different reach. This is not the generic IK solver for ropes or crossed arms.
+- Projected joints use body units and remain within the existing rig lengths (upper arm 82, forearm 74; these are
+  model dimensions). `roundedElbow` joins rounded sections into a continuous silhouette for this action. A smooth
+  easing curve and a frame-by-frame displacement check keep the approach and return from snapping.
+
+Rig panels: 0–4 retain the accepted wave/phone/seated/rope/hand studies; 5 shows the lateral greeting on both sides
+at rest, approach and contact; 6 shows the cup at rest, lift and lips. Review these before making a new film.
 - **Sitting, front view:** lap first, then knees and shins IN FRONT of it (the knees are the nearest point). A seat
   (bench, swing plank, parapet) goes behind the lap, never across the knees.
 - **Wave:** upper arm out to the side about shoulder height, forearm up from the elbow, palm to camera, the wave rocks

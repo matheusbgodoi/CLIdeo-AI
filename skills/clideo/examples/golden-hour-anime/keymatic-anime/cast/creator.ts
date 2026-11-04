@@ -42,7 +42,7 @@ export const HER = {
   tongue: "#c76a5f",
 };
 
-export type HandPose = "open" | "grip" | "wave" | "rest" | "pinch" | "cradle" | "flat";
+export type HandPose = "open" | "grip" | "wave" | "rest" | "pinch" | "cradle" | "flat" | "cup";
 
 export interface Arm {
   /** upper-arm angle (0 = down, + towards screen right) and elbow bend */
@@ -66,6 +66,11 @@ export interface Arm {
   holdAngle?: number;
   /** for `herReach`: which elbow solution — out to the side (default) or hanging down (hands on ropes or the lap) */
   elbow?: "out" | "down";
+  /** Projected joints for an authored action with depth foreshortening; body units. */
+  elbowPoint?: P;
+  wristPoint?: P;
+  /** Rounded section union for authored depth poses; avoids an offset-tube cusp at the elbow. */
+  roundedElbow?: boolean;
   /** draw this arm in front of the torso */
   front?: boolean;
 }
@@ -153,8 +158,8 @@ const strokeLine = (ctx: Ctx, pen: Pen, pts: Poly, k: number, color: string, see
 /* -------- landmarks for props and effects -------- */
 
 function armChain(sh: P, a: Arm) {
-  const el = add(sh, dir(a.a), UPPER);
-  const wr = add(el, dir(a.a + a.b), FORE);
+  const el = a.elbowPoint ?? add(sh, dir(a.a), UPPER);
+  const wr = a.wristPoint ?? add(el, dir(a.a + a.b), FORE);
   const hand = add(wr, dir(a.a + a.b), 11);
   return { el, wr, hand };
 }
@@ -230,12 +235,14 @@ export function drawCreator(ctx: Ctx, pose: HerPose): void {
   }
   if (layer !== "body") {
     if (armL.front) {
+      if(armL.hand === 'cup') drawSleeve(ctx, bp, J.shL, armL, -1);
       drawArm(ctx, bp, J.shL, armL, -1, pose.holdL);
-      drawSleeve(ctx, bp, J.shL, armL, -1);
+      if(armL.hand !== 'cup') drawSleeve(ctx, bp, J.shL, armL, -1);
     }
     if (armR.front) {
+      if(armR.hand === 'cup') drawSleeve(ctx, bp, J.shR, armR, 1);
       drawArm(ctx, bp, J.shR, armR, 1, pose.holdR);
-      drawSleeve(ctx, bp, J.shR, armR, 1);
+      if(armR.hand !== 'cup') drawSleeve(ctx, bp, J.shR, armR, 1);
     }
   }
   if (layer !== "arms") {
@@ -473,6 +480,22 @@ function handGeo(wr: P, ang: number, thumbSign: number, pose: HandPose | "hold",
       creases.push(e);
     }
   };
+  if (pose === "cup") {
+    // Side grip of a mug: palm outside the handle, fingers curling through its loop,
+    // thumb resting across the top. Unlike the phone grip, the palm does not face camera.
+    const Q = (points: Poly) => points.map(([x, y]) => L(-y, x));
+    back.length = 0;
+    back.push(Q([[-5,2],[-6,-5],[-4,-18],[0,-25],[8,-25],[12,-20],[12,-4],[6,2]]));
+    for (const [i,y] of [-20,-14,-8,-3].entries()) {
+      const reach = i === 3 ? -8 : i === 1 ? -13 : -11;
+      front.push(Q(tube(chaikin([[8,y],[0,y-1],[reach,y],[reach+1,y+2]],1), u => (i===3?2.0:2.5)*(1-u*.12))));
+      if(i<3) creases.push(Q([[5,y+2],[0,y+2.5],[reach+3,y+2.5]]));
+    }
+    // The thumb closes over the upper index/handle, never down the mug's face.
+    front.push(Q(tube(chaikin([[9,-19],[6,-25],[0,-28],[-8,-25]],1),u=>3.4-u*.5)));
+    nails.push(Q(ellipse(-5.5,-25,2.2,1.4,12)));
+    return {back,front,creases,nails};
+  }
   if (pose === "hold") {
     // a flat object held towards the camera (phone, card): palm and fingers behind it; in front only the thumb lying
     // along one edge and three fingers curling round the other edge, nails showing (approved 2026-11-03)
@@ -548,12 +571,14 @@ function handGeo(wr: P, ang: number, thumbSign: number, pose: HandPose | "hold",
 /** The continuous arm silhouette (shoulder cap hidden under the sleeve). */
 function armTube(sh: P, a: Arm): Poly {
   const { el, wr } = armChain(sh, a);
-  const start = add(sh, dir(a.a), 6);
+  const start = add(sh, dir(a.a), a.hand === "cup" ? 43 : 6);
   const cen: Poly = [];
   for (let i = 0; i <= 6; i++) cen.push([start[0] + ((el[0] - start[0]) * i) / 6, start[1] + ((el[1] - start[1]) * i) / 6]);
   for (let i = 1; i <= 6; i++) cen.push([el[0] + ((wr[0] - el[0]) * i) / 6, el[1] + ((wr[1] - el[1]) * i) / 6]);
   const centre = chaikin(cen, 2);
-  const eS = UPPER / (UPPER + FORE);
+  const upperProjected = Math.hypot(el[0]-sh[0],el[1]-sh[1]);
+  const lowerProjected = Math.hypot(wr[0]-el[0],wr[1]-el[1]);
+  const eS = upperProjected / (upperProjected + lowerProjected);
   return tube(centre, (s) => {
     if (s < eS) {
       const u = s / eS;
@@ -586,11 +611,16 @@ function drawArm(ctx: Ctx, pen: Pen, sh: P, a: Arm, side: number, hold?: (ctx: C
   // the wrist turns the hand to what it holds: a phone upright, a fist along its rope
   const pinch = !!hold && kind === "pinch";
   const hAng = hold && !pinch ? a.holdAngle ?? -Math.PI / 2 : a.holdAngle ?? ang;
-  const hk = hold && !pinch ? "hold" : kind;
+  const hk = hold && !pinch && kind !== "cup" ? "hold" : kind;
   const hg = handGeo(wr, hAng, thumbSide(side, hk), hk, a.grip ?? 30);
   const tone = { base: HER.skin, shade: HER.skinShade, rim: HER.skinRim, core: HER.skinCore };
   // a shallow shade: deep cel crescents on thin fingers read as stripes
-  unionCel(ctx, pen, [armTube(sh, a), ...hg.back], tone, `arm${side}`, 0.8, 2.6);
+  // Near a full flexion the projected centreline doubles back. Union two rounded
+  // sections rather than offsetting that cusp, which would leave a squared elbow.
+  const armParts = kind === "cup" || a.roundedElbow
+    ? [capsule(add(sh,dir(a.a),44),el,10.2,9.5),capsule(el,wr,9.5,6.4)]
+    : [armTube(sh,a)];
+  unionCel(ctx, pen, [...armParts, ...hg.back], tone, `arm${side}`, 0.8, 2.6);
   // elbow: a small crease on the inside of the bend, only when it bends
   const bend = Math.abs(a.b);
   if (bend > 0.35) {
@@ -598,7 +628,7 @@ function drawArm(ctx: Ctx, pen: Pen, sh: P, a: Arm, side: number, hold?: (ctx: C
     const p0 = add(el, inner, 6);
     strokeLine(ctx, pen, curvePts(add(p0, dir(a.a), -4), p0, add(p0, dir(a.a + a.b), 4)), 0.45, HER.skinCore, `elb${side}`, Math.min(1, (bend - 0.35) * 2));
   }
-  for (const [i, c] of hg.creases.entries()) strokeLine(ctx, pen, c, 0.32, HER.skinShade, `crease${side}${i}`, 0.7);
+  if(kind !== "cup") for (const [i, c] of hg.creases.entries()) strokeLine(ctx, pen, c, 0.32, HER.skinShade, `crease${side}${i}`, 0.7);
   if (hold) {
     // the held object is centred on the grip point, just past the palm
     ctx.save();
@@ -608,6 +638,7 @@ function drawArm(ctx: Ctx, pen: Pen, sh: P, a: Arm, side: number, hold?: (ctx: C
   }
   // fingers that wrap in front of what she holds
   if (hg.front.length) unionCel(ctx, pen, hg.front, tone, `front${side}`, 0.7, 1.8);
+  if(kind === "cup") for (const [i, c] of hg.creases.entries()) strokeLine(ctx, pen, c, 0.32, HER.skinShade, `crease${side}${i}`, 0.7);
   for (const [i, n] of hg.nails.entries()) {
     ctx.fillStyle = mix(HER.skin, "#f6d2bd", 0.55);
     ctx.fill(smooth(n));
