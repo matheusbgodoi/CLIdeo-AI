@@ -30,6 +30,7 @@ The same toolkit draws in eight looks — pick by what the line is about, or hav
 | **Golden Hour Anime** | a hand-painted anime film: low sun, painted cloud bands, multiplane haze, dab foliage, cel-shaded characters | Remotion (`lib/anime/`) |
 | **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | Remotion (`lib/morph.ts`) |
 | **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | Remotion (`lib/morph.ts`) |
+| **[Noir Cut / Noir](#noir-cut--noir)** | dark textured paper, one brief opening burst and focused organic morphs; landscape title and b-roll clips | `clideo noir-cut` (native Python + FFmpeg, no browser) |
 
 And as b-roll inside a reel — the same take, one style per section: paper looks as a taped sheet, dark looks as a full panel ([`examples/animation-styles/`](../../skills/clideo/examples/animation-styles)):
 
@@ -49,6 +50,23 @@ And as b-roll inside a reel — the same take, one style per section: paper look
 | A whole explainer in one look | any | create mode renders the full 1080 × 1920 video with narration and captions |
 
 The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](../../skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](../../skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
+
+## Noir Cut / Noir
+
+The approved **MATHEUS** study establishes this look: textured dark paper, ivory/cobalt/yellow cutouts, a brief opening burst and expressive letter morphs. After the introduction, the transforming subject stays readable against generous dark space. “Noir” is the short name when requesting the style; the command remains `clideo noir-cut`.
+
+<p align="center"><img src="../images/noir-cut.gif" width="640" alt="Approved Noir Cut MATHEUS animation: brief burst followed by isolated organic letter transformations"></p>
+
+```bash
+clideo noir-cut check
+clideo noir-cut render --scene title --word matheus --out matheus-silent.mp4
+clideo noir-cut render --scene title --word energia --out energia-silent.mp4
+clideo noir-cut sound --scene title --out audio
+```
+
+The native Python/FFmpeg backend includes the drawing kit, vector profiles, parameterized typography, seeded grain and original sound synthesis. Dependencies and the font are checked by `noir-cut check`; no engine setup or browser is needed. The renderer makes opaque 16:9 clips at 24 fps. See the [complete runtime and audio workflow](../../skills/clideo/references/noir-cut.md).
+
+The opening and MATHEUS choreography use measured contours from the supplied artwork; alternative words use parameterized lettering. The source raster/video and audio are not opened at render time. Matheus rejected **Pulso** as visually crowded and **Caos vira caminho** as too static; both remain historical studies. The [approved composition rules](../../skills/clideo/experiments/noir-cut/STYLE.md#approved-composition) govern new uses.
 
 ## Spot Ink
 

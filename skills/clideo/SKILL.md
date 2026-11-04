@@ -6,12 +6,12 @@ description: Edit talking-head footage into finished vertical reels (Instagram R
 # CLIdeo AI
 
 Agent-first video editor and maker. Engine: its own Remotion workspace (`$CLIDEO_ENGINE`, entry `src/clideo/`) + Python tools. Every command below is `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>`, where `<skill-dir>` is the folder of this file (normally `~/.agents/skills/clideo`).
-
 ## Mode — decide first
 - **Edit** — the user brings footage/takes to cut, caption, reframe or turn into a reel → the workflow below.
 - **Create** — no footage: an ad, a product/launch film, an explainer, "a Reels for X" → `references/create.md`.
 - **Mixed** — their take plus created scenes → create the scenes, then edit them in as b-roll.
 Infer the mode from the request and the files given; if it is genuinely unclear, ask one short question before anything else.
+For **Noir Cut / Noir**, use `references/noir-cut.md` and `clideo noir-cut`: its native backend has its own preflight and does not use `clideo setup`.
 Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/clideo/profile.md`, `references/profiles.md`): it sets defaults (brand, voice, CTAs, tone), never permissions.
 
 ## Hard rules
@@ -62,6 +62,7 @@ clideo sheet final.mp4 sheet.png 10
 clideo post-caption post-caption-tiktok.txt --platform tiktok --search "repositórios do GitHub"   # per-platform caption rules
 clideo animate build|still|export <piece-dir> ...  # drawn b-roll (animate/ toolkit)
 clideo paint new|render <piece-dir> ...              # painted storybook characters (paint/ kit)
+clideo noir-cut check|render|sound ...               # native 16:9 Noir Cut title/b-roll style, no browser
 clideo beatgrid song.mp3 --json beats.json           # BPM, first beat, bars (Morph UI, beat edits)
 clideo blender render scene.py frames/ · encode frames/ overlay.mov · comp take.mp4 overlay.mov out.mov   # 3D b-roll (blender-broll.md)
 clideo typewriter-pack "<template assets>" --name typewriter-x   # a typewriter template → a local pack
@@ -87,6 +88,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | 3D b-roll in Blender: scene contract, look rules (ease and whizz, lighting black hardware, 9:16 frame), render settings, the approved example | `references/blender-broll.md` |
 | Morph UI · Mono / · Flood: one shape morphing through app states on a beat grid (product demos, ads, b-roll) | `references/morph-ui.md` |
 | Golden Hour Anime: a hand-painted anime film look for character stories (library, look rules, example) | `references/golden-hour-anime.md` |
+| Noir Cut / Noir: dark grainy paper, brief opening burst and focused organic morphs (native 16:9) | `references/noir-cut.md` |
 | Spot Ink: the "com animação" look for tech/AI reels — look, rig, motion, panel geometry, scene contract, parallel scene agents, `ScalpelTitle`/`ImpactTitle`, his caption/SFX/music rules | `references/spot-ink.md` (+ `spot-ink-api.md`) |
 | The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
 | LUTs: log vs normal, looks, strength | `references/lut.md` |

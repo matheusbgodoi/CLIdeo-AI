@@ -24,6 +24,7 @@
  *   clideo beatgrid SONG [--min 90] [--max 150] [--json OUT]   tempo, first beat, bar starts (Morph UI, beat edits)
  *   clideo typewriter-pack SOURCE_DIR [--name typewriter]       a template's typewriter assets → a local pack
  *   clideo blender probe|render|encode|comp ...                 3D b-roll in Blender, transparent, on a GPU node
+ *   clideo noir-cut check|render|sound ...                      native 16:9 paper-cut animation, no browser
  *   clideo retention VIDEO [--words W.json] [--lang pt] [--json OUT]   content-engineering check of a finished reel
  *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + ducked music + clips + SFX
  *   clideo finalize IN OUT.mp4 [lufs]              -14 LUFS, yuv420p, faststart
@@ -159,6 +160,7 @@ const commands = {
   paint: () => run(process.execPath, [script("paint.mjs"), ...rest]),
   beatgrid: () => run(python[0], [...python.slice(1), script("beatgrid.py"), ...rest]),
   blender: () => run(process.execPath, [script("blender.mjs"), ...rest]),
+  "noir-cut": () => run(process.execPath, [script("noir-cut.mjs"), ...rest]),
   "typewriter-pack": () => run(python[0], [...python.slice(1), script("typewriter-pack.py"), ...rest]),
   mix: () => run(python[0], [...python.slice(1), script("mix.py"), ...rest]),
   transcribe: () => run(python[0], [...python.slice(1), script("transcribe.py"), ...rest]),
@@ -180,6 +182,6 @@ const commands = {
 notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|dub|render|blender|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|dub|render|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }
