@@ -41,6 +41,12 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 ## 5. Variant — with animation (approved 2026-11-02)
 "Edição viral tela dividida com animação": the same shape, but a panel whose line is a metaphor or a count gets a drawn sketchbook animation taped over the blurred room instead of a stock clip (`PaperCard`, animated-broll.md). The draw-on lands on the setup word and the colour/payoff on the punch word (the cape flares on "poderes"); repos and products keep their real page captures and badges. Example: `examples/animated-broll/superpoderes/`.
 
+**On tech / AI topics "com animação" means Spot Ink v2** (`spot-ink.md`, approved 2026-11-03 on "O GPT fez uma cirurgia em outra IA", `examples/spot-ink/gpt-cirurgia-ia/`): every panel is a full-width paper sheet (canvas 1080 × 1000, ink edge at y ≈ 900) with an isometric ink scene whose camera never stops; real pages ride the same sheet under the `Screen3D` camera. What changes from the base recipe, from the author's reviews (2026-11-03/04):
+- **Split from the first frame, the speaker always in the lower half** (hair under the sheet ≈ 855–900, eyes ≈ 1215, chin ≈ 1495): the face stays inside the safe zone and never competes with the captions; the hook is an animated panel too ("the hook needs a cool animation").
+- **Motion never rests**: ease-and-whizz cameras that orbit, push and whip; something changes every ~0.5–0.8 s; every word cue lands a visible event; states morph into each other ("too static and monotonous" was v1's rejection).
+- **Cut the gaps, never speed up**: pauses inside blocks compressed to ~0.09 s of measured quiet (`cut_v2.py` in the example).
+- **Title cards**: `ScalpelTitle` for a "weights / parameters / neurons" line (replaces `BrushTitle` on tech lines), `ImpactTitle` for a reaction ("é insano isso").
+
 ## 6. Retention rules (approved and posted, "calendário 2030", 2026-11-02)
 The author's notes on the first cut of that reel, now part of the preset ("esse sim é uma edit viral"):
 - **Show what the hook promises, alone.** When the hook points at something ("olha a diferença entre essas duas animações aqui"), cut to it full screen for ~3 s with no speaker (insert a silent gap in the cut; music enters there), then bring the speaker back.
@@ -51,4 +57,8 @@ The author's notes on the first cut of that reel, now part of the preset ("esse 
 - **No dead air**: trim breaths at block heads, shorten pauses inside phrases to ~0.1 s, drop a first word glued to a breath; cover moments where the speaker looks down with b-roll or a drawn panel.
 - **Motion**: every entrance eased (`bezier(0.16, 1, 0.3, 1)`) with a whoosh; full-screen windows enter with scale 1.12 → 1 + blur; cuts inside a montage settle with a small zoom; soft film grain and vignette under the captions.
 - **Audio**: declip camera audio that clips, match phrase loudness, breath gate (audio.md).
+- **Captions stay CRIAs** (the author, 2026-11-04): the running track is always his CRIAs track (enough contrast over whatever is behind the seam); a cartoon/punch caption (`PunchCaptions`) only on a few attention-grabbing words; **a caption never covers the best animation** (a 3-line hook card hid the money shot of the "cirurgia" hook) — shorten or hide it there.
+- **SFX: very few, frame-exact** (the author hated 87 effects in one reel: too many, repeated, mistimed): one per big visual event at most, on its exact frame (a swipe, a title slam, a dive); never generated in bulk from scene event lists.
+- **Music: an audible constant bed that fits the topic**; duck gently once, no pumping duck that goes up and down.
+- **Film references show the wide scene with the characters** (Tony Stark with both AIs), not a close-up of an effect.
 Composition, spec and audio plan: `examples/calendario-2030/`.

@@ -22,7 +22,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Captions | The CRIAs caption track — colour **hook**, **simple**, **editorial**, **CTA** — word-synced on one fixed baseline inside each platform's safe zones | [Captions](docs/guide/captions.md) |
 | Post captions | The text to paste, written per platform: **Instagram Reels** (≤ 5 tags, comment → DM) and **TikTok** (For You + Search wording, relevant tags, no untested DM promise), checked by `clideo post-caption` | [Captions](docs/guide/captions.md#post-captions-for-instagram-and-tiktok) |
 | B-roll and effects | Keyed clips, real page captures, GitHub badges; a **3D screen camera** over a page with highlights drawn on it; **typewriter** titles; realistic **3D b-roll rendered in Blender** (transparent, over the take); **LUTs** for log footage and looks | [Effects](docs/guide/effects.md) |
-| Animation | 12 named styles: drawn b-roll that explains the line being said (Sketchbook, Crosshatch, Cut Paper, Riso, Math, Pixel, Isometric light/dark), **Painted Storybook** and **Golden Hour Anime** character films, **Morph UI · Mono / · Flood** app motion | [Animation](docs/guide/animation.md) |
+| Animation | 13 named styles: drawn b-roll that explains the line being said (Sketchbook, Crosshatch, Cut Paper, Riso, Math, Pixel, Isometric light/dark), **Spot Ink** isometric ink scenes for tech/AI reels, **Painted Storybook** and **Golden Hour Anime** character films, **Morph UI · Mono / · Flood** app motion | [Animation](docs/guide/animation.md) |
 | Audio | Voice leveling, AI noise reduction, a music bed under the voice, **SFX from your own library** landed on picture events, dubbing into another language, −14 LUFS | [Audio](docs/guide/audio.md) |
 | Retention | Content-engineering rules with sources (hook by 3 s, ≤ 3 s without an interrupt, re-hook, loop, length) and a check of the finished reel | [Retention](docs/guide/retention.md) |
 | Create | No footage: an ad or product film from a brief — script, narration, the real app on 3D devices, music, every channel | [Create mode](docs/guide/create.md) |
@@ -37,6 +37,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | <img src="docs/images/animation-styles.gif" width="360" alt="Twelve animation styles in a grid"><br><sub>**12 animation styles**: drawn b-roll, Painted Storybook, Golden Hour Anime, Morph UI · [Animation](docs/guide/animation.md#animation-styles)</sub> | <img src="docs/images/create-walkthrough.gif" width="360" alt="The real app as a browser card"><br><sub>**Create mode**: a product ad from a brief · [Create](docs/guide/create.md)</sub> |
 | <img src="docs/images/golden-hour-anime.gif" width="220" alt="A hand-painted golden-hour anime film: city, glasshouse, the robot waking, origami birds"><br><sub>**Golden Hour Anime** character films · [Animation](docs/guide/animation.md#golden-hour-anime)</sub> | <img src="docs/images/painted-storybook.gif" width="360" alt="A painted character at night under a shooting star"><br><sub>**Painted Storybook** · [Animation](docs/guide/animation.md#painted-storybook)</sub> |
 | <img src="docs/images/lut-looks.jpg" width="360" alt="Original and three LUT looks"><br><sub>**LUTs** from your own packs · [Effects](docs/guide/effects.md)</sub> | <img src="docs/images/reframe.png" width="360" alt="16:9 frame with a moving vertical crop"><br><sub>**Reframe** 16:9 → 9:16 following the face · [Editing](docs/guide/editing.md)</sub> |
+| <img src="docs/images/spot-ink-rig-sheet.jpg" width="220" alt="Spot Ink rig sheet: two brand robots, hands, tools in the grip, an isometric set, energy entities"><br><sub>**Spot Ink** — isometric ink scenes, two spot colours, energy entities · [Animation](docs/guide/animation.md#spot-ink)</sub> | <img src="docs/images/spot-ink-reel-strip.jpg" width="360" alt="Frames of a reel: ink panels above the speaker"><br><sub>"Com animação" on a tech/AI reel · [example](skills/clideo/examples/spot-ink/gpt-cirurgia-ia/README.md)</sub> |
 | <img src="docs/images/blender-broll.gif" width="220" alt="A graphics card explodes, its memory chips in close-up, a PC assembles and turns"><br><sub>**3D b-roll in Blender** — rendered transparent, over the take · [Effects](docs/guide/effects.md#3d-b-roll-in-blender)</sub> | <img src="docs/images/blender-broll-strip.jpg" width="360" alt="Frames of the 3D b-roll over the speaker"><br><sub>Over the take, [with sound](docs/videos/blender-broll-with-sound.mp4)</sub> |
 
 <p align="center"><img src="docs/images/sfx-on-events.jpg" width="760" alt="Frames of an animation above the waveform of its sound effects, each sound on its event"><br><sub><b>Sound on every event</b>, from your own SFX library (<a href="docs/videos/sfx-on-animation.mp4">listen</a>) · <a href="docs/guide/audio.md">Audio</a> · and every rule of the edit checked for retention · <a href="docs/guide/retention.md">Retention</a></sub></p>
@@ -96,7 +97,7 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 
 ## Use cases
 
-Raw take → finished reel · list videos ("5 repos that…") · captions only · post captions for Instagram and TikTok · long source → clips · animated explainer panels · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · "does it hold attention?". Each one, with what the agent does and where it stops for approval: [`docs/use-cases.md`](docs/use-cases.md).
+Raw take → finished reel · list videos ("5 repos that…") · captions only · post captions for Instagram and TikTok · long source → clips · animated explainer panels · a tech/AI news reel with ink animation · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · "does it hold attention?". Each one, with what the agent does and where it stops for approval: [`docs/use-cases.md`](docs/use-cases.md).
 
 ## Documentation
 
@@ -107,7 +108,7 @@ Raw take → finished reel · list videos ("5 repos that…") · captions only �
 
 ## Development
 
-`npm test` runs the suite (plan, timeline, stage, create, b-roll effects, SFX catalogue, LUTs, retention, denoise, reframe, analyze, dub, updates; the engine-bundled tests are skipped before `clideo setup`). Conventions for changing the skill: [`AGENTS.md`](AGENTS.md).
+`npm test` runs the suite (plan, timeline, stage, create, b-roll effects, the Spot Ink motion kit, SFX catalogue, LUTs, retention, denoise, reframe, analyze, dub, updates; the engine-bundled tests are skipped before `clideo setup`). Conventions for changing the skill: [`AGENTS.md`](AGENTS.md).
 
 ## Credits and license
 

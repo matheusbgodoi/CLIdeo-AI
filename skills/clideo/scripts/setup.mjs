@@ -128,12 +128,19 @@ const FONT_SOURCES = [
     out: "RedactionItalic.otf",
     candidates: [join(homedir(), "Library", "Application Support", "Adobe", "CEP", "extensions", "CRIAs Captions", "fontes", "RedactionItalic-lgB8w.otf")],
   },
+  // Display faces of the Spot Ink titles and punch captions (lib/displayFonts.ts): Akira (commercial, the user's own
+  // licence), Big Shoulders and Bebas Neue (SIL OFL 1.1), installed in the user's or the system's font folder.
+  ...["Akira-Super-Bold.otf", "Akira-Bold.otf", "BigShoulders-Black.ttf", "BebasNeue-Regular.ttf"].map((file) => ({
+    out: file,
+    candidates: [join(homedir(), "Library", "Fonts", file), join("/Library", "Fonts", file)],
+    missing: "ImpactTitle / PunchCaptions fail to render without it",
+  })),
 ];
 for (const font of FONT_SOURCES) {
   const src = font.candidates.find((p) => existsSync(p));
   if (src) { cpSync(src, join(fontsDir, font.out)); console.log(`${font.out}: copied from ${src}`); }
   else if (existsSync(join(fontsDir, font.out))) console.log(`${font.out}: present`);
-  else console.log(`${font.out}: not on this machine -> use serifFont "playfair" or add the file to ${fontsDir}`);
+  else console.log(`${font.out}: not on this machine -> ${font.missing ?? 'use serifFont "playfair"'}; or add the file to ${fontsDir}`);
 }
 
 step(`Python venv ${VENV}`);
