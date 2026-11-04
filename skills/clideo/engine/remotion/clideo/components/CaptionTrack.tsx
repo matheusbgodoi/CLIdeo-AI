@@ -24,6 +24,8 @@ export type CaptionTrackProps = {
   sansFont?: string;
   enterFrom?: EnterFrom;
   shadow?: boolean;
+  /** "outline" adds a thin dark outline under the words (contrast on light panels); default "soft". */
+  contrast?: "soft" | "outline";
   /**
    * Anchored layout (one fixed caption place): every card's bottom edge sits on
    * `baselineY`; editorial/CTA cards may grow up to `minTopAt(showStartMs)` (e.g.
@@ -64,6 +66,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
   sansFont = "'Helvetica Neue', Helvetica, Arial, sans-serif",
   enterFrom = "bottom",
   shadow = true,
+  contrast = "soft",
   anchor,
 }) => {
   const { fps, width, height } = useVideoConfig();
@@ -117,6 +120,7 @@ export const CaptionTrack: React.FC<CaptionTrackProps> = ({
                 sansFont={sansFont}
                 placement={card.variant === "simple" ? running : centredAt(card.showStartMs)}
                 shadow={shadow}
+                contrast={contrast}
                 exitFrame={exitFrame}
                 originMs={card.showStartMs}
               />

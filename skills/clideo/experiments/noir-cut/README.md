@@ -46,6 +46,6 @@ Private V2 project: `~/Developer/clideo-engine/reels/noir-cut-v2/`. V1 analysis 
 
 ## Integration boundary
 
-The native backend is discoverable through `clideo noir-cut check|render|sound`; see `../../references/noir-cut.md`. Existing default presets remain unchanged. Alpha/compositing, caption-placement validation and general multilingual typography remain unsupported. Review reference-derived calibration assets before any intended external distribution. Local approval is not a tagged release or public publishing action. Technical contour overlap is not a perceptual style-fidelity percentage. Audio is original synthesis; no claim of identical timbre is made.
+The native backend is discoverable through `clideo noir-cut check|render|sound`; see `../../references/noir-cut.md`. Existing default presets remain unchanged. Alpha/compositing, caption-placement validation and general multilingual typography remain unsupported. Review reference-derived calibration assets before any intended external distribution. Matheus subsequently explicitly authorized the GitHub main merge and publication; release 0.17.0 packages this approved style alongside the existing Spot Ink work. Technical contour overlap is not a perceptual style-fidelity percentage. Audio is original synthesis; no claim of identical timbre is made.
 
 Do not run Clideo setup on the shared customized engine: it replaces local components/lib and preserves only projects/fonts. V1's setup incident was recovered with exact-source evidence; this refinement never invokes setup.

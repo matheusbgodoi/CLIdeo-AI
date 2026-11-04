@@ -1,0 +1,104 @@
+{
+ "source": "source/C0106.MP4",
+ "pieces": [
+  {
+   "block": "hook",
+   "piece": 0,
+   "in": 7.0,
+   "out": 10.445,
+   "reelStart": 0.0
+  },
+  {
+   "block": "vingadores",
+   "piece": 0,
+   "in": 40.01,
+   "out": 43.4,
+   "reelStart": 3.445
+  },
+  {
+   "block": "mit",
+   "piece": 0,
+   "in": 43.93,
+   "out": 46.595,
+   "reelStart": 6.835
+  },
+  {
+   "block": "mit",
+   "piece": 1,
+   "in": 46.745,
+   "out": 51.355,
+   "reelStart": 9.5
+  },
+  {
+   "block": "pesos",
+   "piece": 0,
+   "in": 54.68,
+   "out": 57.355,
+   "reelStart": 14.11
+  },
+  {
+   "block": "mexeram",
+   "piece": 0,
+   "in": 59.16,
+   "out": 62.585,
+   "reelStart": 16.785
+  },
+  {
+   "block": "resultado",
+   "piece": 0,
+   "in": 92.21,
+   "out": 98.385,
+   "reelStart": 20.21
+  },
+  {
+   "block": "seis",
+   "piece": 0,
+   "in": 114.795,
+   "out": 117.145,
+   "reelStart": 26.385
+  },
+  {
+   "block": "seis",
+   "piece": 1,
+   "in": 117.365,
+   "out": 117.865,
+   "reelStart": 28.735
+  },
+  {
+   "block": "insano",
+   "piece": 0,
+   "in": 118.105,
+   "out": 119.095,
+   "reelStart": 29.235
+  },
+  {
+   "block": "inicial",
+   "piece": 0,
+   "in": 126.98,
+   "out": 127.195,
+   "reelStart": 30.225
+  },
+  {
+   "block": "inicial",
+   "piece": 1,
+   "in": 127.325,
+   "out": 131.705,
+   "reelStart": 30.44
+  },
+  {
+   "block": "fonte",
+   "piece": 0,
+   "in": 131.915,
+   "out": 134.015,
+   "reelStart": 34.82
+  },
+  {
+   "block": "imagina",
+   "piece": 0,
+   "in": 142.21,
+   "out": 145.59,
+   "reelStart": 36.92
+  }
+ ],
+ "duration": 40.3
+}

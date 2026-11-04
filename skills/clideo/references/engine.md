@@ -77,10 +77,14 @@ components/
   GitHubBadge         GitHub mark + owner/name       SafeSlot   overlay regions with face avoidance
   PaperCard           drawn animation taped in the split panel (animated-broll.md §6)
   BrushTitle          cinematic title card: blurred frame, dry-brush strokes, serif words on their spoken times (viral-split.md §6)
+  SpotCanvas          canvas repainted every frame by a Spot Ink scene (spot-ink.md)
+  ScalpelTitle        title made of weights, cut by a scalpel of light (tech lines)   ImpactTitle  manga impact title drop
+  PunchCaptions       cartoon caption cards for a few attention-grabbing words (Akira / Big Shoulders)
 lib/
   stage           layout geometry (full/split poses, caption top)   captionTrack  blocks -> card timeline
   segmentation    card splitting, roles, rows                        language      connector lists per language
   legacyNames     Clideo 0.2 Portuguese option names -> English      safeZones, fonts, metadata, resolveAsset
+  spotink, spotink3d, spotinkEnergy, spotinkMotion   the Spot Ink kit v2 (spot-ink-api.md)   displayFonts  Akira / Big Shoulders / Bebas
 projects/  per-reel compositions (agent-written, preserved): index.ts registers them
 ```
 Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx remotion render src/clideo/index.ts …` in the engine workspace). Media paths in props are relative to the workspace's `public/` (use `public/clideo/<reel-id>/…`) or absolute.
