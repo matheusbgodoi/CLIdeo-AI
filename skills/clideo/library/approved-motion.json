@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "approvalSource": {
+    "file": "experiments/envato-lab/review-decisions.json",
+    "sha256": "20372822ca6d68dcaa8abe90aed75d350241050eb2f6718bdeba5593efb46ab4",
+    "decisionCount": 37,
+    "approvedCount": 8,
+    "note": "The export records visual review. Matheus subsequently explicitly requested integration of these approved selections in this conversation; pending selections remain unavailable."
+  },
+  "motions": [
+    {
+      "id": "search-answer",
+      "name": "Search to answer",
+      "kind": "procedural",
+      "status": "approved",
+      "intent": [
+        "search",
+        "research",
+        "question-answer"
+      ],
+      "useWhen": [
+        "Explain a question by typing a query and revealing an explicitly supplied answer."
+      ],
+      "avoid": [
+        "Do not present generated text as a real search result or invent source citations."
+      ],
+      "placement": [
+        "stage"
+      ],
+      "sourceRef": {
+        "reviewId": "01-search",
+        "previewPath": "demos/01-search.mp4",
+        "evidence": "approved original procedural study"
+      },
+      "approvalSHA": "3c06562059e1aa660f37a4b49faa69a45286a5bce1d8ba8b893fa47a0f9f7074",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "original-code"
+    },
+    {
+      "id": "search-bar",
+      "name": "Search bar",
+      "kind": "procedural",
+      "status": "approved",
+      "intent": [
+        "search",
+        "query",
+        "typing"
+      ],
+      "useWhen": [
+        "Show a short query being entered and submitted without a result panel."
+      ],
+      "avoid": [
+        "Avoid tiny queries or moving the bar while the viewer is reading."
+      ],
+      "placement": [
+        "stage"
+      ],
+      "sourceRef": {
+        "reviewId": "ae-AE-01-search-bar",
+        "previewPath": "fontes/ae-renders/AE-01-search-bar.mp4",
+        "referencePath": "Search Bar-RadiantFX-Ae/After Effects/Search Bar 4K-RadiantFX.aep",
+        "referenceSHA": "a4569f270181744d8fc83d9be080b52616d1a61745dba15fb628d4065eacc143",
+        "composition": "Search Bar 4K 04",
+        "evidence": "native AE reference render; procedural implementation is an adaptation",
+        "limitations": []
+      },
+      "approvalSHA": "9c43520bec0de8ad4ca1cf81e8033c515f83abbabef0872c8f28e70e1ebf69fa",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "original-code"
+    },
+    {
+      "id": "neon-check",
+      "name": "Neon confirmation",
+      "kind": "procedural",
+      "status": "approved",
+      "intent": [
+        "confirmation",
+        "check",
+        "success",
+        "highlight"
+      ],
+      "useWhen": [
+        "Confirm a completed step with one short label and a check mark."
+      ],
+      "avoid": [
+        "Do not imply a real operation succeeded unless its result is known.",
+        "Avoid repeated flashing or glow that competes with captions."
+      ],
+      "placement": [
+        "stage"
+      ],
+      "sourceRef": {
+        "reviewId": "ae-AE-03-neon-check",
+        "previewPath": "fontes/ae-renders/AE-03-neon-check.mp4",
+        "referencePath": "text-animation-2026-02-06-03-20-47-utc/After Effects/Text Animation.aep",
+        "referenceSHA": "302c8e57094be14f0dd88807e1d32998347b7c5f54f6750598a49fe2d9fb6726",
+        "composition": "Big Titles_Lower Thirds 1",
+        "evidence": "native AE reference render; procedural implementation is an adaptation",
+        "limitations": [
+          "Initial 150-frame render exceeded composition length; review deliverable re-encoded to 92 frames / 3.067 seconds, retaining original motion."
+        ]
+      },
+      "approvalSHA": "f8f35bbf0fc1eeb34221589fb39be5d8be5c57cc17a35d5abf9565757171820a",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "original-code"
+    },
+    {
+      "id": "social-comments",
+      "name": "Social comments",
+      "kind": "procedural",
+      "status": "approved",
+      "intent": [
+        "comments",
+        "conversation",
+        "social"
+      ],
+      "useWhen": [
+        "Illustrate supplied comments or clearly identified fictional examples."
+      ],
+      "avoid": [
+        "Do not invent customer testimonials, engagement counts or social proof."
+      ],
+      "placement": [
+        "stage"
+      ],
+      "sourceRef": {
+        "reviewId": "ae-AE-04-tiktok-comments",
+        "previewPath": "fontes/ae-renders/AE-04-tiktok-comments.mp4",
+        "referencePath": "comments-2026-02-06-04-13-58-utc.zip::Comments/After Effects/Comments.aep",
+        "referenceSHA": "1b5e036f8899943a38ec999a7e33a2091eaef6788ffc341b6c060e04a5a2ecaa",
+        "composition": "03. TikTok Comments",
+        "evidence": "native AE reference render; procedural implementation is an adaptation",
+        "limitations": [
+          "AE reported missing fonts; fallback typography is not verified against the author font. Native composition is 60 fps; 150 selected frames equal 2.5 seconds."
+        ]
+      },
+      "approvalSHA": "fa869d46e6be7ae6bd1283bcfbc16d602ec375466e9a49365b126d2a70bc7d3f",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "original-code"
+    },
+    {
+      "id": "text-entrance",
+      "name": "Text entrance",
+      "kind": "procedural",
+      "status": "approved",
+      "intent": [
+        "title",
+        "text",
+        "entrance"
+      ],
+      "useWhen": [
+        "Introduce a short heading before holding it still long enough to read."
+      ],
+      "avoid": [
+        "Do not animate every caption word with this treatment or change the caption baseline."
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "sourceRef": {
+        "reviewId": "ae-AE-05-text-animator",
+        "previewPath": "fontes/ae-renders/AE-05-text-animator.mp4",
+        "referencePath": "MOGRT_Text Animator Pro.mogrt::project.aegraphic::Text Animator Pro.aep",
+        "referenceSHA": "b138a4b084167b6deba257c356bec558c32590c7135542f2cddb8bfc9c7dc944",
+        "composition": "Text Animator Pro",
+        "evidence": "native AE reference render; procedural implementation is an adaptation",
+        "limitations": []
+      },
+      "approvalSHA": "1630251dcdc3e2cafc67ff2360f613a9beef11820de1281586c863a1c59b4ed1",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "original-code"
+    },
+    {
+      "id": "grunge-shutter",
+      "name": "Grunge shutter",
+      "kind": "private-video",
+      "status": "approved",
+      "intent": [
+        "transition",
+        "cut",
+        "grunge"
+      ],
+      "useWhen": [
+        "Place one short shutter texture across a deliberate scene cut."
+      ],
+      "avoid": [
+        "Avoid repeated strobing, long loops or hiding a face or essential text."
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "sourceRef": {
+        "reviewId": "25 - Obturador grunge",
+        "previewPath": "demos/25 - Obturador grunge.mp4",
+        "referencePath": "Grunge Transitions/mais cleans/Grunge Transitions/(Footage)/_Technical Folder - Don't Touch/GRUNGETR01_SHUTTER.mp4",
+        "evidence": "reviewed private source audition"
+      },
+      "approvalSHA": "1f88b5983afdeab8fd395038aff2dadd64be95a14bdfb06ebd8b81793265445d",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "local-only",
+      "sourceSHA": "da6b0482b3328d83ae0b84f6fa147e3858c82506419adb839a4e9bbe34c53146",
+      "sourceRelativePath": "Grunge Transitions/mais cleans/Grunge Transitions/(Footage)/_Technical Folder - Don't Touch/GRUNGETR01_SHUTTER.mp4",
+      "sourceDurationS": 0.3333333333333333,
+      "approvedSourceExcerpt": {
+        "startS": 0,
+        "durationS": 0.3333333333333333
+      },
+      "audioApproved": false
+    },
+    {
+      "id": "ui-click",
+      "name": "UI click",
+      "kind": "private-audio",
+      "status": "approved",
+      "intent": [
+        "click",
+        "ui",
+        "selection"
+      ],
+      "useWhen": [
+        "Accent one visible button press or selection at its onset."
+      ],
+      "avoid": [
+        "Do not play on every text character or mask speech."
+      ],
+      "placement": [
+        "audio"
+      ],
+      "sourceRef": {
+        "reviewId": "31 - UI Button",
+        "previewPath": "demos/31 - UI Button.mp4",
+        "referencePath": "UI Button Organic Fast Double Hit Select Clean Dry 01.wav",
+        "evidence": "reviewed private source audition"
+      },
+      "approvalSHA": "e08854452aaf4731f0058e34f98cc8cc3df0aad1e68d48429888becc69d7af37",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "local-only",
+      "sourceSHA": "714f1f0881322eab9135700a3a7ceb090b6a7cd245ca7ef1592fe28a250e4b31",
+      "sourceRelativePath": "UI Button Organic Fast Double Hit Select Clean Dry 01.wav",
+      "sourceDurationS": 0.131565,
+      "approvedSourceExcerpt": {
+        "startS": 0,
+        "durationS": 0.131565
+      },
+      "preferredExistingSfxId": "click-10",
+      "sourceAudio": {
+        "onsetS": 0.0,
+        "peakDb": -5.7
+      }
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "kind": "private-audio",
+      "status": "approved",
+      "intent": [
+        "typing",
+        "keyboard",
+        "search"
+      ],
+      "useWhen": [
+        "Play the reviewed typing excerpt only while a query is visibly being entered."
+      ],
+      "avoid": [
+        "Do not loop indefinitely, mask speech or assume the unreviewed rest of the source was auditioned."
+      ],
+      "placement": [
+        "audio"
+      ],
+      "sourceRef": {
+        "reviewId": "32 - Keyboard",
+        "previewPath": "demos/32 - Keyboard.mp4",
+        "referencePath": "Keyboard.wav",
+        "evidence": "reviewed private source audition"
+      },
+      "approvalSHA": "34deb75f1f0fd0a0cbaa162deef5f22d48e3827db92987f10a0696e05c8df895",
+      "approvalAt": "2026-11-04T03:37:25.243Z",
+      "distribution": "local-only",
+      "sourceSHA": "4251bacc3912605bdc9c48377d734bcf3fb921a96174dbd68400df9c59fc61dc",
+      "sourceRelativePath": "Keyboard.wav",
+      "sourceDurationS": 43.09585,
+      "approvedSourceExcerpt": {
+        "startS": 0,
+        "durationS": 5.5
+      },
+      "preferredExistingSfxId": "keyboard-02",
+      "sourceAudio": {
+        "onsetS": 0.289,
+        "peakDb": -9.9
+      }
+    }
+  ]
+}

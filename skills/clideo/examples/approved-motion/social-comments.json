@@ -1,0 +1,17 @@
+{
+  "effect": "social-comments",
+  "comments": [
+    {
+      "author": "Exemplo ilustrativo",
+      "text": "Como você fez esse efeito?"
+    },
+    {
+      "author": "Exemplo ilustrativo",
+      "text": "Mostra o próximo passo?"
+    }
+  ],
+  "duration": 6,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

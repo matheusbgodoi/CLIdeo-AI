@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Review candidates only. No production registration. Recipes are original design proposals unless evidence is upgraded.",
+  "scope": "Review candidates with exact preview approvals. The separate approved-motion registry contains production selections; pending siblings remain unavailable.",
   "recipes": [
     {
       "id": "search-answer",
@@ -12,7 +12,7 @@
         "research"
       ],
       "kind": "procedural",
-      "status": "pending",
+      "status": "approved",
       "priority": "high",
       "useWhen": [
         "A spoken question is answered by a visible search"
@@ -53,7 +53,13 @@
         "path": "demos/01-search.mp4",
         "sha256": "3c06562059e1aa660f37a4b49faa69a45286a5bce1d8ba8b893fa47a0f9f7074"
       },
-      "approval": null,
+      "approval": {
+        "by": "Matheus",
+        "at": "2026-11-04T03:37:25.243Z",
+        "reviewId": "01-search",
+        "previewSHA": "3c06562059e1aa660f37a4b49faa69a45286a5bce1d8ba8b893fa47a0f9f7074",
+        "revision": "222f8356b9dec70fde05601ef1a6427964802b10f3a3b77098a0e738f17cb5fe"
+      },
       "prototype": {
         "id": "01",
         "key": "search",
@@ -1440,5 +1446,9 @@
         "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
       }
     }
-  ]
+  ],
+  "decisionSnapshot": {
+    "path": "../review-decisions.json",
+    "sha256": "20372822ca6d68dcaa8abe90aed75d350241050eb2f6718bdeba5593efb46ab4"
+  }
 }

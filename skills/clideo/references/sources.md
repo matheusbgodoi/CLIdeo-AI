@@ -44,6 +44,20 @@
 | Creator heuristics: Kane Kallaway (hooks, re-hook), Jenny Hoyos (loop, ~34 s), Bernardo Precht (@beprecht; Substack 2026-05 → 08: repertoire × specificity, "delegate execution, keep judgement") | `retention.md` rules tagged [H] | heuristics — calibrate on the user's own retention graphs |
 | 3D b-roll in Blender (`blender-broll.md`, 2026-11-03) | Practice, measured on the approved "servidor de IA local" example: render times (RTX 3090 OptiX 3.9 s/frame, M5 Metal ≈ 7.4× slower on a benchmark scene), sampling (adaptive 0.03, max 384), the lighting and 9:16 framing rules (each from a rejected preview), fan speed (0.37 rev/frame avoids wagon-wheel stalls at 30 fps — computed). Models procedural, written here | HDRI `studio_small_09` by Poly Haven: CC0 |
 
+## Approved Envato motion evidence (2026-11-04)
+
+| Source | What was taken | Evidence / boundary |
+|---|---|---|
+| Matheus's `clideo-envato-escolhas.json` export, created `2026-11-04T03:37:25.243Z`, followed by explicit integration instruction | Eight approved selections and the requirement that agents choose what/why/when automatically; exact reviewed video hashes and runtime IDs in `approved-motion.md` §8 | operator decision; pending choices remain pending; preview approval is distinct from asset redistribution rights |
+| Private `EFEITOS ENVATO` audit: full-file hashes, ZIP/MOGRT metadata, tutorial samples, original previews and selected native AE renders | Search, title and comment reference behavior; private shutter/click/keyboard source identities; family-level knowledge and deduplication findings | observed; 1,645 exposed files, 360 loose MOGRTs, 58 loose AEPs; no claim every archive preset was rendered or decoded |
+| Native AE review compositions `Search Bar 4K 04`, `Big Titles_Lower Thirds 1`, `03. TikTok Comments`, `Text Animator Pro` | Visual references for original procedural scene implementations | observed selected compositions only; neon review limited to 92 actual frames; comments rendered with missing-font warning; no pixel-identical reconstruction or full AE-control support claimed |
+| Original search-answer review study `01-search` | Query followed by supplied answer rows | operator-approved original design; timing and layout are creative decisions, not recovered AE keyframes |
+| Private shutter and two audio files (SHA-256 identities in `approved-motion.md`) | Exact local source reuse; source identity and reviewed interval limits | observed; commercial files stay private; shutter about 0.333 s, picture-only approval from silent audition (mute its embedded AAC); keyboard audition covers first 5.5 s with first audible onset about 0.289 s |
+| CLIdeo motion selection and cue defaults | One narrative job per treatment, no-effect choice, roughly 0.3–0.6 s entrances, shorter exits, approximately 0.15–0.35 s shutter use when suitable, click −18 dB / keyboard −20 dB starting peaks | practice, not platform rules or measured viral performance; existing overlay lead/reading-hold rules retained from `motion-overlays.md` |
+| Private font specimens and source-audio comparison | Portuguese glyph checks, 369 byte-unique loose/archived TTF/OTF files across 55 family names; 117 source audio hashes already active and 110 unmatched byte identities | observed; hash uniqueness is not visual/sonic novelty; font preview is not installation or redistribution approval |
+
+The deployed motion spec defaults and numerical validation bounds in `approved-motion.md` §4 are implementation contracts. The source archive, extracted vendor projects, commercial fonts/audio/video and private review renders are not repository assets. Original CLIdeo code and source/approval identities are the portable knowledge.
+
 ## Resolved conflicts
 | Topic | Chosen default | Alternatives |
 |---|---|---|

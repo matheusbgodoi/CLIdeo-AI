@@ -17,7 +17,7 @@ node experiments/envato-lab/integration/catalog.mjs verify experiments/envato-la
 node experiments/envato-lab/integration/bind-previews.mjs experiments/envato-lab/integration/catalog.json '/path/to/Clideo - Laboratorio Envato/demos'
 ```
 
-`review` includes pending candidates; `select` returns only approved revisions. An empty production selection is the expected current result. Binding previews hashes existing render bytes and prototype sources, updates only pending entries, and leaves approval unchanged. Run binding only after render processes have finished; it intentionally does not decide whether a partial MP4 is complete.
+`review` includes pending candidates; `select` returns only approved revisions. After the submitted review, `select` returns only `search-answer` from this original-study catalog. The shipped catalog holds the other seven separately approved identities; pending prototypes are still excluded. Binding previews hashes existing render bytes and prototype sources, updates only pending entries, and leaves approval unchanged. Run binding only after render processes have finished; it intentionally does not decide whether a partial MP4 is complete.
 
 The prototype interface is `selectRecipes(catalog, {tags, platform, placement, destination, mode})`. It returns matching recipes, deterministically ranked by tag matches then ID. Unknown tags return no result. It never guesses a substitute or mutates the catalog.
 

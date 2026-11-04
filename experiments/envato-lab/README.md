@@ -1,6 +1,6 @@
 # Envato absorption review lab
 
-This branch prepares Matheus's requested review of the local Envato collection. It deliberately changes no installed CLI command, skill router, engine library, private asset catalog, default preset or production workflow. All candidate decisions remain pending until Matheus reviews the exact output.
+This directory preserves the initial Envato investigation and its review prototypes. Matheus subsequently approved eight exact clips in `review-decisions.json`; the shipped implementation and selection guide now live under `skills/clideo/library/approved-motion.json` and `skills/clideo/references/approved-motion.md`. Pending variants remain review-only.
 
 The source archive is read only. The private delivery is `~/Desktop/Clideo - Laboratorio Envato/ABRA AQUI.html`. It contains playable studies, native After Effects reference renders, source-media/audio auditions, a searchable MOGRT/GIF contact book, a font atlas and a separate Motion Bro preview player. Source commercial assets and their derivatives remain outside this MIT repository.
 
@@ -39,9 +39,9 @@ Run verification only once all renderers have finished and filenames are frozen.
 
 ## Approval and future integration
 
-The main HTML gallery exports `clideo-envato-escolhas.json`; the Motion Bro player exports its own choices. They express review preferences tied to preview hashes, not an automatic install instruction. An agent must read Matheus's explicit approval and map exact gallery IDs to semantic recipe IDs before changing the registry. There is no automatic importer in this branch.
+The main HTML gallery exports `clideo-envato-escolhas.json`; the Motion Bro player exports its own choices. They express review preferences tied to preview hashes, not an automatic install instruction. An agent must read Matheus's explicit approval and map exact gallery IDs to semantic recipe IDs before changing the registry. There is no automatic approval importer; the shipped `motion import` command only caches source bytes for an already approved private ID.
 
-`integration/catalog.json` names 25 candidate recipes. Seventeen are bound to original studies; the remainder are explicit backlog or already-covered capabilities. The selection prototype excludes pending/rejected entries by default, invalidates changed approved content, verifies actual preview bytes and excludes local-only media from repository selection. No item is approved in this delivery.
+`integration/catalog.json` names 25 candidate recipes. Seventeen are bound to original studies; the remainder are explicit backlog or already-covered capabilities. The selection prototype excludes pending/rejected entries by default, invalidates changed approved content, verifies actual preview bytes and excludes local-only media from repository selection. Only `search-answer` was approved from this original-study catalog. The other seven approved clips have separate exact identities in the shipped motion catalog; they do not approve similarly named prototypes.
 
 After approval, implement only selected adapters in the existing Clideo engine, connect event cues to its current SFX mixer, retain face/safe-zone/caption constraints, and add on-demand agent documentation. This is retrieval of approved recipes and reusable code, not model training and not a guarantee of viral reach.
 
@@ -49,4 +49,6 @@ After approval, implement only selected adapters in the existing Clideo engine, 
 
 The existing repository suite passed 91/91 tests. The isolated catalog suite passed 9/9 tests including changed actual preview bytes and stale approval revisions. Python syntax and the source-preservation/output boundaries are reviewed independently. Private delivery QA records the exact rendered files verified; do not infer that all source projects or packaged previews were natively rendered from the loose-file inventory alone.
 
-No setup refresh was run against the shared engine because another active Clideo task uses it. No remote branch push, release or production integration is part of this review branch.
+No setup refresh was run against the shared engine because another active Clideo task uses it. The original review stage made no remote push or production integration. The subsequent approved integration is documented in the shipped motion guide; these historical laboratory tools remain outside the installed skill.
+
+The subsequent integration passed 120 repository tests and the nine catalog tests, plus setup/type-check in an isolated engine. See `integration/approved-validation.json` for rendered-file hashes, sampled visual inspection, real mixer measurements and the limits of this standalone trial.

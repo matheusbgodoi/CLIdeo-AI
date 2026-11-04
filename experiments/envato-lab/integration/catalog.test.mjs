@@ -87,9 +87,10 @@ test('re-rendering actual preview bytes invalidates review even if the manifest 
     assert.throws(() => verifyPreviewFiles(catalog, directory), /preview bytes changed/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
-test('the reviewed draft catalog validates and does not enable any recipe', () => {
+test('the reviewed catalog enables only its explicitly approved original study', () => {
   const catalog = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url), 'utf8'));
   validateCatalog(catalog);
-  assert.deepEqual(selectRecipes(catalog), []);
+  assert.deepEqual(selectRecipes(catalog).map(recipe => recipe.id), ['search-answer']);
+  assert.equal(catalog.recipes.find(recipe => recipe.id === 'comments-stack').status, 'pending');
   assert.ok(selectRecipes(catalog, { mode: 'review' }).length >= 15);
 });

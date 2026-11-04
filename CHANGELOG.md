@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Approved motion selection: an agent-facing guide and catalog map narrative intent to eight explicitly reviewed choices, with use/avoid examples, provenance and pending variants kept separate. The existing viral-split default remains in place.
+- `clideo motion list|render|import|resolve|cues`: five original configurable scenes rendered natively with Pillow/FFmpeg, private exact-hash media resolution, and frame-derived typing/click cues for the existing mixer. Commercial source files stay private; the shutter approval covers picture only.
+- Native scenes validate text fit, protected rectangles and dimensions; deterministic frame rendering supports contact-sheet QA. Private imports lock their registry, and cue output preserves its input. Setup installs Pillow 12.2.0.
+
 ## 0.15.2 — 2026-11-03
 - Golden Hour Anime cast (rig v2), after the user's review of the second Keymatic anime film: limbs are one silhouette from shoulder to fingertips (the ink of every part stroked first, the union filled on top, shaded through a nonzero clip — `cel()`'s even-odd crescents left stripes in fingers and a ring at the wrist); real hands (palm, four fingers of different lengths as phalanx chains with round tips, nails, joint creases); sleeves that grow out of the tee without a seam; sitting with the lap behind the knees; the wave rocks the forearm at the elbow (`waveArm`, `botWaveArm` — the robot's forearm goes up and out so the mitten clears its head).
 - Hands: the thumb's side follows anatomy, never the wrist's position (`thumbSide`: palm to the camera and fingers up → towards her midline; flips for fingers down, the left hand and the back of the hand) — before, it swapped sides when a hand crossed the body. Grips wrap what they hold: `hold` (a phone shown to us, the wrist turning it upright, the thumb on the near edge, three fingers round the far one), `grip` + `holdAngle` (a fist round a rope, the thumb over the index, the rope through the fist), `pinch` (a card or stack by its edge), `cradle` (a phone seen from its back, held to type), `flat` (palm down on a surface); `herReach(..., { elbow: "down" })`.

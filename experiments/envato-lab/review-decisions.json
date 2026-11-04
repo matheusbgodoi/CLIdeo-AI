@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-04T03:37:25.243Z",
+  "scope": "visual-review-only",
+  "decisions": [
+    {
+      "id": "01-search",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "3c06562059e1aa660f37a4b49faa69a45286a5bce1d8ba8b893fa47a0f9f7074"
+    },
+    {
+      "id": "02-chat",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "c89c251cdb03e0779e9e86f3f79d80a81d5cf7ecb0868347ddb38dda14b3d424"
+    },
+    {
+      "id": "03-comments",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "a48528794cff9a422fb8db43573fde7f211bb27a34748dece8719f2c1c45bd33"
+    },
+    {
+      "id": "04-timer",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "399a26e61b69fa6a25007c0c57d25fccb48a579ba6c58ff6ba7434f839b1c533"
+    },
+    {
+      "id": "05-match_cut",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "617f126143494ee34d86e5de7e6fb040f11586a02c60b30e63879413d8891f51"
+    },
+    {
+      "id": "06-glow",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "fdc1de0c058c369c80c2b1269989e300f2985a0a84bbcfd473e6085762428266"
+    },
+    {
+      "id": "07-kinetic",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "86f7c2fc70ba63e7aaa5a5c0e5e43f7ad333cc0dca52deca1b6721610362c4e7"
+    },
+    {
+      "id": "08-captions",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "e879e87c1104bf5242f7fd0f98a54c2c7b36b08f71b166d6c522f86404fba024"
+    },
+    {
+      "id": "09-paper",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "f8305ae39eff576fef25ef71e918725554886eb27bc98d78346fb68decf5dad9"
+    },
+    {
+      "id": "10-grunge",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "73bfbce3148e7e579011d5eed043ad2680fdaadbe7120599e1e098fa7f0de2db"
+    },
+    {
+      "id": "11-frames",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "01841a4e13b5a8338b5a42f49f1ccdb0fa86deb7c722b280ad830564cb8cc95d"
+    },
+    {
+      "id": "12-arcade",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "09b1f021db137717caae019da7afe9768fafcee8d8ed6999d93a2ad3518c5f86"
+    },
+    {
+      "id": "13-gradients",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "930bb9435c14da3554a990f473645fdfb2ca80f088ff1e57a637c372517deb73"
+    },
+    {
+      "id": "14-doodle",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "e4d4c9c7ff46ca4d23fad7e0430bc2abcb15022edc046ab99e647dfe5ee217ec"
+    },
+    {
+      "id": "15-mail",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "723f1275ec06caa8834e59db2c45348a8d1b9afb61cf19333166b3f2166e40e2"
+    },
+    {
+      "id": "16-counter",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "f3495610ceeac9a54d1fb4d483fe8183daf6a7a12d90cb7cbf24be3100e6f06c"
+    },
+    {
+      "id": "17-split",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "8ef7f960b66c2601a35bde7704e11dc7cbff12e1b97e80cecb918eff95b73e1e"
+    },
+    {
+      "id": "18 - Gradiente de luz",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "5cc1355af993d82c83650a344e2449c8a158a0a063350aa3de16e56fcbd23155"
+    },
+    {
+      "id": "19 - Gradiente fluido",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "542315f501f4a235b14cbcee4fb1fb678bffb96d93a53ec81864a5f56312a437"
+    },
+    {
+      "id": "20 - Papel em movimento",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "3cd537968b270f1232e6b3b017fc19fcc5339e844ba95e4a575abf932f0dbe7f"
+    },
+    {
+      "id": "21 - Marca branca",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "892f5192c9e9f64d7d556636b6ba8b48670c9c4ce2eb2b3e4a54a31e2bc6e904"
+    },
+    {
+      "id": "22 - Marca preta",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "4fdc083d58c2f4d4413dfbb7eb2b8486dc74482b5483710e58bd8b663cc02677"
+    },
+    {
+      "id": "23 - Poeira de filme",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "26bc5f415ffbd18b0d384b69297ffbc86963d5b8165208e92f2c419bc64b2d58"
+    },
+    {
+      "id": "24 - Corte de impressão",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "866770737e03fc1c644afd529eb9fd87035d6db980c0206cbb1fd2ba9d6f7113"
+    },
+    {
+      "id": "25 - Obturador grunge",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "1f88b5983afdeab8fd395038aff2dadd64be95a14bdfb06ebd8b81793265445d"
+    },
+    {
+      "id": "26 - Ruído de impressão",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "aeb1fb4c30fe3df2ab9c1a125f7a751744f569fed98910517473f897442561c1"
+    },
+    {
+      "id": "27 - Reveal Media",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "d79fc87a289c97514cca3a4bc4b6da1d172e16f01c4e5dd52f49deb806d8596d"
+    },
+    {
+      "id": "28 - Next Swipe",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "004ef2a72f63e3f0e0ef9298da4964b67f782a05a810704c95abc2d92aa0ccb6"
+    },
+    {
+      "id": "29 - Bass Swoosh",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "2dc08ed689082766546b1dbbeb6dc80157a60f3e2c8d4a29f35bd048ef69f01e"
+    },
+    {
+      "id": "30 - Appear Enter",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "303da8f49411182cb65fde52a8aa3a8927fd2a0e171c95cfb17a1d814d82b5ef"
+    },
+    {
+      "id": "31 - UI Button",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "e08854452aaf4731f0058e34f98cc8cc3df0aad1e68d48429888becc69d7af37"
+    },
+    {
+      "id": "32 - Keyboard",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "34deb75f1f0fd0a0cbaa162deef5f22d48e3827db92987f10a0696e05c8df895"
+    },
+    {
+      "id": "ae-AE-01-search-bar",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "9c43520bec0de8ad4ca1cf81e8033c515f83abbabef0872c8f28e70e1ebf69fa"
+    },
+    {
+      "id": "ae-AE-02-countdown",
+      "decision": "pending",
+      "notes": "",
+      "preview_sha256": "207bf236aae0af32cfc35fec4477adc5aeb59f7823e87935bb32a885c1ec46f7"
+    },
+    {
+      "id": "ae-AE-03-neon-check",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "f8f35bbf0fc1eeb34221589fb39be5d8be5c57cc17a35d5abf9565757171820a"
+    },
+    {
+      "id": "ae-AE-04-tiktok-comments",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "fa869d46e6be7ae6bd1283bcfbc16d602ec375466e9a49365b126d2a70bc7d3f"
+    },
+    {
+      "id": "ae-AE-05-text-animator",
+      "decision": "approved",
+      "notes": "",
+      "preview_sha256": "1630251dcdc3e2cafc67ff2360f613a9beef11820de1281586c863a1c59b4ed1"
+    }
+  ]
+}
