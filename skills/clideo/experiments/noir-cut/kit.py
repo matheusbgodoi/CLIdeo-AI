@@ -2,14 +2,17 @@
 from functools import lru_cache
 from pathlib import Path
 import math
+import os
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+cv2.setNumThreads(1)
+
 WIDTH, HEIGHT, FPS = 1920, 1080, 24
-INK=(8,5,9); PAPER=(242,239,243); CREAM=(252,249,236)
+INK=(9,6,11); PAPER=(242,239,243); CREAM=(252,249,236)
 BLUE=(52,45,223); YELLOW=(247,197,11)
-FONT=Path.home()/'Library/Fonts/Montserrat-Black.ttf'
+FONT=Path(os.environ.get('CLIDEO_NOIR_FONT',str(Path.home()/'Library/Fonts/Montserrat-Black.ttf'))).expanduser()
 
 def ease(x):
     x=max(0,min(1,x)); return x*x*(3-2*x)
@@ -68,12 +71,30 @@ class Canvas:
         self.poly([(x+a*size,y+b*size) for a,b in points],color)
     def finish(self):
         a=np.asarray(self.im).astype(np.float32)
-        r=rng(83000+(self.source_frame if self.source_frame>=184 else self.frame//2))
-        grain=r.normal(0,1.7,a.shape[:2]).astype(np.float32)
-        # Analog fine grain, static paper weave and sparse colored flecks.
-        yy,xx=np.indices(a.shape[:2],dtype=np.float32)
-        weave=(np.sin(xx*1.51+yy*.53)+np.sin(xx*.19-yy*.71))*.32
-        a=np.clip(a+(grain+weave)[:,:,None],0,255).astype(np.uint8)
+        # Measured source: grain holds briefly then changes; white fills remain clean.
+        paper=paper_grain(self.source_frame//4)
+        if self.source_frame%4==3:
+            paper=paper*.10+paper_grain(self.source_frame//4+1)*.90
+        luminance=a.mean(axis=2)
+        material=np.clip((75-luminance)/65,0,1)
+        # Dark stock carries fine grain; illuminated paper has broad, near-clean tone.
+        white=np.clip((luminance-190)/45,0,1)
+        broad=cv2.GaussianBlur(paper,(0,0),8)*10
+        fixed_noise=paper*3.45*material + (broad*.9+paper*.065)*(1-material)
+        moving=rng(83000+(self.source_frame if self.source_frame>=184 else self.frame//2)).normal(0,.11,a.shape[:2]).astype(np.float32)
+        a=np.rint(np.clip(a+(fixed_noise+moving*material+white*1.8)[:,:,None],0,255)).astype(np.uint8)
         im=Image.fromarray(a)
         if self.width!=WIDTH: im=im.resize((self.width,self.height),Image.Resampling.LANCZOS)
         return im
+
+@lru_cache(maxsize=3)
+def paper_grain(step):
+    random=rng(6657+step*997)
+    fine=random.normal(0,1,(718,1276)).astype(np.float32)
+    # Compensate the source-sized grain for the resampling/codec's vertical softening.
+    kernel=np.array([[0,-.09,0],[.015,1.15,.015],[0,-.09,0]],np.float32)
+    fine=cv2.filter2D(fine,-1,kernel)
+    fine/=max(float(fine.std()),1e-6)
+    medium=cv2.resize(random.normal(0,1,(180,320)).astype(np.float32),(1276,718),interpolation=cv2.INTER_CUBIC)
+    field=fine*.87+medium*.24
+    return cv2.resize(field,(WIDTH,HEIGHT),interpolation=cv2.INTER_CUBIC)

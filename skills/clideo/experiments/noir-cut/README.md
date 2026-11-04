@@ -1,33 +1,53 @@
-# Noir Cut — experimental style candidate
+# Noir Cut — approved style, V2
 
-Status: **awaiting Matheus's visual and listening approval**. This directory is a local study, not an installed preset, not an `animate` STYLE registration, and not a release. Do not promote it merely because the technical checks pass.
+Status: **approved by Matheus on 2026-11-04** for saving and committing into Clideo after V2 review. The approved reference-calibration film establishes the style. The earlier “Caos vira caminho” narrative was rejected as too static; it is retained only as development history. The new original demonstration is “Pulso”. See `APPROVAL.md` and `VALIDATION.md`.
 
-The study reconstructs a provided 14.208-second motion artwork with independently drawn shapes, a substitute typeface, procedural grain and original synthesized sound. No source video frames or source sound samples occur in the standalone outputs. Measured timing and geometry are in `nucleus-profile.json`; this is numerical feature data, not reference pixels.
+V2 contains two deliberately distinct modes:
+
+- **Measured reconstruction** (`--word matheus`): numerical vector contours traced from the supplied artwork reproduce its illustrated poses and letter choreography. A newly synthesized material texture is applied. This is reference-derived geometry, not a claim that the source shapes were independently invented.
+- **Reusable animation** (other words and `--scene story`): parameterized letter deformation and original geometric narratives. The new 16-second film “Pulso” turns a living nucleus into a waveform, paper heart, lightning bolt, electric sun and kinetic title.
+
+The renderer does not open reference video, source images or sampled source audio. Measurement is an explicit separate step; the shipped profiles contain coordinates, colors, feature envelopes and provenance, not raster frames. Reference media and study sheets remain local outside Git.
 
 ## Run
 
-Requires Python 3 with Pillow, NumPy and OpenCV, FFmpeg, and a locally installed `~/Library/Fonts/Montserrat-Black.ttf`. The local machine has these dependencies in system `python3`; its Clideo venv lacks Pillow. The font stays local and is not redistributed. Versions used by this local experiment are recorded in `requirements-local.txt`; these are not installed by Clideo setup. No browser is launched.
+Use system `python3` on the current machine. Local dependencies are pinned in `requirements-local.txt`; they are not supplied by standard Clideo setup. Font fallback for new words uses `~/Library/Fonts/Montserrat-Black.ttf`, or `CLIDEO_NOIR_FONT` (not redistributed). No browser is launched.
 
 ```sh
 python3 render.py --word matheus --out renders/matheus-picture.mp4
-python3 render.py --word cria --out renders/cria-picture.mp4
-python3 render.py --scene demo --frames 432 --out renders/usecases-picture.mp4
-python3 render.py --still 8 --width 1280 --out renders/check.png
+python3 render.py --word fluxo --out renders/fluxo-picture.mp4
+python3 render.py --scene pulse --out renders/pulse-picture.mp4
+python3 render.py --scene demo --out renders/previous-demo-picture.mp4
+python3 render.py --still 11.5 --width 1280 --out renders/check.png
 python3 sound.py --out renders/audio
-python3 sound_usecases.py --out renders/audio
-python3 -m unittest test_noir_cut.py
+python3 sound_pulse.py --out renders/audio
+python3 -m unittest discover -p 'test_*.py'
 ```
 
-Default output is 1920×1080 at 24 fps, 341 frames. Width must be a multiple of 32. The title accepts 1–24 ASCII letters/digits, without spaces. Long titles fit within a reduced type size; this is not a full multilingual title engine.
+Default title: 341 frames / 24 fps. Pulse: 384 frames. Previous demonstrations: 432 (`demo`) and 480 (`story`) frames. Output 1920×1080 by default; width must be a multiple of 32. Alternate single words accept 1–24 ASCII letters/digits. The historical `story` scene includes the Portuguese accent in “possível”. There is no general multilingual-title contract yet.
 
-Mux the picture with the corresponding WAV, then use `clideo finalize INPUT OUTPUT`. `clideo analyze` and `clideo sheet` support review. See `STYLE.md` for the look contract and `SKILL-CANDIDATE.md` for the proposed future agent workflow. Do not run setup on a customized engine workspace: the current setup replaces local `src/clideo` components/lib and only preserves projects/fonts.
+Finalize the matching WAV **as audio only**, then mux it into the native picture with stream copy. Do not run the already calibrated picture through the standard finalize video encoder: re-encoding at its default CRF visibly suppresses this fine grain.
 
-## Local proof
+```sh
+node ~/.agents/skills/clideo/scripts/clideo.mjs finalize renders/audio/noir-full.wav renders/title-full.m4a
+ffmpeg -i renders/matheus-picture.mp4 -i renders/title-full.m4a \
+  -map 0:v -map 1:a -c copy -shortest -movflags +faststart renders/matheus.mp4
+```
 
-The complete private study, extracted reference frames, measurements, review sheets, renders and QA live in `~/Developer/clideo-engine/reels/noir-cut-study/`. Delivery lives in `~/Desktop/Noir Cut - estudo de estilo/`. Those media are not committed here.
+Native picture uses H.264, `-preset fast -tune grain -crf 14`, YUV420p. Repeat with the SFX-only stem for the no-bed version. Measure and fully decode the actual AAC/MP4 delivery; inspect the final contact sheets. Material calibration must be rechecked if codec settings or resolution change.
 
-The reference is recognizable in palette, layout, beat timing, on-twos motion, inversion, letter collage, isolated transforming letter and lightning exit. Exact font, original brush paths, original audio timbre and exact original simulation are **not matched**. There is no defensible numeric “100% style fidelity” score. This is an editable recreation and a demonstrated reusable candidate, not a certified perfect clone.
+## Evidence and provenance
+
+- `measure_motion.py SOURCE.mp4 motion-profile.json.gz`: sparse illustrated contours for the first 63 poses, per-band median colors and radial halo features. Source hash included. Thresholds and simplification are heuristics documented in the profile.
+- `measure_typography.py`: rebuilds the title-pose profile from the source; see its CLI help.
+- `typography.py`: traced study-glyph geometry, generic alternate-word transformations and the measured-title route.
+- `kit.py`: material-specific grain with its own cadence; vector drawing primitives.
+- `pulse.py`, `sound_pulse.py`: active original narrative demonstration, shape morphing and original sound. `story.py` and `sound_story.py` retain the rejected first narrative for history.
+
+Private V2 project: `~/Developer/clideo-engine/reels/noir-cut-v2/`. V1 analysis and source-frame inventory: `~/Developer/clideo-engine/reels/noir-cut-study/`. Desktop archive: `~/Desktop/Noir Cut - estudo de estilo/old/v1-2026-11-04/`.
 
 ## Integration boundary
 
-Approval can promote a subsequent implementation into the main Clideo pipeline. Before that: implement the `animate` STYLE hooks or a supported native backend, expose props/timing cues, prove transparency/compositing and caption safe areas on actual footage, add font fallback and multilingual support, and audition the sound. This experiment does not implement alpha overlays or claim production use over talking-head footage.
+The native backend is discoverable through `clideo noir-cut check|render|sound`; see `../../references/noir-cut.md`. Existing default presets remain unchanged. Alpha/compositing, caption-placement validation and general multilingual typography remain unsupported. Review reference-derived calibration assets before any intended external distribution. Local approval is not a tagged release or public publishing action. Technical contour overlap is not a perceptual style-fidelity percentage. Audio is original synthesis; no claim of identical timbre is made.
+
+Do not run Clideo setup on the shared customized engine: it replaces local components/lib and preserves only projects/fonts. V1's setup incident was recovered with exact-source evidence; this refinement never invokes setup.

@@ -1,58 +1,55 @@
-# Noir Cut
+# Noir Cut V2 — organic cut-paper motion
 
-**Experimental, not approved.** Original native renderer and sound synthesis. This is a measured reconstruction study, with explicit differences; do not market it as a perfect copy.
+Approved by Matheus on 2026-11-04 after V2 reference review. V1's structure was liked; its geometry moved too rigidly. V2 separates the reference-specific calibration movie from reusable independent animation. The first original narrative was rejected as too sparse; approved style reuse should preserve the reference's active subordinate fragments, morphs and electrical effects.
 
-## Visual grammar
+## Measured mechanism
 
-A small focal point earns a large reveal. Empty black paper creates tension. White dry marks gather around a fixed nucleus. Cobalt appears before yellow; near the reveal, warm ivory fills the entire screen once. A compact collage becomes a readable lowercase word. One letter continues performing while its neighbors remain still. A jagged yellow/cobalt stroke cuts the word away, leaving a four-point star.
+The first 341 source frames were measured and inspected. Much of the illustration changes on twos at 24 fps. Real exceptions occur in letter choreography, so the calibrated typography retains every source frame's pose. A single global “freeze every second frame” drops those exceptions.
 
-Measured reference values (decoded compressed RGB, not authoring colors): ground `#080509`, title `#F2EFF3`, inversion `#FCF9EC`, cobalt `#342DDF`, yellow `#F7C50B`. Reference size 1276×718, 341 picture frames at 24 fps; reconstruction 1920×1080. Main title spans about 41% of width and 12% of height. Center at (50%,50%); title baseline near 56% height. Fine background grayscale high-pass standard deviation approximately 1.46/255 in the measured patch. These values belong to this reference, not universal style rules.
+The bright field is an inward gathering of irregular brush fragments. Two independently tracked colored strokes confirm contraction toward the nucleus; optical flow supports the direction. V1 incorrectly emitted nearly straight rays outward. The reference also changes each stroke's outline, length, splitting and intensity, and its nucleus changes asymmetric topology. Translation, rotation and scaling of a fixed X do not reproduce this.
 
-Motion predominantly on twos at 24 fps. Source title-hold grain and some letter motion evolve on ones; the native renderer allows grain updates after frame 184. Preserve clean holds and discrete drawn poses. Use eased arcs and stretched strokes for speed, not interpolated 60 fps motion. Nucleus envelope in `nucleus-profile.json` is measured; flare p99 radii are censored by the central measurement window, and solid-core radius ceases to be valid when the dark letter covers the center.
+V2's calibration path redraws sparse measured vector poses. Counts, ordering, irregular direction changes, nucleus shape and envelope follow source measurements. The word animation includes separate falling/colliding letters, paper fragments, flower/hoop accents, an enlarged tile with a shrinking letter, blue glyph substitution, a smiley-like shape, spiral, handwriting, slice, torn bolt and a final star. Shape substitutions and changing counters are essential.
 
-## Timing, reference reconstruction
+## Material and palette
+
+Decoded source medians: near-black `#080509`, title `#F2EFF3`, flash `#FCF9EC`, cobalt `#342DDF`, yellow `#F7C50B`. These are measured encoded RGB values, not known authoring swatches. Source 1276×718; output 1920×1080. Title footprint approximately 41% of width and 12% of height, baseline near 56%.
+
+Texture is material-specific. Source blank-patch highpass standard deviation ≈1.81/255 versus V1 ≈0.66. White-letter interiors have only ≈0.20 highpass standard deviation; halo ≈48 in the measured bright/dark patch. These are local ROI measurements, not global grain-amplitude sliders. Dark paper carries the visible fine texture; white glyph interiors stay clean; the light halo carries concentrated high-frequency grain. Preserve noise scale when resizing.
+
+Measured late source grain holds for roughly 3 frames, then transitions on a fourth before a new pattern. This is independent of the principally 12 Hz drawing cadence. Do not substitute independent per-frame white noise, a permanently frozen background or a single grain amount across every material. All newly synthesized noise must be seeded and seekable.
+
+## Structure and sound
 
 | Frame | Event |
 |---|---|
-| 0–12 | Tiny orbital scribbles and first central spark |
-| 30 / 62 / 90 | Blue / yellow / dense ivory radial marks |
-| 112–121 | Horizontal electric anticipation |
-| 122–136 | Central explosion followed by ivory screen and rotated letter |
-| 137 | Exact dark return |
-| 138–183 | Paper letters assemble and settle |
-| 184–309 | Word holds; second letter changes tile/color/rotation/spiral |
-| 310–314 | Thin horizontal yellow cut |
-| 315–322 | Zigzag erases title and contracts |
-| 323–335 | White star diminishes toward right |
-| 336–340 | Empty textured tail |
+|0–29|Orbital scribbles, changing tilted needles and central spark|
+|30–111|Cobalt, then yellow and ivory brush fragments converge|
+|112–125|Electrical anticipation and growing white explosion|
+|126–136|Ivory inversion with a stacked letter|
+|137|Dark return|
+|138–183|Individual letters collide, deform and shed decorative fragments|
+|184–268|Neighbor letters hold; selected letter performs staged transformations|
+|273–294|Smiley-like substitution, circles and spiral|
+|297–303|Handwritten letter and small-glyph transition|
+|308–322|Slice, torn bolt and contraction|
+|323–335|Right-side star changes shape and diminishes|
+|336–340|Textured empty tail|
 
-## Sound grammar
+Original synthesized sound retains the accepted title arrangement: ascent, paper sweeps, anticipation, sub impact at 4.625 s, sparse accents and closing hit at 13.083 s. The source-shaped visual explosion at 5.083 s follows the audio anticipation. The new “Pulso” narrative has its own 16-second arrangement, 98 authored audio cues, silence at 10.325–10.650 s and a two-frame ivory inversion at F256–257 before the typographic explosion. The previous 20-second bird narrative is retained as rejected development history. Measure final output with Clideo. Sound is structurally inspired, not waveform/timbre-identical.
 
-Original procedural, sample-free sound: opening air, rising slightly unstable bowed harmonics, paper scratches, short clicks, stereo reflections, falling sub at the measured 4.625s cue, late sparse accents and closing hit at 13.083s. Audio anticipation intentionally precedes the visual explosion at 5.083s. Sparse listening space matters more than a steady musical beat. Reference integrated loudness −14.1 LUFS / LRA 11.4; these are measurements, not evidence that our timbre matches. Normalize final output with Clideo and measure it again.
+## Reuse rules
 
-`noir-sfx-only` removes the tonal suspense bed but retains tonal impacts and resonant sound effects. It is not a silent version. All sounds are original synthesis; no reference samples or commercial SFX files are shipped.
+1. Start with a semantic change and give it an actual changing silhouette: knot→ribbon, paper→bird, star→glyph. Do not substitute a stationary icon that rotates.
+2. Keep a stable visual anchor while several subordinate marks change shape, spacing and intensity.
+3. Use paper-white silhouettes, cobalt shadows and yellow event accents; dark negative space remains dominant.
+4. Separate drawing pose cadence, texture cadence and individual event timings.
+5. Let clean holds establish the word; move the selected element rather than making every neighbor wobble.
+6. Pair sound attacks with visible transformations, and reserve a quiet interval before the biggest payoff.
+7. Test arbitrary seeking and repeated rendering. Every result must depend only on inputs and seeded time.
+8. Prove generalization with an independently authored scene, not only a different label over the calibration clip.
 
-## Reuse API
+## Proven and pending
 
-- `Canvas`: paper ground/grain, polygons, line, circle, star, heavy glyph, word and zigzag.
-- `main_scene(frame, word, width)`: reference-shaped title sequence.
-- `demo_scene(frame, word, width)`: four original scene applications.
-- `sound.compose(duration, seed)`: title sound design, full/SFX/bed stems.
-- `sound_usecases.compose_usecases(seed)`: separate 18 s demonstration arrangement.
+The corrected V2 actual encode was decoded and inspected across all 341 frames. It restored inward motion, the measured title choreography, nested eye islands and spiral color continuity. Final figures and executed tests are recorded in `VALIDATION.md`, with full private evidence in the project workspace. Silhouette overlap, flow metrics and noise spectra are useful diagnostics, not a global percent-perfect claim.
 
-New stories must map each anticipation and payoff to a visible event. The demonstration proves title, idea/lightbulb, time/clock, communication/message and number/count use. Caption integration, alpha exports and placement over real footage are future integration work, not validated features.
-
-## Frame checklist
-
-1. Focal object remains readable at 360px width.
-2. Black remains the majority except the deliberate reveal inversion.
-3. Yellow and cobalt are event accents; white carries the primary silhouette.
-4. Long broken streaks read as velocity, never random confetti.
-5. Heavy lowercase type has tight counters and rough edges; other letters hold while the selected letter performs.
-6. Reveal timing and sound anticipation are intentional and measured.
-7. End clears to quiet texture; no appended logo, CTA or unrelated branding.
-8. Seeds and seeking are deterministic; no wall-clock or unseeded randomness.
-
-## Not matched / limits
-
-Exact typeface unidentified; local Montserrat Black is a substitute with thickening and paper-edge displacement. Letter anatomy, arbitrary brush paths, original texture process and individual angular particle trajectories differ. Nucleus geometry follows measured features, while the brush field is independently generated. Sound waveform and timbre differ; listening approval has not been performed by a human. No metric establishes perceptual identity. ASCII single words only, no font redistribution, no alpha or active pipeline registration.
+The approved native backend is registered under `clideo noir-cut`. Pending capabilities remain alpha exports, integration over real footage, caption safe areas and general multilingual typography; approval does not imply those capabilities exist.

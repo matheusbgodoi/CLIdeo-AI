@@ -29,6 +29,7 @@ The same toolkit draws in eight looks — pick by what the line is about, or hav
 | **Golden Hour Anime** | a hand-painted anime film: low sun, painted cloud bands, multiplane haze, dab foliage, cel-shaded characters | Remotion (`lib/anime/`) |
 | **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | Remotion (`lib/morph.ts`) |
 | **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | Remotion (`lib/morph.ts`) |
+| **[Noir Cut](../../skills/clideo/references/noir-cut.md)** | dark textured paper, electric fragments, shape-changing type and dense abstract b-roll; landscape clips | `clideo noir-cut` (native Python + FFmpeg, no browser) |
 
 And as b-roll inside a reel — the same take, one style per section: paper looks as a taped sheet, dark looks as a full panel ([`examples/animation-styles/`](../../skills/clideo/examples/animation-styles)):
 
