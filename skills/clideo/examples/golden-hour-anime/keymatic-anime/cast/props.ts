@@ -215,8 +215,8 @@ export function drawPotSoil(ctx: Ctx, x: number, y: number, w: number, light = -
 }
 
 /** A handmade cup (sage glaze, cream rim) held in a hand, with steam. */
-export function drawCup(ctx: Ctx, x: number, y: number, w: number, t: number, steam = 1, light = -0.4): void {
-  const h = w * 0.9;
+export function drawCup(ctx: Ctx, x: number, y: number, w: number, t: number, steam = 1, light = -0.4, pitch = 0): void {
+  const h = w * 0.9 * (1 - 0.13 * pitch);
   const body: Poly = [[-w / 2, -h], [w / 2, -h], [w * 0.44, -h * 0.15], [w * 0.3, 0], [-w * 0.3, 0], [-w * 0.44, -h * 0.15]];
   ctx.save();
   ctx.translate(x, y);
@@ -227,11 +227,11 @@ export function drawCup(ctx: Ctx, x: number, y: number, w: number, t: number, st
   cel(ctx, smooth(body, true, 0.6), { base: "#86ad9d", shade: "#5e8679", shadeDepth: w * 0.14, rim: "#d9ecd8", rimWidth: w * 0.05, light });
   ctx.fillStyle = "#f3e7d3";
   ctx.beginPath();
-  ctx.ellipse(0, -h, w / 2, w * 0.12, 0, 0, TAU);
+  ctx.ellipse(0, -h, w / 2, w * 0.12 * (1 - 0.8 * pitch), 0, 0, TAU);
   ctx.fill();
   ctx.fillStyle = "#8a5a3a";
   ctx.beginPath();
-  ctx.ellipse(0, -h + 1, w * 0.4, w * 0.08, 0, 0, TAU);
+  ctx.ellipse(0, -h + 1, w * 0.4, w * 0.08 * (1 - 0.85 * pitch), 0, 0, TAU);
   ctx.fill();
   ink(ctx, body, { width: Math.max(1, w * 0.04), color: INK, seed: "cup", step: Math.max(1.5, w / 16) });
   ctx.restore();

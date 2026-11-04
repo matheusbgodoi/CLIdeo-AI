@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Golden Hour Anime: shared low-greeting action keeps the elbow outside the shoulder throughout approach and return, with depth-foreshortened joints and a rounded silhouette. Fixes the inward elbow from selecting the lowest 2-D IK solution in the product-carousel film. Invalid contacts fail explicitly rather than stretching the arm.
+- Backport the accepted coffee correction: same-side handle grip, wrapped fingers and thumb, cup pitch and mouth contact. Existing phone, rope and wave poses keep their defaults.
+- Add gesture regression tests and rig panels for both contact sides and cup phases. Character fixes now explicitly require repository updates and selective propagation to installed copies, not only a local film patch.
+
 ## 0.18.0 — 2026-11-04
 - Consolidated release built on 0.17.1: retains the approved Spot Ink style, CRIAs outline captions, Ink logo/banner and Noir Cut renderer, profiles and routing, together with the approved motion and editing-intent additions below.
 - Intent-driven authoring: viral short, long-form, ad and standard workflows have explicit precedence and capability routing. New narrated viral shorts use a complementary visual headline while speech captions remain faithful; explicit verbatim/none requests override that default.
