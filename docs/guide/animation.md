@@ -26,6 +26,7 @@ The same toolkit draws in eight looks — pick by what the line is about, or hav
 |---|---|---|
 | Sketchbook · Crosshatch · Cut Paper · Riso · Math · Pixel · Isometric (light / dark) | drawn b-roll that explains the line being said, cued to the words | `clideo animate` (animate/ toolkit) |
 | **Painted Storybook** | hand-painted characters (p5.brush watercolour, boiling ink), little stories with emotions — bring your own characters | `clideo paint` |
+| **Spot Ink** | isometric ink scenes for tech/AI reels: boiling ink on white paper, two spot colours (one per subject), brand robots, energy entities, cameras that never stop — the "com animação" look on tech topics | Remotion (`lib/spotink*.ts`) |
 | **Golden Hour Anime** | a hand-painted anime film: low sun, painted cloud bands, multiplane haze, dab foliage, cel-shaded characters | Remotion (`lib/anime/`) |
 | **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | Remotion (`lib/morph.ts`) |
 | **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | Remotion (`lib/morph.ts`) |
@@ -48,6 +49,29 @@ And as b-roll inside a reel — the same take, one style per section: paper look
 | A whole explainer in one look | any | create mode renders the full 1080 × 1920 video with narration and captions |
 
 The drawing toolkit is bundled in `skills/clideo/animate/` (MIT) and runs through `clideo animate`. How it fits a reel: [`references/animated-broll.md`](../../skills/clideo/references/animated-broll.md); the examples: [`superpoderes`](../../skills/clideo/examples/animated-broll/superpoderes), and `calendario`, `codigo`, `resultados`, `trofeu` from the reel below.
+
+## Spot Ink
+
+Ask for "edição viral com animação" on a tech or AI topic and every idea gets a panel in **Spot Ink**: white paper,
+black ink that boils on twos, manga hatching and focus lines, and only two spot colours painted under the line, one per
+subject (in the example GPT-6 Astra blue and Qwen purple). Sets, charts and data are real isometric 3D under a camera
+that orbits, pushes and whips; the AIs are robots with their brand's traits on head and chest, or living light —
+filament clouds, a rotating orb, lightning tendrils — on a dark "inside the machine" paper. Something changes every
+half second, every word lands an event, states morph into each other. Two title cards come with it: `ScalpelTitle`
+(a word assembled from weights and cut by a scalpel of light) and `ImpactTitle` (a manga impact drop for "é insano").
+
+<p align="center">
+  <img src="../images/spot-ink-reel-strip.jpg" width="760" alt="Seven moments of the reel: ink panels on a paper sheet above the speaker">
+</p>
+
+| | |
+|:---:|:---:|
+| <img src="../images/spot-ink-rig-sheet.jpg" width="340" alt="Rig sheet: both robots, the four hands, tools held in the grip, the iso set, the energy entities, morphs and eyes"><br><sub>The rig sheet — check it before a new piece</sub> | <img src="../images/spot-ink-energy.jpg" width="340" alt="The orb sending tendrils into the filament cloud"><br><sub>Energy entities on paper</sub><br><img src="../images/spot-ink-dark.jpg" width="340" alt="The same on the dark paper"><br><sub>…and inside the machine</sub> |
+
+The example, "O GPT fez uma cirurgia em outra IA" (40 s, six ink scenes, two article pages, a film reference, both
+title cards), with its beats, cut script and the author's notes v1 → v3:
+[`examples/spot-ink/gpt-cirurgia-ia/`](../../skills/clideo/examples/spot-ink/gpt-cirurgia-ia/README.md). Rules for
+agents: [`references/spot-ink.md`](../../skills/clideo/references/spot-ink.md).
 
 ## Golden Hour Anime
 
