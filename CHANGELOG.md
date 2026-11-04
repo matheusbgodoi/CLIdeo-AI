@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.1 — 2026-11-04
+- The README banner and the logo redrawn in Spot Ink: an SD card painted in one strong orange under boiling ink, a pencil passing across it and drawing the cut (an animated GIF banner, a still, the 1024/256 logo); source `docs/logo/ink/clideo-logo.tsx`; the sketchbook logo kept in `docs/logo/sketchbook-v1/`.
+
 ## 0.17.0 — 2026-11-04
 - **Noir Cut / Noir** — the user-approved native 16:9 animation style: dark textured paper, one brief introductory explosion, focused organic letter morphs, material-specific grain and electric highlights. The MATHEUS calibration is the approved composition reference; Pulso and Caos vira caminho remain documented rejected experiments.
 - `clideo noir-cut check|render|sound`: Python/FFmpeg rendering, deterministic drawing and sound, vector profile/font/package preflight, alternate single-word titles and audio-only finalization with picture stream copy. Profiles contain measured source contours with explicit provenance; the source movie, raster frames and reference audio are not render dependencies.

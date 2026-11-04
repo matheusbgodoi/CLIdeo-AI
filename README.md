@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo/banner.png" width="760" alt="CLIdeo AI, the agent-first video editor: a hand-drawn SD card with a pencil drawing the cut">
+  <img src="docs/logo/banner.gif" width="760" alt="CLIdeo AI, the agent-first video editor: an SD card painted orange in boiling ink, a pencil passing across it and drawing the cut">
 </p>
 
 # CLIdeo AI
