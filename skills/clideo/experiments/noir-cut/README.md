@@ -1,11 +1,11 @@
-# Noir Cut — approved style, V2
+# Noir Cut / Noir — approved style, V2
 
-Status: **approved by Matheus on 2026-11-04** for saving and committing into Clideo after V2 review. The approved reference-calibration film establishes the style. The earlier “Caos vira caminho” narrative was rejected as too static; it is retained only as development history. The new original demonstration is “Pulso”. See `APPROVAL.md` and `VALIDATION.md`.
+Status: **approved by Matheus on 2026-11-04** for saving and committing into Clideo after V2 review. The approved reference-calibration film establishes the style. The earlier “Caos vira caminho” narrative was rejected as too static; it is retained only as development history. “Pulso” was also rejected, for visual clutter. MATHEUS remains the approved example; its single brief opening burst and focused morphs govern new uses. See `APPROVAL.md` and `VALIDATION.md`.
 
 V2 contains two deliberately distinct modes:
 
 - **Measured reconstruction** (`--word matheus`): numerical vector contours traced from the supplied artwork reproduce its illustrated poses and letter choreography. A newly synthesized material texture is applied. This is reference-derived geometry, not a claim that the source shapes were independently invented.
-- **Reusable animation** (other words and `--scene story`): parameterized letter deformation and original geometric narratives. The new 16-second film “Pulso” turns a living nucleus into a waveform, paper heart, lightning bolt, electric sun and kinetic title.
+- **Reusable animation** (other words and authored scenes): parameterized letter deformation and original geometric narratives. The historical `pulse` and `story` candidates remain available for comparison, with their user rejections recorded; neither is the approved composition template.
 
 The renderer does not open reference video, source images or sampled source audio. Measurement is an explicit separate step; the shipped profiles contain coordinates, colors, feature envelopes and provenance, not raster frames. Reference media and study sheets remain local outside Git.
 
@@ -16,11 +16,9 @@ Use system `python3` on the current machine. Local dependencies are pinned in `r
 ```sh
 python3 render.py --word matheus --out renders/matheus-picture.mp4
 python3 render.py --word fluxo --out renders/fluxo-picture.mp4
-python3 render.py --scene pulse --out renders/pulse-picture.mp4
 python3 render.py --scene demo --out renders/previous-demo-picture.mp4
 python3 render.py --still 11.5 --width 1280 --out renders/check.png
 python3 sound.py --out renders/audio
-python3 sound_pulse.py --out renders/audio
 python3 -m unittest discover -p 'test_*.py'
 ```
 
@@ -42,7 +40,7 @@ Native picture uses H.264, `-preset fast -tune grain -crf 14`, YUV420p. Repeat w
 - `measure_typography.py`: rebuilds the title-pose profile from the source; see its CLI help.
 - `typography.py`: traced study-glyph geometry, generic alternate-word transformations and the measured-title route.
 - `kit.py`: material-specific grain with its own cadence; vector drawing primitives.
-- `pulse.py`, `sound_pulse.py`: active original narrative demonstration, shape morphing and original sound. `story.py` and `sound_story.py` retain the rejected first narrative for history.
+- `pulse.py`, `sound_pulse.py`: historical experiment rejected for visual clutter, retaining reusable morph/sound implementation. `story.py` and `sound_story.py` retain the rejected first narrative for history.
 
 Private V2 project: `~/Developer/clideo-engine/reels/noir-cut-v2/`. V1 analysis and source-frame inventory: `~/Developer/clideo-engine/reels/noir-cut-study/`. Desktop archive: `~/Desktop/Noir Cut - estudo de estilo/old/v1-2026-11-04/`.
 

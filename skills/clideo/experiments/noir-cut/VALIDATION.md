@@ -31,7 +31,7 @@ The source generator fixes for long story titles and short/invalid reference inp
 
 Detailed private evidence is retained at `~/Developer/clideo-engine/reels/noir-cut-v2/artifacts/`: `final-visual-audit/review.md`, `final-visual-audit/corrected/verified-summary.json`, all-frame sheets, `python-final-tests.log`, `noir-cut-cli-npm-test.log`, installed preflight and the final delivery manifest. Reference media stays outside this repository. Desktop `old/` preserves the earlier deliveries; hashes are checked separately from artistic approval.
 
-The rejected “Caos vira caminho” candidate is retained as history. “Pulso” is the new dense original use case; approval of the reference style does not pre-approve the creative replacement. Alpha export, portrait composition and automatic caption positioning remain outside this backend's implemented contract.
+The rejected “Caos vira caminho” candidate is retained as history. “Pulso” passed the technical checks below but was subsequently rejected by Matheus as visually crowded. Its density/movement increases are diagnostic history, not approved quality targets. MATHEUS remains the approved visual example. Alpha export, portrait composition and automatic caption positioning remain outside this backend's implemented contract.
 
 ## Final replacement and delivery
 

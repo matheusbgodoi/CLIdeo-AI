@@ -1,10 +1,10 @@
-# Noir Cut — dark paper, electric fragments and organic type
+# Noir Cut / Noir — dark paper and organic type
 
-Approved by Matheus on 2026-11-04 after reviewing the V2 reference reconstruction. This is a native Python + FFmpeg style for landscape title clips, illustrated inserts and effects. Select it when the user asks for Noir Cut or this dark, grainy cut-paper look; the default viral split-screen preset remains unchanged.
+Approved by Matheus on 2026-11-04 after reviewing the V2 reference reconstruction. This is a native Python + FFmpeg style for landscape title clips, illustrated inserts and effects. Select it when the user asks for Noir Cut, its short name Noir, or this dark, grainy cut-paper look; the default viral split-screen preset remains unchanged.
 
 ## Evidence and provenance
 
-The approved calibration follows a user-supplied animation. Its opening and MATHEUS sequence are **source-contour reconstructions**: packaged vector coordinates preserve measured silhouettes, poses and chronology. They are not independently invented geometry. The renderer creates new raster images and procedural grain; it never opens the reference movie, extracted frames or reference audio. Other title words use a parameterized glyph renderer. The Pulse sequence is an original reuse of the style. The user liked the earlier V1 `demo`, including its idea metaphor; it remains available as that historical demonstration. The later `story` scene was rejected as too sparse and is retained for comparison, not as the direction for new work.
+The approved calibration follows a user-supplied animation. Its opening and MATHEUS sequence are **source-contour reconstructions**: packaged vector coordinates preserve measured silhouettes, poses and chronology. They are not independently invented geometry. The renderer creates new raster images and procedural grain; it never opens the reference movie, extracted frames or reference audio. Other title words use a parameterized glyph renderer. MATHEUS remains the approved composition reference. The Pulse sequence was rejected as visually crowded; retain it only as a historical experiment. Follow [approved composition](../experiments/noir-cut/STYLE.md#approved-composition) for new work. “Noir” is a request alias; the CLI name remains `noir-cut`. The user liked the earlier V1 `demo`, including its idea metaphor; it remains available as that historical demonstration. The later `story` scene was rejected as too sparse and is retained for comparison, not as the direction for new work.
 
 Measured timing, palette and texture figures are documented in [STYLE.md](../experiments/noir-cut/STYLE.md). Similarity results there describe particular geometric or texture measurements; they do not establish a perfect perceptual or audio clone. All shipped sound generators synthesize original waveforms from deterministic seeds.
 
@@ -25,9 +25,7 @@ Source stays in `experiments/noir-cut/`; the supported entry is `clideo noir-cut
 clideo noir-cut check
 clideo noir-cut render --scene title --word matheus --out title-silent.mp4
 clideo noir-cut render --scene title --word ideia --still 12.5 --width 640 --out title.png
-clideo noir-cut render --scene pulse --word pulso --out pulse-silent.mp4
 clideo noir-cut sound --scene title --out audio-title
-clideo noir-cut sound --scene pulse --out audio-pulse --seed 147
 ```
 
 `render` options: `--scene title|demo|story|pulse` (title), `--word TEXT`, `--out FILE` (required), `--width N` (1920), `--frames N` (optional prefix length), `--still SECONDS` (one PNG instead of a clip). Width must be a multiple of 32 and at least 320. The stage is always 16:9 at 24 fps. Clips are silent H.264, yuv420p; the master is 1920×1080. These are backend contracts, not platform requirements.
@@ -35,11 +33,11 @@ clideo noir-cut sound --scene pulse --out audio-pulse --seed 147
 | Scene | Default word | Full length | Purpose |
 |---|---|---|---|
 | `title` | `matheus` | 341 frames | Approved calibration; change the word for a reusable title |
-| `pulse` | `pulso` | 384 frames | Original dense abstract motion and title sequence |
+| `pulse` | `pulso` | 384 frames | Historical experiment; rejected as visually crowded |
 | `demo` | `matheus` (unused by scene) | 432 frames | Earlier four-metaphor demonstration liked by the user |
 | `story` | `possível` | 480 frames | Historical thread-to-bird study; rejected as too sparse |
 
-Titles accept 1–24 ASCII letters or digits without spaces. The historical story also accepts Unicode alphanumeric text; this is not a comprehensive multilingual typography guarantee. Long generic words fit within the stage. For a new composition, keep the approved dense fragments, actual shape deformation and sparse chosen-letter holds; do not substitute rigid rotations or icons with uniform idle wobble.
+Titles accept 1–24 ASCII letters or digits without spaces. The historical story also accepts Unicode alphanumeric text; this is not a comprehensive multilingual typography guarantee. Long generic words fit within the stage. For a new composition, use the brief opening burst, actual shape deformation and focused chosen-letter holds of the approved MATHEUS study.
 
 `sound` options: `--scene title|demo|story|pulse` (title), `--out DIR` (required), `--seed N` (title/story/pulse only), `--duration SECONDS` (title only, 0.5–120). Without `--duration`, title audio matches its 341-frame clip. Demo uses its fixed seed. Sound durations do not follow a render's shortened `--frames`; trim deliberately when making a preview.
 

@@ -2,6 +2,8 @@
 
 ## Unreleased — approved local style
 
+- Add Noir Cut / Noir to the main README and guide index, with an approved MATHEUS preview. Record the user’s composition correction: one brief opening explosion, followed by focused organic morphs and clear negative space. Mark Pulso as a rejected cluttered experiment; preserve its source and earlier technical validation.
+
 - Register the user-approved `clideo noir-cut` native style workflow with dependency/font checks and documented render/sound commands. Refine Noir Cut V2 with measured inward fragment motion and per-frame typography contours, material-specific grain and halo calibration, and the dynamic original “Pulso” morph film and sound. Keep the rejected “Caos vira caminho” study as history. Preserve V1 deliveries under `old`; record Matheus’s explicit V2 style approval. Audio-only finalization plus picture stream copy preserves the calibrated grain.
 
 - Initial V1: add the then-unapproved Noir Cut study under `skills/clideo/experiments/noir-cut`: native deterministic title and metaphor renderers, original sound synthesis, measured reference envelope, local tests and style documentation. No active CLI command, default preset or pipeline registration changed.

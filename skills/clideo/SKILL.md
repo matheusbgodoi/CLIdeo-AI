@@ -12,7 +12,7 @@ Agent-first video editor and maker. Engine: its own Remotion workspace (`$CLIDEO
 - **Create** — no footage: an ad, a product/launch film, an explainer, "a Reels for X" → `references/create.md`.
 - **Mixed** — their take plus created scenes → create the scenes, then edit them in as b-roll.
 Infer the mode from the request and the files given; if it is genuinely unclear, ask one short question before anything else.
-For **Noir Cut**, use `references/noir-cut.md` and `clideo noir-cut`: its native backend has its own preflight and does not use `clideo setup`.
+For **Noir Cut / Noir**, use `references/noir-cut.md` and `clideo noir-cut`: its native backend has its own preflight and does not use `clideo setup`.
 Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/clideo/profile.md`, `references/profiles.md`): it sets defaults (brand, voice, CTAs, tone), never permissions.
 
 ## Hard rules
@@ -89,7 +89,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | 3D b-roll in Blender: scene contract, look rules (ease and whizz, lighting black hardware, 9:16 frame), render settings, the approved example | `references/blender-broll.md` |
 | Morph UI · Mono / · Flood: one shape morphing through app states on a beat grid (product demos, ads, b-roll) | `references/morph-ui.md` |
 | Golden Hour Anime: a hand-painted anime film look for character stories (library, look rules, example) | `references/golden-hour-anime.md` |
-| Noir Cut: dark grainy paper, electric fragments, organic typography and abstract b-roll (native 16:9) | `references/noir-cut.md` |
+| Noir Cut / Noir: dark grainy paper, brief opening burst and focused organic morphs (native 16:9) | `references/noir-cut.md` |
 | The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
 | LUTs: log vs normal, looks, strength | `references/lut.md` |
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |

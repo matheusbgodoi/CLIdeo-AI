@@ -1,6 +1,12 @@
 # Noir Cut V2 — organic cut-paper motion
 
-Approved by Matheus on 2026-11-04 after V2 reference review. V1's structure was liked; its geometry moved too rigidly. V2 separates the reference-specific calibration movie from reusable independent animation. The first original narrative was rejected as too sparse; approved style reuse should preserve the reference's active subordinate fragments, morphs and electrical effects.
+Approved by Matheus on 2026-11-04 after V2 reference review. V1's structure was liked; its geometry moved too rigidly. V2 separates the reference-specific calibration movie from reusable independent animation. MATHEUS remains the approved composition reference. The first original narrative was rejected as too sparse; Pulso was subsequently rejected as visually crowded.
+
+## Approved composition
+
+Matheus clarified on 2026-11-04: use **one brief explosion in the introduction**, as in MATHEUS. Let the burst finish, then keep the subject or selected letter in focus, with local organic morphs, subtle material motion and restrained event accents. Preserve generous dark negative space. Continuous radial streaks and repeated explosive fields made Pulso too crowded; its higher movement-density scores are not a target for this style. The requested improvement was richer shape transformation, not effects covering the whole film.
+
+“Noir” is the short request name for Noir Cut. The existing command is `clideo noir-cut`; the approved title/calibration behavior is unchanged.
 
 ## Measured mechanism
 
@@ -35,12 +41,12 @@ Measured late source grain holds for roughly 3 frames, then transitions on a fou
 |323–335|Right-side star changes shape and diminishes|
 |336–340|Textured empty tail|
 
-Original synthesized sound retains the accepted title arrangement: ascent, paper sweeps, anticipation, sub impact at 4.625 s, sparse accents and closing hit at 13.083 s. The source-shaped visual explosion at 5.083 s follows the audio anticipation. The new “Pulso” narrative has its own 16-second arrangement, 98 authored audio cues, silence at 10.325–10.650 s and a two-frame ivory inversion at F256–257 before the typographic explosion. The previous 20-second bird narrative is retained as rejected development history. Measure final output with Clideo. Sound is structurally inspired, not waveform/timbre-identical.
+Original synthesized sound retains the accepted title arrangement: ascent, paper sweeps, anticipation, sub impact at 4.625 s, sparse accents and closing hit at 13.083 s. The source-shaped visual explosion at 5.083 s follows the audio anticipation. The rejected Pulso and bird narratives retain their original audio arrangements as development history, not as approved pacing templates. Measure final output with Clideo. Sound is structurally inspired, not waveform/timbre-identical.
 
 ## Reuse rules
 
 1. Start with a semantic change and give it an actual changing silhouette: knot→ribbon, paper→bird, star→glyph. Do not substitute a stationary icon that rotates.
-2. Keep a stable visual anchor while several subordinate marks change shape, spacing and intensity.
+2. Apply the approved composition rule above: one brief introductory burst, then a clear subject with localized transformation and restrained accents.
 3. Use paper-white silhouettes, cobalt shadows and yellow event accents; dark negative space remains dominant.
 4. Separate drawing pose cadence, texture cadence and individual event timings.
 5. Let clean holds establish the word; move the selected element rather than making every neighbor wobble.
