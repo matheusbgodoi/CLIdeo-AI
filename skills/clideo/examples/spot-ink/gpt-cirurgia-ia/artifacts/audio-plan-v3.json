@@ -1,0 +1,69 @@
+{
+ "duration": 40.3,
+ "voice": {
+  "path": "assets/audio/cut_voice.wav",
+  "level": true
+ },
+ "music": {
+  "path": "assets/music/end-of-line.wav",
+  "offsetS": 24.3,
+  "bedLuUnderVoice": 10,
+  "duck": false,
+  "fadeInS": 0.2,
+  "fadeOutS": 1.2
+ },
+ "sfx": [
+  {
+   "sfx": "whoosh-24",
+   "atS": 1.48,
+   "peakDb": -17
+  },
+  {
+   "path": "/Users/matheusbgodoi/.config/clideo/sfx-generated/stamp-hit-clean.mp3",
+   "atS": 2.64,
+   "align": "onset",
+   "peakDb": -16
+  },
+  {
+   "sfx": "drop-02",
+   "atS": 5.85,
+   "align": "onset",
+   "peakDb": -15
+  },
+  {
+   "path": "/Users/matheusbgodoi/.config/clideo/sfx-generated/pencil-quick-stroke.mp3",
+   "atS": 7.2,
+   "align": "onset",
+   "peakDb": -20
+  },
+  {
+   "path": "/Users/matheusbgodoi/.config/clideo/sfx-generated/pencil-quick-circle.mp3",
+   "atS": 7.68,
+   "align": "onset",
+   "peakDb": -18
+  },
+  {
+   "sfx": "whoosh-08",
+   "atS": 16.2,
+   "peakDb": -16
+  },
+  {
+   "sfx": "drop-01",
+   "atS": 29.4,
+   "align": "onset",
+   "peakDb": -14
+  },
+  {
+   "path": "/Users/matheusbgodoi/.config/clideo/sfx-generated/pencil-quick-circle.mp3",
+   "atS": 30.35,
+   "align": "onset",
+   "peakDb": -20
+  },
+  {
+   "path": "/Users/matheusbgodoi/.config/clideo/sfx-generated/stamp-hit-clean.mp3",
+   "atS": 30.98,
+   "align": "onset",
+   "peakDb": -15
+  }
+ ]
+}
