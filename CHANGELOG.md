@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — local experiment
+
+- Add the unapproved Noir Cut study under `skills/clideo/experiments/noir-cut`: native deterministic title and metaphor renderers, original sound synthesis, measured reference envelope, local tests and style documentation. No active CLI command, default preset or pipeline registration changed.
+
+
 ## 0.15.2 — 2026-11-03
 - Golden Hour Anime cast (rig v2), after the user's review of the second Keymatic anime film: limbs are one silhouette from shoulder to fingertips (the ink of every part stroked first, the union filled on top, shaded through a nonzero clip — `cel()`'s even-odd crescents left stripes in fingers and a ring at the wrist); real hands (palm, four fingers of different lengths as phalanx chains with round tips, nails, joint creases); sleeves that grow out of the tee without a seam; sitting with the lap behind the knees; the wave rocks the forearm at the elbow (`waveArm`, `botWaveArm` — the robot's forearm goes up and out so the mitten clears its head).
 - Hands: the thumb's side follows anatomy, never the wrist's position (`thumbSide`: palm to the camera and fingers up → towards her midline; flips for fingers down, the left hand and the back of the hand) — before, it swapped sides when a hand crossed the body. Grips wrap what they hold: `hold` (a phone shown to us, the wrist turning it upright, the thumb on the near edge, three fingers round the far one), `grip` + `holdAngle` (a fist round a rope, the thumb over the index, the rope through the fist), `pinch` (a card or stack by its edge), `cradle` (a phone seen from its back, held to type), `flat` (palm down on a surface); `herReach(..., { elbow: "down" })`.
