@@ -1,14 +1,15 @@
 /**
  * Rig sheet for the anime cast (approved rig: correction 1 + the hold grips): frame N = panel N.
  * 0 the wave (her and the robot) · 1 a phone held upright in the hand · 2 sitting (hands on the lap; phone) ·
- * 3 the swing (fists along the ropes) · 4 hand studies. Render stills and zoom on the hands BEFORE animating a film.
+ * 3 the swing · 4 hand studies · 5 lateral contact, both sides · 6 cup lift. Check these BEFORE animating a film.
  */
 import React, { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { CaptionTrackVideoProps } from "../CaptionTrackVideo";
 import { finish } from "../lib/anime/post";
 import { Ctx } from "../lib/anime/surface";
-import { drawCreator, HerPose, herReach, waveArm, inHeadSpace, drawArmStudy } from "./keymatic-anime/cast/creator";
+import { drawCreator, HerPose, herReach, herBody, waveArm, inHeadSpace, drawArmStudy } from "./keymatic-anime/cast/creator";
+import { herFistBumpArm, holdCoffee } from "./keymatic-anime/cast/gestures";
 import { drawKeybot, botWaveArm } from "./keymatic-anime/cast/keybot";
 import { drawPhoneUp, drawSunhat, drawRope, drawSwingSeat } from "./keymatic-anime/cast/props2";
 
@@ -22,7 +23,7 @@ function bg(ctx: Ctx, w: number, h: number): void {
   ctx.fillRect(0, 0, w, h);
 }
 
-function paint(ctx: Ctx, n: number, w: number, h: number, t: number): void {
+export function paint(ctx: Ctx, n: number, w: number, h: number, t: number): void {
   bg(ctx, w, h);
   if (n === 0) {
     const p: HerPose = { x: 360, y: 1900, s: 3.4, noLegs: true, face: { ...face, happy: 1, mouth: "grin" }, light: -0.6 };
@@ -62,6 +63,25 @@ function paint(ctx: Ctx, n: number, w: number, h: number, t: number): void {
     p.armR = herReach(p, 1, [540 + ropeX - 4, p.y - 280 * s], { hand: "grip", front: true, holdAngle: -Math.PI / 2 });
     drawCreator(ctx, p);
     inHeadSpace(ctx, p, () => drawSunhat(ctx, -0.6));
+  } else if (n === 5) {
+    for (const [row, amount] of [0, .5, 1].entries()) for (const [col, side] of [[0, -1], [1, 1]] as [number, -1 | 1][]) {
+      const p: HerPose = { x: 270 + 540 * col, y: 580 + 620 * row, s: 1.15, noLegs: true, face };
+      const target = herBody(p, [side * 140, -73]);
+      const arm = herFistBumpArm(p, side, target, amount);
+      if (side < 0) p.armL = arm; else p.armR = arm;
+      drawCreator(ctx, p);
+      ctx.strokeStyle = "#9f5b32"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(target[0], target[1], 8, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#6b4a38"; ctx.font = "26px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`${side < 0 ? "RIGHT" : "LEFT"} · ${["REST", "APPROACH", "CONTACT"][row]}`, p.x, 48 + 620 * row);
+    }
+  } else if (n === 6) {
+    for (const [row, lift] of [0, .5, 1].entries()) {
+      const p = holdCoffee({ x: 500, y: 590 + 620 * row, s: 1.4, noLegs: true, face }, lift, t, lift === 1 ? .7 : 0);
+      drawCreator(ctx, p);
+      ctx.fillStyle = "#6b4a38"; ctx.font = "26px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(["CUP · REST", "CUP · LIFT", "CUP · LIPS"][row], 540, 48 + 620 * row);
+    }
   } else {
     // hand matrix: right hand (screen-left arm) | left hand (screen-right arm), one pose per row — the thumb must sit on
     // the anatomical side in every cell: wave · a phone shown to us · a fist on a rope (thumb closing over the index) ·
