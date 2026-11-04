@@ -8,7 +8,7 @@
  */
 import {
   Ctx, Poly, P, path, smooth, cel, ink, capsule, ellipse, rotateAround, blob, curvePts,
-  glow, rgba, mix, TAU, Rand, transform, resample,
+  glow, rgba, mix, TAU, Rand, transform, resample, signedArea,
 } from "../../../lib/anime";
 
 export const HER = {
@@ -42,11 +42,30 @@ export const HER = {
   tongue: "#c76a5f",
 };
 
+export type HandPose = "open" | "grip" | "wave" | "rest" | "pinch" | "cradle" | "flat";
+
 export interface Arm {
   /** upper-arm angle (0 = down, + towards screen right) and elbow bend */
   a: number;
   b: number;
-  hand?: "open" | "grip";
+  /**
+   * open = relaxed open hand · wave = open, fingers spread, palm to camera · grip = fingers curled (holding a rope,
+   * a prop, a fist) · rest = fingers loosely curled (arm hanging) · pinch = holding a flat object (card, stack, paper)
+   * by its edge: the thumb on its front face, the fingers behind it (use with holdL/holdR) · cradle = holding a phone
+   * whose BACK faces the camera (she looks at its screen): the fingers lie across the back, the thumb is hidden on the
+   * screen side — draw the phone first, the hands after it · flat = an open hand palm-DOWN on a surface (squaring a
+   * stack, resting on a table): the back of the hand to the camera, the thumb on the side towards her body.
+   */
+  hand?: HandPose;
+  /** width (body units) of an object held with `holdL/holdR`: the thumb and fingertips wrap its two edges */
+  grip?: number;
+  /**
+   * direction the held object points (radians, canvas space; default −π/2 = upright): the wrist turns the hand to it,
+   * so a phone stands upright in the hand. With `hand: "grip"` and no prop it aligns the fist with a rope or handle.
+   */
+  holdAngle?: number;
+  /** for `herReach`: which elbow solution — out to the side (default) or hanging down (hands on ropes or the lap) */
+  elbow?: "out" | "down";
   /** draw this arm in front of the torso */
   front?: boolean;
 }
@@ -175,9 +194,11 @@ export function drawCreator(ctx: Ctx, pose: HerPose): void {
 
   if (!pose.noLegs && (pose.layer ?? "all") !== "arms") {
     if ((pose.sit ?? 0) >= 0.5) {
+      // the thighs come towards the camera and the knees are the nearest point: lap first, then the shins
+      // hanging from the knees IN FRONT of it (drawing the lap last put her seat in front of her legs)
+      drawLap(ctx, pen);
       drawSeatedShin(ctx, pen, -1, pose.legL ?? { a: 0.04, b: 0 });
       drawSeatedShin(ctx, pen, 1, pose.legR ?? { a: -0.04, b: 0 });
-      drawLap(ctx, pen);
     } else {
       drawLeg(ctx, pen, J.hipL, pose.legL ?? { a: 0.04, b: -0.02 }, -1, pose.sit ?? 0);
       drawLeg(ctx, pen, J.hipR, pose.legR ?? { a: -0.04, b: 0.02 }, 1, pose.sit ?? 0);
@@ -257,7 +278,8 @@ export function herReach(pose: HerPose, side: -1 | 1, target: P, extra: Partial<
   };
   const c1 = pick(phi + alpha);
   const c2 = pick(phi - alpha);
-  const best = c1.ex * side > c2.ex * side ? c1 : c2;
+  const ey = (c: { a: number }) => sh[1] + Math.cos(c.a) * L1;
+  const best = extra.elbow === "down" ? (ey(c1) > ey(c2) ? c1 : c2) : c1.ex * side > c2.ex * side ? c1 : c2;
   return { a: best.a, b: best.b, hand: "open", front: true, ...extra };
 }
 
@@ -297,52 +319,334 @@ function drawTee(ctx: Ctx, pen: Pen): void {
   line(ctx, pen, tee, 1, "tee", 0.8);
 }
 
+
+/* -------- arms and hands (rig v2) --------
+ * One continuous limb: shoulder → elbow → wrist → hand is a single silhouette with ONE outline. The trick: stroke the
+ * ink of every part first, then fill the union of the parts on top — the inner halves of the strokes disappear, so
+ * the arm never reads as separate capsules and the hand grows out of the wrist. Hands are real hands: a palm, four
+ * fingers of different lengths with rounded tips, a two-segment thumb on the side towards the body, finger gaps
+ * drawn as soft creases. Proportions: hand length ≈ 0.5 of the forearm + hand reach, palm as wide as the wrist ×2.
+ */
+
+/** Chaikin corner cutting on an open polyline (keeps the end points): rounds the elbow. */
+function chaikin(pts: Poly, rounds = 2): Poly {
+  let out = pts;
+  for (let r = 0; r < rounds; r++) {
+    const next: Poly = [out[0]];
+    for (let i = 0; i < out.length - 1; i++) {
+      const [a, b] = [out[i], out[i + 1]];
+      next.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+    }
+    next.push(out[out.length - 1]);
+    out = next;
+  }
+  return out;
+}
+
+/** A tube of varying width around an open centreline; `w(s)` gives the half-width at arc fraction s. */
+function tube(center: Poly, w: (s: number) => number): Poly {
+  const n = center.length;
+  const lens = [0];
+  for (let i = 1; i < n; i++) lens.push(lens[i - 1] + Math.hypot(center[i][0] - center[i - 1][0], center[i][1] - center[i - 1][1]));
+  const total = lens[n - 1] || 1;
+  const left: Poly = [];
+  const right: Poly = [];
+  for (let i = 0; i < n; i++) {
+    const a = center[Math.max(0, i - 1)];
+    const b = center[Math.min(n - 1, i + 1)];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const d = Math.hypot(dx, dy) || 1;
+    const nx = -dy / d;
+    const ny = dx / d;
+    const hw = w(lens[i] / total);
+    left.push([center[i][0] + nx * hw, center[i][1] + ny * hw]);
+    right.push([center[i][0] - nx * hw, center[i][1] - ny * hw]);
+  }
+  return [...left, ...right.reverse()];
+}
+
+/** A round cap (circle polygon) — union it at the end of a tube for rounded fingertips. */
+const dot = (c: P, r: number): Poly => ellipse(c[0], c[1], r, r, 14);
+
+const ccw = (poly: Poly): Poly => (signedArea(poly) < 0 ? [...poly].reverse() : poly);
+
+/**
+ * Stroke every part's ink, then fill their union with cel tones: one silhouette, one outline. The cel shade is done
+ * by hand with a NONZERO clip of the union (shade everywhere, then the base shifted towards the light): the library's
+ * `cel()` builds its crescents with an even-odd trick that, on overlapping parts, leaves stripes and rings inside.
+ */
+function unionCel(ctx: Ctx, pen: Pen, parts: Poly[], tone: { base: string; shade: string; rim: string; core?: string }, seed: string, k = 0.8, depth = 4.5): void {
+  const polys = parts.map(ccw);
+  polys.forEach((poly, i) => ink(ctx, poly, { width: pen.LW * k * 2, color: HER.ink, light: pen.L, heavy: 0.8, vary: 0.15, seed: `${seed}${i}`, step: 1.8 * pen.u, px: pen.s }));
+  const u = new Path2D();
+  for (const poly of polys) u.addPath(smooth(poly, true, 0.5));
+  const lx = Math.cos(pen.L);
+  const ly = Math.sin(pen.L);
+  ctx.save();
+  ctx.clip(u, "nonzero");
+  ctx.fillStyle = tone.shade;
+  ctx.fill(u, "nonzero");
+  ctx.translate(lx * depth, ly * depth);
+  ctx.fillStyle = tone.base;
+  ctx.fill(u, "nonzero");
+  ctx.restore();
+}
+
+interface HandGeo {
+  back: Poly[];
+  front: Poly[];
+  creases: Poly[];
+  nails: Poly[];
+}
+
+interface Finger {
+  base: [number, number];
+  len: number;
+  wid: number;
+  fan: number;
+  curls: [number, number, number];
+}
+
+/** A three-phalanx finger chain (hand units): the joint points and the direction of the last phalanx. */
+function fingerChain(f: Finger, curlDir: number): { pts: Poly; tipDir: number } {
+  const segs = [0.46, 0.3, 0.24];
+  let a = f.fan;
+  let p: [number, number] = [f.base[0], f.base[1]];
+  const pts: Poly = [[p[0] - 2.5, p[1]], p];
+  for (let i = 0; i < 3; i++) {
+    a += f.curls[i] * curlDir;
+    p = [p[0] + Math.cos(a) * f.len * segs[i], p[1] + Math.sin(a) * f.len * segs[i]];
+    pts.push(p);
+  }
+  return { pts, tipDir: a };
+}
+
+/**
+ * The hand in screen-ish body units. `wr` = wrist, `ang` = direction the hand extends (forearm direction),
+ * `thumbSign` = which side of that direction the thumb is on (+1/−1).
+ */
+function handGeo(wr: P, ang: number, thumbSign: number, pose: HandPose | "hold", gw = 30): HandGeo {
+  const c = Math.cos(ang);
+  const sn = Math.sin(ang);
+  // local (x along the hand, y towards the thumb) → body space
+  const L = (x: number, y: number): P => [wr[0] + c * x - sn * y * thumbSign, wr[1] + sn * x + c * y * thumbSign];
+  const poly = (pts: [number, number][]) => pts.map(([x, y]) => L(x, y));
+  const finger = (bx: number, by: number, len: number, wid: number, fan: number, curl: number): Poly => {
+    // two segments: proximal along the fan angle, distal bent by `curl` towards the palm (foreshortened in 2D)
+    const l1 = len * 0.55;
+    const l2 = len * 0.45 * Math.cos(curl * 0.8);
+    const m: [number, number] = [bx + Math.cos(fan) * l1, by + Math.sin(fan) * l1];
+    const t: [number, number] = [m[0] + Math.cos(fan - curl * 0.25 * Math.sign(by || 1)) * l2, m[1] + Math.sin(fan) * l2];
+    const cen: Poly = chaikin([[bx - 2, by], m, t] as Poly, 1);
+    return tube(cen, (s) => wid * (1 - 0.18 * s)).map(([x, y]) => L(x, y));
+  };
+  const tipOf = (bx: number, by: number, len: number, wid: number, fan: number, curl: number): Poly => {
+    const l1 = len * 0.55;
+    const l2 = len * 0.45 * Math.cos(curl * 0.8);
+    const m: [number, number] = [bx + Math.cos(fan) * l1, by + Math.sin(fan) * l1];
+    const t: [number, number] = [m[0] + Math.cos(fan - curl * 0.25 * Math.sign(by || 1)) * l2, m[1] + Math.sin(fan) * l2];
+    return dot(L(t[0], t[1]), wid * 0.82);
+  };
+  const palm = poly([[-1, -5.6], [5, -7.8], [13, -8.6], [18.5, -8.2], [20.5, -4.5], [21, 0], [20.5, 4.5], [18.5, 7.8], [12, 8.4], [5, 7.6], [-1, 5.4]]);
+  const bases: [number, number, number][] = [[19.5, 5.9, 1], [20.8, 2, 1.12], [20.4, -2, 1.03], [18.8, -5.8, 0.8]]; // index, middle, ring, pinky
+  const creases: Poly[] = [];
+  const back: Poly[] = [palm];
+  const front: Poly[] = [];
+  const nails: Poly[] = [];
+  // a finger as a real chain: phalanges, a round tip, a nail when its back faces the camera
+  const addFinger = (f: Finger, curlDir: number, into: Poly[], withNail: boolean, sepEdge: boolean) => {
+    const { pts, tipDir } = fingerChain(f, curlDir);
+    into.push(tube(chaikin(pts, 1), (s) => f.wid * (1 - 0.16 * s)).map(([x, y]) => L(x, y)), dot(L(pts[pts.length - 1][0], pts[pts.length - 1][1]), f.wid * 0.84));
+    if (withNail) {
+      const tip = pts[pts.length - 1];
+      const nc: [number, number] = [tip[0] - Math.cos(tipDir) * f.wid * 0.75, tip[1] - Math.sin(tipDir) * f.wid * 0.75];
+      nails.push(transform(ellipse(0, 0, f.wid * 0.62, f.wid * 0.5, 14), { x: nc[0], y: nc[1], rot: tipDir }).map(([x, y]) => L(x, y)));
+    }
+    if (sepEdge) {
+      const e: Poly = [];
+      for (let i = 1; i < pts.length; i++) {
+        const j = Math.min(pts.length - 1, i + 1);
+        const a0 = Math.atan2(pts[j][1] - pts[i - 1][1], pts[j][0] - pts[i - 1][0]);
+        e.push(L(pts[i][0] - Math.sin(a0) * f.wid * 0.9, pts[i][1] + Math.cos(a0) * f.wid * 0.9));
+      }
+      creases.push(e);
+    }
+  };
+  if (pose === "hold") {
+    // a flat object held towards the camera (phone, card): palm and fingers behind it; in front only the thumb lying
+    // along one edge and three fingers curling round the other edge, nails showing (approved 2026-11-03)
+    const e = gw / 2;
+    // the thumb lies ON the near edge (it wraps it: part of it over the screen), never beside it
+    addFinger({ base: [6.5, e + 1.2], len: 19, wid: 3.5, fan: -0.2, curls: [0, -0.16, -0.12] }, 1, front, true, false);
+    for (let i = 0; i < 3; i++) addFinger({ base: [11 + i * 6.4, -e - 1.2], len: 11 - i * 0.8, wid: 2.35, fan: Math.PI / 2 - 0.15, curls: [0, 0.35, 0.3] }, 1, front, true, false);
+    return { back, front, creases, nails };
+  }
+  if (pose === "cradle") {
+    // a phone seen from its back, held in both hands to type: the palm under its lower corner, four fingers lying up
+    // and across the back towards its middle, the thumb hidden on the screen side
+    for (const f of [
+      { base: [19.5, 5.2], len: 15, wid: 2.4, fan: -0.12, curls: [0.06, 0.08, 0.05] },
+      { base: [20.8, 1.6], len: 16.8, wid: 2.5, fan: -0.2, curls: [0.06, 0.08, 0.05] },
+      { base: [20.2, -2.0], len: 15.6, wid: 2.4, fan: -0.28, curls: [0.08, 0.1, 0.06] },
+      { base: [18.6, -5.4], len: 12.4, wid: 2.15, fan: -0.36, curls: [0.1, 0.12, 0.08] },
+    ] as Finger[]) addFinger(f, -1, back, true, false);
+    return { back, front, creases, nails };
+  }
+  if (pose === "pinch") {
+    // a flat object held by its near edge (x ≈ 8, the object extends towards +x): palm and fingers BEHIND it (drawn
+    // before the object, mostly hidden), only the thumb in FRONT, pressing its face with the nail showing
+    for (const f of [
+      { base: [19.5, 5.5], len: 15.5, wid: 2.4, fan: 0.06, curls: [0.1, 0.12, 0.08] },
+      { base: [20.8, 1.8], len: 17.4, wid: 2.5, fan: 0.02, curls: [0.1, 0.12, 0.08] },
+      { base: [20.4, -2.0], len: 16.1, wid: 2.4, fan: -0.03, curls: [0.12, 0.14, 0.1] },
+      { base: [18.8, -5.6], len: 12.6, wid: 2.15, fan: -0.08, curls: [0.14, 0.16, 0.1] },
+    ] as Finger[]) addFinger(f, -1, back, false, false);
+    addFinger({ base: [2.5, 6.2], len: 18, wid: 3.4, fan: -0.28, curls: [0, -0.1, -0.08] }, 1, front, true, false);
+    return { back, front, creases, nails };
+  }
+  if (pose === "grip") {
+    // a fist round a rope or handle running along the local x axis (y ≈ +3): the back of the hand on the forearm's side,
+    // four fingers stacked along the rope (index on top) wrapping ACROSS it with their tips curled past it, and the
+    // thumb closing OVER the index — the thumb wraps the object too, it never sticks out (user review, 2026-11-03)
+    back.length = 0;
+    back.push(poly([[-2, -4.5], [3, -9.6], [12, -10.6], [18.6, -9.2], [19.6, -4.4], [16, -1.2], [4, -0.4], [-1, -1.2]]));
+    const bars: [number, number, number][] = [[16, 2.4, 14.6], [11.6, 2.5, 15], [7.3, 2.4, 14.4], [3.2, 2.1, 12.4]]; // index → pinky
+    bars.forEach(([x, w, len], i) => {
+      const end = -8.6 + len;
+      const cen: Poly = chaikin([[x, -8.6], [x + 0.5, 3], [x - 0.8, end]] as Poly, 1);
+      back.push(tube(cen, () => w).map(([px, py]) => L(px, py)), dot(L(x - 0.8, end), w * 0.95), dot(L(x, -8.6), w * 1.08));
+      if (i < 3) creases.push([L(x - w * 0.95, -7.6), L(x - w * 0.95 - 0.4, end - 1.2)]);
+      creases.push([L(x - 1.2, -9.2), L(x + 1.2, -9.6)]); // knuckle
+    });
+    const th: Poly = chaikin([[8.5, -8.8], [15.5, -6.6], [20, -1.6], [20, 5.2]] as Poly, 1);
+    front.push(tube(th, (t) => 3.3 - 0.6 * t).map(([px, py]) => L(px, py)), dot(L(20, 5.2), 2.75));
+    nails.push(transform(ellipse(0, 0, 1.7, 1.25, 14), { x: 20, y: 3.6, rot: Math.PI / 2 }).map(([px, py]) => L(px, py)));
+    return { back, front, creases, nails };
+  } else {
+    const fan = pose === "wave" ? [0.2, 0.07, -0.06, -0.21] : pose === "open" || pose === "flat" ? [0.1, 0.03, -0.04, -0.12] : [0.06, 0.02, -0.03, -0.08];
+    const curl = pose === "rest" ? 0.45 : pose === "open" ? 0.2 : pose === "flat" ? 0.12 : 0.05;
+    bases.forEach(([bx, by, lk], i) => {
+      const wd = 2.45 * (i === 3 ? 0.9 : 1);
+      back.push(finger(bx, by, 15.5 * lk, wd, fan[i], curl), tipOf(bx, by, 15.5 * lk, wd, fan[i], curl));
+    });
+    // thumb: two segments angling out from the base of the palm
+    const tAng = pose === "rest" ? 0.45 : pose === "wave" ? 0.95 : 0.75;
+    const t1: [number, number] = [3 + Math.cos(tAng) * 9, 6.5 + Math.sin(tAng) * 9];
+    const t2: [number, number] = [t1[0] + Math.cos(tAng - 0.45) * 8, t1[1] + Math.sin(tAng - 0.45) * 8];
+    back.push(tube(chaikin([[1, 4.5], t1, t2] as Poly, 1), (s) => 3.7 - s * 0.9).map(([x, y]) => L(x, y)), dot(L(t2[0], t2[1]), 2.6));
+    // finger gaps as creases from the knuckles
+    for (let i = 0; i < 3; i++) {
+      const y = (bases[i][1] + bases[i + 1][1]) / 2;
+      creases.push([L(17.5, y), L(22.5, y + (fan[i] + fan[i + 1]) * 3)]);
+    }
+    if (pose === "wave") creases.push([L(8, -3), L(13, 2), L(15, 6)]);
+  }
+  return { back, front, creases, nails };
+}
+
+/** The continuous arm silhouette (shoulder cap hidden under the sleeve). */
+function armTube(sh: P, a: Arm): Poly {
+  const { el, wr } = armChain(sh, a);
+  const start = add(sh, dir(a.a), 6);
+  const cen: Poly = [];
+  for (let i = 0; i <= 6; i++) cen.push([start[0] + ((el[0] - start[0]) * i) / 6, start[1] + ((el[1] - start[1]) * i) / 6]);
+  for (let i = 1; i <= 6; i++) cen.push([el[0] + ((wr[0] - el[0]) * i) / 6, el[1] + ((wr[1] - el[1]) * i) / 6]);
+  const centre = chaikin(cen, 2);
+  const eS = UPPER / (UPPER + FORE);
+  return tube(centre, (s) => {
+    if (s < eS) {
+      const u = s / eS;
+      return 11.4 - 2.0 * u + 0.8 * Math.sin(Math.PI * u * 0.8); // shoulder → a little biceps → elbow
+    }
+    const u = (s - eS) / (1 - eS);
+    return 9.4 + 1.1 * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (1 - u) - 3.0 * u; // forearm swell → slim wrist
+  });
+}
+
+/**
+ * Which side of the hand the thumb is on — ANATOMY, not where the hand happens to be (user review, 2026-11-03):
+ * her right hand is the screen-left arm (side −1). With the PALM towards the camera the right thumb sits on the
+ * screen-right of the fingers when they point up (towards her midline) and on the screen-left when they point down
+ * (anatomical position); the left hand mirrors it; with the BACK of the hand towards the camera it all flips.
+ * In handGeo's frame local +y is (−dy, dx)·ts for finger direction d, so ts = +1 is the right hand's palm-forward
+ * thumb. Palm towards the camera: wave, open, hold (a phone shown to us); back of the hand: rest, grip.
+ */
+function thumbSide(side: number, pose: HandPose | "hold"): number {
+  // pinch: the thumb presses the object's front face, so the back of the hand faces the camera; flat: palm down
+  const palmToCamera = pose === "wave" || pose === "open" || pose === "hold";
+  return (side < 0 ? 1 : -1) * (palmToCamera ? 1 : -1);
+}
+
 function drawArm(ctx: Ctx, pen: Pen, sh: P, a: Arm, side: number, hold?: (ctx: Ctx, hand: P, ang: number) => void): void {
   const { el, wr, hand } = armChain(sh, a);
-  const upper = capsule(add(sh, dir(a.a), 16), el, 11.2, 9.6, 6);
-  cel(ctx, path(upper), { base: HER.skin, shade: HER.skinShade, shadeDepth: 4.5, rim: HER.skinRim, rimWidth: 1.6, light: pen.L });
-  line(ctx, pen, upper, 0.75, `ua${side}`);
-  const fore = capsule(el, wr, 9.6, 7.8, 6);
-  cel(ctx, path(fore), { base: HER.skin, shade: HER.skinShade, shadeDepth: 4, rim: HER.skinRim, rimWidth: 1.5, light: pen.L });
-  line(ctx, pen, fore, 0.75, `fa${side}`);
   const hd = dir(a.a + a.b);
-  drawHand(ctx, pen, hand, Math.atan2(hd[1], hd[0]), side, a.hand ?? "open");
+  const ang = Math.atan2(hd[1], hd[0]);
+  const kind: HandPose = a.hand ?? "rest";
+  // the wrist turns the hand to what it holds: a phone upright, a fist along its rope
+  const pinch = !!hold && kind === "pinch";
+  const hAng = hold && !pinch ? a.holdAngle ?? -Math.PI / 2 : a.holdAngle ?? ang;
+  const hk = hold && !pinch ? "hold" : kind;
+  const hg = handGeo(wr, hAng, thumbSide(side, hk), hk, a.grip ?? 30);
+  const tone = { base: HER.skin, shade: HER.skinShade, rim: HER.skinRim, core: HER.skinCore };
+  // a shallow shade: deep cel crescents on thin fingers read as stripes
+  unionCel(ctx, pen, [armTube(sh, a), ...hg.back], tone, `arm${side}`, 0.8, 2.6);
+  // elbow: a small crease on the inside of the bend, only when it bends
+  const bend = Math.abs(a.b);
+  if (bend > 0.35) {
+    const inner = dir(a.a + a.b / 2 + (a.b > 0 ? -Math.PI / 2 : Math.PI / 2));
+    const p0 = add(el, inner, 6);
+    strokeLine(ctx, pen, curvePts(add(p0, dir(a.a), -4), p0, add(p0, dir(a.a + a.b), 4)), 0.45, HER.skinCore, `elb${side}`, Math.min(1, (bend - 0.35) * 2));
+  }
+  for (const [i, c] of hg.creases.entries()) strokeLine(ctx, pen, c, 0.32, HER.skinShade, `crease${side}${i}`, 0.7);
   if (hold) {
+    // the held object is centred on the grip point, just past the palm
     ctx.save();
-    hold(ctx, hand, Math.atan2(hd[1], hd[0]));
+    // hold: the object's centre just past the palm · pinch: the middle of the object's near edge (it extends along hAng)
+    hold(ctx, add(wr, [Math.cos(hAng), Math.sin(hAng)], pinch ? 8 : 18), hAng);
     ctx.restore();
+  }
+  // fingers that wrap in front of what she holds
+  if (hg.front.length) unionCel(ctx, pen, hg.front, tone, `front${side}`, 0.7, 1.8);
+  for (const [i, n] of hg.nails.entries()) {
+    ctx.fillStyle = mix(HER.skin, "#f6d2bd", 0.55);
+    ctx.fill(smooth(n));
+    ink(ctx, n, { width: pen.LW * 0.3, color: HER.skinCore, vary: 0.1, seed: `nail${side}${i}`, step: 1.2 * pen.u, px: pen.s, alpha: 0.7 });
   }
 }
 
+/**
+ * Rig v2 sleeve: a tapered short sleeve that GROWS OUT of the tee — the cap over the shoulder is filled but not
+ * inked, so there is no seam between the sleeve and the body (the old capsule with a full outline read as a
+ * separate puppet part). Ink runs only along the two sides and the hem.
+ */
 function drawSleeve(ctx: Ctx, pen: Pen, sh: P, a: Arm, side: number): void {
   const d = dir(a.a);
   const n: P = [d[1], -d[0]];
-  const sleeve = capsule(add(sh, d, 4), add(sh, d, 42), 15.5, 15.5, 10);
-  cel(ctx, smooth(sleeve, true, 0.8), { base: HER.tee, shade: HER.teeShade, shadeDepth: 7, rim: HER.teeRim, rimWidth: 2.5, light: pen.L });
-  // the opening's inner edge and a fold
-  const end = add(sh, d, 42);
-  strokeLine(ctx, pen, curvePts(add(end, n, -14), add(add(end, d, -4), n, 0), add(end, n, 14)), 0.5, HER.teeShade, `so${side}`);
-  strokeLine(ctx, pen, curvePts(add(add(sh, d, 14), n, side * 4), add(add(sh, d, 24), n, side * 7), add(add(sh, d, 33), n, side * 5)), 0.45, HER.teeShade, `sf${side}`);
-  line(ctx, pen, sleeve, 0.9, `sl${side}`);
+  const hem = add(sh, d, 44);
+  const top = add(sh, d, -8);
+  const shape: Poly = [
+    ...curvePts(add(top, n, 9), add(add(sh, d, 4), n, 17), add(add(hem, d, -6), n, 17), 6),
+    add(hem, n, 16.5),
+    add(add(hem, d, 2), n, 0),
+    add(hem, n, -16.5),
+    ...curvePts(add(add(hem, d, -6), n, -16.5), add(add(sh, d, 10), n, -15), add(top, n, -9), 6),
+  ];
+  cel(ctx, smooth(shape, true, 0.6), { base: HER.tee, shade: HER.teeShade, shadeDepth: 7, rim: HER.teeRim, rimWidth: 2.5, light: pen.L });
+  // sides and hem only — the shoulder cap melts into the tee
+  const outer: Poly = [...curvePts(add(add(sh, d, 6), n, 17), add(add(sh, d, 24), n, 17.5), add(hem, n, 16.5), 6), add(add(hem, d, 2), n, 0), add(hem, n, -16.5), ...curvePts(add(add(hem, d, -8), n, -16.5), add(add(sh, d, 14), n, -15), add(add(sh, d, 6), n, -14), 6)];
+  ink(ctx, outer, { width: pen.LW * 0.9, color: HER.ink, light: pen.L, heavy: 0.8, vary: 0.2, seed: `sl${side}`, step: 2.4 * pen.u, px: pen.s, closed: false, taper: true });
+  strokeLine(ctx, pen, curvePts(add(add(sh, d, 16), n, side * 4), add(add(sh, d, 26), n, side * 7), add(add(sh, d, 35), n, side * 5)), 0.45, HER.teeShade, `sf${side}`);
 }
 
-function drawHand(ctx: Ctx, pen: Pen, c: P, ang: number, side: number, kind: "open" | "grip"): void {
-  const palm = transform(kind === "grip" ? ellipse(0, 0, 9.5, 8.5, 20) : ellipse(1.5, 0, 11.5, 8.5, 20), { x: c[0], y: c[1], rot: ang });
-  const tAng = ang - side * 1.0;
-  const t0: P = [c[0] - Math.cos(ang) * 3, c[1] - Math.sin(ang) * 3];
-  const thumb = capsule(t0, [t0[0] + Math.cos(tAng) * 11, t0[1] + Math.sin(tAng) * 11], 3.8, 3.1, 5);
-  for (const [part, k] of [[palm, "p"], [thumb, "t"]] as [Poly, string][]) {
-    cel(ctx, smooth(part), { base: HER.skin, shade: HER.skinShade, shadeDepth: 3, rim: HER.skinRim, rimWidth: 1.3, light: pen.L });
-    line(ctx, pen, part, 0.65, `hand${side}${k}`);
-  }
-  if (kind === "open") {
-    for (const k of [-0.35, 0.3]) {
-      const nx = Math.cos(ang + Math.PI / 2) * k * 8;
-      const ny = Math.sin(ang + Math.PI / 2) * k * 8;
-      const p0: P = [c[0] + Math.cos(ang) * 5 + nx, c[1] + Math.sin(ang) * 5 + ny];
-      strokeLine(ctx, pen, [p0, [p0[0] + Math.cos(ang) * 5, p0[1] + Math.sin(ang) * 5]], 0.45, HER.skinCore, `fing${k}`);
-    }
-  }
+/**
+ * A natural wave (rig v2): the upper arm opens to the side a little above the shoulder, the forearm stands up from
+ * the elbow, the palm faces the camera, and the wave rocks the FOREARM around the elbow — never the whole arm.
+ * `side` −1 = screen-left arm; `k` 0..1 raises it; `t` drives the rock.
+ */
+export function waveArm(side: -1 | 1, t: number, k = 1): Arm {
+  const rock = Math.sin(t * 9) * 0.28 * k;
+  return { a: side * (0.12 + 1.6 * k), b: side * (1.32 * k) + rock, hand: k > 0.4 ? "wave" : "rest", front: k > 0.2 };
 }
 
 /** Seated, seen from the front: the thighs come towards the camera, so the lap reads as one wide shape. */
@@ -381,9 +685,11 @@ function drawSeatedShin(ctx: Ctx, pen: Pen, side: number, leg: Leg): void {
   ctx.fillStyle = HER.sole;
   ctx.fill(smooth(sole));
   line(ctx, pen, shoe, 0.8, `sshoe${side}`);
-  cel(ctx, smooth(pant, true, 0.6), { base: HER.pants, shade: HER.pantsShade, shadeDepth: 11, core: HER.pantsCore, coreDepth: 4, rim: HER.pantsRim, rimWidth: 2.5, light: pen.L });
+  // the knee: a rounded cap on top of the shin that overlaps the front edge of the lap (one silhouette with the shin)
+  const knee = ellipse(kn[0], kn[1] - 1, 26.5, 11, 24);
+  unionCel(ctx, pen, [pant, knee], { base: HER.pants, shade: HER.pantsShade, rim: HER.pantsRim, core: HER.pantsCore }, `spant${side}`, 1);
+  strokeLine(ctx, pen, curvePts(add(kn, n2, -16), add(add(kn, d2, 9), n2, 0), add(kn, n2, 16)), 0.5, HER.pantsShade, `sknee${side}`, 0.8);
   strokeLine(ctx, pen, curvePts(add(add(kn, d2, 20), n2, 8), add(add(kn, d2, 60), n2, 2), add(add(hem, d2, -14), n2, 12)), 0.5, HER.pantsShade, `spf${side}`);
-  line(ctx, pen, pant, 1, `spant${side}`);
 }
 
 function drawLeg(ctx: Ctx, pen: Pen, hip: P, leg: Leg, side: number, sit: number): void {
@@ -754,4 +1060,39 @@ function drawMouth(ctx: Ctx, pen: Pen, tx: number, f: Face): void {
       return;
     }
   }
+}
+
+/* -------- extras for the "agendados" film -------- */
+
+/** Draw with another person's colours (a second character on the same rig); restores her palette afterwards. */
+export function withLook<T>(look: Partial<typeof HER>, fn: () => T): T {
+  const saved = { ...HER };
+  Object.assign(HER, look);
+  try {
+    return fn();
+  } finally {
+    Object.assign(HER, saved);
+  }
+}
+
+/** Run `fn` in her head space (face centre = origin, head units) — for hats and things worn on the head. */
+export function inHeadSpace(ctx: Ctx, pose: HerPose, fn: () => void): void {
+  ctx.save();
+  ctx.translate(pose.x, pose.y);
+  ctx.scale(pose.s, pose.s);
+  ctx.rotate(pose.lean ?? 0);
+  headSpace(ctx, pose);
+  fn();
+  ctx.restore();
+}
+
+/** Draw one arm on its own (hand studies, close-ups): shoulder at (x, y), `s` px per unit. */
+export function drawArmStudy(ctx: Ctx, x: number, y: number, s: number, a: Arm, side: -1 | 1, light = -0.75, hold?: (ctx: Ctx, grip: P, ang: number) => void): void {
+  const LWpx = Math.min(4.2, Math.max(1.5, 0.6 + s * 0.85));
+  const pen: Pen = { u: 1 / s, s, L: light, LW: LWpx / s };
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  drawArm(ctx, pen, [0, 0], a, side, hold);
+  ctx.restore();
 }
