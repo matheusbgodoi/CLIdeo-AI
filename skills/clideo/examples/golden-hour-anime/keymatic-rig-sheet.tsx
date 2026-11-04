@@ -76,8 +76,8 @@ function paint(ctx: Ctx, n: number, w: number, h: number, t: number): void {
     ctx.fillStyle = "#6b4a38";
     ctx.font = "bold 34px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("MÃO DIREITA", 270, 54);
-    ctx.fillText("MÃO ESQUERDA", 810, 54);
+    ctx.fillText("RIGHT HAND", 270, 54);
+    ctx.fillText("LEFT HAND", 810, 54);
     const cell = (x0: number, y0: number, fn: () => void) => {
       ctx.save();
       ctx.beginPath();

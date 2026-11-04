@@ -1,5 +1,5 @@
 /**
- * Props for "agendados" (scheduled posts): the post cards (little polaroids, each a different painted picture — no
+ * Props for the "scheduled posts" film (keymatic-scheduled): the post cards (little polaroids, each a different painted picture — no
  * text), wooden pegs and the clothesline they hang on, the wall clock, her straw sunhat, an upright phone and the
  * rope swing. Same ink and cel rules as the first film's props.
  */
