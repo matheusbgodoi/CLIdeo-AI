@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-04",
+  "reviewer": "Matheus Godoi",
+  "evidence": "ok 100% aprovado! os 2 q vc fez. perfeito. tudo commitado ent registrado? pode deployar em main direto.",
+  "scope": "Approval of the corrected coffee and carousel films, plus promotion of their reusable Clideo animation fixes to main. No social posting requested.",
+  "films": [
+    {
+      "id": "keymatic-cafe-anime-v3",
+      "title": "Coffee in peace",
+      "deliveredFile": "Keymatic - Cafe em paz - movimento corrigido.mp4",
+      "sha256": "a475cd2b3419a45769d42287e3517f3c24c78cbc6ee238472f99755b713212f2",
+      "status": "approved"
+    },
+    {
+      "id": "keymatic-vitrine-anime-v3",
+      "title": "The whole collection",
+      "deliveredFile": "Keymatic - A colecao inteira - gesto corrigido.mp4",
+      "sha256": "b5c15c8ae1e1040b27b3afec74e4b399c03306ca1238cfa583f0396fb96f7e5c",
+      "status": "approved"
+    }
+  ],
+  "code": {
+    "feature": "5d1524e653a55322aa38e1d6552a3634289ca915",
+    "reviewedDev": "201b8b85e0b0685da80271e2856e43ee3dcf45c8"
+  },
+  "validation": {
+    "repositoryTestsPassed": 156,
+    "unchangedLegacyRigPanels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "installedOwnedFilesVerified": 10
+  }
+}
