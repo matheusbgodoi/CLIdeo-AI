@@ -5,8 +5,14 @@ preset with Spot Ink panels (`references/spot-ink.md`): the news of MIT CSAIL re
 0.016 % of the weights of a small Qwen model (Qwen3.5-0.8B) stuck in reasoning loops, which took its MATH-500
 accuracy from 7.9 % to 48.1 %. Animation style approved by Matheus on v2 (2026-11-03: "AMEI", "achei perfeito").
 
-> TODO (editor): the final composition (`gpt-cirurgia-ia.tsx`) and captions (`gpt-cirurgia-ia/captions.ts`) are
-> synced after the v3 render. What is here is the v2 composition with the captions being revised (see "v3").
+> **v3 (delivered 2026-11-04), after his notes on v2**: captions back to his CRIAs track (`spec-v3.json`, `CaptionTrack`
+> with the new `contrast: "outline"`), the cartoon `PunchCaptions` only on four words (CIRURGIA, 0,02%, 6 VEZES, NA FONTE);
+> the hook's caption kept to one-line simple cards so the energy merge stays visible; the film b-roll is the wide lab shot
+> (Tony, Bruce and both AIs) growing to full screen, no hologram close-up; "Pesquisadores do MIT" lands the Screen3D camera
+> on the four names (underlined one by one) and sketches the MIT logo on "MIT"; the EXPERIMENTO INICIAL stamp is smaller,
+> lands on "experimento" and leaves before "mas pensa"; music "End of Line" (Daft Punk, TRON: Legacy) as a constant bed
+> 10 LU under the voice (no duck), its section change on the full-screen lab; nine SFX only, each on an exact frame
+> (`audio-plan-v3.json`: scalpel swipe, two stamps, two short pencil strokes, the lab reveal, the PESOS cut, the INSANO hit).
 
 ![the reel: hook, cirurgia, grafico, fonte, evolucao panels over the speaker](../../../../../docs/images/spot-ink-reel-strip.jpg)
 

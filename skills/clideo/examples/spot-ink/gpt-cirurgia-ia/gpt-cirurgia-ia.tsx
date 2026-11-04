@@ -12,15 +12,16 @@ import React, { useCallback } from "react";
 import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { CaptionTrackVideoProps } from "../CaptionTrackVideo";
 import { ImpactTitle } from "../components/ImpactTitle";
+import { CaptionTrack } from "../components/CaptionTrack";
 import { PunchCaptions } from "../components/PunchCaptions";
 import { ScalpelTitle } from "../components/ScalpelTitle";
 import { Screen3D } from "../components/Screen3D";
 import { SpotCanvas } from "../components/SpotCanvas";
 import { PanelRenderer, SpeakerStage } from "../components/SpeakerStage";
 import { Ctx } from "../lib/anime/surface";
-import { Poly } from "../lib/anime/geom";
+import { Poly, roundRect, path } from "../lib/anime/geom";
 import { resolveAsset } from "../lib/resolveAsset";
-import { Clock, SPOT, line, paper, pop, stamp } from "../lib/spotink";
+import { Clock, SPOT, clamp01, hatch, line, paper, partial, pop, spot, stamp, text } from "../lib/spotink";
 import { StageGeometry, StageSegment } from "../lib/stage";
 import { CARDS, HIDE } from "./gpt-cirurgia-ia/captions";
 import * as Hook from "./gpt-cirurgia-ia/scenes/hook";
@@ -193,12 +194,12 @@ const pagePanel = (props: React.ComponentProps<typeof Screen3D>, overlay?: (ctx:
 // ---------------------------------------------------------------- real footage panels
 
 const AV_H = Math.round(1080 / (3816 / 1596)); // letterbox removed: 3816x1596 -> 1080x452
-const Film: React.FC<{ src: string; atS: number; w: number; h: number; zoom?: number; blur?: boolean; style?: React.CSSProperties }> = ({ src, atS, w, h, zoom = 1, blur, style }) => {
+const Film: React.FC<{ src: string; atS: number; w: number; h: number; zoom?: number; fx?: number; blur?: boolean; style?: React.CSSProperties }> = ({ src, atS, w, h, zoom = 1, fx = 0.5, blur, style }) => {
   const scale = Math.max(w / 3816, h / 1596) * zoom;
   return (
     <div style={{ position: "absolute", width: w, height: h, overflow: "hidden", ...style }}>
       <OffthreadVideo src={resolveAsset(A(src))} muted startFrom={f(atS)}
-        style={{ position: "absolute", width: 3840 * scale, height: 2160 * scale, left: (w - 3840 * scale) / 2, top: (h - 2160 * scale) / 2, filter: blur ? "blur(30px) brightness(0.5)" : undefined }} />
+        style={{ position: "absolute", width: 3840 * scale, height: 2160 * scale, left: Math.min(0, Math.max(w - 3840 * scale, w / 2 - 3840 * scale * fx)), top: (h - 2160 * scale) / 2, filter: blur ? "blur(30px) brightness(0.5)" : undefined }} />
     </div>
   );
 };
@@ -206,7 +207,7 @@ const Film: React.FC<{ src: string; atS: number; w: number; h: number; zoom?: nu
 /** "Cara, isso foi muito tipo Vingadores Era de Ultron": the lab, Tony and Bruce in front of the two holograms. */
 const AvengersPanel: PanelRenderer = () => {
   const frame = useCurrentFrame();
-  const z = interpolate(frame, [0, f(4.82 - T.avengers), f(T.alone - T.avengers)], [1, 1.05, 1.16], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
+  const z = interpolate(frame, [0, f(T.alone - T.avengers)], [1, 1.04], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
   return (
     <Enter>
       <AbsoluteFill style={{ background: "#000" }}>
@@ -217,36 +218,84 @@ const AvengersPanel: PanelRenderer = () => {
   );
 };
 
-/** The two entities alone, full screen (1 s, music drop). */
-const HologramsAlone: React.FC = () => {
+/** The same lab shot grows to full screen on the music's section change: Tony, Bruce and both AIs (no close-up). */
+const WideAlone: React.FC = () => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp", easing: outExpo });
-  const push = interpolate(frame, [0, f(T.mit - T.alone)], [1.0, 1.12]);
+  const p = interpolate(frame, [0, 7], [0, 1], { extrapolateRight: "clamp", easing: outExpo });
+  const push = interpolate(frame, [0, f(T.mit - T.alone)], [1.0, 1.05]);
+  const at = 0.3 + (T.alone - T.avengers);
   return (
-    <AbsoluteFill style={{ background: "#000", opacity: p, transform: `scale(${1.14 - 0.14 * p})`, filter: p < 1 ? `blur(${(1 - p) * 16}px)` : undefined }}>
-      <Film src="avengers/avengers-holo.mp4" atS={1.95} w={1080} h={1920} blur />
-      <Film src="avengers/avengers-holo.mp4" atS={1.95} w={1080} h={1180} zoom={push} style={{ top: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }} />
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Film src="avengers/avengers-wide.mp4" atS={at} w={1080} h={1920} blur />
+      <Film src="avengers/avengers-wide.mp4" atS={at} w={1080} h={Math.round(452 + 380 * p)} zoom={push} fx={0.6}
+        style={{ top: Math.round(392 + 60 * p), boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }} />
     </AbsoluteFill>
   );
 };
 
 const TITLE_IMG = { src: A("sources/article-title.png"), imageSize: { w: 1712, h: 880 } };
-const MitPanel = pagePanel({
-  ...TITLE_IMG,
-  frame: "browser",
-  background: SPOT.paper,
-  accent: BLUE,
-  dof: 5,
-  keys: [
-    { atS: 0, fx: 0.5, fy: 0.35, zoom: 1.0, rx: 34, ry: -18, rz: 5 },
-    { atS: 0.55, fx: 0.4, fy: 0.72, zoom: 1.55, rx: 10, ry: -8, rz: 0, ease: "expoOut" },
-    { atS: 1.57, fx: 0.42, fy: 0.74, zoom: 1.7, rx: 6, ry: -4, ease: "linear" },
-  ],
-  highlights: [
-    { atS: 7.64 - T.mit - 0.05, x: 590, y: 572, w: 160, h: 220, kind: "circle", color: BLUE, drawS: 0.35 },
-    { atS: 0.35, x: 92, y: 586, w: 190, h: 40, kind: "underline", color: SPOT.qwen, drawS: 0.3 },
-  ],
-});
+// MIT logo (official vector, 2023): seven bars in a 1473 x 829 box (viewBox origin 98.44, 105.32).
+const MIT_BARS: [number, number, number, number][] = [
+  [160, 159.25, 160, 720], [400, 159.25, 160, 560], [640, 159.25, 160, 720], [880, 159.25, 160, 160],
+  [880, 399.25, 160, 480], [1120, 159.25, 400, 160], [1120, 399.25, 160, 480],
+];
+/** The MIT logo drawn in Spot Ink on a taped sticker: bars inked one by one, then the MIT red painted in. */
+function mitSketch(ctx: Ctx, c: Clock, cx: number, cy: number, width: number, t0: number) {
+  const t = c.t - t0;
+  if (t < 0) return;
+  const s = width / 1473, h = 829 * s;
+  const k = clamp01(t / 0.12);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(0.05 - 0.05 * k);
+  ctx.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k);
+  const card = roundRect(-width / 2 - 34, -h / 2 - 30, width + 68, h + 92, 14, 6);
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.25)";
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#fff";
+  ctx.fill(path(card));
+  ctx.restore();
+  line(ctx, c, card, 711, { w: 3.6, closed: true });
+  MIT_BARS.forEach(([x, y, w, hh], i) => {
+    const bx = (x - 98.44) * s - width / 2, by = (y - 105.32) * s - h / 2, bw = w * s, bh = hh * s;
+    const poly: Poly = [[bx, by], [bx + bw, by], [bx + bw, by + bh], [bx, by + bh]];
+    const draw = clamp01((t - 0.04 - i * 0.045) / 0.16);
+    const fill = clamp01((t - 0.3 - i * 0.02) / 0.12);
+    if (fill > 0) spot(ctx, c, poly, "#A31F34", 720 + i, { alpha: fill, off: [4, 3] });
+    if (fill > 0.5) hatch(ctx, poly, { alpha: 0.25 * fill, gap: 7 });
+    if (draw > 0) line(ctx, c, partial(poly, draw, true), 730 + i, { w: 3.4, taper: false });
+  });
+  text(ctx, "MIT CSAIL", 0, h / 2 + 46, { size: 26, weight: 900, align: "center", alpha: clamp01((t - 0.42) / 0.15), track: 0.08 });
+  ctx.restore();
+}
+const MIT_AT = 7.64 - T.mit; // "MIT"
+const PESQ_AT = 6.98 - T.mit; // "Pesquisadores"
+const MitPanel = pagePanel(
+  {
+    ...TITLE_IMG,
+    frame: "browser",
+    background: SPOT.paper,
+    accent: BLUE,
+    dof: 4,
+    keys: [
+      { atS: 0, fx: 0.42, fy: 0.5, zoom: 1.2, rx: 30, ry: 16, rz: -4 },
+      { atS: PESQ_AT + 0.3, fx: 0.16, fy: 0.78, zoom: 2.7, rx: 6, ry: 6, rz: 0, ease: "expoOut" },
+      { atS: MIT_AT - 0.02, fx: 0.18, fy: 0.78, zoom: 2.75, ease: "linear" },
+      { atS: MIT_AT + 0.32, fx: 0.33, fy: 0.78, zoom: 2.2, rx: 4, ry: -8, ease: "whizz" },
+      { atS: 1.57, fx: 0.34, fy: 0.78, zoom: 2.25, ease: "linear" },
+    ],
+    highlights: [
+      { atS: PESQ_AT + 0.22, x: 92, y: 586, w: 180, h: 40, kind: "underline", color: BLUE, drawS: 0.12 },
+      { atS: PESQ_AT + 0.32, x: 92, y: 637, w: 170, h: 40, kind: "underline", color: BLUE, drawS: 0.12 },
+      { atS: PESQ_AT + 0.42, x: 92, y: 688, w: 145, h: 40, kind: "underline", color: BLUE, drawS: 0.12 },
+      { atS: PESQ_AT + 0.52, x: 92, y: 739, w: 185, h: 40, kind: "underline", color: BLUE, drawS: 0.12 },
+      { atS: MIT_AT + 0.08, x: 596, y: 576, w: 150, h: 212, kind: "circle", color: "#A31F34", drawS: 0.28 },
+    ],
+  },
+  (ctx, c) => mitSketch(ctx, c, 812, 560, 250, MIT_AT),
+);
 const SparksPanel = pagePanel(
   {
     ...TITLE_IMG,
@@ -262,7 +311,11 @@ const SparksPanel = pagePanel(
     ],
     highlights: [{ atS: 0.12, x: 92, y: 96, w: 255, h: 70, kind: "circle", color: SPOT.qwen, drawS: 0.32 }],
   },
-  (ctx, c) => stamp(ctx, c, "EXPERIMENTO INICIAL", 560, 640, { k: pop(c.t, T.experimento - T.inicial - 0.05, 0.3), size: 54, color: SPOT.qwen, rot: -0.07, sub: "SPARKS = PRIMEIRAS FAÍSCAS" }),
+  (ctx, c) => {
+    const a = T.experimento - T.inicial - 0.06;
+    const out = clamp01((c.t - 1.62) / 0.16);
+    if (out < 1) stamp(ctx, c, "EXPERIMENTO INICIAL", 640, 770, { k: pop(c.t, a, 0.26) * (1 - out), size: 38, color: SPOT.qwen, rot: -0.06 });
+  },
 );
 
 // ---------------------------------------------------------------- assembly
@@ -306,10 +359,24 @@ const SafeZones: React.FC = () => (
   </AbsoluteFill>
 );
 
+/** His CRIAs track with the contrast outline; hidden under the titles, the film alone and the four cartoon moments. */
+const CRIAS_HIDE: [number, number][] = [...HIDE, ...CARDS.map((c) => [c.start, c.end] as [number, number])];
+const CriasCaptions: React.FC<CaptionTrackVideoProps> = ({ blocks, serifFont, showSafeZones }) => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const hidden = CRIAS_HIDE.some(([a, b]) => t >= a && t < b);
+  return (
+    <AbsoluteFill style={{ opacity: hidden ? 0 : 1 }}>
+      <CaptionTrack blocks={blocks} serifFont={serifFont} showSafeZones={false} shadow contrast="outline"
+        anchor={{ baselineY: CAPTION_BASELINE, minTopAt: (ms) => (ms / 1000 >= 38.0 ? 640 : 905) }} />
+    </AbsoluteFill>
+  );
+};
+
 export const Reel: React.FC<CaptionTrackVideoProps> = (props) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     <SpeakerStage src={props.videoSrc ?? A("cut_video.mp4")} segments={SEGMENTS} geometry={GEO} panels={PANELS} />
-    <Window from={T.alone} to={T.mit}><HologramsAlone /></Window>
+    <Window from={T.alone} to={T.mit}><WideAlone /></Window>
     <Window from={T.title} to={T.dentro}>
       <ScalpelTitle word="PESOS" wordAtS={14.42 - T.title} sub="os neurônios da IA" subAtS={15.62 - T.title} cutAtS={2.0} durationS={T.dentro - T.title} accent={BLUE} size={300} centerY={720} />
     </Window>
@@ -317,6 +384,7 @@ export const Reel: React.FC<CaptionTrackVideoProps> = (props) => (
       <ImpactTitle pre="É" preAtS={29.28 - T.insano} word="INSANO" wordAtS={29.4 - T.insano} post="ISSO" postAtS={29.88 - T.insano} durationS={T.inicial - T.insano} accent={BLUE} centerY={720} focusY={1300} />
     </Window>
     <FilmLook />
+    <CriasCaptions {...props} />
     <PunchCaptions cards={CARDS} hide={HIDE} baselineY={CAPTION_BASELINE} accent={BLUE} />
     {props.showSafeZones ? <SafeZones /> : null}
   </AbsoluteFill>
