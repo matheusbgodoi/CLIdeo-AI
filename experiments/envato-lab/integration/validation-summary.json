@@ -1,0 +1,47 @@
+{
+  "scope": "Review experiment; no production registration, no installed-engine refresh",
+  "repositoryBaseline": "2727262859f0d710badb4c3148a01ea4443c7bbc",
+  "checks": [
+    {
+      "command": "npm test",
+      "result": "passed",
+      "tests": 91,
+      "failures": 0,
+      "skipped": 0,
+      "durationMs": 16059.056125
+    },
+    {
+      "command": "node --test experiments/envato-lab/integration/catalog.test.mjs",
+      "result": "passed",
+      "tests": 9,
+      "failures": 0,
+      "skipped": 0,
+      "evidence": "Includes pending exclusion, stale approval after recipe/preview changes, actual changed preview bytes, distribution restrictions and real draft catalog. Initial test run failed because catalog.mjs did not yet exist."
+    },
+    {
+      "command": "Python ast.parse over experiments/envato-lab/**/*.py",
+      "result": "passed",
+      "files": 13,
+      "scope": "Syntax only, not end-to-end behavior"
+    },
+    {
+      "command": "node --check on inline scripts from four generated review HTML files",
+      "result": "passed",
+      "scope": "Syntax only, not browser interaction"
+    },
+    {
+      "command": "Decode and verify font specimens with Pillow; reconcile SHA identities and source occurrences",
+      "result": "passed",
+      "specimens": 369,
+      "sourceOccurrences": 1767,
+      "dimensions": "1440x450",
+      "visualInspection": "Contact sheets 01 and 47"
+    }
+  ],
+  "limitations": [
+    "Production integration is intentionally absent pending Matheus approval.",
+    "Metadata tests do not establish motion fidelity, audio synchronization or safe-zone compliance.",
+    "Syntax checks do not establish actual Safari interactions; report those separately.",
+    "The main gallery export and recipe catalog have different ID/schema contracts; matching is documented and no automatic importer exists."
+  ]
+}

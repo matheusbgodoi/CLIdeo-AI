@@ -1,0 +1,117 @@
+{
+  "recordedAt": "2026-11-04T04:01:14.160729+00:00",
+  "scope": "Approved Envato integration; local validation record, not a performance or retention study",
+  "commands": [
+    {
+      "command": "npm test",
+      "passed": 120,
+      "failed": 0
+    },
+    {
+      "command": "node --test experiments/envato-lab/integration/catalog.test.mjs",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "command": "setup.mjs --engine <temporary-engine> --skip-npm --skip-pip --skip-animate --skip-paint",
+      "result": "passed, including npx tsc --noEmit; shared engine was not refreshed"
+    }
+  ],
+  "renders": [
+    {
+      "file": "search-answer.mp4",
+      "sha256": "6458f385f8b4dcf8fe6c5f471e151b260635dcee28ac2f918af40f280516edc0",
+      "fullDecode": "passed",
+      "sampleTimes": [
+        0,
+        0.5,
+        1.5,
+        3.1,
+        5.5
+      ]
+    },
+    {
+      "file": "search-bar.mp4",
+      "sha256": "bbfdc0b589fd4607566b815360ec1754b64410d7046f3720ddac7fedf506583b",
+      "fullDecode": "passed",
+      "sampleTimes": [
+        0,
+        0.5,
+        1.5,
+        3.1,
+        5.5
+      ]
+    },
+    {
+      "file": "neon-check.mp4",
+      "sha256": "96e8910d3a61351ba8ff30feb9ebd688e47eb28d0d596d27bfdd60761a70a2d1",
+      "fullDecode": "passed",
+      "sampleTimes": [
+        0,
+        0.5,
+        1.5,
+        3.1,
+        5.5
+      ]
+    },
+    {
+      "file": "social-comments.mp4",
+      "sha256": "1a8dc1b4207f511816e1ed978b80b9def429f73c486ee9747b28795d32d95718",
+      "fullDecode": "passed",
+      "sampleTimes": [
+        0,
+        0.5,
+        1.5,
+        3.1,
+        5.5
+      ]
+    },
+    {
+      "file": "text-entrance.mp4",
+      "sha256": "988cee8da2c76d7fc0f0a5debd66492c46cddb9dc40592e99dd3c09d60296e0b",
+      "fullDecode": "passed",
+      "sampleTimes": [
+        0,
+        0.5,
+        1.5,
+        3.1,
+        5.5
+      ]
+    }
+  ],
+  "visualInspection": "25 sampled frames, including frame zero, inspected across the five scenes; full FFmpeg decode passed.",
+  "audio": {
+    "file": "search-answer-with-sfx.mp4",
+    "sha256": "f0f602321335718f8e77beaf57426d89c5a98ac4edd8b094b11fcc91bb451c67",
+    "path": "motion cues -> existing clideo mix -> MP4 mux",
+    "measuredWindows": [
+      {
+        "from": 0,
+        "to": 0.35,
+        "peakDb": null
+      },
+      {
+        "from": 0.7,
+        "to": 2.85,
+        "peakDb": -19.83705201792629
+      },
+      {
+        "from": 3.1,
+        "to": 3.24,
+        "peakDb": -10.636548707710265
+      },
+      {
+        "from": 3.5,
+        "to": 6,
+        "peakDb": null
+      }
+    ],
+    "method": "Decoded the real mixer output to mono float32 at48kHz; checked active typing/click regions and post-click silence."
+  },
+  "limits": [
+    "No real recorded speech or measured face was included in this standalone scene trial. Each edited reel still needs composition and voice/mix QA.",
+    "Procedural scenes adapt approved native references; they are not exact AE reproductions or a converter.",
+    "Mixer peakDb describes its measured envelope, not final sample/true peak; the click sample peak in this trial was approximately -10.6 dBFS.",
+    "Private commercial source media and font files are not distributed in the repository."
+  ]
+}

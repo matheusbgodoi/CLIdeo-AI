@@ -1,0 +1,1454 @@
+{
+  "version": 1,
+  "scope": "Review candidates with exact preview approvals. The separate approved-motion registry contains production selections; pending siblings remain unavailable.",
+  "recipes": [
+    {
+      "id": "search-answer",
+      "name": "Search to answer",
+      "tags": [
+        "search",
+        "question",
+        "answer",
+        "research"
+      ],
+      "kind": "procedural",
+      "status": "approved",
+      "priority": "high",
+      "useWhen": [
+        "A spoken question is answered by a visible search"
+      ],
+      "avoid": [
+        "Do not impersonate a real search result or invent citations"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "query",
+          "submit",
+          "answer; preserve query until result settles"
+        ],
+        "controls": "Search text, result title, excerpt, event times; reuse morph springs; key and submit cues",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "Search Bar-RadiantFX-Ae",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/01-search.mp4",
+        "sha256": "3c06562059e1aa660f37a4b49faa69a45286a5bce1d8ba8b893fa47a0f9f7074"
+      },
+      "approval": {
+        "by": "Matheus",
+        "at": "2026-11-04T03:37:25.243Z",
+        "reviewId": "01-search",
+        "previewSHA": "3c06562059e1aa660f37a4b49faa69a45286a5bce1d8ba8b893fa47a0f9f7074",
+        "revision": "222f8356b9dec70fde05601ef1a6427964802b10f3a3b77098a0e738f17cb5fe"
+      },
+      "prototype": {
+        "id": "01",
+        "key": "search",
+        "filename": "01-search.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Type query then stagger useful results; original timing, not AE reproduction.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "message-thread",
+      "name": "Message conversation",
+      "tags": [
+        "message",
+        "conversation",
+        "phone",
+        "notification"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "A conversation demonstrates cause and response"
+      ],
+      "avoid": [
+        "Use clearly fictional example messages; real conversations require supplied material"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "incoming bubble",
+          "brief typing cue",
+          "outgoing bubble",
+          "receipt"
+        ],
+        "controls": "Speaker names, messages, timestamps, avatar slots, bubble palette; notification tied to arrival",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "WhatsApp Text Message Pro",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/02-chat.mp4",
+        "sha256": "c89c251cdb03e0779e9e86f3f79d80a81d5cf7ecb0868347ddb38dda14b3d424"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "02",
+        "key": "chat",
+        "filename": "02-chat.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Message data drives sequential bubbles; keep hold after each message.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "comments-stack",
+      "name": "Comment stack",
+      "tags": [
+        "comment",
+        "social",
+        "reaction",
+        "proof"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "A spoken comment or question motivates the next scene"
+      ],
+      "avoid": [
+        "Never imply invented testimonials are genuine"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "first comment",
+          "second offset card",
+          "focused response"
+        ],
+        "controls": "Comment text and author data from supplied material; minimal stack; focus mask",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "comments-2026-02-06-04-13-58-utc.zip",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/03-comments.mp4",
+        "sha256": "a48528794cff9a422fb8db43573fde7f211bb27a34748dece8719f2c1c45bd33"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "03",
+        "key": "comments",
+        "filename": "03-comments.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "One card per question with stagger; never imply fictional comments are real.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "countdown-reveal",
+      "name": "Countdown to reveal",
+      "tags": [
+        "timer",
+        "countdown",
+        "reveal",
+        "suspense"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "A real deadline, timed challenge or brief suspense beat"
+      ],
+      "avoid": [
+        "Do not invent scarcity; avoid delaying the hook answer"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "countdown",
+          "final tick",
+          "answer"
+        ],
+        "controls": "Start value, duration, ring or flip numerals, reveal event; riser ends at zero",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "countdown-and-timer-2026-02-06-03-10-10-utc",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/04-timer.mp4",
+        "sha256": "399a26e61b69fa6a25007c0c57d25fccb48a579ba6c58ff6ba7434f839b1c533"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "04",
+        "key": "timer",
+        "filename": "04-timer.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Ring countdown resolves at zero instead of arbitrary timer ending.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "text-match-cut",
+      "name": "Text match cut",
+      "tags": [
+        "text",
+        "typography",
+        "match-cut",
+        "emphasis"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "One anchor word connects changing contexts"
+      ],
+      "avoid": [
+        "Keep anchor position and readable hold; avoid repeated flashes"
+      ],
+      "placement": [
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "anchor word held",
+          "context/style cuts",
+          "final stable statement"
+        ],
+        "controls": "Word, context images or original textures, typography variants, cut times; fixed baseline",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "text-match-cut-2026-02-06-03-15-10-utc.zip",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/05-match_cut.mp4",
+        "sha256": "617f126143494ee34d86e5de7e6fb040f11586a02c60b30e63879413d8891f51"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "05",
+        "key": "match_cut",
+        "filename": "05-match_cut.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Lock word anchor; swap system fonts and backgrounds at 3 Hz for review.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "caption-word-focus",
+      "name": "Caption word focus",
+      "tags": [
+        "caption",
+        "subtitle",
+        "emphasis",
+        "word"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A spoken key word needs emphasis within the existing caption track"
+      ],
+      "avoid": [
+        "Must preserve transcript, baseline and timing; never animate every word aggressively"
+      ],
+      "placement": [
+        "stage"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "phrase visible",
+          "current word focus",
+          "stable hold"
+        ],
+        "controls": "Adapter over caption timing; highlight treatment only; own geometry, no independent subtitle timing",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "fast-subtitle-premiere-pro-2026-02-06-03-23-42-utc",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/08-captions.mp4",
+        "sha256": "e879e87c1104bf5242f7fd0f98a54c2c7b36b08f71b166d6c522f86404fba024"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "08",
+        "key": "captions",
+        "filename": "08-captions.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Word highlight remains on fixed 1000px baseline; sample timings are illustrative.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "glow-emphasis",
+      "name": "Glow emphasis",
+      "tags": [
+        "text",
+        "glow",
+        "tech",
+        "emphasis"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A technology or luminous object motivates a brief glow"
+      ],
+      "avoid": [
+        "Avoid low contrast bloom, medical urgency, and habitual neon"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "solid text",
+          "restrained halo",
+          "solid hold"
+        ],
+        "controls": "Text and accent with bounded blur; no readable text bounce",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "glow-text-animation-for-premiere-pro-2026-02-06-03-35-39-utc.zip",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/06-glow.mp4",
+        "sha256": "fdc1de0c058c369c80c2b1269989e300f2985a0a84bbcfd473e6085762428266"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "06",
+        "key": "glow",
+        "filename": "06-glow.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Blurred additive text glow, readable solid core.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "paper-tear",
+      "name": "Paper tear transition",
+      "tags": [
+        "paper",
+        "tear",
+        "transition",
+        "tactile"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "Moving between notebook, document or historical scenes"
+      ],
+      "avoid": [
+        "Do not obscure speech-critical captions or face"
+      ],
+      "placement": [
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "torn edge travels",
+          "next scene exposed",
+          "edge leaves"
+        ],
+        "controls": "Seeded rough edge, direction, duration; original procedural texture; paper cue at maximum travel",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "Paper Transitions",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/09-paper.mp4",
+        "sha256": "f8305ae39eff576fef25ef71e918725554886eb27bc98d78346fb68decf5dad9"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "09",
+        "key": "paper",
+        "filename": "09-paper.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Deterministic torn edge becomes a reusable wipe mask.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "paper-shuffle",
+      "name": "Paper shuffle",
+      "tags": [
+        "paper",
+        "document",
+        "shuffle",
+        "evidence"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "Multiple documents are compared or one item is selected"
+      ],
+      "avoid": [
+        "Do not expose personal source documents; avoid excessive rotation"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "three sheets",
+          "selected sheet forward",
+          "readable hold"
+        ],
+        "controls": "Document images, highlighted index, constrained rotations and shadows; real paper SFX",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "Sifting Through Papers",
+          "evidence": "inventory",
+          "scope": "Sound-family reference only. Visual shuffle is an original proposal, not evidence recovered from this audio folder."
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "grunge-slam",
+      "name": "Grunge impact title",
+      "tags": [
+        "grunge",
+        "title",
+        "impact",
+        "texture"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A forceful editorial beat benefits from a rough print texture"
+      ],
+      "avoid": [
+        "Avoid destroying text legibility or claiming a brand association"
+      ],
+      "placement": [
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "text lands",
+          "short texture disturbance",
+          "readable hold"
+        ],
+        "controls": "Text, seeded mask, one displacement pulse, contrast; impact at landing",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "Grunge Titles",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/10-grunge.mp4",
+        "sha256": "73bfbce3148e7e579011d5eed043ad2680fdaadbe7120599e1e098fa7f0de2db"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "10",
+        "key": "grunge",
+        "filename": "10-grunge.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Seeded brush strokes reveal new information; not a decoded AE brush model.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "hand-drawn-callout",
+      "name": "Drawn callout",
+      "tags": [
+        "drawing",
+        "arrow",
+        "highlight",
+        "sketch"
+      ],
+      "kind": "existing",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A diagram or mark explains a specific object in the take"
+      ],
+      "avoid": [
+        "Avoid decorative scribbles over product UI or faces"
+      ],
+      "placement": [
+        "stage"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "stroke reveals toward the target",
+          "hold",
+          "fade"
+        ],
+        "controls": "Reuse animate, BrushTitle and PaperCard; source may add arrow shapes but not a new renderer",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "Hand Drawn",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/14-doodle.mp4",
+        "sha256": "e4d4c9c7ff46ca4d23fad7e0430bc2abcb15022edc046ab99e647dfe5ee217ec"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "14",
+        "key": "doodle",
+        "filename": "14-doodle.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Single draw-on circle then directional arrow; already partly covered by Screen3D.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "film-grain",
+      "name": "Film grain finish",
+      "tags": [
+        "grain",
+        "texture",
+        "cinema",
+        "overlay"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A period or analog treatment belongs to the narrative"
+      ],
+      "avoid": [
+        "Do not soften captions or conceal compression problems"
+      ],
+      "placement": [
+        "background"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "deterministic grain below caption layer"
+        ],
+        "controls": "Seed, amount, grain scale; compare clean and graded versions at phone size",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "Film Grain Overlay Pack for After Effects",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "camera-pan-3d",
+      "name": "3D camera pan",
+      "tags": [
+        "camera",
+        "pan",
+        "transition",
+        "parallax"
+      ],
+      "kind": "existing",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A camera movement connects two actual visual subjects"
+      ],
+      "avoid": [
+        "Avoid camera moves without a destination or motion sickness"
+      ],
+      "placement": [
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "preparation",
+          "pan",
+          "target settles"
+        ],
+        "controls": "Extend Screen3D camera keys; pair whoosh peak to fastest camera frame",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "3D PAN TRANSITION",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "photo-parallax",
+      "name": "Photo parallax",
+      "tags": [
+        "photo",
+        "parallax",
+        "depth",
+        "story"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A supplied photo needs subtle camera motion"
+      ],
+      "avoid": [
+        "Do not imply reconstructed depth is factual geometry"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "slow push",
+          "foreground shift",
+          "stable crop"
+        ],
+        "controls": "Supplied photo, optional foreground mask, depth range, anchor; compose using Screen3D/camera primitives",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "cinematic-photo-2025-11-30-18-34-33-utc.zip",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "phone-showcase",
+      "name": "Phone product showcase",
+      "tags": [
+        "phone",
+        "product",
+        "ui",
+        "app"
+      ],
+      "kind": "existing",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A real app screen needs a product frame"
+      ],
+      "avoid": [
+        "Use real screens, preserve feature sequence, avoid template placeholder claims"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "device entrance",
+          "screen detail",
+          "next state"
+        ],
+        "controls": "Reuse capture, Screen3D, Morph UI and Blender; new device geometry only if source justifies it",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "Phone App Promotion",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "gradient-ambient",
+      "name": "Ambient gradient",
+      "tags": [
+        "gradient",
+        "background",
+        "ambient"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "low",
+      "useWhen": [
+        "A simple background supports readable content"
+      ],
+      "avoid": [
+        "Avoid competing with text or defaulting to generic gradients"
+      ],
+      "placement": [
+        "background"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "slow deterministic color drift"
+        ],
+        "controls": "Palette, seed, drift speed; original shader or raster; low contrast behind type",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "Gradients backgrounds",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/13-gradients.mp4",
+        "sha256": "930bb9435c14da3554a990f473645fdfb2ca80f088ff1e57a637c372517deb73"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "13",
+        "key": "gradients",
+        "filename": "13-gradients.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Three blurred ambient blobs behind a static text hero.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "pixel-arcade",
+      "name": "Pixel arcade title",
+      "tags": [
+        "pixel",
+        "arcade",
+        "retro",
+        "gaming"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "low",
+      "useWhen": [
+        "Gaming or an explicitly retro topic calls for pixel typography"
+      ],
+      "avoid": [
+        "Avoid applying game language to unrelated subjects"
+      ],
+      "placement": [
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "pixel assembly",
+          "title hold",
+          "stepped exit"
+        ],
+        "controls": "Original pixel mask, licensed font selection, accent; no imported commercial assets in repo",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "8-bit-arcade-titles-v2-2026-02-06-03-16-57-utc.zip",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/12-arcade.mp4",
+        "sha256": "09b1f021db137717caae019da7afe9768fafcee8d8ed6999d93a2ad3518c5f86"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "12",
+        "key": "arcade",
+        "filename": "12-arcade.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Nearest-neighbor raster type, staged reveal, slow prompt blink.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "typewriter-mechanical",
+      "name": "Mechanical typewriter",
+      "tags": [
+        "typewriter",
+        "mechanical",
+        "paper",
+        "typing"
+      ],
+      "kind": "existing",
+      "status": "pending",
+      "priority": "low",
+      "useWhen": [
+        "A quotation or written statement benefits from physical typing"
+      ],
+      "avoid": [
+        "Already implemented: do not duplicate importer or carriage model"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "strike",
+          "carriage advance",
+          "line feed",
+          "bell"
+        ],
+        "controls": "Reuse Typewriter, typewriter-pack and broll-sfx; compare exact pack hashes before adding anything",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "Typewriter",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "typewriter-digital",
+      "name": "Digital typewriter",
+      "tags": [
+        "typewriter",
+        "digital",
+        "cursor",
+        "text"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "A short prompt or message is visibly composed"
+      ],
+      "avoid": [
+        "Use existing typing timing; avoid slowing information delivery"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "cursor",
+          "characters",
+          "selection or correction",
+          "answer"
+        ],
+        "controls": "Reuse lib/typewriter.ts; add cursor/selection skin, optional typo correction events",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "Typewriter-RadiantFX-Ae",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "sfx-event-pairing",
+      "name": "Event sound pairing",
+      "tags": [
+        "sound",
+        "sfx",
+        "onset",
+        "peak",
+        "riser",
+        "foley"
+      ],
+      "kind": "existing",
+      "status": "pending",
+      "priority": "high",
+      "useWhen": [
+        "A visual event has a literal sound counterpart"
+      ],
+      "avoid": [
+        "No sound on every cut; compare hashes to already indexed audio"
+      ],
+      "placement": [
+        "audio"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "measure",
+          "choose semantic category",
+          "align onset/peak/end"
+        ],
+        "controls": "Reuse sfxlib and mix; add only genuinely new assets to a private approved catalog",
+        "timingEvidence": "Proposed editorial design; not measured from source",
+        "safeZone": "Resolve from existing safeZoneFor and SafeSlot at placement time; caption baseline stays fixed; face avoidance required"
+      },
+      "provenance": [
+        {
+          "path": "sfx",
+          "evidence": "inventory",
+          "scope": "Source exists; filename family is not proof of animation fidelity"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": null,
+      "approval": null
+    },
+    {
+      "id": "text-mask-lines",
+      "name": "Masked text lines",
+      "tags": [
+        "kinetic",
+        "explain"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A short manifesto reveals one line at a time"
+      ],
+      "avoid": [
+        "Use source-grounded text and measurements; maintain readable holds and safe placement"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "enter with content",
+          "resolve",
+          "hold"
+        ],
+        "controls": "Clipped line reveals with 220ms stagger and quartic ease-out.",
+        "timingEvidence": "Original exploratory design; not measured from AE",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "MOGRT/Center/02. Shift Up.mogrt",
+          "evidence": "inventory",
+          "scope": "Family reference only; not source-fidelity evidence"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/07-kinetic.mp4",
+        "sha256": "86f7c2fc70ba63e7aaa5a5c0e5e43f7ad333cc0dca52deca1b6721610362c4e7"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "07",
+        "key": "kinetic",
+        "filename": "07-kinetic.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Clipped line reveals with 220ms stagger and quartic ease-out.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "photo-stack",
+      "name": "Photo stack",
+      "tags": [
+        "frames",
+        "explain"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "Several photos or examples are presented"
+      ],
+      "avoid": [
+        "Use source-grounded text and measurements; maintain readable holds and safe placement"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "enter with content",
+          "resolve",
+          "hold"
+        ],
+        "controls": "Original illustrated photos enter as three rotated cards.",
+        "timingEvidence": "Original exploratory design; not measured from AE",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "photo-frames-transitions-2026-02-06-02-48-38-utc.zip",
+          "evidence": "inventory",
+          "scope": "Family reference only; not source-fidelity evidence"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/11-frames.mp4",
+        "sha256": "01841a4e13b5a8338b5a42f49f1ccdb0fa86deb7c722b280ad830564cb8cc95d"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "11",
+        "key": "frames",
+        "filename": "11-frames.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Original illustrated photos enter as three rotated cards.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "notification-result",
+      "name": "Notification to result",
+      "tags": [
+        "mail",
+        "explain"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A visible notification changes the story"
+      ],
+      "avoid": [
+        "Use source-grounded text and measurements; maintain readable holds and safe placement"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "enter with content",
+          "resolve",
+          "hold"
+        ],
+        "controls": "One notification card with settle and reading hold.",
+        "timingEvidence": "Original exploratory design; not measured from AE",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "phone-mail-ui-2026-02-06-03-16-46-utc",
+          "evidence": "inventory",
+          "scope": "Family reference only; not source-fidelity evidence"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/15-mail.mp4",
+        "sha256": "723f1275ec06caa8834e59db2c45348a8d1b9afb61cf19333166b3f2166e40e2"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "15",
+        "key": "mail",
+        "filename": "15-mail.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "One notification card with settle and reading hold.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "progress-counter",
+      "name": "Progress counter",
+      "tags": [
+        "counter",
+        "explain"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A measured process or explicitly illustrative number needs visualization"
+      ],
+      "avoid": [
+        "Use source-grounded text and measurements; maintain readable holds and safe placement"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "enter with content",
+          "resolve",
+          "hold"
+        ],
+        "controls": "Synchronized percentage and progress bar, no invented real-world metrics.",
+        "timingEvidence": "Original exploratory design; not measured from AE",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "countdown-and-timer-2026-02-06-03-10-10-utc",
+          "evidence": "inventory",
+          "scope": "Family reference only; not source-fidelity evidence"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/16-counter.mp4",
+        "sha256": "f3495610ceeac9a54d1fb4d483fe8183daf6a7a12d90cb7cbf24be3100e6f06c"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "16",
+        "key": "counter",
+        "filename": "16-counter.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Synchronized percentage and progress bar, no invented real-world metrics.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    },
+    {
+      "id": "diagram-panel",
+      "name": "Ready diagram panel",
+      "tags": [
+        "split",
+        "explain"
+      ],
+      "kind": "procedural",
+      "status": "pending",
+      "priority": "medium",
+      "useWhen": [
+        "A diagram must be understood as soon as its panel appears"
+      ],
+      "avoid": [
+        "Use source-grounded text and measurements; maintain readable holds and safe placement"
+      ],
+      "placement": [
+        "stage",
+        "cover"
+      ],
+      "platforms": [
+        "instagram-reels",
+        "tiktok",
+        "youtube-shorts",
+        "all-platforms"
+      ],
+      "recipe": {
+        "events": [
+          "enter with content",
+          "resolve",
+          "hold"
+        ],
+        "controls": "Use existing Clideo panel principle; enter with complete diagram, not empty card.",
+        "timingEvidence": "Original exploratory design; not measured from AE",
+        "reviewCaveat": "Standalone review reel; production safe-zone/face validation is separate. Renderer is a Pillow prototype, not a registered Clideo component."
+      },
+      "provenance": [
+        {
+          "path": "Graphics builders Pack",
+          "evidence": "inventory",
+          "scope": "Family reference only; not source-fidelity evidence"
+        }
+      ],
+      "distribution": "original-code",
+      "preview": {
+        "path": "demos/17-split.mp4",
+        "sha256": "8ef7f960b66c2601a35bde7704e11dc7cbff12e1b97e80cecb918eff95b73e1e"
+      },
+      "approval": null,
+      "prototype": {
+        "id": "17",
+        "key": "split",
+        "filename": "17-split.mp4",
+        "recipePath": "prototypes/recipes.json",
+        "renderPath": "prototypes/render.py",
+        "hypothesis": "Use existing Clideo panel principle; enter with complete diagram, not empty card.",
+        "rendererSha256": "d70524531ae089f59763cffd64c6dd757053a488b08eb90ed3cbd21d4b54738b",
+        "recipeSha256": "ce163887d18382d1ee7e07fa5e239134751a51e257b1968e44f3b5b52808995c"
+      }
+    }
+  ],
+  "decisionSnapshot": {
+    "path": "../review-decisions.json",
+    "sha256": "20372822ca6d68dcaa8abe90aed75d350241050eb2f6718bdeba5593efb46ab4"
+  }
+}

@@ -17,6 +17,7 @@ clideo capture URL OUT.png [css_height] [css_width] [light]
 clideo sfx whoosh|impact|pop OUT.wav [--dur S]
 clideo sfxlib index DIR... | find QUERY | pick CATEGORY | stats   # private catalogue of your SFX library
 clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   # sound cues for a b-roll effect
+clideo motion list [--intent INTENT] | render SPEC OUT [--check | --frame N --still PATH] | import ID SOURCE | resolve ID | cues EVENTS [--at S] [--out CUES.json]   # approved scenes, private media, sound events
 clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA] | compare IN OUT.png --look NAME
 clideo blender probe | render SCENE.py FRAMES/ [--preview] [--frames A-B] | encode FRAMES/ OUT.mov | comp TAKE OVERLAY OUT [--at S]   # 3D b-roll in Blender
 clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
@@ -61,6 +62,7 @@ Every flag and default: [`references/engine.md`](../../skills/clideo/references/
 | Content engineering: retention rules and the check | [`retention.md`](../../skills/clideo/references/retention.md) |
 | Safe zones | [`safe-zones.md`](../../skills/clideo/references/safe-zones.md) |
 | Motion overlays | [`motion-overlays.md`](../../skills/clideo/references/motion-overlays.md) |
+| Approved motion: choose what/why/when, original scenes, private assets, approval scope | [Human guide](approved-motion.md) · [Agent reference](../../skills/clideo/references/approved-motion.md) |
 | Audio plan, voice, music, SFX, loudness | [`audio.md`](../../skills/clideo/references/audio.md) |
 | QA and hand-off | [`qa.md`](../../skills/clideo/references/qa.md) |
 | Setup, CLI, components, props | [`engine.md`](../../skills/clideo/references/engine.md) |
