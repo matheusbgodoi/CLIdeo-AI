@@ -154,6 +154,7 @@ const commands = {
   key: () => run(python[0], [...python.slice(1), script("key-clip.py"), ...rest]),
   sfx: () => run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
   sfxlib: () => run(python[0], [...python.slice(1), script("sfxlib.py"), ...rest]),
+  motion: () => run(process.execPath, [script("motion.mjs"), ...rest]),
   "broll-sfx": () => run(process.execPath, [script("broll-sfx.mjs"), ...rest]),
   lut: () => run(python[0], [...python.slice(1), script("lut.py"), ...rest]),
   retention: () => run(python[0], [...python.slice(1), script("retention.py"), ...rest]),
@@ -182,6 +183,6 @@ const commands = {
 notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|dub|render|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|dub|render|motion|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

@@ -17,12 +17,14 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 
 | Stage | How | Guide |
 |---|---|---|
+| Resolve the intention | Viral short, long-form, ad or standard; complementary written/spoken opening, faithful captions and measured automatic placement | [Editing intent](docs/guide/edit-intent.md) |
 | Understand the take | Word-level transcript in the spoken language + speech blocks; finds the hook, claims, payoffs, CTA, restarts; checks spoken facts | [Editing](docs/guide/editing.md) |
 | Cut and frame | Cuts only on speech-block edges or measured silence valleys (≤ −38 dB), frame-exact; `full` on the problem, `split` with b-roll on top when the speaker points up; face-tracking 16:9 → 9:16 | [Editing](docs/guide/editing.md) |
 | Captions | The CRIAs caption track — colour **hook**, **simple**, **editorial**, **CTA** — word-synced on one fixed baseline inside each platform's safe zones | [Captions](docs/guide/captions.md) |
 | Post captions | The text to paste, written per platform: **Instagram Reels** (≤ 5 tags, comment → DM) and **TikTok** (For You + Search wording, relevant tags, no untested DM promise), checked by `clideo post-caption` | [Captions](docs/guide/captions.md#post-captions-for-instagram-and-tiktok) |
 | B-roll and effects | Keyed clips, real page captures, GitHub badges; a **3D screen camera** over a page with highlights drawn on it; **typewriter** titles; realistic **3D b-roll rendered in Blender** (transparent, over the take); **LUTs** for log footage and looks | [Effects](docs/guide/effects.md) |
 | Animation | 14 named styles: drawn b-roll that explains the line being said (Sketchbook, Crosshatch, Cut Paper, Riso, Math, Pixel, Isometric light/dark), **Spot Ink** isometric ink scenes for tech/AI reels, **Painted Storybook** and **Golden Hour Anime** character films, **Morph UI · Mono / · Flood** app motion, and **[Noir Cut / Noir](docs/guide/animation.md#noir-cut--noir)** organic titles | [Animation](docs/guide/animation.md) |
+| Approved motion | Chooses search, comment and title treatments from the narrative; original procedural scenes, exact-hash private shutter/audio assets, frame-derived sound events | [Approved motion](docs/guide/approved-motion.md) |
 | Audio | Voice leveling, AI noise reduction, a music bed under the voice, **SFX from your own library** landed on picture events, dubbing into another language, −14 LUFS | [Audio](docs/guide/audio.md) |
 | Retention | Content-engineering rules with sources (hook by 3 s, ≤ 3 s without an interrupt, re-hook, loop, length) and a check of the finished reel | [Retention](docs/guide/retention.md) |
 | Create | No footage: an ad or product film from a brief — script, narration, the real app on 3D devices, music, every channel | [Create mode](docs/guide/create.md) |

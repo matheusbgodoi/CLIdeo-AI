@@ -13,6 +13,8 @@ This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use*
 - `skills/clideo/animate/` is vendored from cth9191/animate (MIT): keep its `LICENSE`, change nothing there except what `animate/UPSTREAM.md` lists, and update it by copying upstream again. CLIdeo AI code that drives it lives outside (`scripts/animate-runtime/`, `PaperCard`, `references/animated-broll.md`).
 - `skills/clideo/paint/` is vendored from JohnHeibel/ClaudeAnimationBase (MIT): keep its `LICENSE`, change nothing there except what `paint/UPSTREAM.md` lists. CLIdeo code that drives it is `scripts/paint.mjs`.
 - The engine is a standalone Remotion project: `engine/remotion/` (package.json, tsconfig.json, `clideo/` → the workspace's `src/clideo/`). Keep `projects/` and the workspace's `public/` preserved by `setup.mjs`; machine paths come from `scripts/paths.mjs` (`$CLIDEO_ENGINE`, `$CLIDEO_VENV`).
+- Parallel work: use an isolated checkout and `CLIDEO_ENGINE` for setup/type-check/render experiments. `setup.mjs` replaces shared engine source, so never run an older feature tree's setup over another agent's active engine. Integrate the current `dev` changes first, compare installed/shared files against your known base, and deploy only owned, verified changes. Keep unrelated compositions, media, fonts and in-progress work intact.
+- Editorial intent and visual style are separate. New viral-short work uses `references/edit-intent.md` and `references/dual-hook.md`; preserve independent `openingHook` props when updating composition wrappers. Never put headline copy into timestamped transcript words. Existing specs without the new fields retain their legacy behavior.
 
 ## Validate a change
 ```bash

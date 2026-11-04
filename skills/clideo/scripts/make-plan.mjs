@@ -32,6 +32,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { applyEditingIntent } from "./edit-intent.mjs";
 
 const args = process.argv.slice(2);
 const option = (name) => {
@@ -104,7 +105,9 @@ if (media) {
   const lastWordMs = timed.length ? timed[timed.length - 1].endMs : 0;
   if (lastWordMs / 1000 > seconds) warnings.push(`last word ends at ${lastWordMs} ms, after the media (${seconds} s)`);
 }
-writeFileSync(out, JSON.stringify({ safeZone: "instagram-reels", ...passthrough, blocks }, null, 1));
-for (const b of blocks) console.log(b.mode.padEnd(9), b.words.map((w) => w.word).join(" "));
+const resolved = applyEditingIntent({ safeZone: "instagram-reels", ...passthrough, blocks });
+warnings.push(...resolved.warnings);
+writeFileSync(out, JSON.stringify(resolved.props, null, 1));
+for (const b of resolved.props.blocks) console.log(b.mode.padEnd(9), b.words.map((w) => w.word).join(" "));
 for (const w of warnings) console.warn(`WARN ${w}`);
 console.log(`wrote ${out}`);

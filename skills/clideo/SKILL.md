@@ -10,29 +10,29 @@ Agent-first video editor and maker. Engine: its own Remotion workspace (`$CLIDEO
 - **Edit** — the user brings footage/takes to cut, caption, reframe or turn into a reel → the workflow below.
 - **Create** — no footage: an ad, a product/launch film, an explainer, "a Reels for X" → `references/create.md`.
 - **Mixed** — their take plus created scenes → create the scenes, then edit them in as b-roll.
-Infer the mode from the request and the files given; if it is genuinely unclear, ask one short question before anything else.
+Infer mode and editing intent from the request/profile (`references/edit-intent.md`): viral short, long-form, ad or standard. Explicit requests win; clarify only material ambiguity. Viral Reels/TikTok/Shorts use a complementary visual headline + faithful spoken captions (`references/dual-hook.md`) unless overridden.
 For **Noir Cut / Noir**, use `references/noir-cut.md` and `clideo noir-cut`: its native backend has its own preflight and does not use `clideo setup`.
 Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/clideo/profile.md`, `references/profiles.md`): it sets defaults (brand, voice, CTAs, tone), never permissions.
 
 ## Hard rules
 1. **Never invent a cut point.** Cuts land on speech-block edges or measured silence valleys (≤ −38 dB), never mid-word; final cuts re-encode frame-exact.
-2. **Caption what was said, in the language it was said.** Not the script, not a translation. Set the spoken language explicitly (transcriber + spec `language`). Confirm low-confidence words in hook, editorial or CTA cards with a second transcription. On-screen facts only from the transcript or the source page; check spoken claims.
-3. **One caption place, never on the face.** All cards sit on one baseline (Reels: y 1000); editorial cards grow up only to just under the chin; only a hook may cover the face.
+2. **Caption what was said, in the language it was said.** A separate visual headline may complement the speech; never put its copy into transcript words or `script`. Not the script, not a translation. Set the spoken language explicitly (transcriber + spec `language`). Confirm low-confidence words in hook, editorial or CTA cards with a second transcription. On-screen facts only from the transcript or the source page; check spoken claims.
+3. **One caption place, never on the face.** All cards sit on one baseline (Reels: y 1000); editorial cards grow up only to just under the chin; only an explicitly chosen legacy spoken-hook card may cover the face; automatic headlines must avoid it.
 4. **Safe zones always**, per platform (Reels: top 420, bottom 420, rail x > 840 below y 1100; TikTok: top 252, bottom 704, sides 120, rail x > 840 below y 360; Shorts: top 240, bottom 380, left 60, right 120, rail x > 880 below y 720; `all-platforms` = the intersection; `references/safe-zones.md`). Overlays never cover the face.
 5. **Two gates** — edit plan before rendering, finished reel with QA numbers — unless the user explicitly authorises end-to-end delivery (then record decisions in `edit-plan.md` and report them).
 6. **The recording is not altered** beyond cuts, reframes and punch-ins; voice processing is leveling/compression only. Report only checks you ran; surface tool errors verbatim.
 
 ## Defaults
-**Default preset: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it unless the user names another style. Its retention rules (§6, from the posted "calendário 2030" reel): what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; one `BrushTitle` for the title phrase; no dead air (breaths at block heads trimmed).
-Captions in the spoken language (`references/language.md`) · track `hook → simple → editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" ("com animação") → drawn panels: on tech/AI topics **Spot Ink v2** (isometric 3D in boiling ink, two spot colours, energy entities, ease-and-whizz cameras; `references/spot-ink.md`, approved 2026-11-03), otherwise sketchbook (`references/animated-broll.md`) · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
+**Default preset for viral talking-head shorts: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it for that intent unless the user names another style; ads and long-form follow their own brief. Its retention rules (§6, from the posted "calendário 2030" reel): when a demonstration needs it, what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; `BrushTitle` for a sketchbook title phrase, `ScalpelTitle` for Spot Ink model-internals lines (`references/spot-ink.md`); no dead air (breaths at block heads trimmed).
+Captions in the spoken language (`references/language.md`) · viral opening `openingHook` + `simple` speech; explicit verbatim/legacy track `hook → simple`; then `editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" ("com animação") → drawn panels: on tech/AI topics **Spot Ink v2** (isometric 3D in boiling ink, two spot colours, energy entities, ease-and-whizz cameras; `references/spot-ink.md`, approved 2026-11-03), otherwise sketchbook (`references/animated-broll.md`); an explicitly requested sketch style keeps sketchbook · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
 0. **Preflight** — `clideo version --check` (newer release → tell the user, offer `clideo update`; references/releases.md); first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
 1. **Understand** — transcribe with an explicit language; speech blocks from the personal-media MCP (`edit_plan`, `edit_transcribe_blocks`) when it is available, otherwise `clideo transcribe` + `clideo silences` (measured valleys, cutting.md); content model (hook, claims, payoffs, CTA, restarts, overlay cues); verify facts; measure the face (layouts.md §3).
-2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan, retention map (hook by 3 s, ≤ 3 s without an interrupt, re-hook ~40–55 %, payoff 60–85 %, send moment, ending/loop, length — `references/retention.md` §2).
+2. **Edit plan** — cuts, stage segments (full/split, panels, zooms on cut points), caption spec, b-roll per panel, audio plan, intent and retention map (complementary opening, early useful answer, motivated changes, proof, send moment, ending/loop — `references/edit-intent.md`, `references/retention.md`). Choose approved motion from narrative function (`references/approved-motion.md`), record what/why/when; no extra effect is a valid choice.
 3. **Cut** — validated cut list (personal-media `edit_build_sequence` when available) → frame-exact FFmpeg trim to `cut_video.mp4` (≥ 1.5× delivery size) + lossless `cut_voice.wav`.
 4. **Re-time** — re-transcribe the cut → `words_cut.json`; build `spec.json`; `clideo plan` → `clideo check` (must print OK).
-5. **Assets** — `clideo lut` (log → Rec.709 and looks, on the cut before compositing), `clideo key` (green/black/white), `clideo capture` (pages) → `Screen3D` 3D camera b-roll, `Typewriter` titles (broll-effects.md), `clideo animate` (drawn panels), music via the `youtube-downloader` MCP / yt-dlp, SFX from the user's library (`clideo sfxlib`, sfx.md) or `clideo sfx`.
+5. **Assets** — `clideo lut` (log → Rec.709 and looks, on the cut before compositing), `clideo key` (green/black/white), `clideo capture` (pages) → `Screen3D` 3D camera b-roll, `Typewriter` titles (broll-effects.md), `clideo animate` (drawn panels), `clideo motion` (approved scenes/private assets; approved-motion.md), music via the `youtube-downloader` MCP / yt-dlp, SFX from the user's library (`clideo sfxlib`, sfx.md) or `clideo sfx`.
 6. **Compose** — per-reel composition in `src/clideo/projects/` (start from `examples/five-repos/`, or `examples/calendario-2030/` for drawn panels, full-screen b-roll and `BrushTitle`); QA render `--scale=0.4` with `showSafeZones`; full render `--muted`.
 7. **Audio + deliver** — `clideo broll-sfx` cues + `clideo mix` → mux → `clideo finalize`; re-transcribe the final and diff; `clideo retention` (content-engineering check, retention.md); contact sheet; copy to Desktop; open it.
 8. **Post caption, per target platform** (`references/post-caption.md` routes): Reels → Instagram caption (`post-caption-instagram.md`); TikTok → TikTok caption (`post-caption-tiktok.md`: search wording, 2–5 relevant tags as an editorial default, no DM promise unless tested on TikTok); `all-platforms` → both, each written for its platform. One promise, one CTA that exists there, nothing the video does not show; `clideo post-caption FILE --platform instagram|tiktok` must print OK; `~/Desktop/<title> - legenda <platform>.txt`, shown first in the hand-off.
@@ -55,6 +55,7 @@ clideo lut apply cut.mp4 graded.mp4 --look Venice [--log apple] [--strength 0.8]
 clideo sfxlib index "<sfx folder>" · find "whoosh short" · stats                     # the user's SFX catalogue (sfx.md)
 clideo render Screen3D|Typewriter props.json clip.mp4 --muted                         # b-roll effects (broll-effects.md)
 clideo broll-sfx screen3d|typewriter props.json --at S --plan audio-plan.json         # their sound cues
+clideo motion list · render SPEC OUT · import ID SOURCE · resolve ID · cues EVENTS --out CUES   # approved motion (approved-motion.md)
 clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx (catalogue ids, aligned)
 clideo retention final.mp4 --words words_final.json --lang pt   # hook, pace, pauses, re-hook, length
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
@@ -73,10 +74,10 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 ## Read when
 | Need | Read |
 |---|---|
-| The default edit recipe (beats, values, how to start from the example) | `references/viral-split.md` |
-| Stage-by-stage procedure, artifacts, delivery | `references/workflow.md` |
+| Prompt intent, autonomous capability choice, complementary opening and automatic protected placement | `references/edit-intent.md` → `references/dual-hook.md` (+ `references/dual-hook-evidence.md`) |
+| Default edit recipe; stage-by-stage procedure, artifacts and delivery | `references/viral-split.md`; `references/workflow.md` |
 | Spoken language, pt-BR specifics, adding a language | `references/language.md` |
-| Choosing moments, cut rules, pacing, cut engines | `references/cutting.md` |
+| Choosing moments, cut rules, pacing; horizontal take → vertical face tracking | `references/cutting.md`; `references/reframe.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
 | Caption track, spec fields, modes, hook styles, fonts, word fixes | `references/captions.md` |
 | The post caption ("legenda pro post"): which platform gets which caption, shared method, delivery | `references/post-caption.md` |
@@ -95,7 +96,8 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |
 | Dead zones and verification | `references/safe-zones.md` |
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
-| Voice chain, audio plan fields, music + drop sync, SFX, loudness | `references/audio.md` |
+| Automatically choose approved search, comment, title, shutter and typing/click treatments: what, why, when, specs and pending families | `references/approved-motion.md` |
+| Voice chain, audio plan, music/drop sync and loudness; noise reduction engines and strength | `references/audio.md`; `references/denoise.md` |
 | QA checklist and hand-off | `references/qa.md` |
 | Setup, every CLI flag, transcription, components, props | `references/engine.md` |
 | Create mode: intake → script → voice → picture → fit → music → render → deliver | `references/create.md` |
@@ -103,8 +105,6 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |
 | Music generation, extending by bars, SFX, the constant-bed mix | `references/create-music.md` |
 | User/brand profile: where it lives, what it holds | `references/profiles.md` |
-| Noise reduction (when, strength, engines, licences) | `references/denoise.md` |
-| Horizontal take → vertical, face tracking | `references/reframe.md` |
 | A reference video ("make it like this"): measure it first | `references/analyze.md` |
 | Dubbing / localization of an edit | `references/dub.md` |
 | Versions, `clideo update`, cutting a release | `references/releases.md` |

@@ -5,6 +5,6 @@ import type { CaptionTrackVideoProps } from "../CaptionTrackVideo";
 export const captionTrackMetadata: CalculateMetadataFunction<CaptionTrackVideoProps> = ({ props }) => {
   const fps = props.fps ?? 30;
   const lastWordMs = Math.max(0, ...props.blocks.flatMap((b) => b.words.map((w) => w.endMs)));
-  const seconds = props.durationInSeconds ?? lastWordMs / 1000 + 1;
+  const seconds = props.durationInSeconds ?? Math.max(lastWordMs / 1000 + 1, props.openingHook ? (props.openingHook.endMs ?? 3000) / 1000 : 0);
   return { fps, durationInFrames: Math.max(1, Math.ceil(seconds * fps)) };
 };

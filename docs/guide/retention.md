@@ -19,18 +19,20 @@ check of the finished reel. Every rule says where it comes from — **[P]** plat
   maximal (arXiv 2604.19995) [P]. Specificity and a human angle carry distribution further than hook tricks [H].
 
 ## The rules in the edit
+
+These are viral short-form heuristics, not requirements for every ad or long YouTube video. Explicit intent wins. No numerical timing below is a neurological threshold; [evidence limits](../../skills/clideo/references/dual-hook-evidence.md) distinguish research from editorial choices.
 | Rule | Value | Source |
 |---|---|---|
 | Frame 0 is content, first visual change | ≤ 0.5 s | [P] + [H] |
 | Speech starts | ≤ 0.3 s | [P] + [H] |
 | Topic said / hook complete | 3 s / 6 s | [P] |
-| Visual, spoken and text hook say the same thing | — | [H] |
+| Independent headline complements the spoken hook; accessible captions remain faithful | about the first 3 s, adjusted to reading | [H] operator preference; [intent guide](edit-intent.md) |
 | Burned captions | ≤ 10 words/s | [P] |
 | Longest stretch without a cut, punch-in, b-roll or graphic | ≤ 3 s | [P] + [H] |
 | No bursts of 3+ cuts under 0.8 s | — | [P] + [H] |
 | Pauses inside speech | ≤ 0.25 s (except a deliberate beat) | [H] |
 | Re-hook (a turn: "mas…", "o problema é…") | ~40–55 % | [H] |
-| Payoff of the hook's promise | 60–85 % | [H] |
+| First useful answer early, deeper proof afterwards; only intentional story reveals wait | by the actual promise | [H] |
 | End after the last word, no end card | ≤ 1.5 s | [H] |
 | Loop back into the first frame/line | — | [S] + [H] |
 | Length for a talking head | 25–45 s | [H] |

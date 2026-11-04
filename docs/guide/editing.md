@@ -3,9 +3,9 @@
 # Editing: cut, frame, reference, languages
 
 
-## Default preset: viral split-screen edit
+## Default for viral talking-head shorts: split-screen edit
 
-The recipe behind the example reel, approved and posted: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](../../skills/clideo/references/viral-split.md).
+Resolve [editing intent](edit-intent.md) first. New narrated viral shorts pair a complementary headline with faithful simple captions; the following posted reference demonstrates the legacy/verbatim opening: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](../../skills/clideo/references/viral-split.md).
 
 ## Horizontal take → vertical reel
 `clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, the eyes held at a set height inside the Reels safe area, and a JSON path you can edit and re-render.
@@ -20,7 +20,7 @@ The recipe behind the example reel, approved and posted: hook full-frame with a 
 
 - Dead zones on a 1080×1920 frame, measured from the author's reference sheets: **Reels** top 420, bottom 420, button rail x > 840 from y 1100 · **TikTok** top 252, bottom 704, sides 120, rail x > 840 from y 360 · **YouTube Shorts** top 240, bottom 380, left 60, right 120, rail x > 880 from y 720 · **`all-platforms`**, the intersection, for one render posted everywhere. Pick one with `"safeZone"` in the caption spec; nothing readable goes into red.
 - **One caption place**: every card sits on the same baseline (y 1000). In full frame that is just under the chin (the face is measured per take); in split screen it is the seam, captions resting on the gradient.
-- Editorial cards grow upward only to just under the chin; only a hook may cross the face.
+- Editorial cards grow upward only to just under the chin; only an explicitly selected legacy spoken-hook card may cross the face; automatic headlines avoid it.
 
 ![The four presets over the same frame: instagram-reels, tiktok, youtube-shorts, all-platforms](../images/safe-zones-platforms.png)
 

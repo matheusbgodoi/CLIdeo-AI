@@ -17,6 +17,7 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 | 8 | Post caption(s), one per target platform | `artifacts/post-caption-<platform>.txt` (checked), `~/Desktop/<title> - legenda <platform>.txt` | shown first with the video |
 
 ## 0. Preflight
+- Resolve intent and constraints (`edit-intent.md`): explicit request > profile > video type/platform. For a new viral short, plan a complementary headline and faithful spoken captions; persist `editingIntent`, `hookStrategy` and `openingHook` as documented in `dual-hook.md`. Ads, long-form and caption-only work do not inherit viral pacing automatically.
 - First run on a machine: `clideo setup` (creates the engine workspace with its pinned Remotion dependencies, the Python venv, fonts, type-checks). Later runs: `clideo setup --skip-pip` (refreshes the engine only).
 - A horizontal (16:9) take for a vertical reel: `clideo reframe` first (reframe.md), before cutting. Audible room noise: `clideo denoise` before the voice chain (denoise.md). A reference video from the user: `clideo analyze` and read its report before planning (analyze.md).
 - Probe the take: `ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of json <take>`. Note rotation, fps, audio.
@@ -31,11 +32,13 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 One short document the user can approve in a minute:
 - **Cuts**: kept blocks (in/out, text), removed (reason), target duration.
 - **Stage**: segments `full`/`split` with panel ids and zooms; mode changes on cut points (layouts.md).
-- **Caption spec**: block ranges with modes — hook (style + palette + keyword), simple, editorial lines (hero/serif words), CTA (captions.md §1).
+- **Opening**: spoken hook, independently authored visual headline (or explicit verbatim/none override), why they complement, promise/proof source, first useful answer time, measured face/proof exclusions and reading hold (`dual-hook.md`).
+- **Caption spec**: block ranges with modes — legacy/verbatim hook (style + palette + keyword), simple under a complementary opening, editorial lines (hero/serif words), CTA (captions.md §1).
 - **B-roll per panel**: source, trim, key/capture, the word each key moment lands on (broll.md); for a drawn panel, what is drawn and the word each beat lands on (animated-broll.md).
 - **Overlays** (full-frame only): line → representation → timing class (motion-overlays.md).
+- **Approved motion** (`approved-motion.md`): choose autonomously from the line's narrative job, then record ID or `none`, what it explains, exact sourced copy, slot/face exclusion, reveal/hold anchor and sound event. Reuse an approved style without asking the user to remember its name. The current take still follows this plan/QA workflow; pending Envato variants are not approved by family association.
 - **Audio**: music source/decision and drop target, SFX events, loudness target.
-- **Retention map** (retention.md §2), each with its planned time in the cut: the topic said by 3 s and the hook complete by 6 s (first frame already content); the longest planned stretch without an interrupt (≤ 3 s: cut, punch-in, b-roll, panel or graphic) and no bursts of 3+ cuts under 0.8 s; the re-hook line (a turn, ~40–55 %) and the payoff of the hook's promise (60–85 %); the one "send moment"; the ending (≤ 1.5 s after the last word; loop back into the first line or frame when the material allows); the target length (25–45 s for a talking head). A rule the take cannot meet is named in the plan with the reason (e.g. a deliberate silent hook hold).
+- **Retention map for viral intent** (retention.md §2), each with its planned time in the cut: the topic said by 3 s and the hook complete by 6 s (first frame already content); the longest planned stretch without an interrupt (≤ 3 s: cut, punch-in, b-roll, panel or graphic) and no bursts of 3+ cuts under 0.8 s; a real turn if useful (40–55 % is only a review prompt), the first useful answer early and deeper proof afterwards; the one "send moment"; the ending (≤ 1.5 s after the last word; loop back into the first line or frame when the material allows); the target length (25–45 s for a talking head). A rule the take cannot meet is named in the plan with the reason (e.g. a deliberate silent hook hold).
 - **Words to confirm**: low-confidence words that will appear in hook/editorial/CTA.
 Write it in the user's language. Show it, end the turn.
 
@@ -53,9 +56,12 @@ Write it in the user's language. Show it, end the turn.
 ## 5. Assets (broll.md, audio.md)
 `clideo key` for green/black/white backgrounds (check `--preview`), `clideo capture` for pages, `clideo animate` for drawn panels (animated-broll.md), music via the `youtube-downloader` MCP or `yt-dlp` (find the drop), `clideo sfx` for whooshes/impacts.
 
+For an approved motion selection, write its spec from the **cut** transcript, `clideo motion render SPEC OUT`, and preserve the generated event sidecar. `clideo motion resolve ID` supplies an approved private asset; if absent, import the exact source with `clideo motion import ID SOURCE`. `clideo motion cues EVENTS --at S --out CUES.json` maps visible click/typing events into existing mixer entries. Missing assets are explicit errors. For viral edit intent, the split-screen plan, early hook answer and fixed caption place remain the structure; render only effects that earned a place in the plan.
+
 ## 6. Compose + render
 - Captions over the plain take: render `CaptionTrackVideo` (no composition needed).
 - Stage, b-roll or overlays: copy `examples/five-repos/five-repos.tsx` (full/split stage) or `templates/ReelWithOverlays.tsx` (overlays in full frame) into `src/clideo/projects/<reel-id>.tsx`, register it in `projects/index.ts` (engine.md), measure the face, implement the plan.
+- Approved motion MP4s are opaque standalone scenes: compose as deliberate covers or cropped/scaled panel sources, below captions, and verify the final slot/face geometry. They are not transparent overlays or a replacement for the take. Add event cues to the audio plan with the same composition offset and trim.
 - QA render first: `"showSafeZones": true` in a copy of `plan.json`, `clideo render <id> plan-qa.json qa.mp4 --scale=0.4`; contact sheet; fix.
 - Final render, muted (audio is mixed separately): `clideo render <id> plan.json ../renders/video-muted.mp4 --muted --crf=16`.
 

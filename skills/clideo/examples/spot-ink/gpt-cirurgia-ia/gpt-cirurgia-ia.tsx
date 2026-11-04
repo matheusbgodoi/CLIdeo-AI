@@ -361,19 +361,25 @@ const SafeZones: React.FC = () => (
 
 /** His CRIAs track with the contrast outline; hidden under the titles, the film alone and the four cartoon moments. */
 const CRIAS_HIDE: [number, number][] = [...HIDE, ...CARDS.map((c) => [c.start, c.end] as [number, number])];
-const CriasCaptions: React.FC<CaptionTrackVideoProps> = ({ blocks, serifFont, showSafeZones }) => {
+const CriasCaptions: React.FC<CaptionTrackVideoProps> = (props) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
+  const ms = t * 1000;
+  const headlineVisible = props.openingHook && ms >= (props.openingHook.startMs ?? 0) && ms < (props.openingHook.endMs ?? 3000);
   const hidden = CRIAS_HIDE.some(([a, b]) => t >= a && t < b);
   return (
-    <AbsoluteFill style={{ opacity: hidden ? 0 : 1 }}>
-      <CaptionTrack blocks={blocks} serifFont={serifFont} showSafeZones={false} shadow contrast="outline"
+    <AbsoluteFill style={{ opacity: hidden && !headlineVisible ? 0 : 1 }}>
+      <CaptionTrack {...props} showSafeZones={false} shadow contrast="outline"
         anchor={{ baselineY: CAPTION_BASELINE, minTopAt: (ms) => (ms / 1000 >= 38.0 ? 640 : 905) }} />
     </AbsoluteFill>
   );
 };
 
-export const Reel: React.FC<CaptionTrackVideoProps> = (props) => (
+export const Reel: React.FC<CaptionTrackVideoProps> = (props) => {
+  const punchHide: [number, number][] = props.openingHook
+    ? [...HIDE, [(props.openingHook.startMs ?? 0) / 1000, (props.openingHook.endMs ?? 3000) / 1000]]
+    : HIDE;
+  return (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     <SpeakerStage src={props.videoSrc ?? A("cut_video.mp4")} segments={SEGMENTS} geometry={GEO} panels={PANELS} />
     <Window from={T.alone} to={T.mit}><WideAlone /></Window>
@@ -385,9 +391,10 @@ export const Reel: React.FC<CaptionTrackVideoProps> = (props) => (
     </Window>
     <FilmLook />
     <CriasCaptions {...props} />
-    <PunchCaptions cards={CARDS} hide={HIDE} baselineY={CAPTION_BASELINE} accent={BLUE} />
+    <PunchCaptions cards={CARDS} hide={punchHide} baselineY={CAPTION_BASELINE} accent={BLUE} />
     {props.showSafeZones ? <SafeZones /> : null}
   </AbsoluteFill>
-);
+  );
+};
 
 export const STAGE_SEGMENTS = SEGMENTS;

@@ -6,7 +6,7 @@ Origin: the author's own Premiere extension **CRIAs Captions** (119 MOGRT templa
 
 ## 1. Track plan (the grammar)
 
-A reel's captions are one ordered list of **blocks**, each with a mode:
+A reel's spoken captions are one ordered list of **blocks**, each with a mode. For a complementary viral opening, use a separate `openingHook` plus `simple` spoken captions (`dual-hook.md`); the `hook` mode below remains the explicit verbatim/legacy treatment:
 
 | Order | Mode | Use for | Look |
 |---|---|---|---|
@@ -16,13 +16,13 @@ A reel's captions are one ordered list of **blocks**, each with a mode:
 | 4 | `simple` | Back to speech | — |
 | last | `cta` | The call to action (follow, comment, link, buy) — **always editorial** | Same as editorial; optional brand `accentColor` on hero/serif |
 
-**Placement: one fixed place for every mode.** All cards sit with their bottom edge on the same baseline (Reels: y 1000 = the split seam); editorial/CTA cards grow upward only to just under the chin; only a hook may cover the face. Use `CaptionTrack anchor` (layouts.md §2). Without `anchor` (no speaker, e.g. text-only reels) running captions sit at the bottom of the safe band and editorial cards are centred.
+**Placement: one fixed place for every mode.** All cards sit with their bottom edge on the same baseline (Reels: y 1000 = the split seam); editorial/CTA cards grow upward only to just under the chin; only an explicitly chosen legacy spoken-hook card may cover the face; automatic headlines avoid it. Use `CaptionTrack anchor` (layouts.md §2). Without `anchor` (no speaker, e.g. text-only reels) running captions sit at the bottom of the safe band and editorial cards are centred.
 
 Choosing editorial lines (judgement rules):
 - An editorial line must be worth a screenshot: a claim, a number with meaning, a contrast, a negation, a payoff. Not a transition ("então", "e aí"; "so", "anyway" — language.md).
 - Cadence: at most one editorial block every ~6–8 s of speech; never two in a row; never right after the hook (put ≥ 1 simple card between).
 - Prefer complete short ideas (≤ 8 words). Split a long impact sentence: keep the payoff part editorial, the setup simple.
-- The hook is a single block of ≤ 6 words with one keyword. If the opening sentence is longer, the remainder becomes simple.
+- A verbatim caption hook is a single block of ≤ 6 words with one keyword. If the opening sentence is longer, the remainder becomes simple.
 - One colour per video for hooks (palette), unless it is a showcase. Brand pieces: use the brand's accent (read the brand identity skill if one exists).
 
 ## 2. Plan spec → props (commands)
@@ -110,7 +110,7 @@ Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
 - Word entrance on its own timestamp: opacity 0→1, blur 0.12 em→0, slide 0.35 em from `enterFrom` (default `bottom`), 0.24 s, ease-out cubic; hero also scales 1.1→1. The block drifts into place as it fills.
 - Cards hard-cut to the next card. A card followed by a pause holds 600 ms after its last word, then fades out in 0.14 s.
 - Minimum holds: hook ≥ 1.2 s after its keyword starts; editorial/cta ≥ 350 ms after the last word; any card ≥ 400 ms. A hold delays the next card; words already spoken appear at once (`showStartMs` > `startMs`). `check-plan` warns when a card is delayed > 1.5 s — then shorten the hook/editorial block instead.
-- Never two cards on screen at once.
+- Never two spoken-caption cards on screen at once. An independent `openingHook` may coexist with simple speech captions in a separately protected region.
 
 ## 6. Hook styles
 
@@ -134,6 +134,6 @@ Palettes: `violet`, `red`, `mint`, `gold`, `orange` (Claude terracotta), `white`
 - TikTok highlight box / per-word colour on every word / karaoke underline (not this style).
 - Captions in dead zones or under the right button rail (see `safe-zones.md`).
 - One-word running cards, orphan connectors, re-centring lines.
-- Editorial on filler; two editorials in a row; hook text that is not what is said.
+- Editorial on filler; two editorials in a row; transcript-caption text that is not what is said. An independently authored `openingHook` is a headline, not a transcript caption.
 - Mixing several hook colours in one normal video.
 - Shipping misheard words.

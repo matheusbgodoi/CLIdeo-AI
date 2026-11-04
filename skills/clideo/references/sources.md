@@ -48,6 +48,28 @@
 | OpenAI and Qwen marks (`openaiMark`, `qwenMark` in `lib/spotink.ts`) | The official outlines, filled in the spot colours to name the subject of the news on its robot | trademarks of their owners, used only to identify them; never altered or mirrored |
 | Akira Expanded (commercial, the user's licence) · Big Shoulders Display and Bebas Neue (Google Fonts) | Display faces of `ImpactTitle` and `PunchCaptions` (`lib/displayFonts.ts`), copied by `clideo setup` from the machine's font folders, never committed | user's licence · SIL OFL 1.1 |
 
+## Approved Envato motion evidence (2026-11-04)
+
+| Source | What was taken | Evidence / boundary |
+|---|---|---|
+| Matheus's `clideo-envato-escolhas.json` export, created `2026-11-04T03:37:25.243Z`, followed by explicit integration instruction | Eight approved selections and the requirement that agents choose what/why/when automatically; exact reviewed video hashes and runtime IDs in `approved-motion.md` §8 | operator decision; pending choices remain pending; preview approval is distinct from asset redistribution rights |
+| Private `EFEITOS ENVATO` audit: full-file hashes, ZIP/MOGRT metadata, tutorial samples, original previews and selected native AE renders | Search, title and comment reference behavior; private shutter/click/keyboard source identities; family-level knowledge and deduplication findings | observed; 1,645 exposed files, 360 loose MOGRTs, 58 loose AEPs; no claim every archive preset was rendered or decoded |
+| Native AE review compositions `Search Bar 4K 04`, `Big Titles_Lower Thirds 1`, `03. TikTok Comments`, `Text Animator Pro` | Visual references for original procedural scene implementations | observed selected compositions only; neon review limited to 92 actual frames; comments rendered with missing-font warning; no pixel-identical reconstruction or full AE-control support claimed |
+| Original search-answer review study `01-search` | Query followed by supplied answer rows | operator-approved original design; timing and layout are creative decisions, not recovered AE keyframes |
+| Private shutter and two audio files (SHA-256 identities in `approved-motion.md`) | Exact local source reuse; source identity and reviewed interval limits | observed; commercial files stay private; shutter about 0.333 s, picture-only approval from silent audition (mute its embedded AAC); keyboard audition covers first 5.5 s with first audible onset about 0.289 s |
+| CLIdeo motion selection and cue defaults | One narrative job per treatment, no-effect choice, roughly 0.3–0.6 s entrances, shorter exits, approximately 0.15–0.35 s shutter use when suitable, click −18 dB / keyboard −20 dB starting peaks | practice, not platform rules or measured viral performance; existing overlay lead/reading-hold rules retained from `motion-overlays.md` |
+| Private font specimens and source-audio comparison | Portuguese glyph checks, 369 byte-unique loose/archived TTF/OTF files across 55 family names; 117 source audio hashes already active and 110 unmatched byte identities | observed; hash uniqueness is not visual/sonic novelty; font preview is not installation or redistribution approval |
+
+The deployed motion spec defaults and numerical validation bounds in `approved-motion.md` §4 are implementation contracts. The source archive, extracted vendor projects, commercial fonts/audio/video and private review renders are not repository assets. Original CLIdeo code and source/approval identities are the portable knowledge.
+
+## Complementary opening and intent (2026-11-04)
+
+Matheus requested complementary written/spoken openings by default for viral Reels, TikToks and Shorts, with explicit overrides and distinct treatment for ads/long-form. This operator preference supersedes the earlier identical-hook heuristic. The fixed speech-caption baseline, faithful transcript, early useful answer and existing production tools remain in place.
+
+`edit-intent.md` records selection and scope; `dual-hook.md` records the additive plan/render contract. `dual-hook-evidence.md` links five primary sources and their limits (Mayer et al. 2001, Gruber et al. 2014, Thorpe et al. 1996, Wessel & Aron 2013, WCAG 2.2). The supplied creator Reel and claimed view totals were not independently inspected. No universal 80/20 ratio, thumb inhibition, dopamine effect or guaranteed reach is adopted as fact.
+
+Headline timing/word limits are editorial starting points; geometry margins, type bounds, enum values and input limits are implementation contracts. Headline glyph-width data are measured from the existing setup-installed Geist Bold font; actual final-frame QA remains required.
+
 ## Resolved conflicts
 | Topic | Chosen default | Alternatives |
 |---|---|---|
