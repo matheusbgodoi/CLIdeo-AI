@@ -91,7 +91,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Golden Hour Anime: a hand-painted anime film look for character stories (library, look rules, example) | `references/golden-hour-anime.md` |
 | Noir Cut / Noir: dark grainy paper, brief opening burst and focused organic morphs (native 16:9) | `references/noir-cut.md` |
 | Spot Ink: the "com animação" look for tech/AI reels — look, rig, motion, panel geometry, scene contract, parallel scene agents, `ScalpelTitle`/`ImpactTitle`, his caption/SFX/music rules | `references/spot-ink.md` (+ `spot-ink-api.md`) |
-| The user's SFX library: catalogue, what each sound is for, alignment, levels | `references/sfx.md` |
+| The user's SFX library: catalogue, what each sound is for, alignment, levels; generated SFX on request | `references/sfx.md`; "gere os sfx" (spotting, prompts, cue sheet, takes, checks, levels): `references/sfx-design.md` |
 | LUTs: log vs normal, looks, strength | `references/lut.md` |
 | Content engineering: hook, pace, re-hook, loop, length — rules with sources and the check | `references/retention.md` |
 | Dead zones and verification | `references/safe-zones.md` |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0 — 2026-11-05
+- "gere os sfx" is enough: `references/sfx-design.md` is the agent's sound-design procedure — spotting the picture's events, library first, a cue sheet, prompt formula and starting values per event, takes and cost, measured checks, placement and loudness families, hand-off.
+- `clideo sfx gen --cues CUES.json [--plan AUDIO_PLAN.json]`: generates a whole cue sheet; `--takes N` keeps the cleanest take by measurement (tail, noise floor, onset); lead silence trimmed to 5 ms before the onset; cues appended to the audio plan for `clideo mix`.
+
 ## 0.20.0 — 2026-11-05
 - `clideo sfx gen "PROMPT" OUT.wav --dur S`: ElevenLabs sound generation is the default SFX generator (48 kHz WAV, onset/peak printed, copy + sidecar in `~/.config/clideo/sfx-generated/` for `sfxlib`); `--dry-run` shows the request and the cost. Sonilo becomes optional (`sfx.md` §1, §6).
 

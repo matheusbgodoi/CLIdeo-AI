@@ -8,7 +8,7 @@ with no event on screen is noise. Placement and level matter more than the file.
    never copied into the skill or a repo: Epidemic Sound, Mountain Audio, SoundJay, Videohive/AE packs and the CRIAs
    extension's SFX allow use in videos, not redistribution.
 2. **Generated with ElevenLabs** — the default generator (Matheus, 2026-11-05), when the library lacks a sound or
-   the user asks for generated SFX: `clideo sfx gen "<description>" OUT.wav --dur S` (`POST /v1/sound-generation`,
+   the user asks for generated SFX (the whole procedure — spotting, prompts, cue sheet, checks: `sfx-design.md`): `clideo sfx gen "<description>" OUT.wav --dur S` (`POST /v1/sound-generation`,
    model `eleven_text_to_sound_v2`, 0.5–30 s, `--influence` 0–1, `--loop` for ambiences; `--dry-run` shows the body
    and the cost). Cost per ElevenLabs' docs: 40 credits per second with `--dur` (official; the plan's monthly credits
    are shared with narration). Write the description like a foley note — source, material, action, distance, room
