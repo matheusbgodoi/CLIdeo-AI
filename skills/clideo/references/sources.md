@@ -36,6 +36,8 @@
 | ACE-Step 1.5 runs (2026-11-02) | Takes end ~6 s before the requested length → ask longer, fit by bars; licence MIT per model card | measured; licence per upstream card |
 | Matheus's SFX library (`Documents/Audio Visual/Audio`, CRIAs Captions `sfxs/`, the Typewriter AE opener's keys), indexed 2026-11-03 | `sfx.md` taxonomy and its classification rules (name → folder → sound), measured onsets/peaks | user's licensed packs — catalogued in place, never copied |
 | ElevenLabs sound generation (`/v1/sound-generation`, Free plan, 2026-11-03) | Generated SFX when the library lacks one (`sfx.md` §1) | measured |
+| ElevenLabs docs, "How do I prompt for sound effects" and the sound-effects capability page (read 2026-11-05) | `sfx-design.md` §4–5: prompt specificity, useful terms, sequences vs separate sounds, prompt influence (default 0.3), 0.5–30 s, 40 credits/s | official |
+| Matheus, 2026-11-05: "gere os sfx" should be enough | `sfx-design.md`: the agent spots, writes prompts, generates, checks and mixes without asking | user decision |
 | Matheus's After Effects references (2026-11-03): "3D Camera Animations" (Premiumilk, Videohive) and "Typewriter" opener (soundeleon, Videohive) | The looks `Screen3D` and `Typewriter` aim at (tutorial videos watched; no project file, footage, texture or code copied) | reference only |
 | Ease curves (`lib/easeWizz.ts`) | Expo/quint/back/elastic/bounce are the standard Penner equations (public formulas); "whizz" is a cubic-bezier written here | own code from public formulas |
 | Special Elite (Astigmatic, Google Fonts) | Typewriter face, fetched by `clideo setup` | Apache License 2.0 |
