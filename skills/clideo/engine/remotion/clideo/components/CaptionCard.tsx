@@ -106,7 +106,9 @@ export const CaptionCard: React.FC<{
   // When the card appeared, if later than its first word (words already
   // spoken are shown at once).
   originMs?: number;
-}> = ({ caption, variant, enterFrom, heroSize: maxHeroSize, color, serif, sansFont, placement, shadow, contrast = "soft", exitFrame, originMs }) => {
+  /** Legacy: let the whole block drift into place while it fills. Off by default (fixed caption place). */
+  settle?: boolean;
+}> = ({ caption, variant, enterFrom, heroSize: maxHeroSize, color, serif, sansFont, placement, shadow, contrast = "soft", exitFrame, originMs, settle = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const heroSize =
@@ -120,8 +122,9 @@ export const CaptionCard: React.FC<{
     progressFor(frame, ((w.startMs - (originMs ?? caption.startMs)) / 1000) * fps, enterFrames)
   );
   const revealed = progress.reduce((a, b) => a + b, 0) / progress.length;
-  // The block settles while it grows, like the MOGRTs re-centring per word.
-  const drift = (1 - revealed) * heroSize * 0.22;
+  // Fixed place (Matheus, 2026-11-04): the card never moves as it fills; only each word rises into its slot.
+  // The old MOGRT-style settle (the whole line climbing a little with every word) stays available via `settle`.
+  const drift = settle ? (1 - revealed) * heroSize * 0.22 : 0;
   const exitOpacity =
     exitFrame === null
       ? 1
