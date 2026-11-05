@@ -1,0 +1,28 @@
+{
+ "language": "pt-BR",
+ "serifFont": "chamberi",
+ "safeZone": "instagram-reels",
+ "heroSize": 150,
+ "durationInSeconds": 45.0,
+ "fps": 29.97,
+ "blocks": [
+  {
+   "mode": "editorial",
+   "from": 0,
+   "to": 4,
+   "serif": [
+    "parte."
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "cta",
+   "from": 4,
+   "to": 7,
+   "serif": [
+    "construção."
+   ],
+   "accentColor": "#e86e2c"
+  }
+ ]
+}

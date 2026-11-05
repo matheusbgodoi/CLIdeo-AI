@@ -1,0 +1,33 @@
+{
+ "safeZone": "instagram-reels",
+ "language": "pt-BR",
+ "serifFont": "chamberi",
+ "heroSize": 150,
+ "durationInSeconds": 45,
+ "fps": 29.97,
+ "blocks": [
+  {
+   "mode": "cta",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "acompanhe",
+     "startMs": 37450,
+     "endMs": 37702
+    },
+    {
+     "word": "a",
+     "startMs": 37730,
+     "endMs": 37982
+    },
+    {
+     "word": "construção.",
+     "startMs": 38010,
+     "endMs": 38600,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  }
+ ]
+}

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- `examples/farm-aura/`: complete archive of the approved Farm Aura reel and Keymatic sting (sources, edit plans, caption specs, timings, sound levels, mistakes); private media listed with hashes in `~/.config/clideo/farm-aura/manifest.json`.
+- Noir Cut as a style (`noir-cut.md`): recolour, keep Noir's own flow, lock the word box, morph letters in place to a brand wordmark, inpaint erased letters.
+- `sfx.md` §6: Sonilo generated SFX on a measured action map, engineered by measurement (realign, re-cut grains, linear gain + limiter, momentary-loudness families).
+- `create-voice.md`: cloning the user's own voice with an ElevenLabs instant clone.
 - Farm Aura sting: golden-ratio lockup measured on ink; engineered sound design (one segmented Sonilo video-to-sfx pass realigned to measured events, notification-pop sound identity, no hiss bed, linear gain + limiter).
 - Farm Aura sting: grain and TV look dissolve into a solid resting frame as the slogan arrives, with a soft low whoosh; the sting's audio is peak-limited.
 - Farm Aura ending: the logo sting continues Noir Cut's own word assembly, then morphs each letter in place (word locked in Noir's box, no growth) through cut-paper typefaces to the official wordmark in the brand colour; TV look across the whole sting, fading out at the end; slogan holds to the last frame.

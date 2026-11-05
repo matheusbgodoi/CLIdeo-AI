@@ -1,0 +1,708 @@
+{
+ "fps": 29.97,
+ "drop": 34.75,
+ "stop": 31.98,
+ "titles": [],
+ "snap": {
+  "text": "pov: o cara largou tudo pra programar 💀",
+  "t": [
+   0.45,
+   6.0
+  ]
+ },
+ "music": {
+  "file": "assets/music/over_instr.wav",
+  "at_a": 5.066,
+  "at_b": 6.216000000000001,
+  "bpm": 101.33
+ },
+ "voice": [
+  {
+   "line": "Zero vírgula zero um por cento.",
+   "src": [
+    0.0,
+    2.76
+   ],
+   "at": 7.6
+  },
+  {
+   "line": "Essa é a parte das pessoas que realmente muda alguma coisa.",
+   "src": [
+    3.02,
+    6.72
+   ],
+   "at": 10.55
+  },
+  {
+   "line": "O resto assiste.",
+   "src": [
+    6.96,
+    8.64
+   ],
+   "at": 14.55
+  },
+  {
+   "line": "Porque dentro da cabeça de um construtor, alguma coisa funciona diferente.",
+   "src": [
+    8.74,
+    12.76
+   ],
+   "at": 16.55
+  },
+  {
+   "line": "Ele não espera estar pronto.",
+   "src": [
+    13.2,
+    14.74
+   ],
+   "at": 20.85
+  },
+  {
+   "line": "Ele não pede permissão.",
+   "src": [
+    14.94,
+    16.32
+   ],
+   "at": 22.6
+  },
+  {
+   "line": "Ele erra.",
+   "src": [
+    16.52,
+    17.3
+   ],
+   "at": 24.15
+  },
+  {
+   "line": "Aprende.",
+   "src": [
+    17.58,
+    18.24
+   ],
+   "at": 25.2
+  },
+  {
+   "line": "E começa de novo.",
+   "src": [
+    18.24,
+    19.36
+   ],
+   "at": 25.95
+  },
+  {
+   "line": "Enquanto todo mundo pergunta: e se der errado?",
+   "src": [
+    19.6,
+    22.18
+   ],
+   "at": 27.2
+  },
+  {
+   "line": "Ele pergunta: e se der certo?",
+   "src": [
+    22.36,
+    24.3
+   ],
+   "at": 29.95
+  },
+  {
+   "line": "Ninguém vê os anos.",
+   "src": [
+    24.6,
+    25.78
+   ],
+   "at": 32.8
+  },
+  {
+   "line": "Só o resultado.",
+   "src": [
+    26.14,
+    26.98
+   ],
+   "at": 34.78
+  }
+ ],
+ "shots": [
+  {
+   "id": "X00",
+   "t": [
+    0.0,
+    1.034
+   ],
+   "src": "traj:IMG_0525",
+   "in": 1.0,
+   "fx": "raw"
+  },
+  {
+   "id": "X01",
+   "t": [
+    1.034,
+    1.627
+   ],
+   "src": "traj:IMG_0527",
+   "in": 0.2,
+   "fx": "raw"
+  },
+  {
+   "id": "X02",
+   "t": [
+    1.627,
+    2.515
+   ],
+   "src": "traj:IMG_0601",
+   "in": 0.6,
+   "fx": "raw"
+  },
+  {
+   "id": "X03",
+   "t": [
+    2.515,
+    3.995
+   ],
+   "src": "C0108",
+   "in": 7.3,
+   "fx": "raw"
+  },
+  {
+   "id": "X04",
+   "t": [
+    3.995,
+    5.179
+   ],
+   "src": "C0107",
+   "in": 29.2,
+   "fx": "raw"
+  },
+  {
+   "id": "X05",
+   "t": [
+    5.179,
+    6.067
+   ],
+   "src": "C0110",
+   "in": 2.4,
+   "fx": "raw"
+  },
+  {
+   "id": "X06",
+   "t": [
+    6.067,
+    6.216
+   ],
+   "src": "C0113",
+   "in": 1.0,
+   "fx": "bwflash"
+  },
+  {
+   "id": "X07",
+   "t": [
+    6.216,
+    6.364
+   ],
+   "src": "C0123",
+   "in": 12.0,
+   "fx": "bwflash"
+  },
+  {
+   "id": "X08",
+   "t": [
+    6.364,
+    6.512
+   ],
+   "src": "C0131",
+   "in": 1.0,
+   "fx": "bwflash"
+  },
+  {
+   "id": "X09",
+   "t": [
+    6.512,
+    6.66
+   ],
+   "src": "C0109",
+   "in": 5.0,
+   "fx": "bwflash"
+  },
+  {
+   "id": "X10",
+   "t": [
+    6.66,
+    6.808
+   ],
+   "src": "traj:D312053B-FE68-4FC8-AD3F-618C2096CF31",
+   "in": 1.0,
+   "fx": "bwflash"
+  },
+  {
+   "id": "X11",
+   "t": [
+    6.808,
+    7.548
+   ],
+   "src": "black",
+   "in": 0.0,
+   "fx": "blackout"
+  },
+  {
+   "id": "X12",
+   "t": [
+    7.548,
+    8.436
+   ],
+   "src": "idol:jobs",
+   "in": 30.0,
+   "fx": "counter"
+  },
+  {
+   "id": "X13",
+   "t": [
+    8.436,
+    9.324
+   ],
+   "src": "idol:jordan",
+   "in": 227.5,
+   "fx": "counter"
+  },
+  {
+   "id": "X14",
+   "t": [
+    9.324,
+    10.212
+   ],
+   "src": "idol:spacex",
+   "in": 24.0,
+   "fx": "counter"
+  },
+  {
+   "id": "X15",
+   "t": [
+    10.212,
+    11.101
+   ],
+   "src": "idol:apollo",
+   "in": 18.0,
+   "fx": "archive"
+  },
+  {
+   "id": "X16",
+   "t": [
+    11.101,
+    11.693
+   ],
+   "src": "idol:kobe",
+   "in": 29.5,
+   "fx": "archive"
+  },
+  {
+   "id": "X17",
+   "t": [
+    11.693,
+    12.285
+   ],
+   "src": "idol:jordan",
+   "in": 157.5,
+   "fx": "archive"
+  },
+  {
+   "id": "X18",
+   "t": [
+    12.285,
+    12.877
+   ],
+   "src": "idol:jobs",
+   "in": 182.0,
+   "fx": "archive"
+  },
+  {
+   "id": "X19",
+   "t": [
+    12.877,
+    13.469
+   ],
+   "src": "idol:kobe",
+   "in": 23.6,
+   "fx": "archive"
+  },
+  {
+   "id": "X20",
+   "t": [
+    13.469,
+    14.357
+   ],
+   "src": "idol:earth",
+   "in": 60.5,
+   "fx": "bw"
+  },
+  {
+   "id": "X21",
+   "t": [
+    14.357,
+    16.43
+   ],
+   "src": "idol:jordan",
+   "in": 280.0,
+   "fx": "papercut"
+  },
+  {
+   "id": "X22",
+   "t": [
+    16.43,
+    18.502
+   ],
+   "src": "C0128",
+   "in": 13.3,
+   "fx": "eye"
+  },
+  {
+   "id": "X23",
+   "t": [
+    18.502,
+    19.39
+   ],
+   "src": "traj:IMG_7472",
+   "in": 2.0,
+   "fx": "traj"
+  },
+  {
+   "id": "X24",
+   "t": [
+    19.39,
+    20.278
+   ],
+   "src": "traj:D312053B-FE68-4FC8-AD3F-618C2096CF31",
+   "in": 4.0,
+   "fx": "traj"
+  },
+  {
+   "id": "X25",
+   "t": [
+    20.278,
+    21.463
+   ],
+   "src": "traj:IMG_7550",
+   "in": 22.0,
+   "fx": "traj"
+  },
+  {
+   "id": "X26",
+   "t": [
+    21.463,
+    22.351
+   ],
+   "src": "traj:IMG_3184",
+   "in": 4.0,
+   "fx": "traj"
+  },
+  {
+   "id": "X27",
+   "t": [
+    22.351,
+    23.535
+   ],
+   "src": "traj:IMG_3503",
+   "in": 1.0,
+   "fx": "traj"
+  },
+  {
+   "id": "X28",
+   "t": [
+    23.535,
+    24.127
+   ],
+   "src": "traj:IMG_7688_crop",
+   "in": 1.8,
+   "fx": "none"
+  },
+  {
+   "id": "X29",
+   "t": [
+    24.127,
+    24.719
+   ],
+   "src": "C0124",
+   "in": 0.3,
+   "fx": "shutter"
+  },
+  {
+   "id": "X30",
+   "t": [
+    24.719,
+    25.312
+   ],
+   "src": "C0111",
+   "in": 23.5,
+   "fx": "none"
+  },
+  {
+   "id": "X31",
+   "t": [
+    25.312,
+    25.904
+   ],
+   "src": "traj:063ADA31-2B04-4BE2-8E83-67F556B13937",
+   "in": 5.0,
+   "fx": "traj",
+   "cy": 0.62
+  },
+  {
+   "id": "X32",
+   "t": [
+    25.904,
+    26.496
+   ],
+   "src": "C0121",
+   "in": 3.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X33",
+   "t": [
+    26.496,
+    27.088
+   ],
+   "src": "C0122",
+   "in": 8.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X34",
+   "t": [
+    27.088,
+    27.384
+   ],
+   "src": "traj:IMG_7550",
+   "in": 66.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X35",
+   "t": [
+    27.384,
+    27.68
+   ],
+   "src": "idol:jordan",
+   "in": 100.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X36",
+   "t": [
+    27.68,
+    27.976
+   ],
+   "src": "traj:IMG_0526",
+   "in": 0.5,
+   "fx": "shutter"
+  },
+  {
+   "id": "X37",
+   "t": [
+    27.976,
+    28.272
+   ],
+   "src": "idol:spacex",
+   "in": 11.4,
+   "fx": "shutter"
+  },
+  {
+   "id": "X38",
+   "t": [
+    28.272,
+    28.568
+   ],
+   "src": "idol:jobs",
+   "in": 68.8,
+   "fx": "shutter"
+  },
+  {
+   "id": "X39",
+   "t": [
+    28.568,
+    28.716
+   ],
+   "src": "idol:kobe",
+   "in": 53.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X40",
+   "t": [
+    28.716,
+    28.864
+   ],
+   "src": "idol:apollo",
+   "in": 31.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X41",
+   "t": [
+    28.864,
+    29.012
+   ],
+   "src": "idol:jobs",
+   "in": 258.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X42",
+   "t": [
+    29.012,
+    29.16
+   ],
+   "src": "idol:spacex",
+   "in": 26.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X43",
+   "t": [
+    29.16,
+    29.308
+   ],
+   "src": "idol:kobe",
+   "in": 47.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X44",
+   "t": [
+    29.308,
+    29.456
+   ],
+   "src": "idol:jordan",
+   "in": 60.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X45",
+   "t": [
+    29.456,
+    29.604
+   ],
+   "src": "idol:apollo",
+   "in": 45.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X46",
+   "t": [
+    29.604,
+    29.752
+   ],
+   "src": "idol:jobs",
+   "in": 155.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X47",
+   "t": [
+    29.752,
+    29.901
+   ],
+   "src": "idol:jordan",
+   "in": 200.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X48",
+   "t": [
+    29.901,
+    30.049
+   ],
+   "src": "idol:spacex",
+   "in": 30.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "X49",
+   "t": [
+    30.049,
+    32.679
+   ],
+   "src": "C0130",
+   "in": 8.0,
+   "fx": "climax"
+  },
+  {
+   "id": "X50",
+   "t": [
+    32.679,
+    34.159
+   ],
+   "src": "idol:earth",
+   "in": 47.0,
+   "fx": "years"
+  },
+  {
+   "id": "X51",
+   "t": [
+    34.159,
+    34.751
+   ],
+   "src": "black",
+   "in": 0.0,
+   "fx": "burn"
+  },
+  {
+   "id": "X52",
+   "t": [
+    34.751,
+    35.639
+   ],
+   "src": "C0118",
+   "in": 2.2,
+   "fx": "drop"
+  },
+  {
+   "id": "X53",
+   "t": [
+    35.639,
+    36.232
+   ],
+   "src": "C0134",
+   "in": 2.5,
+   "fx": "shutter"
+  },
+  {
+   "id": "X54",
+   "t": [
+    36.232,
+    36.824
+   ],
+   "src": "C0133",
+   "in": 4.2,
+   "fx": "shutter"
+  },
+  {
+   "id": "X55",
+   "t": [
+    36.824,
+    37.416
+   ],
+   "src": "C0119",
+   "in": 1.7,
+   "fx": "shutter"
+  },
+  {
+   "id": "X56",
+   "t": [
+    37.416,
+    38.896
+   ],
+   "src": "C0120",
+   "in": 2.0,
+   "fx": "pushin"
+  },
+  {
+   "id": "X57",
+   "t": [
+    38.896,
+    45.0
+   ],
+   "src": "anim_logo",
+   "in": 0.0,
+   "fx": "anim"
+  }
+ ]
+}
