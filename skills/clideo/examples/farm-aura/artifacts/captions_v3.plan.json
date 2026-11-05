@@ -1,0 +1,376 @@
+{
+ "safeZone": "instagram-reels",
+ "language": "pt-BR",
+ "serifFont": "chamberi",
+ "heroSize": 150,
+ "durationInSeconds": 45,
+ "fps": 29.97,
+ "blocks": [
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Essa",
+     "startMs": 10550,
+     "endMs": 11090
+    },
+    {
+     "word": "é",
+     "startMs": 11090,
+     "endMs": 11310
+    },
+    {
+     "word": "a",
+     "startMs": 11310,
+     "endMs": 11470
+    },
+    {
+     "word": "parte",
+     "startMs": 11470,
+     "endMs": 11710
+    },
+    {
+     "word": "das",
+     "startMs": 11710,
+     "endMs": 11890
+    },
+    {
+     "word": "pessoas",
+     "startMs": 11890,
+     "endMs": 12230
+    },
+    {
+     "word": "que",
+     "startMs": 12230,
+     "endMs": 12490
+    },
+    {
+     "word": "realmente",
+     "startMs": 12490,
+     "endMs": 13110
+    },
+    {
+     "word": "muda",
+     "startMs": 13110,
+     "endMs": 13630
+    },
+    {
+     "word": "alguma",
+     "startMs": 13630,
+     "endMs": 13850
+    },
+    {
+     "word": "coisa.",
+     "startMs": 13850,
+     "endMs": 14250
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "O",
+     "startMs": 14550,
+     "endMs": 14850
+    },
+    {
+     "word": "resto",
+     "startMs": 14850,
+     "endMs": 15250
+    },
+    {
+     "word": "assiste.",
+     "startMs": 15250,
+     "endMs": 16230,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Porque",
+     "startMs": 16550,
+     "endMs": 16870
+    },
+    {
+     "word": "dentro",
+     "startMs": 16870,
+     "endMs": 17250
+    },
+    {
+     "word": "da",
+     "startMs": 17250,
+     "endMs": 17430
+    },
+    {
+     "word": "cabeça",
+     "startMs": 17430,
+     "endMs": 17730
+    },
+    {
+     "word": "de",
+     "startMs": 17730,
+     "endMs": 17890
+    },
+    {
+     "word": "um",
+     "startMs": 17890,
+     "endMs": 17970
+    },
+    {
+     "word": "construtor,",
+     "startMs": 17970,
+     "endMs": 18570
+    },
+    {
+     "word": "alguma",
+     "startMs": 18790,
+     "endMs": 19270
+    },
+    {
+     "word": "coisa",
+     "startMs": 19270,
+     "endMs": 19710
+    },
+    {
+     "word": "funciona",
+     "startMs": 19710,
+     "endMs": 20150
+    },
+    {
+     "word": "diferente.",
+     "startMs": 20150,
+     "endMs": 20570
+    },
+    {
+     "word": "Ele",
+     "startMs": 20850,
+     "endMs": 21130
+    },
+    {
+     "word": "não",
+     "startMs": 21130,
+     "endMs": 21290
+    },
+    {
+     "word": "espera",
+     "startMs": 21290,
+     "endMs": 21730
+    },
+    {
+     "word": "estar",
+     "startMs": 21730,
+     "endMs": 21950
+    },
+    {
+     "word": "pronto.",
+     "startMs": 21950,
+     "endMs": 22390
+    },
+    {
+     "word": "Ele",
+     "startMs": 22600,
+     "endMs": 22920
+    },
+    {
+     "word": "não",
+     "startMs": 22920,
+     "endMs": 23060
+    },
+    {
+     "word": "pede",
+     "startMs": 23060,
+     "endMs": 23400
+    },
+    {
+     "word": "permissão.",
+     "startMs": 23400,
+     "endMs": 23980
+    },
+    {
+     "word": "Ele",
+     "startMs": 24150,
+     "endMs": 24530
+    },
+    {
+     "word": "erra.",
+     "startMs": 24530,
+     "endMs": 24930
+    },
+    {
+     "word": "Aprende.",
+     "startMs": 25200,
+     "endMs": 25860
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "E",
+     "startMs": 25950,
+     "endMs": 26230
+    },
+    {
+     "word": "começa",
+     "startMs": 26230,
+     "endMs": 26630
+    },
+    {
+     "word": "de",
+     "startMs": 26630,
+     "endMs": 26790
+    },
+    {
+     "word": "novo.",
+     "startMs": 26790,
+     "endMs": 27070,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Enquanto",
+     "startMs": 27200,
+     "endMs": 27640
+    },
+    {
+     "word": "todo",
+     "startMs": 27640,
+     "endMs": 27920
+    },
+    {
+     "word": "mundo",
+     "startMs": 27920,
+     "endMs": 28120
+    },
+    {
+     "word": "pergunta:",
+     "startMs": 28120,
+     "endMs": 28660
+    },
+    {
+     "word": "e",
+     "startMs": 28820,
+     "endMs": 29100
+    },
+    {
+     "word": "se",
+     "startMs": 29100,
+     "endMs": 29220
+    },
+    {
+     "word": "der",
+     "startMs": 29220,
+     "endMs": 29380
+    },
+    {
+     "word": "errado?",
+     "startMs": 29380,
+     "endMs": 29780
+    },
+    {
+     "word": "Ele",
+     "startMs": 29950,
+     "endMs": 30230
+    },
+    {
+     "word": "pergunta:",
+     "startMs": 30230,
+     "endMs": 30730
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "e",
+     "startMs": 30990,
+     "endMs": 31190
+    },
+    {
+     "word": "se",
+     "startMs": 31190,
+     "endMs": 31290
+    },
+    {
+     "word": "der",
+     "startMs": 31290,
+     "endMs": 31470
+    },
+    {
+     "word": "certo?",
+     "startMs": 31470,
+     "endMs": 31890,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Ninguém",
+     "startMs": 32800,
+     "endMs": 33360
+    },
+    {
+     "word": "vê",
+     "startMs": 33360,
+     "endMs": 33540
+    },
+    {
+     "word": "os",
+     "startMs": 33540,
+     "endMs": 33740
+    },
+    {
+     "word": "anos.",
+     "startMs": 33740,
+     "endMs": 33980
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Só",
+     "startMs": 34780,
+     "endMs": 35120
+    },
+    {
+     "word": "o",
+     "startMs": 35120,
+     "endMs": 35240
+    },
+    {
+     "word": "resultado.",
+     "startMs": 35240,
+     "endMs": 35620,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  }
+ ]
+}

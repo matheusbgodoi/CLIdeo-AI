@@ -64,3 +64,22 @@ For a title, change `--word`; for an original visual explanation, author new geo
 Render stills across all morphs, verify a contact sheet, then inspect the final clip and sound. Keep the source-specific calibration separate from claims about new original animation. Measurement utilities (`measure_motion.py`, `measure_typography.py`) need the source only when creating a new vector profile; they are never render dependencies.
 
 Current output is an opaque landscape clip. Transparency, automated caption placement and portrait safe-zone composition are not implemented by this backend. To use the result as b-roll, place the rendered clip inside the existing edit composition and validate that composition's face and platform safe zones.
+
+## Noir as a style: continuing a title into a brand wordmark (approved 2026-11-05)
+
+The calibrated title is a source, not a fixed template. Approved use (Keymatic sting, `examples/farm-aura/README.md` §5,
+code `examples/farm-aura/source/ending_16x9.py`):
+- Recolour instead of re-drawing: remap the cobalt hue to the brand colour (HSV hue 100–145 → brand hue, saturation > 70),
+  keep paper white, yellow accents and grain.
+- Keep Noir's own flow (burst, explosion, the word assembling itself); trim its head, never cut away from it mid-flow.
+- Hand off on the frame where the word is complete. Measure Noir's word box on that frame and **lock** it: the new
+  typography takes exactly that width and centre line; nothing grows or moves.
+- Continue letter by letter, left to right (~0.05 s stagger), each swapping **in place** through 3 cut-paper faces
+  (~0.12 s each: a condensed sans on a torn brand-colour tile, a serif italic in white paper, a heavy sans on a tile) and
+  landing on the official wordmark letter. Until its turn a letter stays Noir's own pixels; erased letters reveal Noir's
+  background inpainted from that frame (a flat fill shows a box).
+- Glyphs sit on the baseline (centring each glyph's box makes punctuation float).
+- A TV look (bloom, scanlines, slight RGB split, flicker) may cover the sting; dissolve it and the grain into a solid
+  resting frame when the slogan arrives.
+- Do not reuse the title's own soundtrack on a different picture: design the sound on the new picture's measured events
+  (`sfx.md` §6).

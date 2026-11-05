@@ -29,3 +29,10 @@ speaking it with an accent. Let the user pick by ear from 2–4 short samples wh
 `clideo create retime --take … --words … --out-wav … --out-words … --pads pads.json --fit "node fit.mjs"`:
 silence only in existing pauses; the fit command (the film's own schedule) asks for 0.1 s at a time until each
 step has its time. Never speed up, time-stretch or cut inside a word.
+
+## Cloning the user's own voice (ElevenLabs instant clone)
+Approved on the Farm Aura reel (2026-11-05). With a paid plan, `POST /v1/voices/add` (multipart: `name`, `files`,
+`labels`) with 1–3 minutes of the user's clean voice — e.g. the `cut_voice.wav` tracks of earlier edits, high-passed at
+70 Hz and loudness-matched (−18 LUFS). Then `clideo create tts --voice "<clone name>" --model eleven_v4 --lang pt` with
+direction tags (`[serious, slow]`) on each line; check the take's detected language (whisper language probability) and
+transcribe it before use. A clone of the user's voice still reads a third-person script when the brief asks for it.

@@ -77,3 +77,24 @@ props.json --at S --plan audio-plan.json` (`broll-effects.md`).
 - Under a voice, SFX sit below it: whooshes peak ≥ 6 dB under the voice peaks.
 - Deliver with `clideo finalize`: spiky SFX-only mixes go through a peak limiter first so they reach −14 LUFS without
   clipping (measured: a typewriter clip came out −16.7 LUFS / +3.3 dBTP before, −14.3 / −1.5 after).
+
+## 6. Generated SFX matched to the picture (Sonilo), engineered by measurement
+
+Approved on the Farm Aura sting and reel (2026-11-05; `examples/farm-aura/README.md` §6). Sonilo (`sonilo` CLI, skill
+`video-to-sfx`) generates sound for a video, optionally with a segmented action map. Free trials are 1–2 calls per
+endpoint, so measure first and spend one call:
+1. Measure the picture's events frame by frame (change peaks, luma peaks, per-element appearance) and write the action
+   map on those times — contiguous segments from 0, each ≤ 200 chars ("huge cinematic explosion: deep sub-bass boom,
+   bright burst of torn paper fragments").
+2. One `sonilo video-to-sfx --video silent.mp4 --segments @segments.json --format wav` call.
+3. Measure the result (onsets, per-segment RMS/peak, spectral flatness for hiss) against the events. Keep what lands;
+   re-cut its own grains onto events it missed (same timbre); move hits that drift (a stamp 0.16 s early was moved onto the
+   measured settle); duck noisy bits it adds.
+4. `text-to-sfx` for single sounds the library lacks (a dry single camera shutter; a notification pop): check onset,
+   tail and noise floor before use.
+5. Mix with linear gain to the loudness target plus a peak limiter — single-pass loudnorm is dynamic and flattens an
+   explosion against silence. Balance by momentary loudness (400 ms): related sounds in one family (letter snaps and a
+   notification pop ~−19 LUFS), the brand stamp a few dB above, the explosion highest.
+- One quiet shutter per fast cut (trimmed ≤ 0.85 × the shot, ±6 % pitch) instead of a continuous motor-drive run.
+- Let a music drop carry itself: no extra sub or camera hit on it.
+- No hiss/CRT bed under a TV look: it reads as noise.

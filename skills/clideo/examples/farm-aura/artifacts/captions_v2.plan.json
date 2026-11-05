@@ -1,0 +1,460 @@
+{
+ "safeZone": "instagram-reels",
+ "language": "pt-BR",
+ "serifFont": "chamberi",
+ "heroSize": 150,
+ "durationInSeconds": 44,
+ "fps": 29.97,
+ "blocks": [
+  {
+   "mode": "hook",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Todo",
+     "startMs": 250,
+     "endMs": 490
+    },
+    {
+     "word": "dia",
+     "startMs": 490,
+     "endMs": 870
+    },
+    {
+     "word": "começa",
+     "startMs": 870,
+     "endMs": 1230
+    },
+    {
+     "word": "igual.",
+     "startMs": 1230,
+     "endMs": 1650,
+     "emphasis": "hero"
+    }
+   ],
+   "style": "serif",
+   "palette": "orange"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Abrir",
+     "startMs": 4500,
+     "endMs": 5200
+    },
+    {
+     "word": "o",
+     "startMs": 5200,
+     "endMs": 5260
+    },
+    {
+     "word": "notebook.",
+     "startMs": 5260,
+     "endMs": 5700
+    },
+    {
+     "word": "Escrever",
+     "startMs": 5750,
+     "endMs": 6350
+    },
+    {
+     "word": "a",
+     "startMs": 6350,
+     "endMs": 6490
+    },
+    {
+     "word": "primeira",
+     "startMs": 6490,
+     "endMs": 6910
+    },
+    {
+     "word": "linha.",
+     "startMs": 6910,
+     "endMs": 7310
+    },
+    {
+     "word": "Essa",
+     "startMs": 10000,
+     "endMs": 10400
+    },
+    {
+     "word": "é",
+     "startMs": 10400,
+     "endMs": 10660
+    },
+    {
+     "word": "a",
+     "startMs": 10660,
+     "endMs": 10820
+    },
+    {
+     "word": "parte",
+     "startMs": 10820,
+     "endMs": 11000
+    },
+    {
+     "word": "das",
+     "startMs": 11000,
+     "endMs": 11180
+    },
+    {
+     "word": "pessoas",
+     "startMs": 11180,
+     "endMs": 11540
+    },
+    {
+     "word": "que",
+     "startMs": 11540,
+     "endMs": 11800
+    },
+    {
+     "word": "realmente",
+     "startMs": 11800,
+     "endMs": 12420
+    },
+    {
+     "word": "constrói",
+     "startMs": 12420,
+     "endMs": 13180
+    },
+    {
+     "word": "alguma",
+     "startMs": 13180,
+     "endMs": 13420
+    },
+    {
+     "word": "coisa.",
+     "startMs": 13420,
+     "endMs": 13800
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "O",
+     "startMs": 14000,
+     "endMs": 14260
+    },
+    {
+     "word": "resto",
+     "startMs": 14260,
+     "endMs": 14640
+    },
+    {
+     "word": "consome.",
+     "startMs": 14640,
+     "endMs": 15480,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Dentro",
+     "startMs": 15450,
+     "endMs": 15850
+    },
+    {
+     "word": "da",
+     "startMs": 15850,
+     "endMs": 15970
+    },
+    {
+     "word": "cabeça",
+     "startMs": 15970,
+     "endMs": 16310
+    },
+    {
+     "word": "de",
+     "startMs": 16310,
+     "endMs": 16470
+    },
+    {
+     "word": "um",
+     "startMs": 16470,
+     "endMs": 16570
+    },
+    {
+     "word": "construtor,",
+     "startMs": 16570,
+     "endMs": 17190
+    },
+    {
+     "word": "alguma",
+     "startMs": 17410,
+     "endMs": 17870
+    },
+    {
+     "word": "coisa",
+     "startMs": 17870,
+     "endMs": 18310
+    },
+    {
+     "word": "funciona",
+     "startMs": 18310,
+     "endMs": 18830
+    },
+    {
+     "word": "diferente.",
+     "startMs": 18830,
+     "endMs": 19290
+    },
+    {
+     "word": "Ele",
+     "startMs": 19450,
+     "endMs": 19750
+    },
+    {
+     "word": "não",
+     "startMs": 19750,
+     "endMs": 19890
+    },
+    {
+     "word": "espera",
+     "startMs": 19890,
+     "endMs": 20330
+    },
+    {
+     "word": "estar",
+     "startMs": 20330,
+     "endMs": 20550
+    },
+    {
+     "word": "pronto.",
+     "startMs": 20550,
+     "endMs": 20970
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Ele",
+     "startMs": 21000,
+     "endMs": 21400
+    },
+    {
+     "word": "começa.",
+     "startMs": 21400,
+     "endMs": 21940,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Eu",
+     "startMs": 22050,
+     "endMs": 22450
+    },
+    {
+     "word": "tô",
+     "startMs": 22450,
+     "endMs": 22550
+    },
+    {
+     "word": "construindo",
+     "startMs": 22550,
+     "endMs": 23090
+    },
+    {
+     "word": "o",
+     "startMs": 23090,
+     "endMs": 23210
+    },
+    {
+     "word": "meu.",
+     "startMs": 23210,
+     "endMs": 23390
+    },
+    {
+     "word": "Em",
+     "startMs": 23500,
+     "endMs": 23780
+    },
+    {
+     "word": "público.",
+     "startMs": 23780,
+     "endMs": 24240
+    },
+    {
+     "word": "Cada",
+     "startMs": 24550,
+     "endMs": 24930
+    },
+    {
+     "word": "erro.",
+     "startMs": 24930,
+     "endMs": 25370
+    },
+    {
+     "word": "Cada",
+     "startMs": 25450,
+     "endMs": 25690
+    },
+    {
+     "word": "cliente.",
+     "startMs": 25690,
+     "endMs": 26410
+    },
+    {
+     "word": "Cada",
+     "startMs": 26300,
+     "endMs": 26540
+    },
+    {
+     "word": "linha",
+     "startMs": 26540,
+     "endMs": 26900
+    },
+    {
+     "word": "de",
+     "startMs": 26900,
+     "endMs": 27080
+    },
+    {
+     "word": "código.",
+     "startMs": 27080,
+     "endMs": 27480
+    }
+   ]
+  },
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Eu",
+     "startMs": 31250,
+     "endMs": 31790
+    },
+    {
+     "word": "não",
+     "startMs": 31790,
+     "endMs": 31890
+    },
+    {
+     "word": "sei",
+     "startMs": 31890,
+     "endMs": 32150
+    },
+    {
+     "word": "onde",
+     "startMs": 32150,
+     "endMs": 32330
+    },
+    {
+     "word": "isso",
+     "startMs": 32330,
+     "endMs": 32470
+    },
+    {
+     "word": "vai",
+     "startMs": 32470,
+     "endMs": 32630
+    },
+    {
+     "word": "dar.",
+     "startMs": 32630,
+     "endMs": 32850,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "simple",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Mas",
+     "startMs": 33620,
+     "endMs": 33860
+    },
+    {
+     "word": "eu",
+     "startMs": 33860,
+     "endMs": 33980
+    },
+    {
+     "word": "vou",
+     "startMs": 33980,
+     "endMs": 34080
+    },
+    {
+     "word": "te",
+     "startMs": 34080,
+     "endMs": 34200
+    },
+    {
+     "word": "mostrar",
+     "startMs": 34200,
+     "endMs": 34580
+    },
+    {
+     "word": "tudo.",
+     "startMs": 34580,
+     "endMs": 35040
+    }
+   ]
+  },
+  {
+   "mode": "cta",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "Me",
+     "startMs": 35450,
+     "endMs": 35790
+    },
+    {
+     "word": "segue.",
+     "startMs": 35790,
+     "endMs": 36070
+    },
+    {
+     "word": "A",
+     "startMs": 36250,
+     "endMs": 36490
+    },
+    {
+     "word": "jornada",
+     "startMs": 36490,
+     "endMs": 36990
+    },
+    {
+     "word": "tá",
+     "startMs": 36990,
+     "endMs": 37230
+    },
+    {
+     "word": "só",
+     "startMs": 37230,
+     "endMs": 37570
+    },
+    {
+     "word": "começando.",
+     "startMs": 37570,
+     "endMs": 38170,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  }
+ ]
+}

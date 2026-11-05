@@ -1,0 +1,18 @@
+{
+  "language": "pt-BR",
+  "serifFont": "chamberi",
+  "safeZone": "instagram-reels",
+  "heroSize": 150,
+  "durationInSeconds": 45.0,
+  "fps": 29.97,
+  "blocks": [
+    {"mode": "simple", "from": 0, "to": 11},
+    {"mode": "editorial", "from": 11, "to": 14, "serif": ["assiste."], "accentColor": "#e86e2c"},
+    {"mode": "simple", "from": 14, "to": 37},
+    {"mode": "editorial", "from": 37, "to": 41, "serif": ["novo."], "accentColor": "#e86e2c"},
+    {"mode": "simple", "from": 41, "to": 51},
+    {"mode": "editorial", "from": 51, "to": 55, "serif": ["certo?"], "accentColor": "#e86e2c"},
+    {"mode": "simple", "from": 55, "to": 59},
+    {"mode": "editorial", "from": 59, "to": 62, "serif": ["resultado."], "accentColor": "#e86e2c"}
+  ]
+}

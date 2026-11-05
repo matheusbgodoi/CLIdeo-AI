@@ -1,0 +1,61 @@
+{
+ "safeZone": "instagram-reels",
+ "language": "pt-BR",
+ "serifFont": "chamberi",
+ "heroSize": 150,
+ "durationInSeconds": 45,
+ "fps": 29.97,
+ "blocks": [
+  {
+   "mode": "editorial",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "ninguém",
+     "startMs": 450,
+     "endMs": 738
+    },
+    {
+     "word": "vê",
+     "startMs": 770,
+     "endMs": 1058
+    },
+    {
+     "word": "essa",
+     "startMs": 1090,
+     "endMs": 1378
+    },
+    {
+     "word": "parte.",
+     "startMs": 1410,
+     "endMs": 3300,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  },
+  {
+   "mode": "cta",
+   "language": "pt-BR",
+   "words": [
+    {
+     "word": "acompanhe",
+     "startMs": 37450,
+     "endMs": 37702
+    },
+    {
+     "word": "a",
+     "startMs": 37730,
+     "endMs": 37982
+    },
+    {
+     "word": "construção.",
+     "startMs": 38010,
+     "endMs": 38600,
+     "emphasis": "serif"
+    }
+   ],
+   "accentColor": "#e86e2c"
+  }
+ ]
+}

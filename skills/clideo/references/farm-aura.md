@@ -1,6 +1,6 @@
 # Farm Aura — cinematic founder edit
 
-Status: **approved and posted by Matheus, 2026-11-05** ("founder aura" reel for Keymatic, v4; the v5 ending below fixes what he flagged after posting). Use it when he asks for an "edit farm aura", a "founder aura" / cinematic founder / build-in-public edit, or "like the startup reference". Every new one keeps the recipe and **changes the script and the b-roll**.
+Status: **approved and posted by Matheus, 2026-11-05** ("founder aura" reel for Keymatic, v4; the v5 ending below fixes what he flagged after posting). Use it when he asks for an "edit farm aura", a "founder aura" / cinematic founder / build-in-public edit, or "like the startup reference". Every new one keeps the recipe and **changes the script and the b-roll**. The complete archive of the first one — sources, plans, timings, levels, mistakes — is `examples/farm-aura/README.md`; its private media (sting, generated SFX, LUT, voice take) are listed with hashes in `~/.config/clideo/farm-aura/manifest.json`.
 
 ## 1. Format
 - 1080×1920 frame, the picture as a **16:9 window** (1080×608, y 656–1264) on pure black bars. Letterboxing is an intentional cinema look; there is no primary evidence that it helps reach [practice].

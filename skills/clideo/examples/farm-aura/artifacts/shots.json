@@ -1,0 +1,391 @@
+{
+ "fps": 29.97,
+ "music": {
+  "file": "assets/music/over_instr.wav",
+  "offset": 2.33,
+  "bpm": 101.33,
+  "mute": [
+   24.725,
+   26.205
+  ],
+  "dip": [
+   14.25,
+   14.85
+  ]
+ },
+ "voice": [
+  {
+   "line": "Todo mundo vê o lançamento.",
+   "src": [
+    0.0,
+    1.54
+   ],
+   "at": 0.45
+  },
+  {
+   "line": "Ninguém vê as madrugadas.",
+   "src": [
+    1.98,
+    3.56
+   ],
+   "at": 2.35
+  },
+  {
+   "line": "As versões que ninguém usou.",
+   "src": [
+    3.84,
+    5.52
+   ],
+   "at": 4.55
+  },
+  {
+   "line": "Os erros às três da manhã.",
+   "src": [
+    5.82,
+    7.5
+   ],
+   "at": 7.25
+  },
+  {
+   "line": "Mas existe um tipo de pessoa que simplesmente não para.",
+   "src": [
+    7.72,
+    11.58
+   ],
+   "at": 10.4,
+   "reverbTail": "para."
+  },
+  {
+   "line": "Ela olha para um problema.",
+   "src": [
+    11.88,
+    13.38
+   ],
+   "at": 15.05
+  },
+  {
+   "line": "E decide construir.",
+   "src": [
+    13.38,
+    14.96
+   ],
+   "at": 16.95
+  },
+  {
+   "line": "Criadores perdendo horas, respondendo comentário por comentário.",
+   "src": [
+    15.36,
+    19.12
+   ],
+   "at": 18.95
+  },
+  {
+   "line": "Então a gente construiu.",
+   "src": [
+    19.42,
+    20.98
+   ],
+   "at": 23.2,
+   "reverbTail": "construiu.",
+   "wow": true
+  },
+  {
+   "line": "Comentou a palavra.",
+   "src": [
+    21.3,
+    22.46
+   ],
+   "at": 26.2
+  },
+  {
+   "line": "Recebeu no Direct.",
+   "src": [
+    22.7,
+    23.8
+   ],
+   "at": 27.65
+  },
+  {
+   "line": "Feita no Brasil.",
+   "src": [
+    24.14,
+    25.22
+   ],
+   "at": 29.35
+  },
+  {
+   "line": "Com a API oficial da Meta.",
+   "src": [
+    25.44,
+    27.54
+   ],
+   "at": 30.85
+  },
+  {
+   "line": "Isso não é sorte.",
+   "src": [
+    27.54,
+    28.78
+   ],
+   "at": 33.55
+  },
+  {
+   "line": "É construção.",
+   "src": [
+    28.96,
+    30.0
+   ],
+   "at": 35.3,
+   "reverbTail": "construção."
+  },
+  {
+   "line": "Keymatic.",
+   "src": [
+    30.3,
+    30.82
+   ],
+   "at": 37.8
+  },
+  {
+   "line": "Mais tempo para o que só você faz.",
+   "src": [
+    31.06,
+    33.18
+   ],
+   "at": 38.75
+  }
+ ],
+ "shots": [
+  {
+   "id": "S00",
+   "t": [
+    0.448,
+    1.928
+   ],
+   "src": "C0121",
+   "in": 6.2,
+   "fx": "pushin"
+  },
+  {
+   "id": "S01",
+   "t": [
+    1.928,
+    4.297
+   ],
+   "src": "C0130",
+   "in": 8.0,
+   "fx": "night"
+  },
+  {
+   "id": "S02",
+   "t": [
+    4.297,
+    4.889
+   ],
+   "src": "C0131",
+   "in": 1.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "S03",
+   "t": [
+    4.889,
+    5.481
+   ],
+   "src": "C0124",
+   "in": 0.3,
+   "fx": "shutter"
+  },
+  {
+   "id": "S04",
+   "t": [
+    5.481,
+    6.073
+   ],
+   "src": "C0113",
+   "in": 1.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "S05",
+   "t": [
+    6.073,
+    6.961
+   ],
+   "src": "C0129",
+   "in": 3.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "S06",
+   "t": [
+    6.961,
+    9.922
+   ],
+   "src": "C0123",
+   "in": 12.0,
+   "fx": "noir"
+  },
+  {
+   "id": "S07",
+   "t": [
+    9.922,
+    10.514
+   ],
+   "src": "black",
+   "fx": "burn"
+  },
+  {
+   "id": "S08",
+   "t": [
+    10.514,
+    11.698
+   ],
+   "src": "apollo",
+   "in": 24.0,
+   "fx": "papercut"
+  },
+  {
+   "id": "S09",
+   "t": [
+    11.698,
+    12.586
+   ],
+   "src": "earth",
+   "in": 60.5,
+   "fx": "bw_zoom"
+  },
+  {
+   "id": "S10",
+   "t": [
+    12.586,
+    14.659
+   ],
+   "src": "C0107",
+   "in": 11.0,
+   "fx": "none"
+  },
+  {
+   "id": "S11",
+   "t": [
+    14.659,
+    17.027
+   ],
+   "src": "C0127",
+   "in": 11.5,
+   "fx": "pushin"
+  },
+  {
+   "id": "S12",
+   "t": [
+    17.027,
+    18.804
+   ],
+   "src": "C0110",
+   "in": 2.3,
+   "fx": "none"
+  },
+  {
+   "id": "S13",
+   "t": [
+    18.804,
+    22.949
+   ],
+   "src": "anim_comments",
+   "fx": "anim"
+  },
+  {
+   "id": "S14",
+   "t": [
+    22.949,
+    24.725
+   ],
+   "src": "C0132",
+   "in": 3.0,
+   "fx": "freeze_bw_tail",
+   "tail": [
+    24.725,
+    26.205
+   ]
+  },
+  {
+   "id": "S15",
+   "t": [
+    26.205,
+    27.39
+   ],
+   "src": "C0118",
+   "in": 2.2,
+   "fx": "shutter"
+  },
+  {
+   "id": "S16",
+   "t": [
+    27.39,
+    28.574
+   ],
+   "src": "C0122",
+   "in": 2.0,
+   "fx": "shutter"
+  },
+  {
+   "id": "S17",
+   "t": [
+    28.574,
+    29.166
+   ],
+   "src": "C0119",
+   "in": 1.7,
+   "fx": "shutter"
+  },
+  {
+   "id": "S18",
+   "t": [
+    29.166,
+    30.942
+   ],
+   "src": "C0133",
+   "in": 4.2,
+   "fx": "pushin"
+  },
+  {
+   "id": "S19",
+   "t": [
+    30.942,
+    33.311
+   ],
+   "src": "C0111",
+   "in": 23.5,
+   "fx": "none"
+  },
+  {
+   "id": "S20",
+   "t": [
+    33.311,
+    34.791
+   ],
+   "src": "C0128",
+   "in": 13.3,
+   "fx": "pushin"
+  },
+  {
+   "id": "S21",
+   "t": [
+    34.791,
+    36.864
+   ],
+   "src": "C0108",
+   "in": 35.2,
+   "fx": "bw_fade"
+  },
+  {
+   "id": "S22",
+   "t": [
+    36.864,
+    43.5
+   ],
+   "src": "anim_logo",
+   "fx": "anim"
+  }
+ ]
+}
