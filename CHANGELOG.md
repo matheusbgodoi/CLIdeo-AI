@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.20.0 — 2026-11-05
+- `clideo sfx gen "PROMPT" OUT.wav --dur S`: ElevenLabs sound generation is the default SFX generator (48 kHz WAV, onset/peak printed, copy + sidecar in `~/.config/clideo/sfx-generated/` for `sfxlib`); `--dry-run` shows the request and the cost. Sonilo becomes optional (`sfx.md` §1, §6).
+
 ## 0.19.0 — 2026-11-05
 - `examples/farm-aura/`: complete archive of the approved Farm Aura reel and Keymatic sting (sources, edit plans, caption specs, timings, sound levels, mistakes); private media listed with hashes in `~/.config/clideo/farm-aura/manifest.json`.
 - Noir Cut as a style (`noir-cut.md`): recolour, keep Noir's own flow, lock the word box, morph letters in place to a brand wordmark, inpaint erased letters.

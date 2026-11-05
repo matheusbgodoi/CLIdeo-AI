@@ -7,9 +7,16 @@ with no event on screen is noise. Placement and level matter more than the file.
 1. **The user's own library**, through a private catalogue (`clideo sfxlib`). The files stay where they are and are
    never copied into the skill or a repo: Epidemic Sound, Mountain Audio, SoundJay, Videohive/AE packs and the CRIAs
    extension's SFX allow use in videos, not redistribution.
-2. **Generated on demand** when the library lacks a sound (a snore, a robot beep, a magic sparkle): ElevenLabs
-   sound generation (`POST /v1/sound-generation`, `{"text", "duration_seconds" ≤ 22, "prompt_influence"}`, works on
-   the free plan, measured 2026-11-03). Keep generated files in `~/.config/clideo/sfx-generated/`; index that folder.
+2. **Generated with ElevenLabs** — the default generator (Matheus, 2026-11-05), when the library lacks a sound or
+   the user asks for generated SFX: `clideo sfx gen "<description>" OUT.wav --dur S` (`POST /v1/sound-generation`,
+   model `eleven_text_to_sound_v2`, 0.5–30 s, `--influence` 0–1, `--loop` for ambiences; `--dry-run` shows the body
+   and the cost). Cost per ElevenLabs' docs: 40 credits per second with `--dur` (official; the plan's monthly credits
+   are shared with narration). Write the description like a foley note — source, material, action, distance, room
+   ("dry single camera shutter click, close mic, no reverb"). Every generation is copied with a `.json` sidecar into
+   `~/.config/clideo/sfx-generated/`; run `clideo sfxlib index` on that folder so the next reel reuses it instead of
+   paying again. Check onset, tail and noise floor before use (the command prints onset/peak); decoded peaks can
+   exceed 0 dBFS, so set the level in the mix plan. **Sonilo** (`video-to-sfx`, §6) is optional: sound generated from
+   the video itself, worth paying only for long action-heavy picture.
 3. **Synthesized** (`clideo sfx whoosh|impact|pop`): own, royalty-free, shippable — the fallback with no library.
 
 ## 2. The catalogue
@@ -78,11 +85,12 @@ props.json --at S --plan audio-plan.json` (`broll-effects.md`).
 - Deliver with `clideo finalize`: spiky SFX-only mixes go through a peak limiter first so they reach −14 LUFS without
   clipping (measured: a typewriter clip came out −16.7 LUFS / +3.3 dBTP before, −14.3 / −1.5 after).
 
-## 6. Generated SFX matched to the picture (Sonilo), engineered by measurement
+## 6. Sound matched to the picture, engineered by measurement (ElevenLabs default, Sonilo optional)
 
-Approved on the Farm Aura sting and reel (2026-11-05; `examples/farm-aura/README.md` §6). Sonilo (`sonilo` CLI, skill
-`video-to-sfx`) generates sound for a video, optionally with a segmented action map. Free trials are 1–2 calls per
-endpoint, so measure first and spend one call:
+Approved on the Farm Aura sting and reel (2026-11-05; `examples/farm-aura/README.md` §6). The method is the measurement,
+not the generator. Default: generate each missing sound with `clideo sfx gen` and place it on the measured event.
+Optional: **Sonilo** (`sonilo` CLI, skill `video-to-sfx`, paid; its free trial is 1–2 calls per endpoint) generates a
+whole pass from the video with a segmented action map — measure first and spend one call:
 1. Measure the picture's events frame by frame (change peaks, luma peaks, per-element appearance) and write the action
    map on those times — contiguous segments from 0, each ≤ 200 chars ("huge cinematic explosion: deep sub-bass boom,
    bright burst of torn paper fragments").
@@ -90,7 +98,7 @@ endpoint, so measure first and spend one call:
 3. Measure the result (onsets, per-segment RMS/peak, spectral flatness for hiss) against the events. Keep what lands;
    re-cut its own grains onto events it missed (same timbre); move hits that drift (a stamp 0.16 s early was moved onto the
    measured settle); duck noisy bits it adds.
-4. `text-to-sfx` for single sounds the library lacks (a dry single camera shutter; a notification pop): check onset,
+4. `clideo sfx gen` (ElevenLabs) for single sounds the library lacks (a dry single camera shutter; a notification pop): check onset,
    tail and noise floor before use.
 5. Mix with linear gain to the loudness target plus a peak limiter — single-pass loudnorm is dynamic and flattens an
    explosion against silence. Balance by momentary loudness (400 ms): related sounds in one family (letter snaps and a

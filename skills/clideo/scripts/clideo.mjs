@@ -17,6 +17,7 @@
  *              [--no-despill] [--black-until S] [--black-strength K] [--preview PNG]
  *   clideo capture URL OUT.png [css_height] [css_width] [light]
  *   clideo sfx whoosh|impact|pop OUT.wav [--dur S] [--seed N]
+ *   clideo sfx gen "PROMPT" OUT.wav [--dur S] [--influence 0-1] [--loop] [--dry-run]   ElevenLabs sound generation
  *   clideo sfxlib index DIR...|find QUERY|pick CATEGORY|stats   private catalogue of your own SFX library
  *   clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   sound cues for a b-roll effect
  *   clideo lut index DIR|list|apply IN OUT --look NAME [--log CAMERA]|compare   LUT library (log → Rec.709 + looks)
@@ -152,7 +153,9 @@ const commands = {
     run("npx", ["remotion", "render", "src/clideo/index.ts", composition, resolve(out), `--props=${resolve(plan)}`, ...flags], ENGINE);
   },
   key: () => run(python[0], [...python.slice(1), script("key-clip.py"), ...rest]),
-  sfx: () => run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
+  sfx: () => rest[0] === "gen"
+    ? run(python[0], [...python.slice(1), script("sfx_gen.py"), ...rest.slice(1)])
+    : run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
   sfxlib: () => run(python[0], [...python.slice(1), script("sfxlib.py"), ...rest]),
   motion: () => run(process.execPath, [script("motion.mjs"), ...rest]),
   "broll-sfx": () => run(process.execPath, [script("broll-sfx.mjs"), ...rest]),
