@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Farm Aura sting: golden-ratio lockup measured on ink; engineered sound design (one segmented Sonilo video-to-sfx pass realigned to measured events, notification-pop sound identity, no hiss bed, linear gain + limiter).
 - Farm Aura sting: grain and TV look dissolve into a solid resting frame as the slogan arrives, with a soft low whoosh; the sting's audio is peak-limited.
 - Farm Aura ending: the logo sting continues Noir Cut's own word assembly, then morphs each letter in place (word locked in Noir's box, no growth) through cut-paper typefaces to the official wordmark in the brand colour; TV look across the whole sting, fading out at the end; slogan holds to the last frame.
 - Farm Aura preset (`references/farm-aura.md`): the approved, posted cinematic founder edit — letterboxed 16:9, raw Snapchat-roast opening, B&W burst and blackout, cut-paper 0,01 % counter, accelerating beat-grid cuts, dead stop and drop, static-LUT grading (a per-frame luma key in Resolve flickered), sustained-silence voice cuts, Noir wordmark ending.
