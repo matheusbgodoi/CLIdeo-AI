@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.19.0 — 2026-11-05
 - `examples/farm-aura/`: complete archive of the approved Farm Aura reel and Keymatic sting (sources, edit plans, caption specs, timings, sound levels, mistakes); private media listed with hashes in `~/.config/clideo/farm-aura/manifest.json`.
 - Noir Cut as a style (`noir-cut.md`): recolour, keep Noir's own flow, lock the word box, morph letters in place to a brand wordmark, inpaint erased letters.
 - `sfx.md` §6: Sonilo generated SFX on a measured action map, engineered by measurement (realign, re-cut grains, linear gain + limiter, momentary-loudness families).
