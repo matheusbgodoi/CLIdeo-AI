@@ -15,10 +15,10 @@ Paths are relative to the directory `clideo mix` runs in (the project folder). E
 | `music` | object | none | Omit for a no-music mix |
 | `music.path` | path | required with `music` | Track (WAV) |
 | `music.offsetS` | seconds | `0` | Where the track starts playing: `dropInTrack − targetTime` |
-| `music.gainDb` | dB | `−7` | Bed level before ducking |
-| `music.duck` | bool | `true` | Sidechain-duck under the processed voice |
+| `music.gainDb` | dB | unset | Fixed bed gain (overrides the measured `bedLuUnderVoice`) |
+| `music.duck` | bool | `false` | Legacy sidechain ducking — off by default since 2026-11-04 (constant-bed rule) |
 | `music.duckRatio` / `music.duckThreshold` | number | `3` / `0.05` | Ducking strength (see Music) |
-| `music.bedLuUnderVoice` | LU | unset | Constant bed instead of ducking: the gain is measured so the music sits this far under the voice (create mode uses 16; create-music.md) |
+| `music.bedLuUnderVoice` | LU | `15` (with a voice) | Constant bed: the gain is measured once so the music sits this far under the voice (create mode uses 16; create-music.md) |
 | `music.fadeInS` / `music.fadeOutS` | seconds | `0.3` / `0.8` | Fades at the start and end of the mix |
 | `clips[]` | array | `[]` | B-roll audio: `{path, atS, durS, fromS = 0, gainDb = −18}` — `atS` reel time, `fromS` clip time, `durS` required |
 | `sfx[]` | array | `[]` | `{path \| sfx (catalogue id) \| find + category + seed, atS, align?, peakDb? \| gainDb = −14, rate?, durS?, fadeInS?, fadeOutS?}` — sfx.md §4 |
@@ -36,7 +36,8 @@ Extract the voice from the cut losslessly (`pcm_s24le`, 48 kHz) and keep it sepa
 - Matheus's taste: clean trap / hip-hop instrumentals, often "slowed" (e.g. "Tell Em" slowed, "Ransom" instrumental). Find with the `youtube-downloader` MCP or `yt-dlp "ytsearch10:<query>"`; prefer high-view instrumental uploads, no vocals.
 - **Find the drop**: momentary loudness / low-end RMS per 100 ms; the drop is the largest sustained jump (e.g. +55 dB in 20–120 Hz at 7.55 s).
 - **Sync the drop** to the reel's biggest visual beat (reveal, flash, first item): `offsetS = dropInTrack − targetTime` (example: 7.55 − 4.20 → start the track at 3.35 s so the drop hits the Superman flash).
-- **Level**: `"gainDb": -7, "duck": true, "duckRatio": 3, "duckThreshold": 0.05` left a trap bed ~12.5 LU under continuous speech. A strong duck (ratio 5, thr 0.03) left it 19.5 LU under — inaudible on a phone. Measure the ducked stem; aim 12–14 LU below the voice.
+- **Level — constant bed, never ducking (Matheus's rule, 2026-11-04, every reel and film):** the music sits at one fixed level for the whole piece, low enough that it never fights the voice. Use `"duck": false` with `"bedLuUnderVoice"` (start at 14–16 LU under the voice and measure). No pumping, no dips between phrases, no rises in the gaps. Deliberate editorial effects that the user asked for — a full stop of the track on a climax with a reverb wash, the drop coming back — are cuts, not level automation, and stay allowed.
+- Historical (ducked mixes, superseded): `"gainDb": -7, "duck": true, "duckRatio": 3, "duckThreshold": 0.05` left a trap bed ~12.5 LU under continuous speech; ratio 5 / thr 0.03 left it 19.5 LU under — inaudible on a phone.
 - Fade in 0.3 s, fade out 0.8 s.
 - **Rights**: commercial tracks can get the reel muted or demoted on Instagram. Always also deliver a **version without music** so the track can be added from Instagram's own library at the same drop.
 

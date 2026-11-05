@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Farm Aura preset (`references/farm-aura.md`): the approved, posted cinematic founder edit — letterboxed 16:9, raw Snapchat-roast opening, B&W burst and blackout, cut-paper 0,01 % counter, accelerating beat-grid cuts, dead stop and drop, static-LUT grading (a per-frame luma key in Resolve flickered), sustained-silence voice cuts, Noir wordmark ending.
+- Captions keep one fixed place: `CaptionCard` no longer drifts the whole card upward while it fills; only each word rises into its own slot. The old settle stays behind `settle` (off). Rule from Matheus, 2026-11-04.
+- Music is a constant bed in every reel and film (never ducked or automated); deliberate stops/drops stay editorial cuts. `SKILL.md`, `audio.md` and `viral-split.md` updated.
 - Golden Hour Anime: shared low-greeting action keeps the elbow outside the shoulder throughout approach and return, with depth-foreshortened joints and a rounded silhouette. Fixes the inward elbow from selecting the lowest 2-D IK solution in the product-carousel film. Invalid contacts fail explicitly rather than stretching the arm.
 - Backport the accepted coffee correction: same-side handle grip, wrapped fingers and thumb, cup pitch and mouth contact. Existing phone, rope and wave poses keep their defaults.
 - Add gesture regression tests and rig panels for both contact sides and cup phases. Character fixes now explicitly require repository updates and selective propagation to installed copies, not only a local film patch.

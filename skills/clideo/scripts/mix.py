@@ -8,9 +8,8 @@ plan.json
 {
   "duration": 57.057,
   "voice": {"path": "cut_voice.wav", "level": true},
-  "music": {"path": "track.wav", "offsetS": 3.35, "gainDb": -7, "duck": true,
-            "fadeInS": 0.3, "fadeOutS": 0.8, "duckRatio": 3, "duckThreshold": 0.05},
-  (constant bed instead: "duck": false, "bedLuUnderVoice": 16 — gain measured so the music sits 16 LU under the voice)
+  "music": {"path": "track.wav", "offsetS": 3.35, "bedLuUnderVoice": 15, "fadeInS": 0.3, "fadeOutS": 0.8},
+  (default: a CONSTANT bed 15 LU under the voice — never ducked; legacy ducking only with an explicit "duck": true)
   "clips": [{"path": "broll.mp4", "atS": 2.98, "fromS": 2.23, "durS": 1.3, "gainDb": -18}],
   "sfx":   [{"path": "whoosh.wav", "atS": 7.68, "gainDb": -14},
             {"sfx": "whoosh-04", "atS": 4.3, "peakDb": -10},              # from the private catalogue (sfxlib.py)
@@ -29,11 +28,9 @@ relative to the current directory (run it from projects/<reel-id>/).
 
 Voice "level": high-pass 80 Hz -> breath gate (-12 dB between words) -> gentle
 dynaudnorm (max gain 4x) -> 3:1 compressor -> limiter at -1.5 dBFS, so the voice is even and never
-clips. Music is ducked under the (processed) voice with sidechaincompress.
-Aim for the ducked music ~12-14 LU below the voice: with nearly continuous
-speech a strong ratio keeps it ducked all the time and it disappears on a
-phone (measured: ratio 5 / thr 0.03 left it 19.5 LU under the voice;
-gain -7 dB / ratio 3 / thr 0.05 gave ~12.5 LU on a trap bed).
+clips. Music is a constant bed (rule since 2026-11-04): one gain for the whole mix, measured so it
+sits "bedLuUnderVoice" (default 15) LU under the voice; no ducking, no level automation.
+An explicit "duck": true keeps the legacy sidechain ducking for old plans.
 Loudness normalisation is NOT done here: run finalize.sh on the muxed video
 (-14 LUFS, TP <= -1) once, at the end.
 """
@@ -123,6 +120,8 @@ def main():
     m = plan.get("music")
     if m:
         mi = inp(m["path"], ["-ss", str(m.get("offsetS", 0))])
+        if v and not m.get("duck") and "gainDb" not in m and m.get("bedLuUnderVoice") is None:
+            m["bedLuUnderVoice"] = 15                  # default constant bed (never ducked)
         if m.get("bedLuUnderVoice") is not None:   # constant bed: no ducking, level set once from measured loudness
             m["duck"] = False
             if not v:
@@ -132,7 +131,7 @@ def main():
         fade_out_start = max(0, dur - m.get("fadeOutS", 0.8))
         c = (f"[{mi}:a]{fmt},atrim=0:{dur},asetpts=PTS-STARTPTS,volume={db(m.get('gainDb', -7))},"
              f"afade=t=in:d={m.get('fadeInS', 0.3)},afade=t=out:st={fade_out_start}:d={m.get('fadeOutS', 0.8)}")
-        if m.get("duck", True):
+        if m.get("duck", False):
             chains.append(c + "[mus]")
             chains.append(f"[mus][key]sidechaincompress=threshold={m.get('duckThreshold', 0.05)}:ratio={m.get('duckRatio', 3)}"
                           ":attack=40:release=450:makeup=1[musd]")

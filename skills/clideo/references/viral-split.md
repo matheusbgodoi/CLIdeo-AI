@@ -24,7 +24,7 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 - **Captions**: one baseline at y 1000 for every card (`CaptionTrack anchor`); `serifFont: "chamberi"`; hook palette `orange`; CTA accent `#E8825F`; about 5 editorial lines per minute, never two in a row (the reference reel's density) [H].
 - **Top panel**: badge at y 446, subject centred ≈ y 650; keyed subjects on the speaker's own room blurred (`scale 1.35, blur 30px, brightness .62`); page b-roll with spotlight + underline on the line being spoken.
 - **Transitions**: cubic in-out ease over 450 ms, panel slides from the top edge; inside a continuous split a new panel enters with `rise`, or `cut` when it brings its own flash.
-- **Audio**: voice chain on (`level: true`); trap / hip-hop instrumental slowed, `gainDb −7`, `duck` with `duckRatio 3`, `duckThreshold 0.05` (≈ 12.5 LU under the voice), `fadeInS 0.3`, `fadeOutS 0.8`, `offsetS = dropInTrack − revealTime`; whoosh −14 dB on hard mode changes, soft whoosh −16/−17 dB on panel swaps, impact −10 dB on the reveal; b-roll clip audio −16 to −20 dB; final −14 LUFS, TP −1.5.
+- **Audio**: voice chain on (`level: true`); trap / hip-hop instrumental slowed, a constant bed: `duck: false`, `bedLuUnderVoice` 14–16 (audio.md; ducking retired 2026-11-04), `fadeInS 0.3`, `fadeOutS 0.8`, `offsetS = dropInTrack − revealTime`; whoosh −14 dB on hard mode changes, soft whoosh −16/−17 dB on panel swaps, impact −10 dB on the reveal; b-roll clip audio −16 to −20 dB; final −14 LUFS, TP −1.5.
 - **Delivery**: `~/Desktop/<title> - final.mp4` + `<title> - no music.mp4` (file names in the user's language: Matheus gets `<title> - sem musica.mp4`), 1080×1920 H.264 yuv420p.
 
 ## 3. Build it
@@ -59,6 +59,6 @@ The author's notes on the first cut of that reel, now part of the preset ("esse 
 - **Audio**: declip camera audio that clips, match phrase loudness, breath gate (audio.md).
 - **Captions stay CRIAs** (the author, 2026-11-04): the running track is always his CRIAs track (enough contrast over whatever is behind the seam); a cartoon/punch caption (`PunchCaptions`) only on a few attention-grabbing words; **a caption never covers the best animation** (a 3-line hook card hid the money shot of the "cirurgia" hook) — shorten or hide it there.
 - **SFX: very few, frame-exact** (the author hated 87 effects in one reel: too many, repeated, mistimed): one per big visual event at most, on its exact frame (a swipe, a title slam, a dive); never generated in bulk from scene event lists.
-- **Music: an audible constant bed that fits the topic**; duck gently once, no pumping duck that goes up and down.
+- **Music: an audible constant bed that fits the topic**; one fixed level, never ducked (audio.md).
 - **Film references show the wide scene with the characters** (Tony Stark with both AIs), not a close-up of an effect.
 Composition, spec and audio plan: `examples/calendario-2030/`.

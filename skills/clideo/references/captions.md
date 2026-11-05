@@ -107,7 +107,7 @@ Spec fields (`clideo plan` = `scripts/make-plan.mjs`):
 
 ## 5. Motion and timing
 
-- Word entrance on its own timestamp: opacity 0→1, blur 0.12 em→0, slide 0.35 em from `enterFrom` (default `bottom`), 0.24 s, ease-out cubic; hero also scales 1.1→1. The block drifts into place as it fills.
+- Word entrance on its own timestamp: opacity 0→1, blur 0.12 em→0, slide 0.35 em from `enterFrom` (default `bottom`), 0.24 s, ease-out cubic; hero also scales 1.1→1. **The card itself never moves** (rule set by Matheus, 2026-11-04): it is laid out for all its words from the first frame and stays in its fixed place; only each new word rises into its own slot. The old MOGRT-style settle, where the whole line climbs a little with every word, is legacy (`settle` on `CaptionCard`) and is not used.
 - Cards hard-cut to the next card. A card followed by a pause holds 600 ms after its last word, then fades out in 0.14 s.
 - Minimum holds: hook ≥ 1.2 s after its keyword starts; editorial/cta ≥ 350 ms after the last word; any card ≥ 400 ms. A hold delays the next card; words already spoken appear at once (`showStartMs` > `startMs`). `check-plan` warns when a card is delayed > 1.5 s — then shorten the hook/editorial block instead.
 - Never two spoken-caption cards on screen at once. An independent `openingHook` may coexist with simple speech captions in a separately protected region.

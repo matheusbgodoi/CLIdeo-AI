@@ -24,7 +24,7 @@ Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/cl
 
 ## Defaults
 **Default preset for viral talking-head shorts: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it for that intent unless the user names another style; ads and long-form follow their own brief. Its retention rules (§6, from the posted "calendário 2030" reel): when a demonstration needs it, what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; `BrushTitle` for a sketchbook title phrase, `ScalpelTitle` for Spot Ink model-internals lines (`references/spot-ink.md`); no dead air (breaths at block heads trimmed).
-Captions in the spoken language (`references/language.md`) · viral opening `openingHook` + `simple` speech; explicit verbatim/legacy track `hook → simple`; then `editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" ("com animação") → drawn panels: on tech/AI topics **Spot Ink v2** (isometric 3D in boiling ink, two spot colours, energy entities, ease-and-whizz cameras; `references/spot-ink.md`, approved 2026-11-03), otherwise sketchbook (`references/animated-broll.md`); an explicitly requested sketch style keeps sketchbook · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music bed ducked ~12.5 LU under the voice with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
+Captions in the spoken language (`references/language.md`) · viral opening `openingHook` + `simple` speech; explicit verbatim/legacy track `hook → simple`; then `editorial (impact) → simple → cta` · `serifFont: "chamberi"` · full-frame on the problem, split screen (b-roll on top, gradient seam) when the speaker points up / says "this one" · CTA close-up · "with animation" ("com animação") → drawn panels: on tech/AI topics **Spot Ink v2** (isometric 3D in boiling ink, two spot colours, energy entities, ease-and-whizz cameras; `references/spot-ink.md`, approved 2026-11-03), otherwise sketchbook (`references/animated-broll.md`); an explicitly requested sketch style keeps sketchbook · GitHub mark + `owner / name` badges for repos (never URLs) · voice leveled, music as a **constant bed** (never ducked or automated; `references/audio.md`) with the drop on the biggest beat · −14 LUFS · deliver to `~/Desktop` plus a no-music version, file names and hand-off in the user's language.
 
 ## Workflow (details: references/workflow.md)
 0. **Preflight** — `clideo version --check` (newer release → tell the user, offer `clideo update`; references/releases.md); first time on a machine: `clideo setup` (engine workspace with pinned Remotion, Python venv, fonts, type-check); afterwards `clideo setup --skip-pip`. Probe the take; stop if it has burned captions/watermarks.
@@ -56,7 +56,7 @@ clideo sfxlib index "<sfx folder>" · find "whoosh short" · stats              
 clideo render Screen3D|Typewriter props.json clip.mp4 --muted                         # b-roll effects (broll-effects.md)
 clideo broll-sfx screen3d|typewriter props.json --at S --plan audio-plan.json         # their sound cues
 clideo motion list · render SPEC OUT · import ID SOURCE · resolve ID · cues EVENTS --out CUES   # approved motion (approved-motion.md)
-clideo mix audio-plan.json mix.wav        # voice leveling + ducked music + clips + sfx (catalogue ids, aligned)
+clideo mix audio-plan.json mix.wav        # voice leveling + constant music bed + clips + sfx (catalogue ids, aligned)
 clideo retention final.mp4 --words words_final.json --lang pt   # hook, pace, pauses, re-hook, length
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
 clideo sheet final.mp4 sheet.png 10
@@ -75,7 +75,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Need | Read |
 |---|---|
 | Prompt intent, autonomous capability choice, complementary opening and automatic protected placement | `references/edit-intent.md` → `references/dual-hook.md` (+ `references/dual-hook-evidence.md`) |
-| Default edit recipe; stage-by-stage procedure, artifacts and delivery | `references/viral-split.md`; `references/workflow.md` |
+| Default edit recipe; stage-by-stage procedure, artifacts and delivery; "edit farm aura" (cinematic letterboxed founder edit) | `references/viral-split.md`; `references/workflow.md`; `references/farm-aura.md` |
 | Spoken language, pt-BR specifics, adding a language | `references/language.md` |
 | Choosing moments, cut rules, pacing; horizontal take → vertical face tracking | `references/cutting.md`; `references/reframe.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
