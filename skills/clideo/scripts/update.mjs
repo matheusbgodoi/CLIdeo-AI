@@ -36,7 +36,7 @@ export async function latestRelease() {
   // GitHub hides private repositories behind 404. Let gh use its existing credentials; never read tokens.
   if (!release) {
     const result = spawnSync("gh", ["api", "--hostname", "github.com", endpoint], {
-      encoding: "utf8", timeout: 4000, maxBuffer: 1024 * 1024,
+      encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 4000, maxBuffer: 1024 * 1024,
       env: { ...process.env, GH_PROMPT_DISABLED: "1" },
     });
     if (result.error || result.status !== 0) return null;
