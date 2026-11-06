@@ -10,7 +10,7 @@
  * without asking: CLIDEO_AUTO_UPDATE=1 (off by default: an update in the middle of someone's work is a surprise).
  */
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,7 +46,9 @@ export async function latestRelease() {
   const out = { tag: release.tag_name, url: release.html_url,
     notes: typeof release.body === "string" ? release.body.slice(0, 4000) : "", checkedAt: Date.now() };
   try {
-    mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify(out));
+    mkdirSync(dirname(CACHE), { recursive: true });
+    if (existsSync(CACHE)) chmodSync(CACHE, 0o600);
+    writeFileSync(CACHE, JSON.stringify(out), { mode: 0o600 });
   } catch {} // Cache failures must not hide a successfully discovered release.
   return out;
 }

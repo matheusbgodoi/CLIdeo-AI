@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -38,6 +38,7 @@ function checkRelease(t, { status = 404, gh = true, ghStatus = 0, ghRelease = RE
   const cache = join(temp, "clideo/update-check.json");
   const args = join(temp, "gh-args.json");
   return { ...result, cached: existsSync(cache) ? JSON.parse(readFileSync(cache, "utf8")) : null,
+    cacheMode: existsSync(cache) ? statSync(cache).mode & 0o777 : null,
     ghArgs: existsSync(args) ? JSON.parse(readFileSync(args, "utf8")) : null };
 }
 
@@ -104,4 +105,12 @@ test("invalid authenticated responses cannot poison the cache", (t) => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /could not check GitHub releases/);
   assert.equal(result.cached, null);
+});
+
+test("authenticated metadata stays private in new and existing cache files", (t) => {
+  for (const options of [{}, { cached: { tag: "v98.0.0", checkedAt: 1 } }]) {
+    const result = checkRelease(t, options);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.cacheMode, 0o600);
+  }
 });
