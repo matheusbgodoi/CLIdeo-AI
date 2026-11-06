@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.1 — 2026-11-06
+
+- Discover private GitHub releases through the existing authenticated `gh` CLI when anonymous release discovery fails. Public repositories retain the anonymous path; release checks never read or print credentials or change repository visibility.
+- Report inaccessible release metadata as an access/network check failure, rather than claiming no release exists. Cache only successful results, preserve previous cached notices on failure, and prevent `update` from reporting up to date when the latest release cannot be determined.
+- [Regression and integration validation](docs/validation-0.23.1.md).
+
 ## 0.23.0 — 2026-11-06
 
 - Add `clideo doctor`: focused, read-only dependency preflight for planning, rendering, transcription and mixing, with actionable JSON results and failure exit statuses. No setup, release checks, browsers or model downloads. Route agents through preflight rather than repeating setup on an active shared workspace. Existing edit/render behavior is unchanged.
