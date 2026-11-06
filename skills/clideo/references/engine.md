@@ -14,6 +14,8 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 - Animation runtime: `setup` installs `playwright-core@1.63.0` into `~/.cache/clideo/animate` (once); `clideo animate` puts a shim first on `NODE_PATH` so the vendored toolkit's `require("playwright")` drives the installed Chrome/Chromium (`CHROME_BIN` overrides). No Playwright browser download.
 - Needs: ffmpeg/ffprobe, Node ≥ 18 with npm, Python ≥ 3.10, Google Chrome or Chromium for `capture` and drawn panels. Nothing else is cloned or installed.
 
+The `reverse` workflow additionally uses the existing Pillow dependency and runs entirely through native Python/FFmpeg; no browser or HyperFrames package is used. Its JSON layer renderer is separate from the existing Remotion compositions (reverse.md).
+
 ## Update and uninstall
 - Update: pull the repository (or use npx) and run `install` again, then `clideo setup --skip-pip`. `install` refuses to run from the installed copy itself.
 - `clideo uninstall` removes `~/.agents/skills/clideo` and its links; the engine workspace and the venv stay. Install options: `--agents-dir`, `--claude-dir`, `--codex-dir`.
@@ -28,6 +30,7 @@ clideo setup --skip-pip                     # later: refresh the engine only (ad
 | `silences` | `silences.py` | `IN OUT.json [--db -35] [--min 0.5] [--pad 0.08] [--words words.json]` — silences with their measured valley (`cutAt`), every clean gap ≤ −38 dB from 30 ms (`valleys`, labelled with the words around) and speech blocks; never inside a word |
 | `denoise` | `denoise.py` | `IN OUT [--engine deepfilter\|rnnoise] [--strength 12] [--report]` / `--install` — AI voice noise reduction (DeepFilterNet3 in its own venv `$CLIDEO_DENOISE_VENV`, default `~/.cache/clideo/venv-denoise`; RNNoise fallback); video in → video out with the cleaned voice (denoise.md) |
 | `reframe` | `reframe.py` | `IN OUT.mp4 [--aspect 9:16\|4:5\|1:1] [--face-y 0.38] [--zoom 1.0] [--smooth 0.35] [--deadzone PX] [--hold 1.0] [--subject auto\|largest\|center\|speaking] [--size native\|1080x1920] [--path p.json] [--path-only] [--from-path p.json]` — face-tracking crop (reframe.md) |
+| `reverse` | `reference.py` + `reference/` | `start VIDEO PROJECT` · `events VIDEO --out JSON [--roi x,y,w,h]` · `frames VIDEO OUTDIR --range A,B [--roi]` · `ink VIDEO --out JSON [--frame 0] [--roi]` · `extract VIDEO OUT.mp4 --range A,B [--roi]` · `check PROJECT` · `render PROJECT OUT.mp4` · `compare REFERENCE CANDIDATE OUTDIR [--roi] [--side 320]` — native local reconstruction; see reverse.md |
 | `analyze` | `analyze.py` | `VIDEO OUTDIR [--lang en] [--no-transcript] [--no-ocr] [--model medium] [--cut-score 0.2] [--sample-fps 2]` — shots, pace, palette, motion, on-screen text, loudness/BPM, transcript → report.md + analysis.json + sheets (analyze.md) |
 | `dub` | `dub.py` | `prepare VOICE segments.json --lang pt --to en` · `voice segments.json OUTDIR --engine say\|elevenlabs\|command [--voice] [--lang]` · `words dub.wav words_dub.json --lang en --segments segments.json` · `mix ORIGINAL dub.wav OUT.wav [--separate \| --plan audio-plan.json --root DIR]` (dub.md) |
 | `version` / `update` | `update.mjs` | `version [--check]` · `update [vX.Y.Z]` — releases (releases.md) |
