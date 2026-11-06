@@ -8,6 +8,7 @@
  *
  *   npx github:matheusbgodoi/CLIdeo-AI install        skill -> ~/.agents/skills + Claude Code/Codex links
  *   clideo setup [--engine DIR] [--from-old DIR]   engine workspace + fonts + Python venv + tsc
+ *   clideo doctor [--for plan|render|transcribe|mix] [--json]   read-only dependency preflight
  *   clideo plan --words W --spec S --out P [--media M]   caption plan from word timestamps
  *   clideo check PLAN                              validate the caption timeline
  *   clideo transcribe IN OUT.json [--lang pt] [--model medium]   word timestamps (+ probability)
@@ -54,6 +55,7 @@ import { fileURLToPath } from "node:url";
 import { animateNodePath } from "./animate-runtime/runtime.mjs";
 import { ENGINE, python as clideoPython } from "./paths.mjs";
 import { notice, update, version } from "./update.mjs";
+import { doctor } from "./doctor.mjs";
 
 const NAME = "clideo";
 const SOURCE_SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -145,6 +147,7 @@ const uninstall = () => {
 const commands = {
   install,
   uninstall,
+  doctor: () => { process.exitCode = doctor(rest); },
   setup: () => run(process.execPath, [script("setup.mjs"), ...rest]),
   plan: () => run(process.execPath, [script("make-plan.mjs"), ...rest]),
   check: () => run(process.execPath, [script("check-plan.mjs"), ...rest]),
@@ -185,9 +188,9 @@ const commands = {
   create,
 };
 
-notice(command);
+if (command !== "doctor") notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

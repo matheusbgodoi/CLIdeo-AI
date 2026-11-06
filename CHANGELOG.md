@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 — 2026-11-06
+
+- Add `clideo doctor`: focused, read-only dependency preflight for planning, rendering, transcription and mixing, with actionable JSON results and failure exit statuses. No setup, release checks, browsers or model downloads. Route agents through preflight rather than repeating setup on an active shared workspace. Existing edit/render behavior is unchanged.
+
 ## 0.22.0 — 2026-11-06
 
 - Native `clideo reverse` reference reconstruction: start, source-rate events/flash candidates, consecutive full-resolution frame/ROI strips, ink bounds, cropped subclips with provenance, editable local layer projects, validation, Pillow/FFmpeg rendering and every-frame spatial/cut/duration/audio comparison. Keeps rational fps and picture-owned duration; rejects VFR reconstruction and existing destinations.

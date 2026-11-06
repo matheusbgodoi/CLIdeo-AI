@@ -7,6 +7,7 @@ The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` 
 
 ```bash
 clideo setup [--skip-pip] [--engine DIR]
+clideo doctor --for plan|render|transcribe|mix [--media] [--transcriber faster|mlx] [--json]  # read-only dependency checks, no setup/render/browser/model download
 clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
 clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
@@ -39,6 +40,8 @@ clideo create TOOL [args]                           # create mode: tts, eleven_w
 ```
 
 Every flag and default: [`references/engine.md`](../../skills/clideo/references/engine.md).
+
+Run `clideo doctor --for <workflow> --json` before a costly stage or when diagnosing an installation. The default workflow is `plan`, which needs no engine or Python. Add `--media` when planning with media duration. Transcription defaults to the `faster` backend; select `--transcriber mlx` for that engine. Exit status is 0 for dependency checks passed, 1 for missing/broken dependencies, 2 for invalid arguments. This does not validate project inputs, model weights, GPU support, fonts or browser authorization. Resolve only the reported dependencies; do not repeat setup over an active shared workspace.
 
 ## Documentation map
 

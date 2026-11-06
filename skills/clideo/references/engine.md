@@ -4,7 +4,8 @@
 ```bash
 npx github:matheusbgodoi/CLIdeo-AI install     # skill -> ~/.agents/skills/clideo + links in ~/.claude/skills and ~/.codex/skills
 clideo setup                                # engine workspace + fonts + Python venv + tsc (+ animation runtime)
-clideo setup --skip-pip                     # later: refresh the engine only (add --skip-animate to skip the animation runtime)
+clideo doctor --for render --json           # later: inspect dependencies without modifying the workspace
+clideo setup --skip-pip                     # only for an engine-source update, in a safe workspace (add --skip-animate to skip animation runtime)
 ```
 - `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/CLIdeo-AI`.
 - Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`, `setup --engine DIR`) — a Remotion project made from `engine/remotion/` (`package.json` with pinned `remotion`, `@remotion/cli`, `react`, `typescript`, `esbuild`; `tsconfig.json`), the engine in `src/clideo/`, media in `public/`, reel work folders in `reels/<reel-id>/`. `src/clideo/projects/` (per-reel compositions) and `public/` are preserved on every setup; `npm install` runs only when the pinned dependencies change.
@@ -34,6 +35,7 @@ The `reverse` workflow additionally uses the existing Pillow dependency and runs
 | `analyze` | `analyze.py` | `VIDEO OUTDIR [--lang en] [--no-transcript] [--no-ocr] [--model medium] [--cut-score 0.2] [--sample-fps 2]` — shots, pace, palette, motion, on-screen text, loudness/BPM, transcript → report.md + analysis.json + sheets (analyze.md) |
 | `dub` | `dub.py` | `prepare VOICE segments.json --lang pt --to en` · `voice segments.json OUTDIR --engine say\|elevenlabs\|command [--voice] [--lang]` · `words dub.wav words_dub.json --lang en --segments segments.json` · `mix ORIGINAL dub.wav OUT.wav [--separate \| --plan audio-plan.json --root DIR]` (dub.md) |
 | `version` / `update` | `update.mjs` | `version [--check]` · `update [vX.Y.Z]` — releases (releases.md) |
+| `doctor` | `doctor.mjs` | `[--for plan\|render\|transcribe\|mix] [--media] [--transcriber faster\|mlx] [--json]` — read-only dependency preflight; default `plan`; `--media` additionally checks ffprobe. Exit 0 passes, 1 means missing/broken dependencies, 2 invalid arguments. Never installs, renders, checks releases, opens browsers or downloads models. Does not prove project, model, GPU or font readiness. |
 | `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo`, `Screen3D`, `Typewriter` (b-roll clips sized by their props) or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
 | `key` | `key-clip.py` | `IN OUT.webm [--mode green\|white\|black (green)] [--start S (0)] [--end S] [--strength K (1.0)] [--no-despill] [--black-until S (0)] [--black-strength K (2.0)] [--preview PNG]` |
 | `capture` | `capture-page.sh` | `URL OUT.png [css_height (3600)] [css_width (1100)] [light]` — 2× density, dark unless `light`; Chrome from `$CHROME_BIN`, else Google Chrome / chromium on PATH |
