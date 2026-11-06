@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.23.0 — 2026-11-06
 
 - Add `clideo doctor`: focused, read-only dependency preflight for planning, rendering, transcription and mixing, with actionable JSON results and failure exit statuses. No setup, release checks, browsers or model downloads. Route agents through preflight rather than repeating setup on an active shared workspace. Existing edit/render behavior is unchanged.
 
