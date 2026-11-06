@@ -26,16 +26,29 @@ export const newer = (a, b) => { const x = parse(a), y = parse(b); for (let i = 
 const readCache = () => { try { return JSON.parse(readFileSync(CACHE, "utf8")); } catch { return null; } };
 
 export async function latestRelease() {
+  const endpoint = `repos/${REPO}/releases/latest`;
   const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 4000);
+  let release;
   try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { accept: "application/vnd.github+json", "user-agent": "clideo" }, signal: ctrl.signal });
-    if (r.status === 404) return { tag: null, none: true };   // not cached: a first release may still be propagating
-    if (!r.ok) return null;
-    const j = await r.json();
-    const out = { tag: j.tag_name, url: j.html_url, notes: (j.body || "").slice(0, 4000), checkedAt: Date.now() };
+    const r = await fetch(`https://api.github.com/${endpoint}`, { headers: { accept: "application/vnd.github+json", "user-agent": "clideo" }, signal: ctrl.signal });
+    if (r.ok) release = await r.json();
+  } catch {} finally { clearTimeout(timer); }
+  // GitHub hides private repositories behind 404. Let gh use its existing credentials; never read tokens.
+  if (!release) {
+    const result = spawnSync("gh", ["api", "--hostname", "github.com", endpoint], {
+      encoding: "utf8", timeout: 4000, maxBuffer: 1024 * 1024,
+      env: { ...process.env, GH_PROMPT_DISABLED: "1" },
+    });
+    if (result.error || result.status !== 0) return null;
+    try { release = JSON.parse(result.stdout); } catch { return null; }
+  }
+  if (!release || typeof release.tag_name !== "string" || !release.tag_name || typeof release.html_url !== "string") return null;
+  const out = { tag: release.tag_name, url: release.html_url,
+    notes: typeof release.body === "string" ? release.body.slice(0, 4000) : "", checkedAt: Date.now() };
+  try {
     mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify(out));
-    return out;
-  } catch { return null; } finally { clearTimeout(timer); }
+  } catch {} // Cache failures must not hide a successfully discovered release.
+  return out;
 }
 
 /** Called before every command: never blocks, never fails. */
@@ -55,8 +68,7 @@ export async function version(args) {
   const v = localVersion();
   if (!args.includes("--check")) { console.log(v); return; }
   const r = await latestRelease();
-  if (!r) { console.log(`${v} (could not reach GitHub to check for releases)`); return; }
-  if (r.none) { console.log(`${v} — no release published yet`); return; }
+  if (!r) { console.log(`${v} (could not check GitHub releases; verify network and repository access with gh auth status)`); return; }
   if (newer(r.tag, v)) console.log(`${v} installed — ${r.tag} available: run \`clideo update\`\n${r.url}\n\n${r.notes}`);
   else console.log(`${v} — up to date (latest release ${r.tag})`);
 }
@@ -74,7 +86,9 @@ export function updateTarget({ asked, latest, cached, installed }) {
 
 export async function update(tag) {
   const run = (cmd, a) => { console.log(`$ ${cmd} ${a.join(" ")}`); const r = spawnSync(cmd, a, { stdio: "inherit" }); if (r.status !== 0) throw new Error(`${cmd} exited with ${r.status}`); };
-  const target = updateTarget({ asked: tag, latest: tag ? null : await latestRelease(), cached: readCache(), installed: localVersion() });
+  const latest = tag ? null : await latestRelease();
+  const target = updateTarget({ asked: tag, latest, cached: readCache(), installed: localVersion() });
+  if (!target && !latest?.tag) throw new Error("Could not determine the latest release; verify network and repository access with gh auth status.");
   if (!target) { console.log(`${localVersion()} — up to date`); return; }
   run("npx", ["-y", `github:${REPO}#${target}`, "install"]);
   const installed = join(process.env.CLIDEO_AGENTS_DIR || join(homedir(), ".agents", "skills"), "clideo", "scripts", "clideo.mjs");

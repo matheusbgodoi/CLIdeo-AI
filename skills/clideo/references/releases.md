@@ -13,6 +13,14 @@ progress.
   `CLIDEO_AUTO_UPDATE=1` applies releases without asking (off by default).
 - `clideo update [vX.Y.Z]` installs the latest (or that) release with the bundled installer and refreshes the engine
   (`clideo setup --skip-pip`). Projects, the engine workspace, the venv and private profiles are kept.
+- Public release discovery uses the anonymous GitHub API first. If it fails, CLIdeo tries `gh api --hostname github.com`
+  with the CLI's existing authentication and no interactive prompts. Private repositories need an installed, authenticated
+  `gh` with repository access (`gh auth status` helps diagnose access); credentials are never read or printed by CLIdeo.
+  Both attempts have bounded timeouts. A failed check does not establish that no release exists and does not replace a
+  successful cached result. Without a known update target, `update` fails rather than claiming the installation is current.
+- Release metadata access and package download access are separate: the existing `npx github:...#vX.Y.Z install` path
+  still needs npm/Git access to a private repository. The `gh` fallback does not configure Git credentials. Updating also
+  refreshes engine sources, so coordinate active work before running it.
 
 ## Cutting a release (maintainers)
 1. Versions agree: `package.json` and `skills/clideo/VERSION` (the test suite fails otherwise); the top CHANGELOG
