@@ -14,4 +14,4 @@ The doctor command bypasses release notices, including detached refresh or autom
 
 These checks do not prove model weights, GPU support, fonts, browser authorization or project-input readiness. Existing rendering still uses its configured Remotion runtime. No rendering engine or caption/audio behavior was changed, so no visual equivalence or render-speed claim is made.
 
-Only the changed skill files are needed for a local installation: `scripts/clideo.mjs`, `scripts/doctor.mjs`, `SKILL.md`, and `references/engine.md`. Verify the installed originals match the base revision before copying. Preserve shared engine sources, media and compositions; do not run setup to apply this change.
+Only the changed skill files are needed for a local installation: `scripts/clideo.mjs`, `scripts/doctor.mjs`, `SKILL.md`, `references/engine.md`, and `references/workflow.md`. Verify the installed originals match the base revision before copying. Preserve shared engine sources, media and compositions; do not run setup to apply this change.

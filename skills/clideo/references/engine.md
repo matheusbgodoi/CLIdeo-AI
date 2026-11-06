@@ -4,7 +4,8 @@
 ```bash
 npx github:matheusbgodoi/CLIdeo-AI install     # skill -> ~/.agents/skills/clideo + links in ~/.claude/skills and ~/.codex/skills
 clideo setup                                # engine workspace + fonts + Python venv + tsc (+ animation runtime)
-clideo setup --skip-pip                     # later: refresh the engine only (add --skip-animate to skip the animation runtime)
+clideo doctor --for render --json           # later: inspect dependencies without modifying the workspace
+clideo setup --skip-pip                     # only for an engine-source update, in a safe workspace (add --skip-animate to skip animation runtime)
 ```
 - `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/CLIdeo-AI`.
 - Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`, `setup --engine DIR`) — a Remotion project made from `engine/remotion/` (`package.json` with pinned `remotion`, `@remotion/cli`, `react`, `typescript`, `esbuild`; `tsconfig.json`), the engine in `src/clideo/`, media in `public/`, reel work folders in `reels/<reel-id>/`. `src/clideo/projects/` (per-reel compositions) and `public/` are preserved on every setup; `npm install` runs only when the pinned dependencies change.

@@ -18,7 +18,7 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 
 ## 0. Preflight
 - Resolve intent and constraints (`edit-intent.md`): explicit request > profile > video type/platform. For a new viral short, plan a complementary headline and faithful spoken captions; persist `editingIntent`, `hookStrategy` and `openingHook` as documented in `dual-hook.md`. Ads, long-form and caption-only work do not inherit viral pacing automatically.
-- First run on a machine: `clideo setup` (creates the engine workspace with its pinned Remotion dependencies, the Python venv, fonts, type-checks). Later runs: `clideo setup --skip-pip` (refreshes the engine only).
+- Run `clideo doctor --for plan|render|transcribe|mix --json` for the next stage (choose one workflow; add `--media` for planning with media duration, `--transcriber mlx` for that backend). Resolve only reported missing dependencies. First installation uses `clideo setup`; refresh engine sources with `clideo setup --skip-pip` only when an engine update is needed and the shared workspace is safe to modify. Ordinary preflight does not rewrite engine sources.
 - A horizontal (16:9) take for a vertical reel: `clideo reframe` first (reframe.md), before cutting. Audible room noise: `clideo denoise` before the voice chain (denoise.md). A reference video from the user: `clideo analyze` and read its report before planning (analyze.md).
 - Probe the take: `ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of json <take>`. Note rotation, fps, audio.
 - If the take already has burned captions or a watermark, stop and say so (captions would collide).
