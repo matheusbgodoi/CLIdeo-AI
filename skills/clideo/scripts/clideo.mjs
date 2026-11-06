@@ -36,6 +36,7 @@
  *              frames, finish, qc, eleven_web
  *   clideo denoise IN OUT [--engine deepfilter|rnnoise] [--strength 12]   AI voice noise reduction
  *   clideo reframe IN OUT.mp4 [--aspect 9:16] [--zoom Z]          face-tracking 16:9 → vertical
+ *   clideo reverse start|frames|events|ink|check|render|compare ...   native reference reconstruction
  *   clideo analyze VIDEO OUTDIR                                   measured breakdown of a reference video
  *   clideo dub prepare|voice|words|mix ...                         dub an edit into another language
  *   clideo version [--check] · clideo update [vX.Y.Z]             releases (references/releases.md)
@@ -171,6 +172,7 @@ const commands = {
   denoise: () => run(python[0], [...python.slice(1), script("denoise.py"), ...rest]),
   reframe: () => run(python[0], [...python.slice(1), script("reframe.py"), ...rest]),
   dub: () => run(python[0], [...python.slice(1), script("dub.py"), ...rest]),
+  reverse: () => run(python[0], [...python.slice(1), script("reference.py"), ...rest]),
   analyze: () => run(python[0], [...python.slice(1), script("analyze.py"), ...rest]),
   version: () => version(rest),
   update: () => update(rest[0]).catch((e) => { console.error(`clideo update: ${e.message}`); process.exit(1); }),
@@ -186,6 +188,6 @@ const commands = {
 notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|dub|render|motion|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

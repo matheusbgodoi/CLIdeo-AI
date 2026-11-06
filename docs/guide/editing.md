@@ -46,3 +46,7 @@ Captions show exactly what was said, in the language it was said — never a tra
 - **Any other language**: captions work; connector rules are off until its word lists are added (one file, one test).
 
 Details: [`references/language.md`](../../skills/clideo/references/language.md).
+
+## Reconstruct a reference
+
+For "reverse-any-video" or an editable remake, follow [the native reverse workflow](../../skills/clideo/references/reverse.md). It adds source-rate frame/ROI/ink measurement, an editable scene/layer project, local rendering and every-frame comparison of picture, cuts, duration and audio lag. The agent reconstructs the actual content; the start command alone is not a completed remake. The existing analyze command remains useful for palette, OCR, transcript and editorial overview.

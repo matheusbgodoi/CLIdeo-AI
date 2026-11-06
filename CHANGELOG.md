@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 — 2026-11-06
+
+- Native `clideo reverse` reference reconstruction: start, source-rate events/flash candidates, consecutive full-resolution frame/ROI strips, ink bounds, cropped subclips with provenance, editable local layer projects, validation, Pillow/FFmpeg rendering and every-frame spatial/cut/duration/audio comparison. Keeps rational fps and picture-owned duration; rejects VFR reconstruction and existing destinations.
+- Complete agent reconstruction workflow plus portable video craft guidance and a pinned HyperFrames engineering/skill study. No HyperFrames runtime, paid services, telemetry, migration or copied upstream source. Existing analyze/edit/create workflows remain compatible.
+- Fidelity/editability limits are explicit: the agent rebuilds content, start creates pending shots, media internals are not native layers, candidate cuts/SSIM/audio-energy lag require review.
+
 ## 0.21.0 — 2026-11-05
 - "gere os sfx" is enough: `references/sfx-design.md` is the agent's sound-design procedure — spotting the picture's events, library first, a cue sheet, prompt formula and starting values per event, takes and cost, measured checks, placement and loudness families, hand-off.
 - `clideo sfx gen --cues CUES.json [--plan AUDIO_PLAN.json]`: generates a whole cue sheet; `--takes N` keeps the cleanest take by measurement (tail, noise floor, onset); lead silence trimmed to 5 ms before the onset; cues appended to the audio plan for `clideo mix`.

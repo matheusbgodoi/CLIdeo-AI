@@ -95,3 +95,18 @@ bin/clideo.mjs               npm/npx entry, forwards to the skill's CLI
 docs/                        guide/ (one page per topic), use cases, images, short videos with sound
 tests/                       node --test (plan, timeline, stage, create, broll, sfxlib, lut, retention, …)
 ```
+
+## Reference reconstruction
+
+```bash
+clideo reverse start reference.mp4 project/
+clideo reverse events reference.mp4 --out events.json
+clideo reverse frames reference.mp4 frames/ --range 79,88 --roi 100,200,800,180
+clideo reverse ink reference.mp4 --frame 83 --out ink.json
+clideo reverse extract reference.mp4 project/assets/crop.mp4 --range 40,90 --roi 100,200,400,300
+clideo reverse check project/
+clideo reverse render project/ rebuilt-v1.mp4
+clideo reverse compare reference.mp4 rebuilt-v1.mp4 comparison-v1/
+```
+
+The agent authors/reviews editable layers in project.json before check/render. Start alone is an unfinished inventory. Local native-rate measurement, cropped asset provenance, Pillow/FFmpeg rendering and every-frame visual/audio comparison: [workflow](../../skills/clideo/references/reverse.md). No HyperFrames runtime/account required.

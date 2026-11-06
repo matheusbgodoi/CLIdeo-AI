@@ -122,3 +122,7 @@ Raw take → finished reel · list videos ("5 repos that…") · captions only �
 Caption look: CRIAs Captions (Premiere extension by the author). GitHub mark from primer/octicons (MIT). Typewriter face: Special Elite (Apache 2.0, fetched at setup). The vendored animation toolkits keep their own MIT license files: `skills/clideo/animate/` (cth9191/animate) and `skills/clideo/paint/` (JohnHeibel/ClaudeAnimationBase).
 
 MIT for this repository's code and docs (the vendored `animate/` and `paint/` keep their own MIT notices). The demo excerpt and images show the author's own reel.
+
+### Reconstruct a reference, locally
+
+`clideo reverse start reference.mp4 project/` opens a measured reconstruction project. The agent inspects native frame/ROI strips and ink bounds, rebuilds editable layers, renders with local Pillow/FFmpeg and compares every aligned frame, spatial cells, cut candidates, picture duration and audio offset. No HyperFrames runtime/account or browser is used by this path. Start creates pending shots; it does not automatically recover arbitrary source layers. [Workflow and limits](skills/clideo/references/reverse.md), [video craft](skills/clideo/references/video-craft.md), [upstream engineering study](skills/clideo/references/hyperframes-study.md).

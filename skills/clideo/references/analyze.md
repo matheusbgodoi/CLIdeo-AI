@@ -1,10 +1,12 @@
 # Analyze — measure a reference video before copying it
 
+For frame-faithful reconstruction, use the complete CLIdeo workflow in [reverse.md](reverse.md): native-rate frame/ROI/ink measurement, editable layers, local rendering and every-frame comparison. `analyze` remains the editorial/palette/OCR/speech overview; it does not reconstruct or validate a remake.
+
 When the user sends a reference ("make it like this"), measure it first and quote the numbers, not impressions. Read `report.md`, then open `contact-sheet.png` yourself before you describe the film.
 
 ```bash
 python scripts/analyze.py VIDEO OUTDIR [--lang en] [--no-transcript] [--no-ocr] [--model medium]
-#   (clideo analyze VIDEO OUTDIR ... once the CLI forwards to it)
+#   clideo analyze VIDEO OUTDIR ...
 #   --words words.json      reuse a transcript instead of transcribing
 #   --cut-score 0.2 --cut-ratio 3   cut thresholds (see Limits)
 #   --sample-fps 2          frames per second handed to OCR
