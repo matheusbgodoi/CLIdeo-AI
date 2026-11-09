@@ -33,7 +33,7 @@ test('film exports frame-derived picture events and opt-in mixer cues with trim 
     assert.equal(run('new', project, '--spec', input).status, 0);
     const result = run('cues', project, '--at', '2', '--trim-frames', '30');
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(JSON.parse(result.stdout), [{category: 'pop', peakDb: -18, atS: 3}]);
+    assert.deepEqual(JSON.parse(result.stdout), [{category: 'pop', peakDb: -18, atS: 3, clipStartS: 2, clipEndS: 7}]);
     const events = run('events', project);
     assert.equal(events.status, 0, events.stderr);
     assert.deepEqual(JSON.parse(events.stdout).events.map(e => [e.frame, e.atS]), [[15, 0.5], [60, 2]]);
@@ -43,6 +43,68 @@ test('film exports frame-derived picture events and opt-in mixer cues with trim 
     const manifestOnly = run('check', project, '--manifest-only');
     assert.equal(manifestOnly.status, 0, manifestOnly.stderr);
     assert.equal(JSON.parse(manifestOnly.stdout).typecheck, 'not-run');
+  } finally {rmSync(root, {recursive: true, force: true});}
+});
+
+test('film drops source-trimmed sounds before applying a positive insert offset and bounds straddling sounds', () => {
+  const root = mkdtempSync(join(tmpdir(), 'clideo-film-trim-'));
+  try {
+    const input = join(root, 'spec.json'), project = join(root, 'film'), value = spec();
+    value.scenes[0].events = [
+      {frame: 5, type: 'removed', sound: {category: 'pop'}},
+      {frame: 15, type: 'straddling', durationInFrames: 60, sound: {category: 'keyboard'}},
+    ];
+    writeFileSync(input, JSON.stringify(value));
+    assert.equal(run('new', project, '--spec', input).status, 0);
+    const result = run('cues', project, '--at', '2', '--trim-frames', '30');
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), [{category: 'keyboard', atS: 1.5, durS: 2, clipStartS: 2, clipEndS: 3.5}]);
+  } finally {rmSync(root, {recursive: true, force: true});}
+});
+
+test('film fails preflight when a declared local sound is absent', () => {
+  const root = mkdtempSync(join(tmpdir(), 'clideo-film-sound-'));
+  try {
+    const input = join(root, 'spec.json'), project = join(root, 'film'), value = spec();
+    value.scenes[0].events[0].sound = {path: 'missing.wav'};
+    writeFileSync(input, JSON.stringify(value));
+    const result = run('new', project, '--spec', input);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /sound|ENOENT/);
+    assert.ok(!existsSync(project));
+  } finally {rmSync(root, {recursive: true, force: true});}
+});
+
+test('exported straddling cues trim the actual source audio at the insert start and stop at the event end', () => {
+  const root = mkdtempSync(join(tmpdir(), 'clideo-film-mix-'));
+  try {
+    const input = join(root, 'spec.json'), project = join(root, 'film'), sound = join(root, 'sound.wav');
+    const encoded = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=220:duration=0.5',
+      '-f', 'lavfi', '-i', 'sine=frequency=880:duration=1.5', '-filter_complex', '[0:a][1:a]concat=n=2:v=0:a=1', sound], {encoding: 'utf8'});
+    assert.equal(encoded.status, 0, encoded.stderr);
+    const value = spec(); value.scenes[0].events = [{frame: 15, type: 'sound', durationInFrames: 60, sound: {path: 'sound.wav', gainDb: -6}}];
+    writeFileSync(input, JSON.stringify(value));
+    assert.equal(run('new', project, '--spec', input).status, 0);
+    const exported = run('cues', project, '--at', '2', '--trim-frames', '30');
+    assert.equal(exported.status, 0, exported.stderr);
+    const plan = join(root, 'mix.json'), mix = join(root, 'mix.wav');
+    writeFileSync(plan, JSON.stringify({duration: 5, sfx: JSON.parse(exported.stdout)}));
+    const mixed = spawnSync(process.execPath, [cli, 'mix', plan, mix], {encoding: 'utf8', env: {...process.env, CLIDEO_NO_UPDATE_CHECK: '1'}});
+    assert.equal(mixed.status, 0, mixed.stderr);
+    const samples = (start, duration) => {
+      const decoded = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(start), '-i', mix, '-t', String(duration), '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], {maxBuffer: 4 * 1024 * 1024});
+      assert.equal(decoded.status, 0, decoded.stderr.toString());
+      return new Float32Array(decoded.stdout.buffer.slice(decoded.stdout.byteOffset, decoded.stdout.byteOffset + decoded.stdout.byteLength));
+    };
+    assert.ok(samples(0, 1.99).every(v => Math.abs(v) < 0.001), 'no sound before the picture insert');
+    const active = samples(2.1, 0.25);
+    const crossings = active.slice(1).reduce((n, v, i) => n + (v * active[i] < 0 ? 1 : 0), 0);
+    assert.ok(crossings > 400 && crossings < 480, 'the removed 220 Hz head must be gone; 880 Hz remains');
+    assert.ok(samples(3.55, 0.25).every(v => Math.abs(v) < 0.001), 'no tail after the event interval');
+    rmSync(JSON.parse(exported.stdout)[0].path);
+    const missing = run('check', project, '--manifest-only');
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /Missing local sound in scene explain/);
   } finally {rmSync(root, {recursive: true, force: true});}
 });
 const spec = () => ({schemaVersion: 1, mode: 'mixed', clock: 'voice', width: 1080, height: 1920,

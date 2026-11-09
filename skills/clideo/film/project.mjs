@@ -18,6 +18,10 @@ export function readProject(directory) {
     const path = localAsset(project, scene.asset);
     if (createHash('sha256').update(readFileSync(path)).digest('hex') !== scene.assetSource.sha256) throw new Error(`Asset changed since import: ${scene.asset}`);
   }
+  for (const scene of spec.scenes) for (const event of scene.events ?? []) if (event.sound?.path) {
+    const path = resolve(project, event.sound.path);
+    if (!existsSync(path) || !statSync(path).isFile()) throw new Error(`Missing local sound in scene ${scene.id}, event ${event.type}: ${event.sound.path}`);
+  }
   return {project, spec};
 }
 
@@ -28,6 +32,11 @@ export function newFilm(directory, source) {
   // Resolve every external input before creating the project. No network assets enter the render.
   const assets = spec.scenes.filter(s => s.asset).map(scene => ({scene, path: realpathSync(resolve(dirname(source), scene.asset))}));
   for (const asset of assets) if (!statSync(asset.path).isFile()) throw new Error(`Asset is not a file: ${asset.path}`);
+  const sounds = spec.scenes.flatMap(scene => (scene.events ?? []).filter(event => event.sound?.path).map(event => {
+    const path = resolve(dirname(source), event.sound.path);
+    if (!existsSync(path) || !statSync(path).isFile()) throw new Error(`Missing local sound in scene ${scene.id}, event ${event.type}: ${event.sound.path}`);
+    return {event, path: realpathSync(path)};
+  }));
   mkdirSync(dirname(project), {recursive: true});
   mkdirSync(project); // exclusive: never merge over another project
   cpSync(join(UPSTREAM, 'assets', 'remotion-starter'), project, {recursive: true});
@@ -45,6 +54,13 @@ export function newFilm(directory, source) {
     copyFileSync(path, join(project, 'public', asset));
     scene.asset = asset;
     scene.assetSource = {path, sha256: hash};
+  }
+  mkdirSync(join(project, 'audio', 'sources'), {recursive: true});
+  for (const {event, path} of sounds) {
+    const hash = createHash('sha256').update(readFileSync(path)).digest('hex');
+    const asset = `audio/sources/${hash}${extname(path)}`;
+    copyFileSync(path, join(project, asset));
+    event.sound.path = asset;
   }
   const config = json(join(project, 'tsconfig.json'));
   config.compilerOptions.resolveJsonModule = true;

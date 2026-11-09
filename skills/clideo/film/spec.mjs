@@ -95,9 +95,15 @@ export function filmEvents(spec, {at = 0, trimFrames = 0} = {}) {
 
 /** Raw existing mixer SFX entries. No automatic sound is invented for a visual event. */
 export function filmCues(spec, options) {
-  return filmEvents(spec, options).filter(e => e.sound && (e.atS >= 0 || e.atS + (e.durationS ?? 0) > 0)).map(event => {
+  const {at = 0, trimFrames = 0} = options ?? {};
+  const clipStartS = Math.max(0, at);
+  const filmEndS = at + (spec.durationInFrames - trimFrames) / spec.fps;
+  return filmEvents(spec, options).filter(e => e.sound &&
+    (e.frame >= trimFrames || e.frame + (e.durationInFrames ?? 0) > trimFrames) &&
+    (e.atS >= 0 || e.atS + (e.durationS ?? 0) > 0)).map(event => {
     const {path, sfx, category, find, align, peakDb, gainDb, rate, seed, fadeInS, fadeOutS} = event.sound;
     return {...Object.fromEntries(Object.entries({path, sfx, category, find, align, peakDb, gainDb, rate, seed, fadeInS, fadeOutS}).filter(([, v]) => v !== undefined)),
-      atS: event.atS, ...(event.durationS === undefined ? {} : {durS: event.durationS})};
+      atS: event.atS, ...(event.durationS === undefined ? {} : {durS: event.durationS}),
+      clipStartS, clipEndS: Math.min(filmEndS, event.durationS === undefined ? filmEndS : event.atS + event.durationS)};
   });
 }
