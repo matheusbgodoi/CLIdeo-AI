@@ -88,7 +88,7 @@ Put it on my Desktop.
 Edita ~/Movies/take-03.mov em um reel com a edição viral tela dividida e deixa na minha mesa.
 ```
 
-The agent stops twice for approval — the edit plan and the finished reel — unless you ask for end-to-end delivery. Hand-offs and delivered file names follow your language.
+The agent owns production decisions for a requested finished video: it plans, chooses capabilities, renders, inspects and corrects before delivery. Plans and QA remain internal checkpoints unless you request plan review. Hand-offs and delivered file names follow your language.
 
 ### Releases and updates
 
@@ -104,7 +104,7 @@ npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the s
 
 ## Use cases
 
-Raw take → finished reel · list videos ("5 repos that…") · captions only · post captions for Instagram and TikTok · long source → clips · animated explainer panels · a tech/AI news reel with ink animation · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · "does it hold attention?". Each one, with what the agent does and where it stops for approval: [`docs/use-cases.md`](docs/use-cases.md).
+Raw take → finished reel · list videos ("5 repos that…") · captions only · post captions for Instagram and TikTok · long source → clips · animated explainer panels · a tech/AI news reel with ink animation · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · source-backed Cinetic motion · "does it hold attention?". Each one, with the agent's production steps and review checkpoints: [`docs/use-cases.md`](docs/use-cases.md).
 
 ## Documentation
 

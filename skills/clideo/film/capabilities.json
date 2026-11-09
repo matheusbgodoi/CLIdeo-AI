@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "owner": "clideo",
+  "upstreamCommit": "f4bbfc844877891fe92279d47b7874fb44d485ae",
+  "policy": "Choose by narrative purpose; load only the selected references. Availability is not visual certification of every primitive.",
+  "capabilities": [
+    {"id":"kinetic-type","useWhen":"A short editorial line needs a designed arrival or transformation; never replace faithful transcript words.","status":"adapter","source":"src/fx/TypePresets.tsx","reference":"cinetic/references/copy-and-type.md"},
+    {"id":"continuous-transition","useWhen":"An action, direction or shape should carry the viewer into the next scene.","status":"adapter","source":"src/fx/Seam.tsx","reference":"cinetic/references/transitions.md"},
+    {"id":"shared-element","useWhen":"One persistent object changes location or scale between meaningful states.","status":"custom-source","source":"src/fx/Seam.tsx","reference":"cinetic/references/transitions.md"},
+    {"id":"camera-depth","useWhen":"Depth or reframing reveals a relationship; keep essential UI and text readable.","status":"custom-source","source":"src/fx/DepthStack.tsx","reference":"cinetic/references/camera.md"},
+    {"id":"light-material","useWhen":"A motivated light or material change makes the hero object legible.","status":"custom-source","source":"src/fx/light","reference":"cinetic/references/lighting.md"},
+    {"id":"browser-3d","useWhen":"A designed logo or hero object benefits from browser 3D; assert actual renderer mode and use Blender for physical simulation.","status":"custom-source","source":"src/fx/three/index.ts","reference":"cinetic/references/three.md"},
+    {"id":"product-choreography","useWhen":"Supplied real product states need readable sequencing; do not invent UI or behavior.","status":"custom-source","source":"src/kit/screens/index.ts","reference":"cinetic/references/product-ui.md"},
+    {"id":"visual-device-library","useWhen":"The narrative needs a specific reveal, comparison, transformation or close; select a technique rather than an entire house style.","status":"reference","reference":"cinetic/references/devices/INDEX.md"}
+  ],
+  "existingRoutes": {
+    "recordedSpeech":"references/workflow.md",
+    "narration":"references/create-voice.md",
+    "illustratedExplanation":"references/animated-broll.md",
+    "approvedEffects":"references/approved-motion.md",
+    "physical3d":"references/blender-broll.md",
+    "referenceReconstruction":"references/reverse.md",
+    "audio":"references/audio.md"
+  }
+}

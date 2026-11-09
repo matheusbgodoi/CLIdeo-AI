@@ -7,6 +7,7 @@ The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` 
 
 ```bash
 clideo setup [--skip-pip] [--engine DIR]
+clideo doctor --for plan|render|transcribe|mix [--media] [--transcriber faster|mlx] [--json]  # read-only dependency checks, no setup/render/browser/model download
 clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
 clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
@@ -18,6 +19,7 @@ clideo sfx whoosh|impact|pop OUT.wav [--dur S]
 clideo sfxlib index DIR... | find QUERY | pick CATEGORY | stats   # private catalogue of your SFX library
 clideo broll-sfx screen3d|typewriter PROPS.json [--at S] [--plan AUDIO_PLAN]   # sound cues for a b-roll effect
 clideo motion list [--intent INTENT] | render SPEC OUT [--check | --frame N --still PATH] | import ID SOURCE | resolve ID | cues EVENTS [--at S] [--out CUES.json]   # approved scenes, private media, sound events
+clideo film list | new DIR --spec SPEC | setup DIR | check DIR [--manifest-only] | render DIR OUT [--scale N] [--alpha] | still DIR OUT --frame N [--guides] | inspect DIR VIDEO [--scale N] [--alpha] | events|cues DIR [--at S] [--trim-frames N] [--out JSON]   # source-backed isolated motion
 clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA] | compare IN OUT.png --look NAME
 clideo blender probe | render SCENE.py FRAMES/ [--preview] [--frames A-B] | encode FRAMES/ OUT.mov | comp TAKE OVERLAY OUT [--at S]   # 3D b-roll in Blender
 clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
@@ -39,6 +41,10 @@ clideo create TOOL [args]                           # create mode: tts, eleven_w
 ```
 
 Every flag and default: [`references/engine.md`](../../skills/clideo/references/engine.md).
+
+Autonomous direction and capability mixing: [`direction-motion.md`](../../skills/clideo/references/direction-motion.md). The agent chooses motion by narrative function and retains the current brief/profile/style. [`film.md`](../../skills/clideo/references/film.md) documents the isolated locked Cinetic runtime, editable scene contract, silent outputs, event cues and explicit technical/visual acceptance. Existing editing, ElevenLabs, Blender and audio workflows remain available; no competing global skill is installed.
+
+Run `clideo doctor --for <workflow> --json` before a costly stage or when diagnosing an installation. The default workflow is `plan`, which needs no engine or Python. Add `--media` when planning with media duration. Transcription defaults to the `faster` backend; select `--transcriber mlx` for that engine. Exit status is 0 for dependency checks passed, 1 for missing/broken dependencies, 2 for invalid arguments. This does not validate project inputs, model weights, GPU support, fonts or browser authorization. Resolve only the reported dependencies; do not repeat setup over an active shared workspace.
 
 ## Documentation map
 

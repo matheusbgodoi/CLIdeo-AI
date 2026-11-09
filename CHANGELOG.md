@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.24.0 — 2026-11-09
+
+- Incorporate pinned Cinetic source as a subordinate motion toolkit with upstream integrity metadata. CLIdeo remains the single director; existing approved styles, real UI, narration, captions, Blender and constant-bed audio remain authoritative.
+- Add `clideo film list|new|setup|check|render|still|inspect|events|cues`: isolated locked Remotion projects, editable upstream type/seams/scene source, frame-derived events and opt-in SFX cues for the existing mixer. Required checks propagate failure; decoded frame/codec checks and observed alpha distinguish technical acceptance from visual/editorial review.
+- Autonomous direction now owns planning, capability mixing, primary clock selection and internal correction for a requested finished video. Plan-only and requested review flows remain explicit; user permissions and missing essential facts still constrain execution.
+- Add agent-first direction/capability/scene documentation, CLI guides, public-command regressions and an illustrative editable example. The shared engine dependencies are unchanged.
+- [Integration and validation evidence](docs/validation-0.24.0.md), including real rendered type/seams, observed alpha, authored GPU 3D, mixed audio trimming and installed-skill verification.
+
+## 0.23.1 — 2026-11-06
+
+- Discover private GitHub releases through the existing authenticated `gh` CLI when anonymous release discovery fails. Public repositories retain the anonymous path; release checks never read or print credentials or change repository visibility.
+- Report inaccessible release metadata as an access/network check failure, rather than claiming no release exists. Cache only successful results, preserve previous cached notices on failure, and prevent `update` from reporting up to date when the latest release cannot be determined.
+- [Regression and integration validation](docs/validation-0.23.1.md).
+
+## 0.23.0 — 2026-11-06
+
+- Add `clideo doctor`: focused, read-only dependency preflight for planning, rendering, transcription and mixing, with actionable JSON results and failure exit statuses. No setup, release checks, browsers or model downloads. Route agents through preflight rather than repeating setup on an active shared workspace. Existing edit/render behavior is unchanged.
+
 ## 0.22.0 — 2026-11-06
 
 - Native `clideo reverse` reference reconstruction: start, source-rate events/flash candidates, consecutive full-resolution frame/ROI strips, ink bounds, cropped subclips with provenance, editable local layer projects, validation, Pillow/FFmpeg rendering and every-frame spatial/cut/duration/audio comparison. Keeps rational fps and picture-owned duration; rejects VFR reconstruction and existing destinations.

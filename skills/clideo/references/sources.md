@@ -73,6 +73,15 @@ Matheus requested complementary written/spoken openings by default for viral Ree
 Headline timing/word limits are editorial starting points; geometry margins, type bounds, enum values and input limits are implementation contracts. Headline glyph-width data are measured from the existing setup-installed Geist Bold font; actual final-frame QA remains required.
 
 ## Resolved conflicts
+
+### Autonomous direction and Cinetic incorporation — 2026-11-09
+
+**[operator]** Matheus explicitly requested incorporation of Cinetic as an autonomous direction/motion capability, combined with existing CLIdeo tools and minimal user effort. Finished-video requests now delegate routine production choices; plan and QA are internal checkpoints unless review was requested. This supersedes the earlier mandatory per-stage approval workflow, without expanding publication, account or paid-generation permissions.
+
+**[implementation]** Cinetic is pinned at `f4bbfc844877891fe92279d47b7874fb44d485ae`; `cinetic/UPSTREAM.json` records original source hashes and the renamed skill entry. `film.md` states exact CLI/schema/render contracts, dependency locks, decoded checks and limits. Cinetic's house taste and historical creative scores do not establish universal quality or retention requirements.
+
+**[practice]** The adapter's default margin, type size/readability floor and title/body positions are conservative starter-layout heuristics, not platform requirements. Canonical safe-zone geometry comes from the existing `safeZones.ts`/`safe-zones.md`. Width measurement uses loaded glyphs; final scene playback, protected-region and phone-size review remain required. Integer frame and enum restrictions are implementation contracts.
+
 | Topic | Chosen default | Alternatives |
 |---|---|---|
 | Reels safe zone | Matheus's sheet (420/420 + rail) | other published boxes are smaller and miss the button rail |
