@@ -101,6 +101,15 @@ test('exported straddling cues trim the actual source audio at the insert start 
     const crossings = active.slice(1).reduce((n, v, i) => n + (v * active[i] < 0 ? 1 : 0), 0);
     assert.ok(crossings > 400 && crossings < 480, 'the removed 220 Hz head must be gone; 880 Hz remains');
     assert.ok(samples(3.55, 0.25).every(v => Math.abs(v) < 0.001), 'no tail after the event interval');
+    const ratePlan = JSON.parse(readFileSync(plan));
+    ratePlan.sfx[0].rate = 2;
+    writeFileSync(plan, JSON.stringify(ratePlan));
+    const faster = spawnSync(process.execPath, [cli, 'mix', plan, mix], {encoding: 'utf8', env: {...process.env, CLIDEO_NO_UPDATE_CHECK: '1'}});
+    assert.equal(faster.status, 0, faster.stderr);
+    const sped = samples(2.1, 0.125);
+    const fastCrossings = sped.slice(1).reduce((n, v, i) => n + (v * sped[i] < 0 ? 1 : 0), 0);
+    assert.ok(fastCrossings > 400 && fastCrossings < 480, 'the retained tone changes pitch with playback rate');
+    assert.ok(samples(2.6, 0.25).every(v => Math.abs(v) < 0.001), 'rate-adjusted source head must be cut in the playback clock');
     rmSync(JSON.parse(exported.stdout)[0].path);
     const missing = run('check', project, '--manifest-only');
     assert.notEqual(missing.status, 0);

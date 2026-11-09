@@ -87,7 +87,10 @@ def resolve_sfx(fx, lib=sfxlib.LIB):
     m = {} if plain else (item or sfxlib.measure(path) or {})
     align = fx.get("align") or (item or {}).get("align") or "onset"
     point = 0.0 if plain else {"onset": m.get("onsetS", 0), "peak": m.get("peakS", 0), "end": m.get("durationS", 0)}[align]
-    start = fx["atS"] - point
+    rate = fx.get("rate", 1.0)
+    if not isinstance(rate, (int, float)) or not math.isfinite(rate) or rate <= 0:
+        sys.exit("sfx rate must be a finite positive number")
+    start = fx["atS"] - point / rate
     floor = max(0.0, fx.get("clipStartS", 0.0))
     head = max(0.0, floor - start)
     gain = fx["peakDb"] - m["peakDb"] if "peakDb" in fx and m else fx.get("gainDb", -14)
@@ -168,9 +171,10 @@ def main():
             fx["durS"] = min(fx.get("durS", remaining), remaining)
         si = inp(path)
         delay = int(round(start * 1000))
-        c = f"[{si}:a]{fmt},atrim=start={head:.3f},asetpts=PTS-STARTPTS"
+        c = f"[{si}:a]{fmt}"
         if fx.get("rate") and abs(fx["rate"] - 1) > 1e-3:   # pitch + speed together (tape-style), back to 48 kHz
             c += f",asetrate={48000 * fx['rate']:.0f},aresample=48000"
+        c += f",atrim=start={head:.3f},asetpts=PTS-STARTPTS"
         if fx.get("durS"):
             c += f",atrim=0:{fx['durS']}"
         if fx.get("fadeInS"):
