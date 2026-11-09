@@ -6,6 +6,7 @@
 - Add `clideo film list|new|setup|check|render|still|inspect|events|cues`: isolated locked Remotion projects, editable upstream type/seams/scene source, frame-derived events and opt-in SFX cues for the existing mixer. Required checks propagate failure; decoded frame/codec checks and observed alpha distinguish technical acceptance from visual/editorial review.
 - Autonomous direction now owns planning, capability mixing, primary clock selection and internal correction for a requested finished video. Plan-only and requested review flows remain explicit; user permissions and missing essential facts still constrain execution.
 - Add agent-first direction/capability/scene documentation, CLI guides, public-command regressions and an illustrative editable example. The shared engine dependencies are unchanged.
+- [Integration and validation evidence](docs/validation-0.24.0.md), including real rendered type/seams, observed alpha, authored GPU 3D, mixed audio trimming and installed-skill verification.
 
 ## 0.23.1 — 2026-11-06
 

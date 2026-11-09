@@ -1,6 +1,6 @@
 # Autonomous direction and motion
 
-CLI​deo is the single director for edit, create and mixed requests. Matheus requested autonomous integration of Cinetic on 2026-11-09. A request for a finished video delegates ordinary production decisions to the agent: interpret, plan, build, inspect, correct and deliver. Keep the plan and review evidence in the project; do not make the user choose a renderer, remember a style name, approve routine transitions or repeat an end-to-end instruction. A plan-only request stops at the plan. Ask only for indispensable missing facts, a consequential ambiguity or authorization outside the requested scope. Profiles supply defaults, never permissions.
+CLIdeo is the single director for edit, create and mixed requests. Matheus requested autonomous integration of Cinetic on 2026-11-09. A request for a finished video delegates ordinary production decisions to the agent: interpret, plan, build, inspect, correct and deliver. Keep the plan and review evidence in the project; do not make the user choose a renderer, remember a style name, approve routine transitions or repeat an end-to-end instruction. A plan-only request stops at the plan. Ask only for indispensable missing facts, a consequential ambiguity or authorization outside the requested scope. Profiles supply defaults, never permissions.
 
 ## Resolve meaning before tools
 

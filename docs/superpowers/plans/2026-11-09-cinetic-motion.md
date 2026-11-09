@@ -17,16 +17,16 @@ Preserve existing projects, engine, presets, profile and source fidelity. Techni
 Invalid/out-of-range frames; destructive target/path collisions; missing or changed inputs; false success from skipped/partial QA; incompatible dependencies leaking into the existing engine.
 
 ### Task 1: Pinned toolkit and isolated project
-- [ ] Record source hash and vendor exception; copy upstream unchanged, renaming only the skill entry point.
-- [ ] Add public CLI scaffold regression; observe failure, then implement manifest validation and non-destructive scaffold.
-- [ ] Add locked runtime and editable CLIdeo composition using upstream motion.
+- [x] Record source hash and vendor exception; copy upstream unchanged, renaming only the skill entry point.
+- [x] Add public CLI scaffold regression; observe failure, then implement manifest validation and non-destructive scaffold.
+- [x] Add locked runtime and editable CLIdeo composition using upstream motion.
 
 ### Task 2: Checked render and composition bridge
-- [ ] Add event/offset and invalid-clock/timing regressions at the public CLI.
-- [ ] Implement setup/check/render/still/inspect/cues with explicit subprocess failure propagation and no final-acceptance claim from technical checks alone.
-- [ ] Run real typecheck, render, decode and visual inspection; exercise composed output and audio cue integration.
+- [x] Add event/offset and invalid-clock/timing regressions at the public CLI.
+- [x] Implement setup/check/render/still/inspect/cues with explicit subprocess failure propagation and no final-acceptance claim from technical checks alone.
+- [x] Run real typecheck, render, decode and visual inspection; exercise composed output and audio cue integration.
 
 ### Task 3: Autonomous direction and delivery
-- [ ] Document exact commands, scene contract, capability selection and internal decision/review loop; update router, guides and changelog.
-- [ ] Run relevant tests, existing engine typecheck and full suite; inspect diff and get independent standards/spec review, resolve findings.
-- [ ] Commit owned changes, install verified skill, verify installed commands, preserve deliverables and clean only task residue.
+- [x] Document exact commands, scene contract, capability selection and internal decision/review loop; update router, guides and changelog.
+- [x] Run relevant tests, existing engine typecheck and full suite; inspect diff and get independent standards/spec review, resolve findings.
+- [x] Commit owned changes, install verified skill, verify installed commands, preserve deliverables and clean only task residue.
