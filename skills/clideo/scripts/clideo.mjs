@@ -26,6 +26,7 @@
  *   clideo beatgrid SONG [--min 90] [--max 150] [--json OUT]   tempo, first beat, bar starts (Morph UI, beat edits)
  *   clideo typewriter-pack SOURCE_DIR [--name typewriter]       a template's typewriter assets → a local pack
  *   clideo blender probe|render|encode|comp ...                 3D b-roll in Blender, transparent, on a GPU node
+ *   clideo film list|new|setup|check|render|still|inspect|events|cues ...   isolated Cinetic motion, CLIdeo direction
  *   clideo noir-cut check|render|sound ...                      native 16:9 paper-cut animation, no browser
  *   clideo retention VIDEO [--words W.json] [--lang pt] [--json OUT]   content-engineering check of a finished reel
  *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + ducked music + clips + SFX
@@ -162,6 +163,7 @@ const commands = {
     : run(python[0], [...python.slice(1), script("sfx.py"), ...rest]),
   sfxlib: () => run(python[0], [...python.slice(1), script("sfxlib.py"), ...rest]),
   motion: () => run(process.execPath, [script("motion.mjs"), ...rest]),
+  film: () => run(process.execPath, [script("film.mjs"), ...rest]),
   "broll-sfx": () => run(process.execPath, [script("broll-sfx.mjs"), ...rest]),
   lut: () => run(python[0], [...python.slice(1), script("lut.py"), ...rest]),
   retention: () => run(python[0], [...python.slice(1), script("retention.py"), ...rest]),
@@ -191,6 +193,6 @@ const commands = {
 if (command !== "doctor") notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

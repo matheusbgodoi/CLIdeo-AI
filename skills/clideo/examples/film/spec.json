@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "mode": "create",
+  "clock": "music",
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "durationInFrames": 180,
+  "safeZone": "none",
+  "theme": {"background":"#11131B","foreground":"#F7F7FA","accent":"#8EA8FF"},
+  "scenes": [
+    {"id":"idea","from":0,"durationInFrames":90,"type":"title","title":"Uma ideia ganha forma",
+      "body":"Direção, movimento e ritmo.","textPreset":"assemble","purpose":"Illustrate motion direction without product claims",
+      "source":"Original illustrative example; not a customer or performance claim","events":[{"frame":15,"type":"title-settle"}]},
+    {"id":"continuity","from":90,"durationInFrames":90,"type":"title","title":"Cada cena leva à próxima",
+      "body":"Um só filme. Uma direção.","textPreset":"mask","transition":"velocityCut",
+      "purpose":"Show a velocity handoff between illustrative title scenes","source":"Original illustrative example",
+      "events":[{"frame":0,"type":"transition"}]}
+  ]
+}

@@ -89,6 +89,8 @@ The agent chooses the composition and provides the measured constraints. A valid
 
 Choose the smallest representation that explains the beat. The approved Envato-derived motion vocabulary is one option within Clideo, not the replacement for its other capabilities.
 
+Autonomous direction and cross-capability mixing follow `direction-motion.md`. Source-backed kinetic type, continuous seams, depth, light and authored browser 3D are available through `clideo film` (`film.md`); choose them by narrative job while preserving this intent, the active clock and the existing styles.
+
 | Need in the material | Existing route | Why / limit |
 |---|---|---|
 | Find the strongest real opening, remove restarts, retain complete speech | [workflow.md](workflow.md), [cutting.md](cutting.md) | Use transcript and measured silence; re-transcribe the cut before timing graphics. |

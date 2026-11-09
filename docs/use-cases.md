@@ -1,6 +1,6 @@
 # Use cases
 
-Each case lists what the agent does and where it stops for approval (Gate 1 = edit plan, Gate 2 = finished reel).
+Each case lists internal checkpoints (Gate 1 = resolved edit plan, Gate 2 = reviewed finished reel). A request for a finished video delegates routine production decisions to the agent; pause for plan review only when requested, or for indispensable facts/authorization. See `skills/clideo/references/direction-motion.md` for autonomous capability mixing.
 
 ## 1. Raw take → reel (main case)
 > "Edit take-03.mp4 into a 30 s reel with the usual captions."

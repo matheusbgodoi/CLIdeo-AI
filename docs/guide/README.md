@@ -17,4 +17,4 @@ One page per topic, with real renders. The agent-facing references (what the ski
 | [Retention](retention.md) | Content engineering: what the platforms say, the rules with sources, the retention check |
 | [Create mode](create.md) | An ad or product film from a brief: script, voice, real UI, music, every channel |
 | [CLI](cli.md) | Every command, the agent references, the repository layout |
-| [Use cases](../use-cases.md) | What the agent does for each kind of request, and where it stops for approval |
+| [Use cases](../use-cases.md) | What the agent does for each kind of request and its internal review checkpoints |
