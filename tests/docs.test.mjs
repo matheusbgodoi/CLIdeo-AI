@@ -12,7 +12,7 @@ const read = (p) => readFileSync(p, "utf8");
 
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
-    if (["node_modules", ".git", "animate", "paint"].includes(name)) continue; // vendored kits keep their own docs
+    if (["node_modules", ".git", "animate", "paint", "cinetic"].includes(name)) continue; // vendored kits keep their own docs
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
     else if (name.endsWith(".md")) out.push(p);

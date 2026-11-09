@@ -21,8 +21,8 @@ already says publicly — a free tier, "no card" etc. go in verbatim) · real pr
 - CTA differs per channel: a comment keyword where comments trigger DMs (Instagram), a URL where they do not
   (YouTube/Shorts), an action line on the site (the viewer is already there). The body stays identical so one
   picture serves every variant.
-- Beat map: one row per beat — time range, picture, motion, text on screen, voice, SFX. Show it before building
-  unless the user authorised end-to-end work.
+- Beat map: one row per beat — time range, picture, motion, text on screen, voice, SFX. Keep it as an internal
+  checkpoint for a requested finished video; show it before building only when plan review was requested. Follow `direction-motion.md` for autonomous capability mixing and primary-clock selection.
 - Select approved motion by the beat's meaning (`approved-motion.md`): record the catalog ID, why it helps,
   content source, reserved caption/face areas and sound event. Choose none when the picture already explains
   the line. Approval of a reusable effect does not establish that a depicted result or audience comment is true.
@@ -32,6 +32,7 @@ Generate one continuous take per channel ending (same voice, same settings; `cli
 transcribe it, check names and the CTA word, then `clideo create align`.
 
 ## 3 · Picture
+- Source-backed motion: `clideo film` (`film.md`) provides an isolated editable Cinetic/Remotion project. Choose its type/seams/camera/3D only when they serve the beat; keep voice anchors and existing brand/real-UI/safe-zone rules. Return silent scenes and picture events to this workflow, then mix through existing audio tools.
 - Start from `templates/create/timeline.html` + `create/kit/` (copy both into the project). Deterministic:
   `seek(t)` is a pure function of t; every beat keyed to a narration word (`at('word')`), never to fixed seconds.
 - Real product, never a reconstruction: capture the real app (a production build against a mock with plausible

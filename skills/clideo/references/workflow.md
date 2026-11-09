@@ -1,6 +1,6 @@
 # Workflow — raw take to published-ready reel
 
-Stages, in order. **Gates** = stop, show the user, end the turn, wait for approval. Never skip a gate because an earlier "go ahead" was given; approval is per gate. Exception: the user explicitly asks for end-to-end delivery ("edit 100% and leave it on my desktop") — then keep going, write every decision into `edit-plan.md`, and report them at the end.
+Stages, in order. **Gates are internal checkpoints** for a requested finished video: write decisions into `edit-plan.md`, inspect/correct the result and deliver with evidence. The agent owns routine production choices. Pause at the plan only when the user requests plan review or an indispensable fact/authorization is missing. See `direction-motion.md`; a plan-only request stops after the plan, and delivery never implies publication.
 
 `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>` (SKILL.md). Work in `$CLIDEO_ENGINE/reels/<reel-id>/` (kebab-case id; default workspace `~/Developer/clideo-engine`); run `clideo mix` from there (audio-plan paths are relative to the current directory). Put media the renderer reads under `$CLIDEO_ENGINE/public/clideo/<reel-id>/`.
 
@@ -8,12 +8,12 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 |---|---|---|---|
 | 0 | Preflight | engine ready, take probed | — |
 | 1 | Understand | `artifacts/words_raw.json`, speech blocks, content model notes | — |
-| 2 | Edit plan | `artifacts/edit-plan.md`: cuts, stage, caption spec, b-roll, audio | **Gate 1: approve the plan** |
+| 2 | Edit plan | `artifacts/edit-plan.md`: cuts, stage, caption spec, b-roll, audio | **Gate 1: resolve and validate the plan** |
 | 3 | Cut | `assets/cut_video.mp4`, `assets/audio/cut_voice.wav` (+ Premiere XML with personal-media) | — |
 | 4 | Re-time | `artifacts/words_cut.json`, `artifacts/spec.json`, `artifacts/plan.json` (checked) | — |
 | 5 | Assets | keyed WebMs, page captures, music, SFX (under `public/clideo/<reel-id>/` and `assets/`) | — |
 | 6 | Compose + render | `src/clideo/projects/<reel-id>.tsx`, `renders/video-muted.mp4` | — |
-| 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `renders/final-no-music.mp4`, `review/` | **Gate 2: approve the reel** |
+| 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `renders/final-no-music.mp4`, `review/` | **Gate 2: inspect, fix and deliver** |
 | 8 | Post caption(s), one per target platform | `artifacts/post-caption-<platform>.txt` (checked), `~/Desktop/<title> - legenda <platform>.txt` | shown first with the video |
 
 ## 0. Preflight
@@ -29,7 +29,7 @@ Stages, in order. **Gates** = stop, show the user, end the turn, wait for approv
 - Content model: hook candidates, claims, payoffs, CTA, restarts, overlay cues, doubtful words/facts. Check spoken facts against their sources. Measure the face (layouts.md §3).
 
 ## 2. Edit plan → Gate 1
-One short document the user can approve in a minute:
+One short internal decision record, shown early only when requested:
 - **Cuts**: kept blocks (in/out, text), removed (reason), target duration.
 - **Stage**: segments `full`/`split` with panel ids and zooms; mode changes on cut points (layouts.md).
 - **Opening**: spoken hook, independently authored visual headline (or explicit verbatim/none override), why they complement, promise/proof source, first useful answer time, measured face/proof exclusions and reading hold (`dual-hook.md`).

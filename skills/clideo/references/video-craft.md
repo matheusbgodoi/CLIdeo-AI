@@ -2,6 +2,8 @@
 
 Use for created scenes, motion b-roll and reference reconstruction. This is an original CLIdeo synthesis informed by the source map in hyperframes-study.md. These are craft heuristics, not performance claims or scientific guarantees. User presets, brand identity, supplied reference and actual evidence override these defaults.
 
+For autonomous direction and source-backed Cinetic motion, follow `direction-motion.md` and `film.md`. The isolated toolkit supplies implementation, while the current brief/profile/reference owns style and the primary clock.
+
 ## A visual specification before code
 
 Read the project's actual brand/design spec, then the approved CLIdeo style. Record concrete palette roles, local font files/weights, material, focal object, framing, and the clock (voice, music or source frames). Keep source facts separate from inferred choices. Do not import a generic style preset over a brand or a reference. A scene needs a cause and an outcome: show the action that proves the claim, rather than a row of cards announcing features.

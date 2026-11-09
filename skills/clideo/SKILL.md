@@ -13,14 +13,14 @@ Agent-first video editor and maker. Engine: its own Remotion workspace (`$CLIDEO
 Infer mode and editing intent from the request/profile (`references/edit-intent.md`): viral short, long-form, ad or standard. Explicit requests win; clarify only material ambiguity. Viral Reels/TikTok/Shorts use a complementary visual headline + faithful spoken captions (`references/dual-hook.md`) unless overridden.
 For **Noir Cut / Noir**, use `references/noir-cut.md` and `clideo noir-cut`: its native backend has its own preflight and does not use `clideo setup`.
 Read the user's profile first when it exists (`$CLIDEO_PROFILE` or `~/.config/clideo/profile.md`, `references/profiles.md`): it sets defaults (brand, voice, CTAs, tone), never permissions.
-For **reference reconstruction** ("reverse-any-video", "igual a este vídeo"), follow `references/reverse.md` first: source framing/audio/timing override edit presets. For new scenes and motion, read `references/video-craft.md`; study/provenance: `references/hyperframes-study.md`.
+For **reference reconstruction** ("reverse-any-video", "igual a este vídeo"), follow `references/reverse.md` first: source framing/audio/timing override edit presets. For creation/mixed scenes and autonomous direction, read `references/direction-motion.md` and `references/video-craft.md`; Cinetic motion is subordinate (`references/film.md`), not a competing workflow; study/provenance: `references/hyperframes-study.md`.
 
 ## Hard rules
 1. **Never invent a cut point.** Cuts land on speech-block edges or measured silence valleys (≤ −38 dB), never mid-word; final cuts re-encode frame-exact.
 2. **Caption what was said, in the language it was said.** A separate visual headline may complement the speech; never put its copy into transcript words or `script`. Not the script, not a translation. Set the spoken language explicitly (transcriber + spec `language`). Confirm low-confidence words in hook, editorial or CTA cards with a second transcription. On-screen facts only from the transcript or the source page; check spoken claims.
 3. **One caption place, never on the face.** All cards sit on one baseline (Reels: y 1000); editorial cards grow up only to just under the chin; only an explicitly chosen legacy spoken-hook card may cover the face; automatic headlines must avoid it.
 4. **Safe zones always**, per platform (Reels: top 420, bottom 420, rail x > 840 below y 1100; TikTok: top 252, bottom 704, sides 120, rail x > 840 below y 360; Shorts: top 240, bottom 380, left 60, right 120, rail x > 880 below y 720; `all-platforms` = the intersection; `references/safe-zones.md`). Overlays never cover the face.
-5. **Two gates** — edit plan before rendering, finished reel with QA numbers — unless the user explicitly authorises end-to-end delivery (then record decisions in `edit-plan.md` and report them).
+5. **Own production decisions** — a finished-video request delegates planning, capability choice, building and internal review. Record decisions in `edit-plan.md`, correct failures, deliver with QA; pause only for requested plan review, indispensable facts or authorization outside scope (`references/direction-motion.md`).
 6. **The recording is not altered** beyond cuts, reframes and punch-ins; voice processing is leveling/compression only. Report only checks you ran; surface tool errors verbatim.
 ## Defaults
 **Default preset for viral talking-head shorts: viral split-screen edit** (`references/viral-split.md`, approved and posted by the author 2026-11-01) — use it for that intent unless the user names another style; ads and long-form follow their own brief. Its retention rules (§6, from the posted "calendário 2030" reel): when a demonstration needs it, what the hook points at plays alone for ~3 s; after the hook something on screen always explains the line; panels open with their content; `BrushTitle` for a sketchbook title phrase, `ScalpelTitle` for Spot Ink model-internals lines (`references/spot-ink.md`); no dead air (breaths at block heads trimmed).
@@ -56,6 +56,7 @@ clideo sfxlib index "<sfx folder>" · find "whoosh short" · stats              
 clideo render Screen3D|Typewriter props.json clip.mp4 --muted                         # b-roll effects (broll-effects.md)
 clideo broll-sfx screen3d|typewriter props.json --at S --plan audio-plan.json         # their sound cues
 clideo motion list · render SPEC OUT · import ID SOURCE · resolve ID · cues EVENTS --out CUES   # approved motion (approved-motion.md)
+clideo film list|new|setup|check|render|still|inspect|events|cues ...  # isolated source-backed motion; direction-motion.md, film.md
 clideo mix audio-plan.json mix.wav        # voice leveling + constant music bed + clips + sfx (catalogue ids, aligned)
 clideo retention final.mp4 --words words_final.json --lang pt   # hook, pace, pauses, re-hook, length
 clideo finalize muxed.mov final.mp4        # -14 LUFS, yuv420p, faststart
@@ -74,7 +75,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 ## Read when
 | Need | Read |
 |---|---|
-| Prompt intent, autonomous capability choice, complementary opening and automatic protected placement | `references/edit-intent.md` → `references/dual-hook.md` (+ `references/dual-hook-evidence.md`) |
+| Autonomous direction/capability mixing; Cinetic motion; prompt intent, opening and protected placement | `references/direction-motion.md`; `references/film.md`; `references/edit-intent.md` → `references/dual-hook.md` (+ `references/dual-hook-evidence.md`) |
 | Default edit recipe; stage-by-stage procedure, artifacts and delivery; "edit farm aura" (cinematic letterboxed founder edit) | `references/viral-split.md`; `references/workflow.md`; `references/farm-aura.md` |
 | Spoken language, pt-BR specifics, adding a language | `references/language.md` |
 | Choosing moments, cut rules, pacing; horizontal take → vertical face tracking | `references/cutting.md`; `references/reframe.md` |
@@ -98,8 +99,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Motion overlays in full-frame (A/B/C, representation, timing) | `references/motion-overlays.md` |
 | Automatically choose approved search, comment, title, shutter and typing/click treatments: what, why, when, specs and pending families | `references/approved-motion.md` |
 | Voice chain, audio plan, music/drop sync and loudness; noise reduction engines and strength | `references/audio.md`; `references/denoise.md` |
-| QA checklist and hand-off | `references/qa.md` |
-| Setup, every CLI flag, transcription, components, props | `references/engine.md` |
+| QA checklist and hand-off; setup, every CLI flag, transcription, components, props | `references/qa.md`; `references/engine.md` |
 | Create mode: intake → script → voice → picture → fit → music → render → deliver | `references/create.md` |
 | Create mode look: kinetic type, clean lines, real UI cards, what was rejected | `references/create-direction.md` |
 | Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |

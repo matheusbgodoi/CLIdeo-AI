@@ -21,7 +21,7 @@ Paths are relative to the directory `clideo mix` runs in (the project folder). E
 | `music.bedLuUnderVoice` | LU | `15` (with a voice) | Constant bed: the gain is measured once so the music sits this far under the voice (create mode uses 16; create-music.md) |
 | `music.fadeInS` / `music.fadeOutS` | seconds | `0.3` / `0.8` | Fades at the start and end of the mix |
 | `clips[]` | array | `[]` | B-roll audio: `{path, atS, durS, fromS = 0, gainDb = −18}` — `atS` reel time, `fromS` clip time, `durS` required |
-| `sfx[]` | array | `[]` | `{path \| sfx (catalogue id) \| find + category + seed, atS, align?, peakDb? \| gainDb = −14, rate?, durS?, fadeInS?, fadeOutS?}` — sfx.md §4 |
+| `sfx[]` | array | `[]` | `{path \| sfx (catalogue id) \| find + category + seed, atS, align?, peakDb? \| gainDb = −14, rate?, durS?, fadeInS?, fadeOutS?, clipStartS?, clipEndS?}` — sfx.md §4. Optional finite nonnegative clip bounds restrict actual sound playback to a composed picture interval; trimmed source samples are removed, not moved before the insert. Existing entries without bounds keep their behavior |
 
 Output: 48 kHz stereo WAV, not loudness-normalised (`clideo finalize` does that once, at the end).
 

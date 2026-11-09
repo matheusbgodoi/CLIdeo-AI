@@ -25,6 +25,8 @@ sample), peak (loudest 10 ms: whooshes) or end (risers end on the drop); the cat
 together; "gainDb" is a plain gain instead. Optional "durS", "fadeInS", "fadeOutS" (ambiences, long takes).
 Field reference (types, defaults, required): references/audio.md. Paths are
 relative to the current directory (run it from projects/<reel-id>/).
+Optional clipStartS/clipEndS bound the actual playback to an inserted scene's
+final-composition interval; audio crossing its head/tail is trimmed accordingly.
 
 Voice "level": high-pass 80 Hz -> breath gate (-12 dB between words) -> gentle
 dynaudnorm (max gain 4x) -> 3:1 compressor -> limiter at -1.5 dBFS, so the voice is even and never
@@ -35,6 +37,7 @@ Loudness normalisation is NOT done here: run finalize.sh on the muxed video
 (-14 LUFS, TP <= -1) once, at the end.
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -84,10 +87,14 @@ def resolve_sfx(fx, lib=sfxlib.LIB):
     m = {} if plain else (item or sfxlib.measure(path) or {})
     align = fx.get("align") or (item or {}).get("align") or "onset"
     point = 0.0 if plain else {"onset": m.get("onsetS", 0), "peak": m.get("peakS", 0), "end": m.get("durationS", 0)}[align]
-    start = fx["atS"] - point
-    head = max(0.0, -start)
+    rate = fx.get("rate", 1.0)
+    if not isinstance(rate, (int, float)) or not math.isfinite(rate) or rate <= 0:
+        sys.exit("sfx rate must be a finite positive number")
+    start = fx["atS"] - point / rate
+    floor = max(0.0, fx.get("clipStartS", 0.0))
+    head = max(0.0, floor - start)
     gain = fx["peakDb"] - m["peakDb"] if "peakDb" in fx and m else fx.get("gainDb", -14)
-    return path, max(0.0, start), head, gain
+    return path, max(floor, start), head, gain
 
 
 def main():
@@ -150,12 +157,24 @@ def main():
         mix.append(f"[c{k}]")
 
     for k, fx in enumerate(plan.get("sfx", [])):
+        fx = dict(fx)
+        for bound in ("clipStartS", "clipEndS"):
+            if bound in fx and (not isinstance(fx[bound], (int, float)) or not math.isfinite(fx[bound]) or fx[bound] < 0):
+                sys.exit(f"sfx {bound} must be a finite nonnegative time")
+        if "clipStartS" in fx and "clipEndS" in fx and fx["clipEndS"] <= fx["clipStartS"]:
+            sys.exit("sfx clipEndS must be after clipStartS")
         path, start, head, gain = resolve_sfx(fx)
+        if "clipEndS" in fx:
+            remaining = fx["clipEndS"] - start
+            if remaining <= 0:
+                continue
+            fx["durS"] = min(fx.get("durS", remaining), remaining)
         si = inp(path)
         delay = int(round(start * 1000))
-        c = f"[{si}:a]{fmt},atrim=start={head:.3f},asetpts=PTS-STARTPTS"
+        c = f"[{si}:a]{fmt}"
         if fx.get("rate") and abs(fx["rate"] - 1) > 1e-3:   # pitch + speed together (tape-style), back to 48 kHz
             c += f",asetrate={48000 * fx['rate']:.0f},aresample=48000"
+        c += f",atrim=start={head:.3f},asetpts=PTS-STARTPTS"
         if fx.get("durS"):
             c += f",atrim=0:{fx['durS']}"
         if fx.get("fadeInS"):
