@@ -101,7 +101,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Voice chain, audio plan, music/drop sync and loudness; noise reduction engines and strength | `references/audio.md`; `references/denoise.md` |
 | QA checklist and hand-off; setup, every CLI flag, transcription, components, props | `references/qa.md`; `references/engine.md` |
 | Create mode: intake → script → voice → picture → fit → music → render → deliver | `references/create.md` |
-| Create mode look: kinetic type, clean lines, real UI cards, what was rejected | `references/create-direction.md` |
+| Create mode look: kinetic type, clean lines, real UI cards, what was rejected; generated UGC creator reel with a thumb-driven phone POV | `references/create-direction.md`; `references/ugc-phone-pov.md` |
 | Narration engines (ElevenLabs API/website, local TTS), writing for TTS, fitting the take | `references/create-voice.md` |
 | Music generation, extending by bars, SFX, the constant-bed mix | `references/create-music.md` |
 | User/brand profile: where it lives, what it holds | `references/profiles.md` |

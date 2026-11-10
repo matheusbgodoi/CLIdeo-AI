@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `references/ugc-phone-pov.md`: the approved method for generated-creator reels with a thumb-driven iOS POV demo (posted Keymatic "Afiliada, QUERO" reel, 2026-11-09) — voice rules (no time-stretch, no single-word patches, native take voice over clones), selfie-take prompting, plate-first gesture mapping, iOS layering/notification details, caption and delivery checklist.
+
 ## 0.24.0 — 2026-11-09
 
 - Incorporate pinned Cinetic source as a subordinate motion toolkit with upstream integrity metadata. CLIdeo remains the single director; existing approved styles, real UI, narration, captions, Blender and constant-bed audio remain authoritative.
