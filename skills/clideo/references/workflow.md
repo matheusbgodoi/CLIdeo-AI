@@ -81,3 +81,12 @@ For an approved motion selection, write its spec from the **cut** transcript, `c
 - **Captions only** (user hands an already-edited reel): stages 1 → 4 → 6 with `CaptionTrackVideo` rendered **without** `--muted` (the take's own audio plays) → `clideo finalize` → QA. Gate 1 = the caption spec only.
 - **Plan only**: stop after Gate 1.
 - **No take at all** (an ad or a film from a brief): create mode (`create.md`); mixed requests create the scenes there and edit them in here.
+
+## Multi-clip story edits (lessons of the Graffiti Cut reel, 2026-11-11) [practice]
+When lines from many clips are re-placed on a music grid, the word times of the raw transcripts no longer describe the
+film. Before rendering captions, **force-align each captioned line on the audio that is actually placed in the mix**
+(`clideo create align LINE.wav LINE.txt OUT.json --lang pt`, wording checked by ear). After the render, three measured
+checks are part of delivery (`examples/graffiti-cut/source/verify.py`): every line and narration re-transcribed from the
+final and compared with the plan; each music drop against the picture cut it belongs to (same frame); the offset between
+caption words and the words heard (median ≤ ~0.15 s). Remove superseded review stills as soon as a fix is rendered: the
+user opens that folder and will judge an old frame.

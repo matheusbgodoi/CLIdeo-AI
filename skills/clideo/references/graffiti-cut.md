@@ -102,8 +102,10 @@ that carry the story; lines drawn on the picture in hand lettering or spray are 
 2. Selects with measured cut points → timeline on the beat grid (`plan.py`, one file for picture, voice, music and cues).
 3. Grade from the originals with the static LUT (Rec.709 clips go through a baked Rec709→S-Log3→look cube).
 4. Stills of every new element before any full render; a storyboard of rendered frames for him.
-5. After the render: re-transcribe the final and compare with the plan line by line; measure both drops against their
-   cuts; measure caption offset. Say what was not watched or heard.
+5. After the render: `examples/graffiti-cut/source/verify.py <drop shot ids>` — the final re-transcribed and compared
+   with the plan line by line, both drops against their cuts, caption offset. Say what was not watched or heard.
+6. The general forms of these rules live in `workflow.md`, `cutting.md`, `audio.md`, `sfx.md` and `qa.md` (their last
+   sections) so they also apply outside this style.
 
 ## 8. Mistakes made on the way (do not repeat)
 Arrows and loops placed by eye · a five-point star · LUT missing on the opening while asked for on everything · a clip

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.25.1 — 2026-11-11
+
+- Carry the Graffiti Cut review lessons into the general references so they apply to every edit: forced-aligned captions and three measured post-render checks (`workflow.md`), line tails, other voices, back-timing and wrong rotation flags (`cutting.md`), drops on picture cuts and song re-cuts on bar lines (`audio.md`), real camera shutters (`sfx.md`), drawn marks, labels and people frames (`qa.md`).
+- Add `examples/graffiti-cut/source/verify.py`: lines re-transcribed from the final next to the plan, caption-to-heard offset, each drop measured against its cut (non-zero exit when a drop is off).
+
 ## 0.25.0 — 2026-11-11
 
 - Add **Graffiti Cut** (`references/graffiti-cut.md`, approved 2026-11-11 on the Consta / Hackathon Saúde HCFMUSP reel): farm aura for a group or event story with a hand-made layer — ink sketch boiling at 12 fps and tracked to its target, spray lettering with paint runs, two-colour halftone and paper cut-outs, torn-paper wipes, film burns, polaroids over their own blurred photo, a real-clock timer. The reference records the approved script order, the sound rules (both drops on picture cuts, real shutter on every fast cut, natural line tails, instrumental under voices), forced-aligned captions and every correction from the review rounds.

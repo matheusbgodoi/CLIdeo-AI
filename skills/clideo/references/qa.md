@@ -19,3 +19,12 @@ Report only checks you actually ran, with numbers. Write findings, not verdicts 
 Rounds: fix one or two concrete issues per round (frame, problem, fix), two to four rounds. If a check fails, fix it in the stage that owns it (cut → stage 3, words → plan, overlay → project composition, audio → mix).
 
 Hand-off to the user (Gate 2): where the file is (open it), duration, what was cut and why (1–2 lines), caption plan summary (hook / editorial lines / CTA), overlays, audio numbers, what was **not** verified, and 2–3 optional changes.
+
+## Drawn marks, labels and people (Graffiti Cut reel, 2026-11-11) [practice]
+- Every arrow, loop, bubble or number drawn over footage: place it from a gridded reference frame, track it to its
+  target, and look at a rendered still of that mark before the film. One still per mark, not one per scene.
+- Every label: read it against the shot under it (no green on greenery, no text over a sign).
+- Every frame of the person who asked for the edit, and every freeze frame of anyone: flattering, facing the camera,
+  not mid-blink; reframe or pick another.
+- One introduction per person; a clip shown once unless repeated on purpose.
+- In the hand-off, separate what was measured, what was looked at in stills, and what nobody watched or heard.

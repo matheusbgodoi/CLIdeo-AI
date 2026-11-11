@@ -106,3 +106,5 @@ whole pass from the video with a segmented action map — measure first and spen
 - One quiet shutter per fast cut (trimmed ≤ 0.85 × the shot, ±6 % pitch) instead of a continuous motor-drive run.
 - Let a music drop carry itself: no extra sub or camera hit on it.
 - No hiss/CRT bed under a TV look: it reads as noise.
+- A "shutter" is a real camera shutter from the library, heard whole (e.g. a 35 mm click, ~0.5 s). A generated click
+  trimmed to 0.14 s was heard as spray (Graffiti Cut reel, 2026-11-11). Spray sounds go only where spray is drawn.

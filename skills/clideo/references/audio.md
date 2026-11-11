@@ -63,3 +63,11 @@ Never on every jump cut; thin them out during dense speech. Every SFX belongs to
 - `clideo finalize in.mov out.mp4`: a measured gain to **−14 LUFS**; when that gain would push peaks past −1.6 dBFS (spiky audio: typewriter keys, clicks, SFX-only clips) a tanh soft clip and a 4×-oversampled limiter follow it; the encoded AAC is measured and gain/ceiling corrected until true peak ≤ −1 dBTP (≤ 5 rounds, best kept). H.264 yuv420p (Remotion renders yuvj420p), AAC 256k — macOS AudioToolbox `aac_at` when ffmpeg has it (on a typewriter clip: −2.7 dBTP where ffmpeg's `aac` gave −0.8), faststart. Voice/music reels need no limiting and get a pure gain.
 - Verify: `ffmpeg -i out.mp4 -af ebur128=peak=true -f null -` → I ≈ −14.0, peak ≤ −1.
 - Re-transcribe the final and diff against the cut transcript: same words, timing offset ≈ 0 (example: median 0 ms, max 140 ms).
+
+## Drops and lines on a re-cut song (Graffiti Cut reel, 2026-11-11) [practice]
+A drop lands **on a picture cut, after a payoff line** — never under someone speaking. When the story before it runs
+longer than the song's intro, re-cut the song on bar lines (repeat intro bars) rather than letting the drop fall early;
+verify by measuring the music stem's level jump against the cut time. With an instrumental and a vocal version of one
+song, measure their offset by cross-correlating the low band and switch on bar lines: instrumental under any voice,
+vocals on montages. Limit each spoken line's peaks before the mix (a shout must not clip) in addition to the master
+limiter.

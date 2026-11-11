@@ -18,6 +18,7 @@ paths are relative to the reel folder (`$CLIDEO_ENGINE/reels/<reel-id>/`); media
 | `source/segment.swift` | Person instance mask of a frame with Apple Vision (`swiftc -O segment.swift -o segment`) |
 | `source/captions.py` | Forced alignment of each captioned line and narration on the placed audio → caption words and spec |
 | `source/build_audio.py` | Voice (tails, per-line limiter), music (instrumental / official on bar lines, three levels, dead stop with reverb), SFX, limiter |
+| `source/verify.py` | Post-render checks: every line re-transcribed from the final next to the plan, caption-to-heard offset, each drop against its cut (exit 1 when a drop is off) |
 | `source/gridshots.py`, `storyboard.py`, `strip.py`, `sheets.py`, `music_map.py` | Review tools: gridded frames for anchors, storyboard of rendered frames, frame strips, contact sheets, alignment of the two song versions |
 | `artifacts/` | The approved `shots.json`, cut points, caption spec and the Instagram caption |
 

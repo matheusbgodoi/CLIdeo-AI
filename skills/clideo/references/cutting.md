@@ -67,3 +67,13 @@ All caption and overlay times live on the **post-cut timeline**. After cutting, 
 | `clideo silences` + FFmpeg re-encode | Portable path | −35 dB / 0.5 s / 0.08 s padding defaults; add afades |
 
 Hand-off note after cutting [PM]: block table (in/out in s and frames), unused takes with reasons, what the footage is missing, 2–3 optional extra cuts with their cost.
+
+## Lines lifted from long takes (Graffiti Cut reel, 2026-11-11) [practice]
+- Keep the word's own decay: ~0.25 s after the measured out-point with a fade; a short tail (≤ 0.07 s) only where the
+  speaker goes straight on. A line cut on the last consonant sounds chopped; he hears it.
+- If another voice comes in under the end of a line, trim before it or drop the line; never let its first words ride in.
+- A shot never continues after its line with the sound pulled down. Back-time the line so its end (with its breath)
+  lands on the next bar, or end the shot with the line.
+- A line that is a punchline needs its set-up sentence in the cut, or it is left out.
+- A rotation flag can be wrong (a landscape clip carried −90°). If the picture contradicts the flag, decode with
+  `-noautorotate` and switch off auto-orientation in any frame reader; never stretch or band a clip to make it fit.
