@@ -1,0 +1,1658 @@
+{
+ "fps": 29.97002997002997,
+ "beat": 0.4195804195804196,
+ "bar": 1.6783216783216783,
+ "T0": 9.642966666666666,
+ "stop": 98.29820000000001,
+ "drop2": 103.23646666666667,
+ "end": 125.89243333333333,
+ "acts": {
+  "abertura": [
+   0,
+   7.974633333333333
+  ],
+  "título+nome": [
+   7.974633333333333,
+   23.056366666666666
+  ],
+  "drop 1": [
+   23.056366666666666,
+   36.50313333333333
+  ],
+  "noite": [
+   36.50313333333333,
+   41.5415
+  ],
+  "manhã": [
+   41.5415,
+   53.286566666666666
+  ],
+  "prazo": [
+   53.286566666666666,
+   71.73833333333333
+  ],
+  "Pedro": [
+   71.73833333333333,
+   83.4834
+  ],
+  "sofá": [
+   83.4834,
+   98.29820000000001
+  ],
+  "resultado": [
+   98.29820000000001,
+   119.18573333333333
+  ],
+  "marca": [
+   119.18573333333333,
+   125.89243333333333
+  ]
+ },
+ "shots": [
+  {
+   "id": "a1",
+   "t": [
+    0.0,
+    6.639966666666667
+   ],
+   "src": "C0136",
+   "in": 117.255,
+   "fx": "raw",
+   "speed": 1.0,
+   "clock": 1793994653.26
+  },
+  {
+   "id": "b1",
+   "t": [
+    6.639966666666667,
+    6.773433333333333
+   ],
+   "src": "C0165",
+   "in": 11.2,
+   "fx": "bw",
+   "speed": 1.0,
+   "clock": 1794070672.2
+  },
+  {
+   "id": "b2",
+   "t": [
+    6.773433333333333,
+    6.940266666666667
+   ],
+   "src": "C0164",
+   "in": 10.7,
+   "fx": "bw",
+   "speed": 1.0,
+   "clock": 1794063104.7
+  },
+  {
+   "id": "b3",
+   "t": [
+    6.940266666666667,
+    7.073733333333333
+   ],
+   "src": "C0160",
+   "in": 9.0,
+   "fx": "bw",
+   "speed": 1.0,
+   "clock": 1794062723.0
+  },
+  {
+   "id": "b4",
+   "t": [
+    7.073733333333333,
+    7.240566666666667
+   ],
+   "src": "C0162",
+   "in": 5.8,
+   "fx": "bw",
+   "speed": 1.0,
+   "clock": 1794063030.8
+  },
+  {
+   "id": "b5",
+   "t": [
+    7.240566666666667,
+    7.374033333333333
+   ],
+   "src": "C0158",
+   "in": 2.0,
+   "fx": "bw",
+   "speed": 1.0,
+   "clock": 1794062513.0
+  },
+  {
+   "id": "b6",
+   "t": [
+    7.374033333333333,
+    7.540866666666667
+   ],
+   "src": "C0156",
+   "in": 16.6,
+   "fx": "bw",
+   "speed": 1.0,
+   "clock": 1794055056.6
+  },
+  {
+   "id": "black1",
+   "t": [
+    7.540866666666667,
+    7.974633333333333
+   ],
+   "src": "black",
+   "in": 0,
+   "fx": "black",
+   "speed": 1.0
+  },
+  {
+   "id": "c1",
+   "t": [
+    7.974633333333333,
+    16.2162
+   ],
+   "src": "photo:A6702165",
+   "in": 0,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.14
+   ],
+   "cy": 0.45,
+   "halftone": "op"
+  },
+  {
+   "id": "c3",
+   "t": [
+    16.2162,
+    23.056366666666666
+   ],
+   "src": "C0136",
+   "in": 48.62,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1793994584.62
+  },
+  {
+   "id": "c4",
+   "t": [
+    23.056366666666666,
+    24.758066666666668
+   ],
+   "src": "C0163",
+   "in": 26.3,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.25
+   ],
+   "cx": 0.72,
+   "cy": 0.42,
+   "halftone": "op",
+   "burn": true,
+   "clock": 1794063072.3
+  },
+  {
+   "id": "c5",
+   "t": [
+    24.758066666666668,
+    25.592233333333333
+   ],
+   "src": "C0158",
+   "in": 1.8,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794062512.8
+  },
+  {
+   "id": "c6",
+   "t": [
+    25.592233333333333,
+    26.4264
+   ],
+   "src": "C0164",
+   "in": 11.8,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794063105.8
+  },
+  {
+   "id": "i1",
+   "t": [
+    26.4264,
+    28.094733333333334
+   ],
+   "src": "C0136",
+   "in": 78.58,
+   "fx": "intro",
+   "speed": 1.0,
+   "name": "MATHEUS",
+   "role": "Medical Engineer",
+   "play": 0.4196,
+   "freeze": 1.2587,
+   "pace": 1.9,
+   "clock": 1793994614.58
+  },
+  {
+   "id": "i2",
+   "t": [
+    28.094733333333334,
+    29.796433333333333
+   ],
+   "src": "C0146",
+   "in": 2.78,
+   "fx": "intro",
+   "speed": 1.0,
+   "name": "PEDRO",
+   "role": "Software Engineer",
+   "play": 0.4196,
+   "freeze": 1.2587,
+   "pace": 1.9,
+   "clock": 1794002470.78
+  },
+  {
+   "id": "i3",
+   "t": [
+    29.796433333333333,
+    31.464766666666666
+   ],
+   "src": "C0136",
+   "in": 19.08,
+   "fx": "intro",
+   "speed": 1.0,
+   "name": "ANTONIO",
+   "role": "Product Engineer",
+   "play": 0.4196,
+   "freeze": 1.2587,
+   "pace": 1.9,
+   "clock": 1793994555.08
+  },
+  {
+   "id": "i4",
+   "t": [
+    31.464766666666666,
+    33.1331
+   ],
+   "src": "C0159",
+   "in": 26.18,
+   "fx": "intro",
+   "speed": 1.0,
+   "name": "NICOLAS",
+   "role": "Software Engineer",
+   "play": 0.4196,
+   "freeze": 1.2587,
+   "pace": 1.9,
+   "clock": 1794062687.18
+  },
+  {
+   "id": "d1",
+   "t": [
+    33.1331,
+    33.96726666666667
+   ],
+   "src": "C0138",
+   "in": 100.0,
+   "fx": "look",
+   "speed": 20.0,
+   "timer": [
+    0.0,
+    9.9
+   ],
+   "clock": 1793996447.0
+  },
+  {
+   "id": "d2",
+   "t": [
+    33.96726666666667,
+    34.40103333333333
+   ],
+   "src": "C0139",
+   "in": 6.2,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1793996655.2
+  },
+  {
+   "id": "d2b",
+   "t": [
+    34.40103333333333,
+    34.801433333333335
+   ],
+   "src": "C0140",
+   "in": 8.4,
+   "fx": "look",
+   "speed": 1.0,
+   "halftone": "o",
+   "clock": 1793996671.4
+  },
+  {
+   "id": "d3",
+   "t": [
+    34.801433333333335,
+    35.66896666666667
+   ],
+   "src": "C0141",
+   "in": 30.0,
+   "fx": "look",
+   "speed": 20.0,
+   "clock": 1794001995.0
+  },
+  {
+   "id": "d4",
+   "t": [
+    35.66896666666667,
+    36.06936666666667
+   ],
+   "src": "C0145",
+   "in": 9.2,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794002448.2
+  },
+  {
+   "id": "d4b",
+   "t": [
+    36.06936666666667,
+    36.50313333333333
+   ],
+   "src": "C0146",
+   "in": 3.9,
+   "fx": "look",
+   "speed": 1.0,
+   "halftone": "p",
+   "clock": 1794002471.9
+  },
+  {
+   "id": "nt1",
+   "t": [
+    36.50313333333333,
+    38.17146666666667
+   ],
+   "src": "C0147",
+   "in": 3.4,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "burn": true,
+   "timer": [
+    0.0,
+    9.9
+   ],
+   "clock": 1794020176.4
+  },
+  {
+   "id": "nt2",
+   "t": [
+    38.17146666666667,
+    39.4394
+   ],
+   "src": "C0149",
+   "in": 3.0,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "clock": 1794020212.0
+  },
+  {
+   "id": "nt3",
+   "t": [
+    39.4394,
+    40.70733333333333
+   ],
+   "src": "C0148",
+   "in": 4.9,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.04,
+    1.0
+   ],
+   "clock": 1794020200.9
+  },
+  {
+   "id": "nt4",
+   "t": [
+    40.70733333333333,
+    42.475766666666665
+   ],
+   "src": "C0150",
+   "in": 6.0,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "clock": 1794020249.0
+  },
+  {
+   "id": "m1",
+   "t": [
+    42.475766666666665,
+    47.8478
+   ],
+   "src": "C0151",
+   "in": 0.219,
+   "fx": "look",
+   "speed": 1.0,
+   "wipe_in": 11,
+   "burn": true,
+   "clock": 1794051462.22
+  },
+  {
+   "id": "m2",
+   "t": [
+    47.8478,
+    49.916533333333334
+   ],
+   "src": "C0151",
+   "in": 19.246,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794051481.25
+  },
+  {
+   "id": "n1",
+   "t": [
+    49.916533333333334,
+    50.7507
+   ],
+   "src": "C0152",
+   "in": 13.9,
+   "fx": "look",
+   "speed": 1.0,
+   "burn": true,
+   "clock": 1794054809.9
+  },
+  {
+   "id": "n2",
+   "t": [
+    50.7507,
+    51.58486666666667
+   ],
+   "src": "C0154",
+   "in": 4.4,
+   "fx": "look",
+   "speed": 1.0,
+   "timer": [
+    0.0,
+    9.9
+   ],
+   "clock": 1794054874.4
+  },
+  {
+   "id": "n3",
+   "t": [
+    51.58486666666667,
+    52.452400000000004
+   ],
+   "src": "C0155",
+   "in": 1.0,
+   "fx": "look",
+   "speed": 1.0,
+   "halftone": "o",
+   "clock": 1794054882.0
+  },
+  {
+   "id": "n4",
+   "t": [
+    52.452400000000004,
+    53.286566666666666
+   ],
+   "src": "C0156",
+   "in": 4.2,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794055044.2
+  },
+  {
+   "id": "e1",
+   "t": [
+    53.286566666666666,
+    59.826433333333334
+   ],
+   "src": "C0161",
+   "in": 30.92,
+   "fx": "look",
+   "speed": 1.0,
+   "wipe_in": 9,
+   "rec709": true,
+   "burn": true,
+   "clock": 1794062918.92
+  },
+  {
+   "id": "door",
+   "t": [
+    59.826433333333334,
+    63.83043333333333
+   ],
+   "src": "C0162",
+   "in": 2.9,
+   "fx": "look",
+   "speed": 1.0,
+   "timer": [
+    0.0,
+    1.6
+   ],
+   "clock": 1794063027.9
+  },
+  {
+   "id": "e5",
+   "t": [
+    63.83043333333333,
+    70.07000000000001
+   ],
+   "src": "C0164",
+   "in": 9.31,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794063103.31
+  },
+  {
+   "id": "crowd",
+   "t": [
+    70.07000000000001,
+    70.90416666666667
+   ],
+   "src": "C0165",
+   "in": 10.4,
+   "fx": "look",
+   "speed": 1.0,
+   "halftone": "o",
+   "burn": true,
+   "clock": 1794070671.4
+  },
+  {
+   "id": "crowd2",
+   "t": [
+    70.90416666666667,
+    71.73833333333333
+   ],
+   "src": "C0160",
+   "in": 8.6,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794062722.6
+  },
+  {
+   "id": "z2a",
+   "t": [
+    71.73833333333333,
+    75.90916666666666
+   ],
+   "src": "C0168",
+   "in": 5.55,
+   "fx": "look",
+   "speed": 1.0,
+   "wipe_in": 15,
+   "burn": true,
+   "clock": 1794074337.55
+  },
+  {
+   "id": "z2b",
+   "t": [
+    75.90916666666666,
+    78.31156666666666
+   ],
+   "src": "C0168",
+   "in": 40.0,
+   "fx": "look",
+   "speed": 1.0,
+   "mono": true,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "clock": 1794074372.0
+  },
+  {
+   "id": "z2c",
+   "t": [
+    78.31156666666666,
+    82.3823
+   ],
+   "src": "C0168",
+   "in": 70.0,
+   "fx": "look",
+   "speed": 1.0,
+   "mono": true,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "cx": 0.42,
+   "cy": 0.45,
+   "clock": 1794074402.0
+  },
+  {
+   "id": "e4a",
+   "t": [
+    82.3823,
+    83.4834
+   ],
+   "src": "C0168",
+   "in": 193.85,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794074525.85
+  },
+  {
+   "id": "s1a",
+   "t": [
+    83.4834,
+    86.82006666666666
+   ],
+   "src": "C0166",
+   "in": 78.01,
+   "fx": "look",
+   "speed": 1.0,
+   "wipe_in": 13,
+   "burn": true,
+   "timer": [
+    0.0,
+    1.6
+   ],
+   "clock": 1794071081.01
+  },
+  {
+   "id": "s1b",
+   "t": [
+    86.82006666666666,
+    89.089
+   ],
+   "src": "C0162",
+   "in": 5.6,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "clock": 1794063030.6
+  },
+  {
+   "id": "s1c",
+   "t": [
+    89.089,
+    91.4914
+   ],
+   "src": "C0140",
+   "in": 0.4,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "clock": 1793996663.4
+  },
+  {
+   "id": "p1",
+   "t": [
+    91.4914,
+    93.92716666666666
+   ],
+   "src": "C0166",
+   "in": 149.818,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.3,
+    1.3
+   ],
+   "cx": 0.42,
+   "cy": 0.45,
+   "clock": 1794071152.82
+  },
+  {
+   "id": "f1",
+   "t": [
+    93.92716666666666,
+    98.29820000000001
+   ],
+   "src": "C0166",
+   "in": 67.804,
+   "fx": "look",
+   "speed": 1.0,
+   "clock": 1794071070.8
+  },
+  {
+   "id": "f2",
+   "t": [
+    98.29820000000001,
+    99.53276666666667
+   ],
+   "src": "C0165",
+   "in": 19.45,
+   "fx": "look",
+   "speed": 1.0,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "cx": 0.5,
+   "cy": 0.4,
+   "clock": 1794070680.45
+  },
+  {
+   "id": "g0",
+   "t": [
+    99.53276666666667,
+    103.23646666666667
+   ],
+   "src": "polaroid",
+   "in": 0,
+   "fx": "polaroid_develop",
+   "speed": 1.0
+  },
+  {
+   "id": "g1",
+   "t": [
+    103.23646666666667,
+    119.18573333333333
+   ],
+   "src": "polaroid",
+   "in": 0,
+   "fx": "polaroid_stack",
+   "speed": 1.0
+  },
+  {
+   "id": "h1",
+   "t": [
+    119.18573333333333,
+    125.89243333333333
+   ],
+   "src": "signature",
+   "in": 0,
+   "fx": "signature",
+   "speed": 1.0
+  }
+ ],
+ "speech": [
+  {
+   "id": "A_prazo",
+   "clip": "C0136",
+   "src": [
+    117.455,
+    123.59
+   ],
+   "at": 0.2,
+   "text": "Até amanhã é meio-dia, tá? Que tem que entregar a solução. Aham. Não dá tempo, pô. Dá tempo.",
+   "who": "time",
+   "caption": true
+  },
+  {
+   "id": "C2_nome",
+   "clip": "C0136",
+   "src": [
+    49.12,
+    55.175
+   ],
+   "at": 16.701,
+   "text": "Mano, eu peguei um nome aqui: Consta. Nada a ver? Consta? Consta. Consta? Nossa, que nome bom.",
+   "who": "time",
+   "caption": true
+  },
+  {
+   "id": "M1_virando",
+   "clip": "C0151",
+   "src": [
+    0.555,
+    5.355
+   ],
+   "at": 42.812,
+   "text": "Aí, eu e o Antônio, a gente acabou virando aqui à noite no hackathon. Não gravei nada, véi, esqueci.",
+   "who": "Matheus",
+   "caption": true
+  },
+  {
+   "id": "M2_puff",
+   "clip": "C0151",
+   "src": [
+    19.46,
+    20.995
+   ],
+   "at": 48.062,
+   "text": "A gente ficou aqui no puff.",
+   "who": "Matheus",
+   "caption": true
+  },
+  {
+   "id": "E1_24h",
+   "clip": "C0161",
+   "src": [
+    31.12,
+    37.01
+   ],
+   "at": 53.487,
+   "text": "E é isso, a gente vai ver o que dá aí. 24 horas acordado e contando.",
+   "who": "Nicolas",
+   "caption": true
+  },
+  {
+   "id": "E5_consta",
+   "clip": "C0164",
+   "src": [
+    9.495,
+    15.2
+   ],
+   "at": 64.015,
+   "text": "E hoje eu vim apresentar pra vocês a Consta, a solução que consta em todos os equipamentos hospitalares.",
+   "who": "Pedro",
+   "caption": true
+  },
+  {
+   "id": "Z2a_pitch",
+   "clip": "C0168",
+   "src": [
+    5.75,
+    9.48
+   ],
+   "at": 71.938,
+   "text": "Eu vou passar a call de como fazer o pitch perfeito.",
+   "who": "Pedro",
+   "caption": true
+  },
+  {
+   "id": "Z2b_olhos",
+   "clip": "C0168",
+   "src": [
+    10.98,
+    12.945
+   ],
+   "at": 76.118,
+   "text": "Você fecha seus olhos",
+   "who": "Pedro",
+   "caption": true
+  },
+  {
+   "id": "Z2c_crono",
+   "clip": "C0168",
+   "src": [
+    14.78,
+    18.315
+   ],
+   "at": 78.533,
+   "text": "e você treina seu pitch com cronômetro, de olho fechado.",
+   "who": "Pedro",
+   "caption": true
+  },
+  {
+   "id": "S1_amigos",
+   "clip": "C0166",
+   "src": [
+    78.21,
+    85.785
+   ],
+   "at": 83.683,
+   "text": "Acho que o mais importante de tudo é que a gente, como um grupo de amigos, a gente manteve essa sinceridade entre nós.",
+   "who": "Nicolas",
+   "caption": true
+  },
+  {
+   "id": "P1_refinar",
+   "clip": "C0166",
+   "src": [
+    150.035,
+    152.04
+   ],
+   "at": 91.708,
+   "text": "E a gente conseguiu refinar muito bem o pitch.",
+   "who": "Matheus",
+   "caption": true
+  },
+  {
+   "id": "F_podio",
+   "clip": "C0166",
+   "src": [
+    68.04,
+    72.06
+   ],
+   "at": 94.163,
+   "text": "Eu acredito que a gente consiga almejar esse pódio aí.",
+   "who": "Nicolas",
+   "caption": true
+  }
+ ],
+ "narration": [
+  {
+   "id": "n_title",
+   "file": "assets/voice/n_title.wav",
+   "at": 8.075,
+   "dur": 7.0,
+   "text": "Sexta, quatro e meia da tarde. Quatro amigos, uma ideia sem nome e um prazo: sábado, meio-dia.",
+   "caption": true
+  },
+  {
+   "id": "n_segundo",
+   "file": "assets/voice/n_segundo.wav",
+   "at": 99.666,
+   "dur": 3.34,
+   "text": "E conquistamos o segundo lugar. Ficamos no pódio.",
+   "caption": true
+  },
+  {
+   "id": "n_fim",
+   "file": "assets/voice/n_fim.wav",
+   "at": 106.806,
+   "dur": 11.32,
+   "text": "Segundo lugar no Hackathon Saúde do HC. Entramos sem nome e sem dormir. Saímos com um produto de pé e um pódio. Foi o hackathon da minha vida. E a Consta está só começando.",
+   "caption": true
+  }
+ ],
+ "events": {
+  "polaroids": [
+   {
+    "photo": "assets/photos_extra/1794186868343.jpeg",
+    "at": 99.53276666666667,
+    "develop": [
+     99.66623333333334,
+     101.26623333333333
+    ]
+   },
+   {
+    "photo": "assets/photos/A6702165.JPG",
+    "at": 103.23646666666667,
+    "bw": true
+   },
+   {
+    "photo": "assets/photos/A6702150.JPG",
+    "at": 103.67023333333333,
+    "bw": false
+   },
+   {
+    "photo": "assets/photos/A6702172.JPG",
+    "at": 104.07063333333333,
+    "bw": true
+   },
+   {
+    "photo": "assets/photos/A6702157.JPG",
+    "at": 104.5044,
+    "bw": false
+   },
+   {
+    "photo": "assets/photos/A6702168.JPG",
+    "at": 104.90480000000001,
+    "bw": true
+   },
+   {
+    "photo": "assets/photos_extra/1794186868238.jpeg",
+    "at": 105.33856666666667,
+    "bw": false
+   },
+   {
+    "photo": "assets/photos/A6702144.JPG",
+    "at": 105.73896666666667,
+    "bw": true
+   },
+   {
+    "photo": "assets/photos/A6702146.JPG",
+    "at": 106.17273333333334,
+    "bw": false
+   },
+   {
+    "photo": "assets/photos/A6702165.JPG",
+    "at": 109.10900000000001
+   },
+   {
+    "photo": "assets/photos/A6702150.JPG",
+    "at": 111.6115
+   },
+   {
+    "photo": "assets/photos_extra/1794186868238.jpeg",
+    "at": 114.14736666666667
+   },
+   {
+    "photo": "assets/photos_extra/1794186868343.jpeg",
+    "at": 116.64986666666667
+   }
+  ],
+  "medal": [
+   106.6065,
+   109.10900000000001
+  ],
+  "stamp": 103.23646666666667,
+  "deadline": 1794063600.0,
+  "cues": [
+   {
+    "sfx": "shutter",
+    "at": 6.64,
+    "gain": -3,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "shutter",
+    "at": 6.773,
+    "gain": -3,
+    "pitch": 1.06
+   },
+   {
+    "sfx": "shutter",
+    "at": 6.94,
+    "gain": -3,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 7.074,
+    "gain": -3,
+    "pitch": 1.03
+   },
+   {
+    "sfx": "shutter",
+    "at": 7.241,
+    "gain": -3,
+    "pitch": 0.98
+   },
+   {
+    "sfx": "shutter",
+    "at": 7.374,
+    "gain": -3,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "spray",
+    "at": 5.72,
+    "gain": -9
+   },
+   {
+    "sfx": "pencil2",
+    "at": 18.616,
+    "gain": -13
+   },
+   {
+    "sfx": "pencil",
+    "at": 20.016,
+    "gain": -13
+   },
+   {
+    "sfx": "spray2",
+    "at": 22.066,
+    "gain": -10
+   },
+   {
+    "sfx": "pencil",
+    "at": 106.606,
+    "gain": -9
+   },
+   {
+    "sfx": "pencil2",
+    "at": 107.056,
+    "gain": -10
+   },
+   {
+    "sfx": "flash",
+    "at": 7.975,
+    "gain": -10
+   },
+   {
+    "sfx": "whoosh",
+    "at": 22.636,
+    "gain": -9
+   },
+   {
+    "sfx": "sub",
+    "at": 23.056,
+    "gain": -7
+   },
+   {
+    "sfx": "paper",
+    "at": 23.056,
+    "gain": -7
+   },
+   {
+    "sfx": "pencil",
+    "at": 23.306,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 26.846,
+    "gain": -5,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "spray",
+    "at": 26.926,
+    "gain": -8
+   },
+   {
+    "sfx": "pencil2",
+    "at": 27.266,
+    "gain": -14
+   },
+   {
+    "sfx": "shutter",
+    "at": 28.514,
+    "gain": -5,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "spray2",
+    "at": 28.594,
+    "gain": -8
+   },
+   {
+    "sfx": "pencil2",
+    "at": 28.934,
+    "gain": -14
+   },
+   {
+    "sfx": "shutter",
+    "at": 30.216,
+    "gain": -5,
+    "pitch": 1.04
+   },
+   {
+    "sfx": "spray",
+    "at": 30.296,
+    "gain": -8
+   },
+   {
+    "sfx": "pencil2",
+    "at": 30.636,
+    "gain": -14
+   },
+   {
+    "sfx": "shutter",
+    "at": 31.884,
+    "gain": -5,
+    "pitch": 0.98
+   },
+   {
+    "sfx": "spray2",
+    "at": 31.964,
+    "gain": -8
+   },
+   {
+    "sfx": "pencil2",
+    "at": 32.304,
+    "gain": -14
+   },
+   {
+    "sfx": "shutter",
+    "at": 16.216,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "whoosh",
+    "at": 22.706,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 24.758,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 25.592,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 33.133,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 33.967,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 34.401,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "shutter",
+    "at": 34.801,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 35.669,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "shutter",
+    "at": 36.069,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "whoosh",
+    "at": 36.153,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 36.503,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 38.171,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 39.439,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 40.707,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "paper",
+    "at": 42.476,
+    "gain": -8
+   },
+   {
+    "sfx": "whoosh",
+    "at": 42.126,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 47.848,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "whoosh",
+    "at": 49.567,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 49.917,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 50.751,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "shutter",
+    "at": 51.585,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 52.452,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "paper",
+    "at": 53.287,
+    "gain": -8
+   },
+   {
+    "sfx": "whoosh",
+    "at": 52.937,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 59.826,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 63.83,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "whoosh",
+    "at": 69.72,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 70.07,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 70.904,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "paper",
+    "at": 71.738,
+    "gain": -8
+   },
+   {
+    "sfx": "whoosh",
+    "at": 71.388,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 75.909,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 78.312,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 82.382,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "paper",
+    "at": 83.483,
+    "gain": -8
+   },
+   {
+    "sfx": "whoosh",
+    "at": 83.133,
+    "gain": -12
+   },
+   {
+    "sfx": "shutter",
+    "at": 86.82,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 89.089,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 91.491,
+    "gain": -7,
+    "pitch": 0.95
+   },
+   {
+    "sfx": "shutter",
+    "at": 93.927,
+    "gain": -7,
+    "pitch": 1.05
+   },
+   {
+    "sfx": "shutter",
+    "at": 98.298,
+    "gain": -7,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "pencil2",
+    "at": 44.076,
+    "gain": -15
+   },
+   {
+    "sfx": "spray",
+    "at": 57.037,
+    "gain": -11
+   },
+   {
+    "sfx": "spray2",
+    "at": 65.78,
+    "gain": -11
+   },
+   {
+    "sfx": "spray",
+    "at": 74.638,
+    "gain": -12
+   },
+   {
+    "sfx": "pencil2",
+    "at": 76.409,
+    "gain": -15
+   },
+   {
+    "sfx": "pencil",
+    "at": 82.462,
+    "gain": -13
+   },
+   {
+    "sfx": "pencil2",
+    "at": 98.398,
+    "gain": -12
+   },
+   {
+    "sfx": "paper",
+    "at": 99.533,
+    "gain": -8
+   },
+   {
+    "sfx": "spray",
+    "at": 103.236,
+    "gain": -6
+   },
+   {
+    "sfx": "sub",
+    "at": 103.236,
+    "gain": -6
+   },
+   {
+    "sfx": "flash",
+    "at": 103.236,
+    "gain": -6,
+    "pitch": 0.94
+   },
+   {
+    "sfx": "flash",
+    "at": 103.67,
+    "gain": -6,
+    "pitch": 0.97
+   },
+   {
+    "sfx": "flash",
+    "at": 104.071,
+    "gain": -6,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "flash",
+    "at": 104.504,
+    "gain": -6,
+    "pitch": 1.03
+   },
+   {
+    "sfx": "flash",
+    "at": 104.905,
+    "gain": -6,
+    "pitch": 1.06
+   },
+   {
+    "sfx": "flash",
+    "at": 105.339,
+    "gain": -6,
+    "pitch": 0.94
+   },
+   {
+    "sfx": "flash",
+    "at": 105.739,
+    "gain": -6,
+    "pitch": 0.97
+   },
+   {
+    "sfx": "flash",
+    "at": 106.173,
+    "gain": -6,
+    "pitch": 1.0
+   },
+   {
+    "sfx": "shutter",
+    "at": 109.109,
+    "gain": -11,
+    "pitch": 1.03
+   },
+   {
+    "sfx": "shutter",
+    "at": 111.612,
+    "gain": -11,
+    "pitch": 1.06
+   },
+   {
+    "sfx": "shutter",
+    "at": 114.147,
+    "gain": -11,
+    "pitch": 0.94
+   },
+   {
+    "sfx": "shutter",
+    "at": 116.65,
+    "gain": -11,
+    "pitch": 0.97
+   },
+   {
+    "sfx": "whoosh",
+    "at": 118.786,
+    "gain": -13
+   }
+  ]
+ },
+ "music": [
+  {
+   "track": "instrumental",
+   "film": [
+    7.974633333333333,
+    9.642966666666666
+   ],
+   "song": -0.3744,
+   "level": "horns"
+  },
+  {
+   "track": "instrumental",
+   "film": [
+    9.642966666666666,
+    23.056366666666666
+   ],
+   "song": -0.3744,
+   "level": "horns"
+  },
+  {
+   "track": "official",
+   "film": [
+    23.056366666666666,
+    36.50313333333333
+   ],
+   "song": 13.789173426573427,
+   "level": "full"
+  },
+  {
+   "track": "official",
+   "film": [
+    36.50313333333333,
+    41.5415
+   ],
+   "song": 27.215746853146854,
+   "level": "full"
+  },
+  {
+   "track": "instrumental",
+   "film": [
+    41.5415,
+    49.916533333333334
+   ],
+   "song": 31.513711888111885,
+   "level": "bed"
+  },
+  {
+   "track": "official",
+   "film": [
+    49.916533333333334,
+    53.286566666666666
+   ],
+   "song": 20.50246013986014,
+   "level": "full"
+  },
+  {
+   "track": "instrumental",
+   "film": [
+    53.286566666666666,
+    70.07000000000001
+   ],
+   "song": 43.26196363636364,
+   "level": "bed"
+  },
+  {
+   "track": "official",
+   "film": [
+    70.07000000000001,
+    71.73833333333333
+   ],
+   "song": 25.537425174825174,
+   "level": "full"
+  },
+  {
+   "track": "instrumental",
+   "film": [
+    71.73833333333333,
+    83.4834
+   ],
+   "song": 61.7235020979021,
+   "level": "bed"
+  },
+  {
+   "track": "instrumental",
+   "film": [
+    83.4834,
+    98.29820000000001
+   ],
+   "song": 73.47175384615385,
+   "level": "bed"
+  },
+  {
+   "track": "official",
+   "film": [
+    103.23646666666667,
+    106.6065
+   ],
+   "song": 13.789173426573427,
+   "level": "full"
+  },
+  {
+   "track": "instrumental",
+   "film": [
+    106.6065,
+    125.89243333333333
+   ],
+   "song": 16.408816783216782,
+   "level": "mid"
+  }
+ ]
+}

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.25.0 — 2026-11-11
+
+- Add **Graffiti Cut** (`references/graffiti-cut.md`, approved 2026-11-11 on the Consta / Hackathon Saúde HCFMUSP reel): farm aura for a group or event story with a hand-made layer — ink sketch boiling at 12 fps and tracked to its target, spray lettering with paint runs, two-colour halftone and paper cut-outs, torn-paper wipes, film burns, polaroids over their own blurred photo, a real-clock timer. The reference records the approved script order, the sound rules (both drops on picture cuts, real shutter on every fast cut, natural line tails, instrumental under voices), forced-aligned captions and every correction from the review rounds.
+- Add `examples/graffiti-cut/`: the approved cut's timeline, grading, art kit, tracked annotations, compositor, Vision person cut-out tool, aligned captions, audio builder and review tools, with the measured checks.
+- `references/farm-aura.md` points to Graffiti Cut for multi-person stories.
 - Add `references/ugc-phone-pov.md`: the approved method for generated-creator reels with a thumb-driven iOS POV demo (posted Keymatic "Afiliada, QUERO" reel, 2026-11-09) — voice rules (no time-stretch, no single-word patches, native take voice over clones), selfie-take prompting, plate-first gesture mapping, iOS layering/notification details, caption and delivery checklist.
 
 ## 0.24.0 — 2026-11-09

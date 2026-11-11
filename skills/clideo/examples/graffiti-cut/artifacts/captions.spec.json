@@ -1,0 +1,85 @@
+{
+ "language": "pt-BR",
+ "serifFont": "chamberi",
+ "safeZone": "instagram-reels",
+ "heroSize": 120,
+ "durationInSeconds": 125.892,
+ "fps": 29.97,
+ "blocks": [
+  {
+   "mode": "simple",
+   "from": 0,
+   "to": 17
+  },
+  {
+   "mode": "simple",
+   "from": 17,
+   "to": 34
+  },
+  {
+   "mode": "simple",
+   "from": 34,
+   "to": 51
+  },
+  {
+   "mode": "simple",
+   "from": 51,
+   "to": 70
+  },
+  {
+   "mode": "simple",
+   "from": 70,
+   "to": 76
+  },
+  {
+   "mode": "simple",
+   "from": 76,
+   "to": 92
+  },
+  {
+   "mode": "simple",
+   "from": 92,
+   "to": 110
+  },
+  {
+   "mode": "simple",
+   "from": 110,
+   "to": 121
+  },
+  {
+   "mode": "simple",
+   "from": 121,
+   "to": 125
+  },
+  {
+   "mode": "simple",
+   "from": 125,
+   "to": 135
+  },
+  {
+   "mode": "simple",
+   "from": 135,
+   "to": 158
+  },
+  {
+   "mode": "simple",
+   "from": 158,
+   "to": 167
+  },
+  {
+   "mode": "simple",
+   "from": 167,
+   "to": 177
+  },
+  {
+   "mode": "simple",
+   "from": 177,
+   "to": 185
+  },
+  {
+   "mode": "simple",
+   "from": 185,
+   "to": 219
+  }
+ ]
+}

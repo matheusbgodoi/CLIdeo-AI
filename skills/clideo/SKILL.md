@@ -76,7 +76,7 @@ Every flag: `references/engine.md`. Engine workspace: `$CLIDEO_ENGINE` (default 
 | Need | Read |
 |---|---|
 | Autonomous direction/capability mixing; Cinetic motion; prompt intent, opening and protected placement | `references/direction-motion.md`; `references/film.md`; `references/edit-intent.md` → `references/dual-hook.md` (+ `references/dual-hook-evidence.md`) |
-| Default edit recipe; stage-by-stage procedure, artifacts and delivery; "edit farm aura" (cinematic letterboxed founder edit) | `references/viral-split.md`; `references/workflow.md`; `references/farm-aura.md` |
+| Default edit recipe; stage-by-stage procedure, artifacts and delivery; "edit farm aura" (cinematic letterboxed founder edit); **Graffiti Cut** (group/event story on farm aura: tracked sketch, spray, halftone, cut-outs, polaroids, real-clock timer) | `references/viral-split.md`; `references/workflow.md`; `references/farm-aura.md`; `references/graffiti-cut.md` |
 | Spoken language, pt-BR specifics, adding a language | `references/language.md` |
 | Choosing moments, cut rules, pacing; horizontal take → vertical face tracking | `references/cutting.md`; `references/reframe.md` |
 | Full vs split stage, face measurement, the fixed caption place | `references/layouts.md` |
