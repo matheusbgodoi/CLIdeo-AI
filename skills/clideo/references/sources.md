@@ -92,3 +92,11 @@ Headline timing/word limits are editorial starting points; geometry margins, typ
 | Caption style | CRIAs track (white, no box, editorial cards) | boxed captions, single highlighted word |
 
 Unsourced retention statistics found in third-party docs (e.g. "87% decide in 3 s") are not used as facts.
+
+## Script and hook library (2026-11-18)
+| Source | What it informed |
+|---|---|
+| Alex Olim / Plutus Media, X article "I Analyzed 100,000 Posts to Find 299 Hooks You Can Steal in 10 Minutes (Full Vault)", 2026-11-17 (read in full; email-gated vault not obtained) | `hook-library.md`: three anatomies, template patterns, ten categories with use/risk, five insights as unverified priors |
+| "How to Give Claude a Social Media Brain in 10 Minutes (Complete Guide)", X article, 2026-11-17 (Virlo MCP promo; the prompts themselves were not in the retrievable text) | `create-script.md`: outlier ranking against an account's own average, competitor teardown, hook/format/sound harvesting with lifecycle stage, overnight watch, learning loop |
+Both are vendor/marketing material; view counts, engagement figures and "23M videos" are their claims, unverified here. Their example
+hooks include fabricated-testimony and unprovable-claim patterns; the skill keeps the structure and gates every slot behind a verified claim.

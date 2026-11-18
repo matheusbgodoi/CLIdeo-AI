@@ -15,6 +15,8 @@ the picture and the voice decide the exact length) · CTA per channel · approve
 already says publicly — a free tier, "no card" etc. go in verbatim) · real product screens available or not.
 
 ## 1 · Script and beat map
+- No script supplied (only a topic/niche)? Run `create-script.md` first (research, claims ledger, hook choice, script),
+  then continue with the beat map below. Hooks: `hook-library.md`.
 - One idea per sentence; the product moment named in the order it happens on screen (if the real flow is
   keyword → post → message, the voice says it in that order).
 - Keep the brand's must-say lines (e.g. "start free, no credit card") — users notice when they disappear.

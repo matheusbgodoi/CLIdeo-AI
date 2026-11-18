@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.26.0 — 2026-11-18
+
+- Add **topic-to-script** for Create mode (`references/create-script.md`): when the user gives only a topic or niche, the agent runs intake from the profile, niche research (outlier ranking against each account's own average, competitor teardown, hook/format/sound harvesting with lifecycle stage), a claims ledger, 6–10 hook candidates chosen by recorded criteria, the script and beat map, content QA, and a private learning loop. A social-video search MCP is optional and is never connected without the user's approval.
+- Add `references/hook-library.md`: hook anatomies, template patterns and ten categories with when-to-use and risk. Example hooks from the source are structures only; every slot must be filled with a verifiable fact, and fabricated testimony, fake insider stories and unprovable income/health claims are excluded. The source's engagement figures are recorded as unverified priors.
+- `SKILL.md`, `references/create.md` §1 and `references/sources.md` point to the new references (sources: two public X articles, 2026-11-17).
+
 ## 0.25.1 — 2026-11-11
 
 - Carry the Graffiti Cut review lessons into the general references so they apply to every edit: forced-aligned captions and three measured post-render checks (`workflow.md`), line tails, other voices, back-timing and wrong rotation flags (`cutting.md`), drops on picture cuts and song re-cuts on bar lines (`audio.md`), real camera shutters (`sfx.md`), drawn marks, labels and people frames (`qa.md`).
