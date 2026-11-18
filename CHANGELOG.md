@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.26.1 — 2026-11-18
+
+- Fold the full Plutus Media "The Viral Hook Vault" (34 templates + 300 hooks + 5 insights; counts reconciled: 34 + 300 = 334) into `references/hook-library.md`: template slot examples and the concrete tactic per insight (specific visual detail, emotion in delivery, contradict common advice, interactive curiosity, achievable transformation, 3-5 variants per week). Vendor statistics stay marked as unverified; no hook list is republished.
+- `references/sources.md` records the vault PDF as a source.
+
 ## 0.26.0 — 2026-11-18
 
 - Add **topic-to-script** for Create mode (`references/create-script.md`): when the user gives only a topic or niche, the agent runs intake from the profile, niche research (outlier ranking against each account's own average, competitor teardown, hook/format/sound harvesting with lifecycle stage), a claims ledger, 6–10 hook candidates chosen by recorded criteria, the script and beat map, content QA, and a private learning loop. A social-video search MCP is optional and is never connected without the user's approval.

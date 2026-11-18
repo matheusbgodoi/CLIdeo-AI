@@ -1,16 +1,20 @@
 # Hook library — anatomies, categories and what they are safe for
 
-Source: Plutus Media, "I Analyzed 100,000 Posts to Find 299 Hooks You Can Steal" (Alex Olim, X article, 2026-11-17;
-full vault behind an email form at plutus-media.kit.com/viral-hooks, not signed up to and not copied). The article
-text was read in full; its own counts disagree with the landing page (299 vs 334+), and "100,000 posts" has no
-published method. Treat the structure as a hypothesis generator. The article's example hooks are written for consumer
-apps in English and many make claims that would be false or non-compliant for most products; they are **structures**, never
-copy. Only use a template after every slot is filled with a fact the speaker can prove (`create-script.md` §3).
-
+Source: Plutus Media, "The Viral Hook Vault" (PDF export of the Gamma doc, received from Matheus 2026-11-18) and the X
+article by Alex Olim that advertises it (2026-11-17). Both read in full. The vault is **34 fill-in-the-blank templates +
+300 hooks (10 categories x 30) + 5 insights**; the "299" in the article and "334+" on the landing page are the same
+material counted differently (34 + 300 = 334). The vault's own claims (1.6B+ views, 160K+ posts, 22M+ downloads, 200+
+clients) and the insight statistics come from the agency's marketing and have no published method. Treat the structure as a
+hypothesis generator. The example hooks are written for consumer apps in English and many make claims that would be false or
+non-compliant for most products; they are **structures**, never copy. Only use a template after every slot is filled with a
+fact the speaker can prove (`create-script.md` §3). The vault's reuse terms are not stated; do not republish its hook lists.
 ## The three anatomies (emotional-event pattern)
 1. `[PERSON CLOSE TO ME] called me [EMOTIONAL STATE] because [MAJOR UNEXPECTED EVENT]`
 2. `I literally just started / am in my [HIGH-PRESSURE PHASE] and I find this out now`
 3. `POV: you have [URGENT RESPONSIBILITY] and JUST found out [DESTABILIZING INFORMATION]`
+Slot examples from the vault: person = sister, friend, coworker, client; state = crying, panicking, shaking; event = betrayal,
+loss, discovery, failure; pressure phase = final semester, launch week, onboarding, deadline week. Anatomy 3 pairs with a
+screen recording or reaction format.
 Common skeleton: a real person/situation → a time pressure → a discovery that changes the stakes. Works for
 storytelling formats (POV, storytime). Needs a story that really happened or an openly fictional/POV framing.
 
@@ -49,6 +53,18 @@ How to use: they reinforce what the skill already enforces (concrete first secon
 object/number/time over a vague claim; deliver with real emotion in the voice take; try one counter-intuitive angle;
 prefer a real person's result over a polished persona. Confirm with `clideo retention` and the user's own results
 (`create-script.md` §7) before treating any of them as a rule.
+
+## Vault guidance worth keeping (concrete tactics)
+- **Specificity:** replace each vague word with a concrete visual detail ("a receipt from a restaurant I've never heard of",
+  not "something suspicious"; the vault's examples: "a ring behind my plant", "red hairs under my pillow"). The detail must be
+  real and filmable.
+- **Emotion in delivery:** the performance is part of the hook; direct the voice take for visible/audible emotion rather
+  than calm narration (vault example: exaggerated crying/screaming outperformed calm versions of the same topic).
+- **Contradict common advice:** state the assumption the audience holds most confidently, then challenge it ("never post
+  this type of photo"). Only with a claim you can defend.
+- **Interactive curiosity:** make the viewer rate, guess or decide ("rate this 1-10", "guess which one") instead of passively waiting.
+- **Achievable transformation:** show a person who looks like the target user, not an outlier or celebrity.
+- **Test cadence:** 3-5 hook variants per week, keep the one with traction (log in `create-script.md` §7).
 
 ## Writing hooks in pt-BR
 Rewrite natively: pt-BR spoken rhythm, real slang only if in the profile voice, no literal translation of
