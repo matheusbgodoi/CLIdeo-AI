@@ -57,6 +57,7 @@ test("three coloured segments are exactly three shots with the right palette", {
   for (const target of expected) assert.ok(overall.some((c) => near(c.hex, target) && c.share > 0.25), JSON.stringify(overall));
   assert.equal(data.pacing.cutsPerMinute, 40);
   assert.equal(data.text.skipped, "--no-ocr");
+  assert.equal(Object.hasOwn(data, "visual"), false);
   assert.ok(data.audio.integratedLufs < 0);
   for (const file of ["report.md", "contact-sheet.png", "strip-1fps.png", "timeline.png"]) assert.ok(existsSync(join(out, file)), file);
   const report = readFileSync(join(out, "report.md"), "utf8");
@@ -72,4 +73,19 @@ test("a camera pan is one shot, labelled as a pan, not a run of cuts", { skip },
   assert.equal(data.shots.length, 1);
   assert.equal(data.shots[0].motion.camera, "pan right");
   assert.equal(data.audio.present, false);
+});
+
+test("requesting visual analysis reports an unavailable local runtime", { skip }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "clideo-vision-"));
+  const video = join(dir, "frame.mp4");
+  ffmpeg("-f", "lavfi", "-i", "color=c=red:s=320x180:r=30:d=1", "-pix_fmt", "yuv420p", video);
+  const out = join(dir, "analysis");
+  const r = spawnSync(py, [...pyArgs, ANALYZE, video, out, "--no-transcript", "--no-ocr",
+    "--vision", "256m"], {
+    encoding: "utf8",
+    env: { ...process.env, CLIDEO_VISION_PYTHON: join(dir, "missing-python") },
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /visual analysis requires.*MLX/i);
+  assert.equal(existsSync(join(out, "analysis.json")), false);
 });

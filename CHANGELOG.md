@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add optional offline SmolVLM2 descriptions to `clideo analyze` on Apple silicon. The report and JSON relate each description to the measured shot and sampled frames.
+
 ## 0.26.1 — 2026-11-18
 
 - Fold the full Plutus Media "The Viral Hook Vault" (34 templates + 300 hooks + 5 insights; counts reconciled: 34 + 300 = 334) into `references/hook-library.md`: template slot examples and the concrete tactic per insight (specific visual detail, emotion in delivery, contradict common advice, interactive curiosity, achievable transformation, 3-5 variants per week). Vendor statistics stay marked as unverified; no hook list is republished.

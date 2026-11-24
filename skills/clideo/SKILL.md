@@ -44,7 +44,7 @@ clideo transcribe take.wav words_raw.json --lang pt --model medium
 clideo silences take.wav silences.json --words words_raw.json
 clideo denoise take.mp4 take-clean.mp4 [--strength 12]    # AI noise reduction, before the voice chain
 clideo reframe take-16x9.mp4 take-9x16.mp4 [--zoom 1.4]   # face-tracking crop of a horizontal take
-clideo analyze reference.mp4 ref/                          # measured breakdown of a reference video
+clideo analyze reference.mp4 ref/ [--vision 256m|500m]     # measured breakdown, optional local SmolVLM2
 clideo dub prepare|voice|words|mix ...                     # the edit in another language
 clideo plan --words words_cut.json --spec spec.json --out plan.json --media cut_video.mp4
 clideo check plan.json

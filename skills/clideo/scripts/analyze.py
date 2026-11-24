@@ -370,7 +370,7 @@ def shot_measures(f, shots, fps):
 
 # ---------------------------------------------------------------- frames for people and OCR
 
-def collect_frames(src, meta, shots, n, workdir, sample_fps):
+def collect_frames(src, meta, shots, n, workdir, sample_fps, extra=()):
     """One decode at OCR_SIDE: each shot's middle frame and a sample grid (sample_fps), saved as JPEGs."""
     fps = meta['fps']
     grid = sorted({min(n - 1, round(j * fps / sample_fps)) for j in range(int(n * sample_fps / fps) + 1)})
@@ -378,11 +378,42 @@ def collect_frames(src, meta, shots, n, workdir, sample_fps):
     side = min(OCR_SIDE, max(meta['width'], meta['height']))
     size = fit(meta['width'], meta['height'], side)
     paths = {}
-    for i, frame in read_frames(src, meta['rate'], size, grid + mids):
+    for i, frame in read_frames(src, meta['rate'], size, grid + mids + list(extra)):
         p = os.path.join(workdir, f'f{i:06d}.jpg')
         cv2.imwrite(p, frame, [cv2.IMWRITE_JPEG_QUALITY, 92])
         paths[i] = p
     return paths, grid, mids
+
+
+def visual_segments(shots, fps):
+    """Use shot boundaries and evenly sample the interior of each bounded segment."""
+    segments = []
+    window = max(1, round(6 * fps))
+    for shot in shots:
+        for first in range(shot['f0'], shot['f1'], window):
+            last = min(first + window, shot['f1'])
+            length = last - first
+            count = min(length, 8, max(1, round(2 * length / fps)))
+            frames = [first + (2 * i + 1) * length // (2 * count) for i in range(count)]
+            segments.append({
+                'shot': shot['index'], 'start': first / fps,
+                'end': shot['end'] if last == shot['f1'] else last / fps,
+                'frames': frames, 'sampleTimes': [i / fps for i in frames],
+            })
+    return segments
+
+
+def run_vision(python, model, segments, paths, work):
+    output = Path(work) / 'vision-result.json'
+    groups = [[paths[frame] for frame in segment['frames']] for segment in segments]
+    env = dict(os.environ, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
+               HF_HUB_DISABLE_TELEMETRY='1')
+    cmd = [python, '-I', str(SCRIPTS / 'analyze_vision.py'), model, str(output)]
+    subprocess.run(cmd, input=json.dumps(groups), text=True, stdout=sys.stderr, check=True, env=env)
+    result = json.loads(output.read_text())
+    result['segments'] = [segment | inference for segment, inference in
+                          zip(segments, result['segments'], strict=True)]
+    return result
 
 
 VISION_LANG = {'pt': 'pt-BR', 'en': 'en-US', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE', 'it': 'it-IT'}
@@ -976,6 +1007,14 @@ def report(data):
     for b in data['structure']:
         L.append(f"| {b['part']} | {b['from']:.1f}-{b['to']:.1f} | {b['cutsPerMin']} | {b['background']} | "
                  f"{' / '.join(b['onScreen'])[:70].replace('|', '/')} | {b['spoken'][:80].replace('|', '/')} |")
+    if visual := data.get('visual'):
+        L += ['', '## Local visual descriptions', '',
+              f"Model: `{visual['model']}`. Review these descriptions against the sampled frames and original footage.", '',
+              '| Shot | Range (s) | Sample times (s) | Description |', '|---|---|---|---|']
+        for segment in visual['segments']:
+            times = ', '.join(f'{t:.2f}' for t in segment['sampleTimes'])
+            description = segment['description'].replace('|', r'\|').replace('<', '&lt;')
+            L.append(f"| {segment['shot']} | {segment['start']:.2f}–{segment['end']:.2f} | {times} | {description} |")
     L += ['', '---', '', '## How to recreate this (derived from the numbers above - suggestions, not measurements)', '']
     L += [f'- {r}' for r in data['recipe']]
     L += ['', '## Method and limits', '',
@@ -1015,7 +1054,14 @@ def main(argv=None):
     ap.add_argument('--cut-score', type=float, default=CUT_SCORE, help=f'cut threshold on the change score (default {CUT_SCORE})')
     ap.add_argument('--cut-ratio', type=float, default=CUT_RATIO, help=f'cut threshold over the local median (default {CUT_RATIO})')
     ap.add_argument('--sample-fps', type=float, default=2.0, help='OCR/text sampling rate (default 2 per second)')
+    ap.add_argument('--vision', choices=('256m', '500m'), help='describe frame groups with cached SmolVLM2 weights on MLX')
     a = ap.parse_args(argv)
+    vision_python = None
+    if a.vision:
+        cache = Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache')
+        vision_python = os.environ.get('CLIDEO_VISION_PYTHON') or str(cache / 'clideo/vision-venv/bin/python')
+        if not os.access(vision_python, os.X_OK):
+            sys.exit('Visual analysis requires the optional MLX environment. See references/analyze.md.')
     src = os.path.abspath(a.video)
     out = Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     say = lambda m: print(m, file=sys.stderr, flush=True)
@@ -1044,8 +1090,17 @@ def main(argv=None):
             say(f'analyze: {speech_skipped}')
     lines = sentences(words) if words else []
 
+    visual = None
+    segments = visual_segments(shots, fps) if a.vision else []
     with tempfile.TemporaryDirectory(prefix='clideo-analyze-') as work:
-        paths, sample_frames, mids = collect_frames(src, meta, shots, n, work, a.sample_fps)
+        vision_frames = {frame for segment in segments for frame in segment['frames']}
+        paths, sample_frames, mids = collect_frames(src, meta, shots, n, work, a.sample_fps, vision_frames)
+        if a.vision:
+            say(f'analyze: describing {len(segments)} segments with local SmolVLM2 {a.vision}')
+            try:
+                visual = run_vision(vision_python, a.vision, segments, paths, work)
+            except (OSError, subprocess.CalledProcessError, KeyError, ValueError) as error:
+                sys.exit(f'Local visual analysis failed: {error}')
         samples = [{'frame': i, 't': round(i / fps, 3), 'path': paths[i]} for i in sorted(set(sample_frames) | set(mids)) if i in paths]
         ocr, skipped = (None, '--no-ocr') if a.no_ocr else run_ocr([s['path'] for s in samples], a.lang)
         text = {'ocr': 'macOS Vision (accurate)' if ocr is not None else None, 'skipped': skipped, 'sampleFps': a.sample_fps}
@@ -1114,6 +1169,8 @@ def main(argv=None):
         'speechSkipped': speech_skipped,
         'frameChange': [round(float(v), 3) for v in score],
     }
+    if visual is not None:
+        data['visual'] = visual
     data['structure'] = structure(data)
     data['recipe'] = recipe(data)
     data['outputs'] = {k: str(out / v) for k, v in (('report', 'report.md'), ('analysis', 'analysis.json'),

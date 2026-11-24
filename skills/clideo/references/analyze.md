@@ -32,6 +32,29 @@ What each measure is:
 - **Audio** — EBU R128 integrated loudness, range and true peak (ffmpeg `ebur128`); tempo from the autocorrelation of a spectral-flux onset envelope with a log-normal prior at 120 BPM, its pulse clarity and beat grid; share of cuts within 70 ms of a beat against chance; the level floor under the voice (10th percentile of 100 ms RMS). Without a transcript, speech is not measured (a voice-band heuristic tried on the test films could not tell the voice-over from the music, so it was left out).
 - **Speech** — transcript lines (split at sentence ends or 0.6 s gaps), words per minute overall and while speaking, the hook line and the first 3 s, a CTA line found by keyword in the last 30 % (en, pt, es), the closing line, and the end-card text from OCR.
 
+## Local visual descriptions
+
+On Apple silicon, `--vision 256m` or `--vision 500m` adds English descriptions of visible subjects and actions. CLIdeo loads SmolVLM2 once per video, passes chronological frames from each measured shot, and splits longer shots into windows of up to six seconds. It samples up to eight frames per window, in the same decode used for the contact sheet and OCR, and sends one 512-pixel tile per frame to SmolVLM2. Short events can fall between samples. The descriptions are suggestions for finding footage, with the actual analysis-frame indices and timestamps recorded in `analysis.json`. Review claims against the source before using them in an edit. The model can miss gestures, confuse people or invent details.
+
+Set up the optional MLX environment and cache the desired weights once. From the installed skill directory:
+
+```sh
+vision="${XDG_CACHE_HOME:-$HOME/.cache}/clideo/vision-venv"
+uv venv --python 3.12 "$vision"
+uv pip install --python "$vision/bin/python" 'mlx-vlm==0.8.0'
+"$vision/bin/python" -I scripts/analyze_vision.py 256m --download
+# Optionally cache 500m for a side-by-side comparison.
+"$vision/bin/python" -I scripts/analyze_vision.py 500m --download
+```
+
+```sh
+clideo analyze VIDEO OUTDIR --lang pt --vision 256m
+# Reuse already aligned timestamps when analysing a cut:
+clideo analyze CUT OUTDIR --lang pt --words WORDS.json --vision 500m
+```
+
+The vision worker loads its pinned weights from the local cache in offline mode. Set `CLIDEO_VISION_PYTHON` to the absolute Python executable if you use a custom MLX environment. Explicit vision requests fail if the model or runtime is unavailable. Compare `visual.segments` across runs, keeping the same source and cut settings. `visual.elapsedSeconds` includes model loading and frame inference; `visual.mlxPeakBytes` is peak active MLX memory. The original measurements, OCR and speech analysis continue to use their own sources.
+
 ## Measured accuracy (labelled test films)
 
 Cut detection against hand labels (4 fps contact sheets, each detection and doubtful window checked frame by frame; a label is a picture or layout change, including a type card swapped in place; type building word by word and continuous camera moves are not edits). Labels and checks by the CLIdeo AI maintainer, 2026-11-02; heuristic tuning was done on these same two films, so treat them as training accuracy.
