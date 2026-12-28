@@ -4,7 +4,7 @@ Status: **approved method** — Matheus posted the "Afiliada, QUERO" Keymatic re
 Use when the brief is a realistic "real person filmed it on her phone" reel: an AI-generated creator talks to the selfie
 camera, then a POV shot shows her thumb operating a phone whose screen is a rendered iOS flow (lock screen,
 notifications, Instagram, an app switcher, another app). Production record of the reference piece:
-`~/Documents/Keymatic/Design/Marketing/keymatic-motion/02-reel-quero-pov/docs/PIPELINE.md` (on Matheus's machine).
+`~/Documents/Keymatic/02-Marketing/Campanhas/keymatic-motion/02-reel-quero-pov/docs/PIPELINE.md` (on Matheus's machine).
 
 Each rule below cost at least one rejected version. Read the checklist before the first render, not after feedback.
 

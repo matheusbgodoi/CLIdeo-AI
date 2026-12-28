@@ -20,7 +20,7 @@
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PLAYWRIGHT_CORE, RUNTIME_DIR } from "./animate-runtime/runtime.mjs";
 import { ENGINE as DEFAULT_ENGINE, VENV, venvPython } from "./paths.mjs";
@@ -70,6 +70,11 @@ const target = join(ENGINE, "src", "clideo");
 const keepDirs = ["projects", "fonts"].filter((d) => existsSync(join(target, d)));
 const keep = keepDirs.length ? mkdtempSync(join(tmpdir(), "clideo-keep-")) : null;
 for (const d of keepDirs) cpSync(join(target, d), join(keep, d), { recursive: true });
+// Files of your own beside CLIdeo's (a component a project imports) survive the refresh too
+const tree = (dir, under = "") => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? tree(join(dir, e.name), join(under, e.name)) : [join(under, e.name)])) : []);
+const shipped = new Set(tree(join(TEMPLATE, "clideo")));
+const own = tree(target).filter((f) => !shipped.has(f) && !["projects", "fonts"].includes(f.split(sep)[0]) && !f.endsWith(".DS_Store"));
+const ownFiles = own.map((f) => [f, readFileSync(join(target, f))]);
 rmSync(target, { recursive: true, force: true });
 cpSync(join(TEMPLATE, "clideo"), target, { recursive: true });
 rmSync(join(ENGINE, "src", "compat"), { recursive: true, force: true });
@@ -78,6 +83,11 @@ for (const d of keepDirs) {
   if (d === "fonts") { for (const f of readdirSync(join(keep, d))) if (f.endsWith(".woff2")) cpSync(join(keep, d, f), join(target, d, f)); }
   else { rmSync(join(target, d), { recursive: true, force: true }); cpSync(join(keep, d), join(target, d), { recursive: true }); }
 }
+for (const [f, body] of ownFiles) {
+  mkdirSync(dirname(join(target, f)), { recursive: true });
+  writeFileSync(join(target, f), body);
+}
+if (own.length) console.log(`kept your own files: ${own.join(", ")}`);
 if (keepDirs.includes("projects")) console.log("kept src/clideo/projects/");
 if (OLD) {
   const oldRoot = resolve(OLD);

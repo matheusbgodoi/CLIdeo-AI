@@ -1,10 +1,9 @@
 # Changelog
 
-## Unreleased
-
 ## 0.27.0 — 2026-12-28
 
 - Render every React composition with HyperFrames 0.10.79 (Apache-2.0) in place of Remotion. Existing compositions keep their imports: `"remotion"` resolves to CLIdeo's own frame API. Still caption frames match the previous renderer within 1/255. `clideo render` now writes MP4, alpha WebM and ProRes 4444, single PNGs and PNG folders, takes absolute media paths and tags BT.709. Node 22.19 or newer is needed to render. Run `clideo setup` once to update a workspace. Cinetic films keep their own isolated runtime.
+- `clideo setup` keeps your own files beside CLIdeo's in the workspace, such as a component your projects import. It used to delete everything outside `projects/` and `fonts/`.
 - Copy the files a composition uses from the workspace's `public/` into the render project. HyperFrames answers 404 for links that leave the project, so local faces such as Chamberi stopped a render after 45 seconds.
 - Add `clideo hyperframes` for native HTML motion (local commands only, telemetry off), `clideo studio motion` and an offline kinetic title template.
 - Add `clideo style` with a pastel prop, eight procedural FX, a Quick Liquid to Alembic round trip, a contact rig, Grease Pencil Line Art, a compositor group and a Three.js MP4 renderer. Include isolated integration checks, synthetic previews, Mac measurements and six on-demand guides.
