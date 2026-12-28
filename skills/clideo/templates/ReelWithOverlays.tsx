@@ -7,7 +7,7 @@
  *   import { Reel } from "./<reel-id>";
  *   export const PROJECTS = [{ id: "<reel-id>", component: Reel }];
  *
- * Render: npx remotion render src/clideo/index.ts <reel-id> out.mp4 --props=plan.json
+ * Render: clideo render <reel-id> plan.json out.mp4
  *
  * Rules (references/motion-overlays.md): one new element per phrase; facts only
  * from the transcript; overlays live in SafeSlot regions and never in the face

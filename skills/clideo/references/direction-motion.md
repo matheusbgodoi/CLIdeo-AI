@@ -37,7 +37,7 @@ Store one clock in `clideo-film.json`. Scene `from` and event `frame` are intege
 
 ## Project and scene contract
 
-Use [film.md](film.md) for exact commands and fields. Keep a new film under the current reel's `source/film/` or an equally explicit project source folder, not in the shared Remotion engine. Its React/Remotion/Three runtime is locked and isolated. The agent authors the spec and code; users continue to request outcomes in ordinary language.
+Use [film.md](film.md) for exact commands and fields. Keep a new film under the current reel's `source/film/` or an equally explicit project source folder, not in the shared render workspace. Its React/Remotion/Three runtime is locked and isolated. The agent authors the spec and code; users continue to request outcomes in ordinary language.
 
 Each scene records: stable id, narrative purpose, copy/asset source, frame interval, selected representation, protected face/caption/proof regions, reveal/reading hold, motivated transition and any actual picture events. Keep generated/editable source. A custom scene must be implemented before render; the adapter deliberately fails a bare `custom` placeholder.
 

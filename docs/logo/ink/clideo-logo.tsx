@@ -2,9 +2,9 @@
  * CLIdeo AI logo and README banner in Spot Ink (2026-11-04): white paper, boiling black ink, manga hatching and focus
  * lines, ONE spot colour (a strong orange) painted under the line off register. The mark: an SD card (the footage) with
  * a pencil passing across it and drawing the cut. The banner animates the pass (a 3 s loop).
- *   npx remotion still  src/spotink-dev/clideo-logo.tsx banner out.png --frame=40
- *   npx remotion render src/spotink-dev/clideo-logo.tsx banner out.mp4
- *   npx remotion still  src/spotink-dev/clideo-logo.tsx logo   out.png --frame=40
+ *   clideo render banner props.json out.png --frame 40 --entry src/spotink-dev/clideo-logo.tsx
+ *   clideo render banner props.json out.mp4 --entry src/spotink-dev/clideo-logo.tsx
+ *   clideo render logo props.json out.png --frame 40 --entry src/spotink-dev/clideo-logo.tsx
  */
 import React, { useCallback } from "react";
 import { AbsoluteFill, Composition, registerRoot } from "remotion";

@@ -14,7 +14,7 @@ Write a small per-shot specification: exact frame range; what the viewer underst
 
 ## Deterministic engineering
 
-Every visual state is derived from its requested frame. In Remotion use frame/fps and deterministic interpolation; in native reverse JSON use finite local keyframes; in Blender use explicit keyed frames. Never accumulate animation from earlier frames, wall-clock timers, unseeded randomness or live network responses. Freeze assets/fonts locally, with source and version/hash recorded. Keep scene code, timeline and asset roles separate enough to edit independently.
+Every visual state is derived from its requested frame. In a React composition use frame/fps and deterministic interpolation; in native reverse JSON use finite local keyframes; in Blender use explicit keyed frames. Never accumulate animation from earlier frames, wall-clock timers, unseeded randomness or live network responses. Freeze assets/fonts locally, with source and version/hash recorded. Keep scene code, timeline and asset roles separate enough to edit independently.
 
 Frame intervals are half-open. Store integer frame boundaries; for musical beats compute `round(index * fps * 60 / bpm)` from the original index each time, not by adding a rounded beat length. Fractional fps stays rational in measurement/encoding. Reference caption pixels own caption switch frames; narration anchor words own new spoken-caption timing.
 

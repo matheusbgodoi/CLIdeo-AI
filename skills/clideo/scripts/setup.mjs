@@ -4,8 +4,8 @@
  *
  *   node scripts/setup.mjs [--engine <dir>] [--skip-npm] [--skip-pip] [--skip-animate] [--skip-paint] [--from-old <dir>]
  *
- * 1. Engine workspace (`$CLIDEO_ENGINE`, default ~/Developer/clideo-engine): a Remotion project made from
- *    engine/remotion/ (package.json, tsconfig.json) with the engine copied into src/clideo/ — per-reel
+ * 1. Engine workspace (`$CLIDEO_ENGINE`, default ~/Developer/clideo-engine), made from engine/remotion/: React compositions in
+ *    src/clideo/, the frame API they import in src/compat/, HyperFrames as the renderer — per-reel
  *    compositions in src/clideo/projects/ and media in public/ are kept across updates. `npm install` when the
  *    dependencies changed.
  * 2. Playfair Display Italic, Cutive Mono, Geist and Geist Mono (SIL OFL 1.1) and Special Elite (Apache 2.0) downloaded from Google Fonts into src/clideo/fonts/ (once).
@@ -72,6 +72,8 @@ const keep = keepDirs.length ? mkdtempSync(join(tmpdir(), "clideo-keep-")) : nul
 for (const d of keepDirs) cpSync(join(target, d), join(keep, d), { recursive: true });
 rmSync(target, { recursive: true, force: true });
 cpSync(join(TEMPLATE, "clideo"), target, { recursive: true });
+rmSync(join(ENGINE, "src", "compat"), { recursive: true, force: true });
+cpSync(join(TEMPLATE, "compat"), join(ENGINE, "src", "compat"), { recursive: true });
 for (const d of keepDirs) {
   if (d === "fonts") { for (const f of readdirSync(join(keep, d))) if (f.endsWith(".woff2")) cpSync(join(keep, d, f), join(target, d, f)); }
   else { rmSync(join(target, d), { recursive: true, force: true }); cpSync(join(keep, d), join(target, d), { recursive: true }); }
@@ -86,9 +88,9 @@ if (OLD) {
     else if (!existsSync(d)) { copyTree(s, d); console.log(`${to} from ${s}`); }
   }
 }
-if (pkgChanged || !existsSync(join(ENGINE, "node_modules", "remotion"))) {
+if (pkgChanged || !existsSync(join(ENGINE, "node_modules", "hyperframes"))) {
   if (flag("--skip-npm")) console.log("--skip-npm: dependencies NOT installed");
-  else run("npm", ["install", "--no-audit", "--no-fund", "--silent"], ENGINE);
+  else run("npm", ["install", "--no-audit", "--no-fund", "--silent"], ENGINE); // also prunes packages an older workspace installed
 } else console.log("dependencies up to date");
 
 // Portable faces from Google Fonts, fetched once into src/clideo/fonts/ (the CSS API serves woff2 to a Chrome user
@@ -154,6 +156,10 @@ else {
 step("Type-check");
 if (existsSync(join(ENGINE, "node_modules", "typescript"))) run("npx", ["tsc", "--noEmit", "-p", "."], ENGINE);
 else console.log("typescript not installed (--skip-npm?): skipped");
+
+step("Render browser (Chrome Headless Shell, pinned by HyperFrames)");
+if (flag("--skip-npm")) console.log("--skip-npm: skipped");
+else if (spawnSync(process.execPath, [join(SKILL_DIR, "scripts", "clideo.mjs"), "hyperframes", "browser", "ensure"], { stdio: "inherit", env: { ...process.env, CLIDEO_ENGINE: ENGINE } }).status !== 0) console.log("not installed now: the first render tries again");
 
 step(`Animation toolkit runtime (${PLAYWRIGHT_CORE}) -> ${RUNTIME_DIR}`);
 if (flag("--skip-animate")) console.log("--skip-animate: skipped");

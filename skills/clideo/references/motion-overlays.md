@@ -63,12 +63,12 @@ Signature moves: leading edge moves first, trailing edge a beat later · contain
 - Weight: an overlay > 40% of the frame becomes a cover — make it opaque and treat it as C. An empty card shown > 0.6 s without content reads as a glitch.
 - Minimum type at 1080 wide: body ≥ 34 px, labels ≥ 28 px, headlines ≥ 96 px. Spacing ≥ 24 px inside containers, ≥ 40 px between unrelated groups. One main read path per screen.
 
-## 6. Building overlays (Remotion)
+## 6. Building overlays
 - Copy `templates/ReelWithOverlays.tsx` → `<engine workspace>/src/clideo/projects/<reel-id>.tsx`, register it in `projects/index.ts`, render that composition id with the same `plan.json`.
 - `CaptionTrackVideo` draws `children` between the footage and the captions — overlays are always under the captions.
 - Never take a library's default overlay positions as-is: an upper third that starts near y = 80 or a lower third reaching y ≈ 1600 lands in the Reels dead zones, and a right panel sits under the button rail — place by the safe boxes.
 - Charts, stat reveals and comparison cards are built for each reel in the engine (restyled to the reel), never shipped with a library's default look.
-- For HTML/GSAP-native ideas, render the overlay pass with `clideo create frames` and composite only if Remotion cannot express it.
+- For HTML/GSAP-native ideas build a HyperFrames project and render the overlay with alpha (`studio-motion.md`).
 
 ## 7. Sound pairing
 Every SFX is tied to a visual event (land, tap, count, stamp, whoosh on a camera move) — never on every jump cut. Details in `audio.md`.

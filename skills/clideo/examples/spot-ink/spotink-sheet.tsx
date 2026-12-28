@@ -3,7 +3,7 @@
  * isometric operating room under an orbiting camera, the energy entities (cloud with its net, orb, tendrils) on
  * paper and on the dark paper, the shape morph and the eye states.
  * Check it BEFORE animating a new piece (hands, limbs, head traits, line weight).
- * Render a still: npx remotion still src/clideo/index.ts spotink-sheet out.png --props=<plan with durationInSeconds> --frame=12
+ * Render a still: clideo render spotink-sheet <plan with durationInSeconds> out.png --frame 12
  */
 import React, { useCallback } from "react";
 import { AbsoluteFill } from "remotion";

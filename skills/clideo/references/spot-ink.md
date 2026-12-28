@@ -73,7 +73,7 @@ Tags: [U] the user's review of the example (2026-11-03/04) · [M] measured on th
 - **Panels open with content**: frame one already shows the set mid-move (the hook starts inside the operating room
   with the camera orbiting) [U, same as `viral-split.md` §6].
 - Deterministic: everything is a pure function of `t` (seeded noise, no `Math.random()`, no clock), so any frame
-  renders alone — Remotion paints frames in parallel and out of order.
+  renders alone — frames are painted in parallel and out of order.
 
 ## 5. Geometry in the split panel
 - Canvas **1080 × 1000** at the reel's fps, mounted at the top of the frame. The paper **sheet's bottom edge** is a
@@ -104,14 +104,15 @@ an iso set, a robot with anticipation and a stamp).
 caption reach, black: below the sheet). Copy it to `$CLIDEO_ENGINE/src/spotink-dev/<scene>.tsx` (outside
 `src/clideo/`, so `clideo setup` keeps it), point its import at the scene, and from the engine root:
 ```bash
-npx remotion still src/spotink-dev/<scene>.tsx dev review/<scene>-f45.png --frame=45
-npx remotion render src/spotink-dev/<scene>.tsx dev review/<scene>.mp4 --frames=0-102
+echo '{}' > dev.json
+clideo render dev dev.json review/<scene>-f45.png --frame 45 --entry src/spotink-dev/<scene>.tsx
+clideo render dev dev.json review/<scene>.mp4 --frames 0-102 --entry src/spotink-dev/<scene>.tsx
 bash <skill-dir>/scripts/contact-sheet.sh review/<scene>.mp4 review/<scene>-sheet.png 18
 ```
 Check every cue frame (`still` at `round(cue × fps)`), the contact sheet for rhythm (a change every ~0.5–0.8 s), and
 that nothing important leaves the safe band. Rig sheet: copy `examples/spot-ink/spotink-sheet.tsx` into
-`src/clideo/projects/`, register `spotink-sheet` in `projects/index.ts`, `npx remotion still src/clideo/index.ts
-spotink-sheet out.png --props=<plan with durationInSeconds> --frame=12`.
+`src/clideo/projects/`, register `spotink-sheet` in `projects/index.ts`, `clideo render spotink-sheet
+<plan with durationInSeconds> out.png --frame 12`.
 
 **Performance** [M, M5]: ~16–25 ms per frame for a full scene (energy clouds and 2 700-cube grids included); static
 seeds and glow sprites are cached per worker. Over budget → cache static geometry per seed (`cached()` in

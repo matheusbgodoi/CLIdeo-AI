@@ -34,7 +34,7 @@ test("synthetic 5.2.2 passes, native rig checks and a 24 fps WebGL export", () =
     const summary = JSON.parse(style("three", file, dir("web")));
     assert.equal(summary.frames, 24);
     assert.equal(summary.report, dir("web/report.json"));
-    assert.equal(report(dir("web")).renderSeconds.length, 24);
+    assert.equal(report(dir("web")).engine, "HyperFrames");
     const stream = JSON.parse(
       run(
         "ffprobe",

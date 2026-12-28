@@ -28,7 +28,8 @@ clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
 clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
 clideo check P                                      # validate the caption timeline
-clideo render COMPOSITION P OUT [remotion flags]    # CaptionTrackVideo, Screen3D, Typewriter or a per-reel composition
+clideo render COMPOSITION P OUT [--frame N | --frames A-B] [--scale K] [--muted]    # .mp4, .webm/.mov with alpha, .png or a PNG folder
+clideo hyperframes init|add|catalog|lint|check|snapshot|render ...                  # native HTML motion projects, local only
 clideo key IN OUT.webm [--mode green|white|black] [--start S] [--black-until S] [--preview PNG]
 clideo capture URL OUT.png [css_height] [css_width] [light]
 clideo sfx whoosh|impact|pop OUT.wav [--dur S]
@@ -104,7 +105,7 @@ skills/clideo/
   agents/openai.yaml         Codex display metadata
   references/                one topic per file: viral-split, workflow, cutting, layouts, captions, broll,
                              broll-effects, animated-broll, audio, sfx, lut, retention, create*, engine, sources…
-  engine/remotion/clideo/    Remotion entry: caption track, hook cards, stage (full/split), page b-roll,
+  engine/remotion/clideo/    composition entry: caption track, hook cards, stage (full/split), page b-roll,
                              Screen3D, Typewriter, GitHub badge, paper card, safe slots, eases, language lists
   animate/                   vendored cth9191/animate (MIT): canvas animation kit, 7 styles, tools
   scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, transcribe, silences, key-clip,

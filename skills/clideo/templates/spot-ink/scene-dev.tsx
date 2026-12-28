@@ -1,8 +1,8 @@
 /**
  * Dev harness for ONE Spot Ink scene (references/spot-ink.md §5). Copy to <engine>/src/spotink-dev/<scene>.tsx
  * (outside src/clideo/, so `clideo setup` never touches it), point the import at your scene, then from the engine root:
- *   npx remotion still src/spotink-dev/<scene>.tsx dev /path/out.png --frame=N
- *   npx remotion render src/spotink-dev/<scene>.tsx dev /path/out.mp4 --frames=A-B
+ *   clideo render dev props.json /path/out.png --frame N --entry src/spotink-dev/<scene>.tsx
+ *   clideo render dev props.json /path/out.mp4 --frames A-B --entry src/spotink-dev/<scene>.tsx
  * The canvas is the split panel: 1080 x 1000 (frame y 0..1000). The reel paints paper first (unless the scene exports
  * DARK = true and paints its own ground), clips to the paper sheet whose bottom edge is a wavy ink line at y ~ 900,
  * and lays the speaker below. A faint guide here shows the Instagram top dead zone (y < 420), the caption zone

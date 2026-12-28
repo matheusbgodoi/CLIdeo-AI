@@ -15,7 +15,7 @@ Start with one technique. `clideo studio MODE` prints its guide offline. `clideo
 | Fast parallax, UI and motion inserts | [three](../../skills/clideo/references/studio-three.md) | [scene.mjs](../../skills/clideo/stylized/three/scene.mjs) |
 | Physically lit, simulated 3D cinema | [film-3d](../../skills/clideo/references/studio-film-3d.md) | [Cycles miniature](studio.md#try-the-miniature) |
 
-Use Blender 5.2.2 with EEVEE graphics support and Alembic, the CLIdeo Python environment with Pillow, Node, npm, FFmpeg and ffprobe. Set CLIDEO_BLENDER for a nonstandard executable. The web route also needs Chrome or Chromium with WebGL2. Set CHROME_BIN if needed. No paid plug-in is used. Run only the commands for the selected job.
+Use Blender 5.2.2 with EEVEE graphics support and Alembic, the CLIdeo Python environment with Pillow, Node, npm, FFmpeg and ffprobe. Set CLIDEO_BLENDER for a nonstandard executable. The web route uses HyperFrames, which needs Node 22.19 or newer and downloads its own Chrome Headless Shell once. No paid plug-in is used. Run only the commands for the selected job.
 
 ### A folded sky
 
@@ -92,4 +92,4 @@ The brief supplied the following lessons and technical breakdown. Video transcri
 - [Pastel carton](https://www.youtube.com/watch?v=c8Jm6bxD4ho).
 - SharpWind on [stylized effects](https://www.youtube.com/watch?v=ooF_vBB41xw), [shape keys](https://www.youtube.com/watch?v=x-lb2ylekSE) and [animation](https://www.youtube.com/watch?v=JQT9sT1YuAI).
 - PolyPaint [course](https://www.youtube.com/playlist?list=PLM5zGRSDPSAfZM2IL1-MAiWX8uYGT-p3O) and [trailer](https://www.youtube.com/watch?v=YvrXe9Xu5n4). Modules cover [layers](https://www.youtube.com/watch?v=ngmHw0apHsI), [lines](https://www.youtube.com/watch?v=DqnylnYPumM), [colour](https://www.youtube.com/watch?v=_xMOjoxsOFI), [timing](https://www.youtube.com/watch?v=DbyW3hCypYE), [turns](https://www.youtube.com/watch?v=j0_J7hA1wXo), [multi-frame paint](https://www.youtube.com/watch?v=aWLi0uIkTRU), [parallax](https://www.youtube.com/watch?v=-gCgqZ07Di4) and [finishing](https://www.youtube.com/watch?v=8fMj429jL2s).
-- [NijiGPen](https://github.com/chsh2/nijiGPen) is optional. The browser implementation uses [postprocessing](https://github.com/pmndrs/postprocessing) and [Playwright](https://playwright.dev/docs/api/class-page).
+- [NijiGPen](https://github.com/chsh2/nijiGPen) is optional. The browser implementation uses [postprocessing](https://github.com/pmndrs/postprocessing) and [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0).

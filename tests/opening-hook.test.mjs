@@ -199,28 +199,23 @@ t("actual headline component renders complete accented copy from its first frame
 t("the real caption track keeps the independent headline and spoken words when Ink outline is enabled", async () => {
   const React = require("react");
   const { renderToStaticMarkup } = require("react-dom/server");
-  const { Internals } = require("remotion");
   const out = join(temp, "caption-track.cjs");
-  // Use the actual pinned Remotion contexts and installed fonts; no hook or
-  // component mocks, and no browser or additional dependency is needed.
+  // The real frame API (engine compat) and installed fonts; no hook or component mocks, and no browser.
   await require("esbuild").build({
-    entryPoints: [join(ROOT, "skills/clideo/engine/remotion/clideo/components/CaptionTrack.tsx")],
+    stdin: { resolveDir: join(ROOT, "skills/clideo/engine/remotion/clideo"), loader: "ts",
+      contents: 'export { CaptionTrack } from "./components/CaptionTrack"; export { FrameHost } from "remotion";' },
+    alias: { remotion: join(ROOT, "skills/clideo/engine/remotion/compat/remotion.tsx") }, nodePaths: [join(ENGINE, "node_modules")], jsx: "automatic",
     outfile: out, bundle: true, platform: "node", format: "cjs", logLevel: "silent",
-    external: ["react", "react/*", "remotion"], loader: { ".woff2": "dataurl" },
+    external: ["react", "react/*", "react-dom", "react-dom/*"], loader: { ".woff2": "dataurl" },
     plugins: [{ name: "installed-fonts", setup(build) {
       build.onResolve({ filter: /\.woff2$/ }, (args) => ({ path: join(ENGINE, "src/clideo/fonts", basename(args.path)) }));
     } }],
   });
-  const { CaptionTrack } = require(out);
-  const composition = { id: "headline-and-ink", width: 1080, height: 1920, fps: 30, durationInFrames: 180, defaultProps: {} };
+  const { CaptionTrack, FrameHost } = require(out);
+  const composition = { id: "headline-and-ink", width: 1080, height: 1920, fps: 30, durationInFrames: 180 };
   const blocks = [{ mode: "simple", language: "pt-BR", words: [{ word: "Eu", startMs: 0, endMs: 300 }, { word: "quase", startMs: 300, endMs: 1200 }] }];
-  const render = (contrast) => renderToStaticMarkup(React.createElement(Internals.CompositionManager.Provider, {
-    value: { compositions: [composition], folders: [], canvasContent: { type: "composition", compositionId: composition.id }, currentCompositionMetadata: null },
-  }, React.createElement(Internals.TimelineContext.Provider, {
-    value: { frame: { [composition.id]: 30 }, playing: false, imperativePlaying: { current: false }, rootId: "test" },
-  }, React.createElement(Internals.CanUseRemotionHooksProvider, null,
-    React.createElement(CaptionTrack, { blocks, contrast, shadow: true, openingHook: { text: "Teste antes de descartar" } }),
-  ))));
+  const render = (contrast) => renderToStaticMarkup(React.createElement(FrameHost, { config: composition, frame: 30 },
+    React.createElement(CaptionTrack, { blocks, contrast, shadow: true, openingHook: { text: "Teste antes de descartar" } })));
   const outline = render("outline");
   const soft = render("soft");
   for (const markup of [outline, soft]) {

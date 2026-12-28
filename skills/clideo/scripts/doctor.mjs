@@ -29,9 +29,12 @@ export function inspectDependencies({ workflow = "plan", media = false, transcri
   const entry = { plan: "make-plan.mjs", render: "clideo.mjs", transcribe: "transcribe.py", mix: "mix.py" }[workflow];
   check("workflow-script", isFile(join(scripts, entry)), "Selected workflow script is installed.", "Repair the CLIdeo installation; preserve projects and media.");
   if (workflow === "render") {
-    check("npx", !!executable("npx"), "npx is available to launch the local Remotion CLI.", "Install npm/npx or correct PATH. No command or download was attempted.");
+    const minor = Number(process.versions.node.split(".")[1]);
+    check("node-render", major > 22 || (major === 22 && minor >= 19), "Node can run HyperFrames.", "Rendering needs Node.js 22.19 or newer.");
+    for (const name of ["ffmpeg", "ffprobe"]) check(`${name}-path`, !!executable(name), `${name} is on PATH.`, `Install ${name} or correct PATH. No command or download was attempted.`);
     check("render-entry", isFile(join(ENGINE, "src/clideo/index.ts")), "Render entry is available.", "Check CLIDEO_ENGINE and run clideo setup only when the workspace is safe to update.");
-    check("remotion-cli", isFile(join(ENGINE, "node_modules/@remotion/cli/remotion-cli.js")), "Local Remotion CLI is available.", "Install the workspace's pinned dependencies with clideo setup; do not rely on an npx download during render.");
+    check("frame-api", isFile(join(ENGINE, "src/compat/remotion.tsx")), "CLIdeo's frame API is installed.", "This workspace predates the HyperFrames renderer. Run clideo setup when it is safe to update.");
+    check("hyperframes-cli", isFile(join(ENGINE, "node_modules/hyperframes/bin/hyperframes.mjs")), "Local HyperFrames CLI is available.", "Install the workspace's pinned dependencies with clideo setup; do not rely on an npx download during render.");
     let valid = false;
     try { const data = JSON.parse(readFileSync(join(ENGINE, "package.json"), "utf8")); valid = !!data && typeof data === "object" && !Array.isArray(data); } catch {}
     check("engine-package", valid, "Render workspace package.json is readable.", "Check CLIDEO_ENGINE and its package.json before setup.");

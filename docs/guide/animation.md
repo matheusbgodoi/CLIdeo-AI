@@ -26,10 +26,10 @@ The same toolkit draws in eight looks — pick by what the line is about, or hav
 |---|---|---|
 | Sketchbook · Crosshatch · Cut Paper · Riso · Math · Pixel · Isometric (light / dark) | drawn b-roll that explains the line being said, cued to the words | `clideo animate` (animate/ toolkit) |
 | **Painted Storybook** | hand-painted characters (p5.brush watercolour, boiling ink), little stories with emotions — bring your own characters | `clideo paint` |
-| **Spot Ink** | isometric ink scenes for tech/AI reels: boiling ink on white paper, two spot colours (one per subject), brand robots, energy entities, cameras that never stop — the "com animação" look on tech topics | Remotion (`lib/spotink*.ts`) |
-| **Golden Hour Anime** | a hand-painted anime film: low sun, painted cloud bands, multiplane haze, dab foliage, cel-shaded characters | Remotion (`lib/anime/`) |
-| **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | Remotion (`lib/morph.ts`) |
-| **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | Remotion (`lib/morph.ts`) |
+| **Spot Ink** | isometric ink scenes for tech/AI reels: boiling ink on white paper, two spot colours (one per subject), brand robots, energy entities, cameras that never stop — the "com animação" look on tech topics | React canvas (`lib/spotink*.ts`) |
+| **Golden Hour Anime** | a hand-painted anime film: low sun, painted cloud bands, multiplane haze, dab foliage, cel-shaded characters | React canvas (`lib/anime/`) |
+| **Morph UI · Mono** | one UI shape morphing through app states, clean: warm grey, black and white, Geist | React canvas (`lib/morph.ts`) |
+| **Morph UI · Flood** | the same, full and colourful: each section floods a new colour from the cursor | React canvas (`lib/morph.ts`) |
 | **[Noir Cut / Noir](#noir-cut--noir)** | dark textured paper, one brief opening burst and focused organic morphs; landscape title and b-roll clips | `clideo noir-cut` (native Python + FFmpeg, no browser) |
 
 And as b-roll inside a reel — the same take, one style per section: paper looks as a taped sheet, dark looks as a full panel ([`examples/animation-styles/`](../../skills/clideo/examples/animation-styles)):

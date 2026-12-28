@@ -1,6 +1,6 @@
 /**
  * Where CLIdeo keeps its machine state (never inside the skill, which installs replace):
- * - ENGINE: the render workspace — a Remotion project (package.json, node_modules, src/clideo/, public/).
+ * - ENGINE: the render workspace — a React project rendered by HyperFrames (package.json, node_modules, src/clideo/, public/).
  *   $CLIDEO_ENGINE, default ~/Developer/clideo-engine.
  * - VENV: the Python environment for transcription, keying and mixing. $CLIDEO_VENV, default ~/.cache/clideo/venv.
  */

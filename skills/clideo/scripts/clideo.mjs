@@ -15,7 +15,9 @@
  *   clideo check PLAN                              validate the caption timeline
  *   clideo transcribe IN OUT.json [--lang pt] [--model medium]   word timestamps (+ probability)
  *   clideo silences IN OUT.json [--db -35] [--min 0.5]          speech blocks and silence valleys
- *   clideo render COMPOSITION PLAN OUT [remotion flags...]   e.g. CaptionTrackVideo or a project id
+ *   clideo render COMPOSITION PLAN OUT [--frame N | --frames A-B] [--scale K] [--muted] [--crf N] [--workers N] [--entry FILE]
+ *              CaptionTrackVideo or a project id; OUT is .mp4, .webm or .mov (alpha), .png or a PNG folder
+ *   clideo hyperframes init|add|catalog|lint|check|snapshot|render ...   native HTML motion projects, local only
  *   clideo key IN OUT.webm [--mode green|white|black] [--start S] [--end S] [--strength K]
  *              [--no-despill] [--black-until S] [--black-strength K] [--preview PNG]
  *   clideo capture URL OUT.png [css_height] [css_width] [light]
@@ -61,6 +63,8 @@ import { notice, update, version } from "./update.mjs";
 import { style } from "./style.mjs";
 import { studio } from "./studio.mjs";
 import { doctor } from "./doctor.mjs";
+import { render } from "./render.mjs";
+import { native } from "./hyperframes.mjs";
 
 const NAME = "clideo";
 const SOURCE_SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -164,11 +168,8 @@ const commands = {
   setup: () => run(process.execPath, [script("setup.mjs"), ...rest]),
   plan: () => run(process.execPath, [script("make-plan.mjs"), ...rest]),
   check: () => run(process.execPath, [script("check-plan.mjs"), ...rest]),
-  render: () => {
-    const [composition, plan, out, ...flags] = rest;
-    if (!composition || !plan || !out) throw new Error("usage: clideo render COMPOSITION PLAN OUT [flags]");
-    run("npx", ["remotion", "render", "src/clideo/index.ts", composition, resolve(out), `--props=${resolve(plan)}`, ...flags], ENGINE);
-  },
+  render: () => render(rest).catch((e) => { console.error(`clideo render: ${e.message}`); process.exitCode = 1; }),
+  hyperframes: () => native(rest),
   key: () => run(python[0], [...python.slice(1), script("key-clip.py"), ...rest]),
   sfx: () => rest[0] === "gen"
     ? run(python[0], [...python.slice(1), script("sfx_gen.py"), ...rest.slice(1)])
@@ -205,6 +206,6 @@ const commands = {
 if (!["doctor", "studio", "style"].includes(command)) notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <style|studio|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <style|studio|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|hyperframes|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

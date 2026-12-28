@@ -6,7 +6,7 @@ Use the smallest available host that can deliver the approved shot. A host alrea
 
 ## Local measurements · 28 Dec 2026
 
-MacBook Pro, Apple M5, 24 GiB unified memory. Original synthetic scenes, 640×360, 24 fps. Blender 5.2.2 LTS, factory startup, three CPU threads, BLENDER_EEVEE, eight render samples, Standard, RGBA PNG output. Three.js via Playwright and headless Chrome, ANGLE Metal on Apple M5. One sequential timed run per entry with dependencies installed and shaders previously exercised. Times are observed wall seconds from `/usr/bin/time -l`, including process startup and scene construction. Wall times vary. No sustained throughput, energy or cold-start guarantee.
+MacBook Pro, Apple M5, 24 GiB unified memory. Original synthetic scenes, 640×360, 24 fps. Blender 5.2.2 LTS, factory startup, three CPU threads, BLENDER_EEVEE, eight render samples, Standard, RGBA PNG output. Three.js figures in this first table came from a Playwright capture, ANGLE Metal on Apple M5. The renderer has since moved to HyperFrames with identical pictures (next table). One sequential timed run per entry with dependencies installed and shaders previously exercised. Times are observed wall seconds from `/usr/bin/time -l`, including process startup and scene construction. Wall times vary. No sustained throughput, energy or cold-start guarantee.
 
 | Same camera and planes, 24 frames | To PNG sequence | Extra H.264 encode | Typical frame after first |
 |---|---:|---:|---:|
@@ -16,6 +16,17 @@ MacBook Pro, Apple M5, 24 GiB unified memory. Original synthetic scenes, 640×36
 | EEVEE, same with keyed Defocus | 3.43 s | 0.11 s | 106 ms|
 
 Typical frame is the median of report.json renderSeconds excluding the first. The Three.js figure includes GPU readback, PNG transfer and write. Its internal FFmpeg interval was 98 ms. The browser starts separately on each invocation. The plate control omits the tram, drawing and compositor. The WebGL variant has moving dust, softer edges and visible grain. The GP version has outlines and held animation. Compare cloud edges and the relative travel of the nearest pine and far ridge. These are different looks, with a common camera problem. This test cannot rank renderers on a fully rigged character or a 4K master.
+
+### HyperFrames 0.10.79 on the same Mac
+
+| Job | Wall seconds |
+|---|---:|
+| Kinetic type and three registry blocks, 1920×1080, 240 frames to MP4, one worker / four | 4.5 / 3.8 |
+| The parallax scene, 640×360, 24 frames: HyperFrames / Playwright capture | 1.7 / 1.05 |
+| The parallax scene, 1920×1080, 96 frames: HyperFrames one worker / four / Playwright capture | 5.1 / 4.2 / 9.9 |
+| Caption track, 1080×1920, 201 frames to MP4: `clideo render` / Remotion 4.0.484 | 4.3 / 3.4 |
+
+Short clips pay the browser start. Larger pictures and longer clips gain from it. The caption figure includes the discovery pass and the bundle.
 
 | Other local jobs | Frames | Wall seconds |
 |---|---:|---:|

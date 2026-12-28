@@ -17,10 +17,10 @@ Re-render from the engine workspace (`$CLIDEO_ENGINE`, default `~/Developer/clid
 
 ```bash
 cp docs/logo/ink/clideo-logo.tsx "$CLIDEO_ENGINE/src/spotink-dev/clideo-logo.tsx" && cd "$CLIDEO_ENGINE"
-npx remotion still  src/spotink-dev/clideo-logo.tsx banner banner.png --frame=40
-npx remotion render src/spotink-dev/clideo-logo.tsx banner banner.mp4 --crf=14
+clideo render banner props.json banner.png --frame 40 --entry src/spotink-dev/clideo-logo.tsx
+clideo render banner props.json banner.mp4 --crf 14 --entry src/spotink-dev/clideo-logo.tsx
 ffmpeg -i banner.mp4 -vf "fps=20,scale=1200:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 banner.gif
-npx remotion still  src/spotink-dev/clideo-logo.tsx logo logo.png --frame=10
+clideo render logo props.json logo.png --frame 10 --entry src/spotink-dev/clideo-logo.tsx
 # then round the logo's corners (radius 200 px, transparent outside) and save logo-256.png
 ```
 

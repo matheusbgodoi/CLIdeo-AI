@@ -65,7 +65,7 @@ the cost of one attempt per take before generating; with a thin balance there is
 - Captions: Clideo CaptionTrack, `simple` running captions at one fixed baseline under the faces, `contrast: "outline"`
   over phone/bed footage, plus a few `editorial`/`cta` punch cards on the keywords (≤ 1 per 6–8 s) with one accent
   colour. Locate punch words by their neighbours (`comenta` followed by `quero`), never by first occurrence.
-- Remotion only resolves media under the engine workspace `public/`; copy the picture there before `clideo render`.
+- `clideo render` takes media as an absolute path or relative to the engine workspace `public/`.
 - When a take is replaced, re-check every per-take setting attached to the old one (crop/reframe, trims, nudges).
 - Shutter-burn overlay + shutter/film-burn SFX on cuts, title in Instagram "Classic" boxes, sticker never over captions.
 

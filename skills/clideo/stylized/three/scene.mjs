@@ -10,9 +10,11 @@ import {
   BlendFunction,
 } from "postprocessing";
 
-window.start = async ({ width, height, fps, frames, fov, truck, dolly, layers, overscan }) => {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(width, height);
+const start = async ({ width, height, fps, frames, fov, truck, dolly, layers, overscan }) => {
+  const canvas = document.getElementById("stage");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height, false);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 50);
   const loader = new THREE.TextureLoader();
@@ -50,8 +52,8 @@ window.start = async ({ width, height, fps, frames, fov, truck, dolly, layers, o
     ),
   );
   const gl = renderer.getContext();
-  const debug = gl.getExtension("WEBGL_debug_renderer_info");
-  window.frame = (index) => {
+  const show = (seconds) => {
+    const index = Math.min(frames - 1, Math.round(seconds * fps));
     const u = index / (frames - 1);
     const t = index / fps;
     camera.position.set(truck * u, 0, -dolly * u);
@@ -63,7 +65,10 @@ window.start = async ({ width, height, fps, frames, fov, truck, dolly, layers, o
     motes.attributes.position.needsUpdate = true;
     composer.render(0);
     if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error("WebGL error");
-    return renderer.domElement.toDataURL("image/png").split(",")[1];
   };
-  return debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : "unknown";
+  // HyperFrames owns the clock: every picture is drawn from its seek event, never from requestAnimationFrame.
+  window.addEventListener("hf-seek", (event) => show(event.detail.time));
+  show(window.__hfThreeTime || 0);
 };
+window.__hf = window.__hf || {};
+(window.__hf.buildReady = window.__hf.buildReady || {}).parallax = start(window.SPEC);

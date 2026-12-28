@@ -1,5 +1,7 @@
 # HyperFrames source study and CLIdeo adaptation
 
+**Superseded in part on 2026-12-28:** HyperFrames 0.10.79 is now the renderer (studio-motion.md, "Evidence"). The decisions below record the November review; its "keep the Remotion contract" rows no longer apply.
+
 Reviewed on 2026-11-06 at upstream commit `a81b34410868208035095fe454a09403bf4aaaba`. Primary source: https://github.com/heygen-com/hyperframes/tree/a81b34410868208035095fe454a09403bf4aaaba . Existing globally installed split creative/animation/core/media skills are an older organization; the current upstream consolidates much of that material in its main skill. No global HyperFrames installation was modified.
 
 ## Coverage and boundaries

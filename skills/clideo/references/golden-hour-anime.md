@@ -1,6 +1,6 @@
 # Golden Hour Anime — a hand-painted anime film look
 
-A hand-painted, golden-hour anime look painted per frame on a Canvas 2D inside the Remotion engine: a low sun, skies in
+A hand-painted, golden-hour anime look painted per frame on a Canvas 2D inside the render workspace: a low sun, skies in
 long painted cloud bands, multiplane depth with aerial haze, foliage built from hundreds of leaf dabs, cel-shaded
 characters with a warm wobbling ink line, bloom and film grain. "More realistic, but clearly animation." For short
 character films, brand stories and openers; the characters can be anyone's (the example's are Keymatic's robot and

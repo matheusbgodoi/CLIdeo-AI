@@ -23,7 +23,8 @@ Pick one output. Read its guide **once** using `clideo studio MODE` or the file 
 | Stylized fire, comic, water, blast, smoke, impact or slash | vfx-2d | studio-vfx-2d.md |
 | Shape keys, flips, handles, IK/FK or bounce | curves | studio-curves.md |
 | Anime, Grease Pencil, Line Art, hybrid character | anime | studio-anime.md |
-| Fast UI, layered PNG motion or WebGL parallax | three | studio-three.md |
+| Kinetic type, UI, lower thirds, alpha overlays in HTML | motion | studio-motion.md |
+| Layered PNG or WebGL parallax | three | studio-three.md |
 | Mac, Windows or render workers | hardware | studio-hardware.md |
 
 For a focused task below, go directly to its file. A named technique takes precedence over the general asset or film guide. A recorded voice can drive a full animated film. A script request ends at the script.

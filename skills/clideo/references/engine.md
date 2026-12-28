@@ -1,4 +1,4 @@
-# Engine — the `clideo` render engine (Remotion) + the `clideo` CLI
+# Engine — the `clideo` render workspace (React on HyperFrames) + the `clideo` CLI
 
 ## Setup
 ```bash
@@ -8,14 +8,14 @@ clideo doctor --for render --json           # later: inspect dependencies withou
 clideo setup --skip-pip                     # only for an engine-source update, in a safe workspace (add --skip-animate to skip animation runtime)
 ```
 - `clideo` = `node <skill-dir>/scripts/clideo.mjs` (the CLI ships inside the skill; `bin/clideo.mjs` in the repository only forwards to it). A global `clideo` binary: `npm i -g github:matheusbgodoi/CLIdeo-AI`.
-- Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`, `setup --engine DIR`) — a Remotion project made from `engine/remotion/` (`package.json` with pinned `remotion`, `@remotion/cli`, `react`, `typescript`, `esbuild`; `tsconfig.json`), the engine in `src/clideo/`, media in `public/`, reel work folders in `reels/<reel-id>/`. `src/clideo/projects/` (per-reel compositions) and `public/` are preserved on every setup; `npm install` runs only when the pinned dependencies change.
+- Engine workspace: `$CLIDEO_ENGINE` (default `~/Developer/clideo-engine`, `setup --engine DIR`) — made from `engine/remotion/` (`package.json` with pinned `hyperframes`, `react`, `three`, `typescript`, `esbuild`; `tsconfig.json`). Compositions live in `src/clideo/`. They import a small frame API as `"remotion"`, which resolves to CLIdeo's own `src/compat/remotion.tsx`: no Remotion package is installed. The rest: media in `public/`, reel work folders in `reels/<reel-id>/`. `src/clideo/projects/` (per-reel compositions) and `public/` are preserved on every setup; `npm install` runs only when the pinned dependencies change.
 - `setup --from-old DIR` copies compositions (with their `projects/index.ts`), `public/clideo/` and `public/fonts-local/` from a previous render workspace once (APFS clones on macOS); the source is not touched.
 - Python: a venv at `$CLIDEO_VENV` (default `~/.cache/clideo/venv`) with numpy, faster-whisper, yt-dlp, opencv-python-headless and `av==15.1.0` (av 19 breaks faster-whisper 1.2.x). Python commands use it when present, else `python3`. Create-mode tools run with `python3` (mlx-whisper, Playwright).
 - Fonts: Playfair Display Italic (SIL OFL 1.1) is downloaded from Google Fonts into `src/clideo/fonts/` once; licensed local faces are copied into `public/fonts-local/` when installed on the machine (Chamberi Display Bold Italic, Redaction Italic).
 - Animation runtime: `setup` installs `playwright-core@1.63.0` into `~/.cache/clideo/animate` (once); `clideo animate` puts a shim first on `NODE_PATH` so the vendored toolkit's `require("playwright")` drives the installed Chrome/Chromium (`CHROME_BIN` overrides). No Playwright browser download.
-- Needs: ffmpeg/ffprobe, Node ≥ 18 with npm, Python ≥ 3.10, Google Chrome or Chromium for `capture` and drawn panels. Nothing else is cloned or installed.
+- Needs: ffmpeg/ffprobe, Node ≥ 18 with npm (≥ 22.19 to render), Python ≥ 3.10, Google Chrome or Chromium for `capture` and drawn panels. Nothing else is cloned or installed.
 
-The `reverse` workflow additionally uses the existing Pillow dependency and runs entirely through native Python/FFmpeg; no browser or HyperFrames package is used. Its JSON layer renderer is separate from the existing Remotion compositions (reverse.md).
+The `reverse` workflow additionally uses the existing Pillow dependency and runs entirely through native Python/FFmpeg; no browser or HyperFrames package is used. Its JSON layer renderer is separate from the React compositions (reverse.md).
 
 ## Update and uninstall
 - Update: pull the repository (or use npx) and run `install` again, then `clideo setup --skip-pip`. `install` refuses to run from the installed copy itself.
@@ -38,7 +38,8 @@ The `reverse` workflow additionally uses the existing Pillow dependency and runs
 | `dub` | `dub.py` | `prepare VOICE segments.json --lang pt --to en` · `voice segments.json OUTDIR --engine say\|elevenlabs\|command [--voice] [--lang]` · `words dub.wav words_dub.json --lang en --segments segments.json` · `mix ORIGINAL dub.wav OUT.wav [--separate \| --plan audio-plan.json --root DIR]` (dub.md) |
 | `version` / `update` | `update.mjs` | `version [--check]` · `update [vX.Y.Z]` — releases (releases.md) |
 | `doctor` | `doctor.mjs` | `[--for plan\|render\|transcribe\|mix] [--media] [--transcriber faster\|mlx] [--json]` — read-only dependency preflight; default `plan`; `--media` additionally checks ffprobe. Exit 0 passes, 1 means missing/broken dependencies, 2 invalid arguments. Never installs, renders, checks releases, opens browsers or downloads models. Does not prove project, model, GPU or font readiness. |
-| `render` | `npx remotion render` | `COMPOSITION PLAN OUT [remotion flags]` — `CaptionTrackVideo`, `Screen3D`, `Typewriter` (b-roll clips sized by their props) or a project id; flags go to Remotion (`--muted`, `--crf=16`, `--scale=0.4`, `--frames=0-90`) |
+| `render` | `render.mjs` | `COMPOSITION PLAN OUT [--frame N \| --frames A-B] [--scale K] [--muted] [--crf N] [--workers N] [--entry FILE]` — `CaptionTrackVideo`, `Screen3D`, `Typewriter` (b-roll clips sized by their props) or a project id. OUT decides the format: `.mp4`, `.webm` / `.mov` (alpha: VP9 / ProRes 4444), `.png` (one frame) or a folder (PNG sequence). Frames are 0-based and inclusive. Prints one JSON line. Local only |
+| `hyperframes` | `hyperframes.mjs` | `init\|add\|catalog\|lint\|check\|snapshot\|render\|…` — native HTML motion projects with the pinned CLI, telemetry off, local commands only (studio-motion.md) |
 | `film` | `scripts/film.mjs` | `list`; `new DIR --spec SPEC`; `setup DIR`; `check DIR [--manifest-only]`; `render DIR OUT [--scale N] [--alpha]`; `still DIR OUT --frame N [--guides]`; `inspect DIR VIDEO [--scale N] [--alpha]`; `events\|cues DIR [--at S] [--trim-frames N] [--out JSON]`. Isolated source-backed motion; see `film.md` and `direction-motion.md` |
 | `key` | `key-clip.py` | `IN OUT.webm [--mode green\|white\|black (green)] [--start S (0)] [--end S] [--strength K (1.0)] [--no-despill] [--black-until S (0)] [--black-strength K (2.0)] [--preview PNG]` |
 | `capture` | `capture-page.sh` | `URL OUT.png [css_height (3600)] [css_width (1100)] [light]` — 2× density, dark unless `light`; Chrome from `$CHROME_BIN`, else Google Chrome / chromium on PATH |
@@ -75,7 +76,7 @@ The `reverse` workflow additionally uses the existing Pillow dependency and runs
 - `clideo silences take.wav silences.json --words words_raw.json` → silences ≥ 0.5 s under −35 dB with the quietest 10 ms (`cutAt`), and `valleys`: every clean gap (≤ −38 dB, ≥ 30 ms) — most cuts land in these short gaps between phrases. Whisper word edges can be ~0.3 s off: the envelope decides where a cut lands, the words only label it.
 - Gotchas: stream-copy trims and concat snap to keyframes (never for final cuts — re-encode); burn captions only through this engine (fixed place, safe zones).
 
-## Remotion entry `src/clideo/`
+## Entry `src/clideo/`
 ```
 index.ts              registerRoot (separate entry)
 Root.tsx              CaptionTrackVideo + PROJECTS compositions (fps/duration from props, default 30 fps)
@@ -97,7 +98,7 @@ lib/
   spotink, spotink3d, spotinkEnergy, spotinkMotion   the Spot Ink kit v2 (spot-ink-api.md)   displayFonts  Akira / Big Shoulders / Bebas
 projects/  per-reel compositions (agent-written, preserved): index.ts registers them
 ```
-Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx remotion render src/clideo/index.ts …` in the engine workspace). Media paths in props are relative to the workspace's `public/` (use `public/clideo/<reel-id>/…`) or absolute.
+Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (rendered locally by HyperFrames). Media paths in props are relative to the workspace's `public/` (use `public/clideo/<reel-id>/…`) or absolute.
 
 ## Per-reel composition (layouts + b-roll)
 1. Copy `examples/five-repos/five-repos.tsx` (full + split stage, keyed clips, page b-roll, badges) or `templates/ReelWithOverlays.tsx` (overlays in full frame) to `src/clideo/projects/<reel-id>.tsx`.

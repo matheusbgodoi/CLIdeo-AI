@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Kinetic title on a transparent ground. Offline: no CDN, no animation library. Every value is a function of the
+     composition time that HyperFrames sends with "hf-seek". Change WORDS, the timing table and the palette. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kinetic title</title>
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #title { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.24em;
+        font: 900 190px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.045em; color: #fff4dc; }
+      #title span { display: block; will-change: transform; text-shadow: 0 14px 40px rgba(10, 6, 30, 0.45); }
+      #rule { position: absolute; left: 460px; top: 690px; width: 1000px; height: 16px; border-radius: 8px;
+        background: linear-gradient(90deg, #ff6b4a, #ffc14d); transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="2.5">
+      <div id="title" class="clip" data-start="0" data-duration="2.5" data-track-index="0"></div>
+      <div id="rule" class="clip" data-start="0" data-duration="2.5" data-track-index="1"></div>
+    </div>
+    <script>
+      const DURATION = 2.5;
+      const WORDS = [
+        { text: "Cut", at: 0 },
+        { text: "on", at: 0.17 },
+        { text: "motion", at: 0.34, color: "#ff6b4a" },
+      ];
+      const title = document.getElementById("title");
+      const rule = document.getElementById("rule");
+      const spans = WORDS.map(({ text, color }) => {
+        const el = title.appendChild(document.createElement("span"));
+        el.textContent = text;
+        if (color) el.style.color = color;
+        return el;
+      });
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const land = (t) => 1 - Math.exp(-9 * t) * Math.cos(13 * t); // overshoots once, then rests
+      const leave = (t) => clamp((t - (DURATION - 0.35)) / 0.35) ** 3;
+      const draw = (t) => {
+        spans.forEach((el, i) => {
+          const local = Math.max(0, t + 1 / 24 - WORDS[i].at); // the first word is already moving on frame 0
+          const p = local > 0 ? land(local) : 0;
+          el.style.opacity = clamp(local / 0.08) * (1 - leave(t));
+          el.style.transform = `translateY(${(1 - p) * 220 - leave(t) * 90}px) rotate(${(1 - p) * 9}deg)`;
+        });
+        rule.style.transform = `scaleX(${1 - (1 - clamp((t - 0.62) / 0.5)) ** 4})`;
+        rule.style.opacity = 1 - leave(t);
+      };
+      // Registering a timeline tells HyperFrames the page is ready at once. The picture comes from "hf-seek".
+      window.__timelines = { main: { duration: () => DURATION, time: () => 0, seek: draw, pause() {}, play() {} } };
+      window.addEventListener("hf-seek", (e) => draw(e.detail.time));
+      draw(0);
+    </script>
+  </body>
+</html>

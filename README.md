@@ -49,7 +49,7 @@ These original studies run in separate processes. A 24-frame 640×360 camera mov
 </p>
 <p align="center"><sub>Excerpt of the example reel (Brazilian Portuguese, posted on Instagram). Hook → split screen with the real repo page, spotlight on the spoken line and a GitHub badge → editorial line → CTA.</sub></p>
 
-CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) plus a toolkit (a CLI, a Remotion engine and scripts the agent calls). The rendering engine is CLIdeo AI's own Remotion project, installed by `clideo setup` into a workspace on your machine; nothing else is cloned. Everything the agent reads is English; the videos can be in any language.
+CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) plus a toolkit (a CLI, a render workspace and scripts the agent calls). React compositions and HTML motion render locally with [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0), installed by `clideo setup` into a workspace on your machine; nothing else is cloned. Everything the agent reads is English; the videos can be in any language.
 
 ## What it does
 
@@ -96,12 +96,12 @@ npx skills add matheusbgodoi/CLIdeo-AI -g -y
 # or the bundled installer: one copy in ~/.agents/skills, linked into ~/.claude/skills and ~/.codex/skills
 npx github:matheusbgodoi/CLIdeo-AI install
 
-# then, once per machine: the engine workspace (pinned Remotion deps), a Python venv,
+# then, once per machine: the engine workspace (pinned HyperFrames and React), a Python venv,
 # fonts, type-check
 node ~/.agents/skills/clideo/scripts/clideo.mjs setup
 ```
 
-Requirements: ffmpeg, Node ≥ 18 with npm, Python ≥ 3.10, Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. Engine workspace: `CLIDEO_ENGINE` (default `~/Developer/clideo-engine`; `setup` also takes `--engine <dir>`).
+Requirements: ffmpeg, Node ≥ 22.19 with npm, Python ≥ 3.10, Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. Engine workspace: `CLIDEO_ENGINE` (default `~/Developer/clideo-engine`; `setup` also takes `--engine <dir>`).
 
 Optional licensed fonts — Chamberi Display Bold Italic (the CRIAs accent face) and Redaction Italic — are copied by `setup` when installed on the machine; otherwise use the bundled Playfair (`"serifFont": "playfair"`).
 

@@ -12,6 +12,6 @@ done   # isometric dark: copy styles/isometric/demo and demo-dark side by side (
 # 2. crop the middle band to the panel's 1230×600 and place it under public/clideo/styles-reel/<style>.mp4
 ffmpeg -i pieces/<style>/renders/final.mp4 -vf "crop=1080:527:0:700,scale=1230:600,fps=30" -an public/clideo/styles-reel/<style>.mp4
 # 3. register styles-reel.tsx in src/clideo/projects/index.ts and render (plan: {"blocks": [], "durationInSeconds": 28, "fps": 30})
-clideo render styles-reel plan.json styles-reel.mp4 --muted --timeout=240000 --concurrency=4
+clideo render styles-reel plan.json styles-reel.mp4 --muted --workers 4
 ```
 A real reel draws its own panels for its lines (`references/animated-broll.md`); the demos here only show each look in place.

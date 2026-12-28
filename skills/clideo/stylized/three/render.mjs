@@ -1,17 +1,18 @@
-import { readFileSync, realpathSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { resolve, dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { performance } from "node:perf_hooks";
 import { runtime } from "./runtime.mjs";
 import { spawnSync } from "node:child_process";
+import { hyperframes } from "../../scripts/hyperframes.mjs";
 
 const started = performance.now();
 const cwd = dirname(fileURLToPath(import.meta.url));
 if (!existsSync(join(runtime, "node_modules", "three")))
   throw new Error("Run clideo style setup-three first");
 const load = createRequire(join(runtime, "package.json"));
-const { chromium } = load("playwright-core");
 const { build } = load("esbuild");
 const [source, destination] = process.argv.slice(2);
 const root = dirname(realpathSync(source));
@@ -49,87 +50,62 @@ for (const layer of layers) {
   layer.image = "data:image/png;base64," + readFileSync(path).toString("base64");
 }
 mkdirSync(out);
-const executablePath =
-  process.env.CHROME_BIN ||
-  [
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/google-chrome",
-  ].find((p) => existsSync(p));
-const { outputFiles } = await build({
-  entryPoints: [join(cwd, "scene.mjs")],
-  bundle: true,
-  write: false,
-  nodePaths: [join(runtime, "node_modules")],
-  platform: "browser",
-});
-const browser = await chromium.launch({ headless: true, executablePath });
-const errors = [];
+const job = mkdtempSync(join(tmpdir(), "clideo-parallax-"));
 try {
-  const page = await browser.newPage({ viewport: { width, height } });
-  page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text());
+  await build({
+    entryPoints: [join(cwd, "scene.mjs")],
+    bundle: true,
+    outfile: join(job, "scene.js"),
+    nodePaths: [join(runtime, "node_modules")],
+    platform: "browser",
+    logLevel: "error",
   });
-  await page.route("**/*", (route) => route.abort());
-  await page.addScriptTag({ content: outputFiles[0].text });
-  const gpu = await page.evaluate(async (s) => window.start(s), spec);
-  const render = performance.now();
-  const timings = [];
-  for (let i = 0; i < frames; i++) {
-    const time = performance.now();
-    const image = await page.evaluate((n) => window.frame(n), i);
-    if (errors.length) throw new Error(errors.join("\n"));
-    writeFileSync(join(out, "f_" + String(i + 1).padStart(4, "0") + ".png"), Buffer.from(image, "base64"));
-    timings.push((performance.now() - time) / 1000);
-  }
+  writeFileSync(join(job, "spec.js"), "window.SPEC=" + JSON.stringify(spec));
+  const seconds = frames / fps;
+  const box = `width:${width}px;height:${height}px`;
+  writeFileSync(
+    join(job, "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>Parallax</title>
+<style>html,body{margin:0}#root{position:relative;overflow:hidden;${box}}#stage{position:absolute;left:0;top:0;${box}}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-width="${width}" data-height="${height}" data-duration="${seconds}">
+<canvas id="stage" class="clip" data-start="0" data-duration="${seconds}" data-track-index="0" data-layout-allow-overflow></canvas></div>
+<script>window.__timelines={main:{duration:()=>${seconds},time:()=>0,seek(){},pause(){},play(){}}}</script>
+<script src="spec.js"></script><script src="scene.js"></script></body></html>`,
+  );
+  const strip = join(job, "frames");
+  const then = performance.now();
+  const r = hyperframes(["render", job, "--fps", String(fps), "--format", "png-sequence", "-o", strip], {
+    prefix: runtime,
+    stdio: ["ignore", "pipe", "pipe"],
+    encoding: "utf8",
+    maxBuffer: 1 << 26,
+  });
+  if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(-2400));
   const encode = performance.now();
+  const files = readdirSync(strip).filter((f) => f.endsWith(".png")).sort();
+  if (files.length !== frames) throw new Error(`Expected ${frames} frames, captured ${files.length}`);
+  files.forEach((f, i) => copyFileSync(join(strip, f), join(out, "f_" + String(i + 1).padStart(4, "0") + ".png")));
+  const color = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1"];
   const ff = spawnSync(
     "ffmpeg",
-    [
-      "-v",
-      "error",
-      "-framerate",
-      "24",
-      "-start_number",
-      "1",
-      "-i",
-      "f_%04d.png",
-      "-vf",
-      "scale=out_color_matrix=bt709,format=yuv420p",
-      "-colorspace",
-      "bt709",
-      "-color_primaries",
-      "bt709",
-      "-color_trc",
-      "iec61966-2-1",
-      "-c:v",
-      "libx264",
-      "-threads",
-      "3",
-      "-crf",
-      "15",
-      "-movflags",
-      "+faststart",
-      "preview.mp4",
-    ],
+    ["-v", "error", "-framerate", String(fps), "-i", "f_%04d.png", "-vf", "scale=out_color_matrix=bt709,format=yuv420p"]
+      .concat(color, ["-c:v", "libx264", "-crf", "15", "-movflags", "+faststart", "preview.mp4"]),
     { cwd: out, stdio: "inherit" },
   );
   if (ff.status !== 0) throw ff.error || new Error("FFmpeg failed");
-  const end = performance.now();
   const report = {
-    gpu,
+    engine: "HyperFrames",
+    gpu: /(hardware|software) gpu/i.exec(r.stdout)?.[1],
     width,
     height,
     fps,
     frames,
-    seconds: (end - started) / 1000,
-    setupSeconds: (render - started) / 1000,
-    renderSeconds: timings,
-    encodeSeconds: (end - encode) / 1000,
+    seconds: (performance.now() - started) / 1000,
+    captureSeconds: (encode - then) / 1000,
+    encodeSeconds: (performance.now() - encode) / 1000,
   };
   writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report));
 } finally {
-  await browser.close();
+  rmSync(job, { recursive: true, force: true });
 }

@@ -33,7 +33,7 @@ test("missing render dependencies return actionable structured errors without cr
   const report = JSON.parse(result.stdout);
   assert.equal(report.ok, false);
   assert.ok(report.checks.some((c) => c.id === "render-entry" && c.status === "error"));
-  assert.ok(report.checks.some((c) => c.id === "remotion-cli" && c.status === "error"));
+  assert.ok(report.checks.some((c) => c.id === "hyperframes-cli" && c.status === "error"));
   assert.ok(report.checks.filter((c) => c.status === "error").every((c) => c.hint));
   assert.deepEqual(readdirSync(result.temp), []);
 });
@@ -42,18 +42,22 @@ test("a configured render workspace passes dependency checks without launching a
   const engine = mkdtempSync(join(tmpdir(), "clideo-doctor-engine-"));
   t.after(() => rmSync(engine, { recursive: true }));
   mkdirSync(join(engine, "src/clideo"), { recursive: true });
-  mkdirSync(join(engine, "node_modules/@remotion/cli"), { recursive: true });
+  mkdirSync(join(engine, "node_modules/hyperframes/bin"), { recursive: true });
+  mkdirSync(join(engine, "src/compat"), { recursive: true });
+  writeFileSync(join(engine, "src/compat/remotion.tsx"), "// Fixture; never evaluated\n");
   writeFileSync(join(engine, "src/clideo/index.ts"), "// Fixture; never evaluated\n");
-  writeFileSync(join(engine, "node_modules/@remotion/cli/remotion-cli.js"), "throw new Error('must not execute');\n");
+  writeFileSync(join(engine, "node_modules/hyperframes/bin/hyperframes.mjs"), "throw new Error('must not execute');\n");
   writeFileSync(join(engine, "package.json"), '{"name":"fixture"}\n');
   const before = readFileSync(join(engine, "package.json"), "utf8");
-  const missingNpx = run(t, ["--for", "render", "--json"], { CLIDEO_ENGINE: engine });
-  assert.equal(missingNpx.status, 1);
-  assert.ok(JSON.parse(missingNpx.stdout).checks.some((c) => c.id === "npx" && c.status === "error"));
+  const missingBinary = run(t, ["--for", "render", "--json"], { CLIDEO_ENGINE: engine, PATH: join(engine, "empty") });
+  assert.equal(missingBinary.status, 1);
+  assert.ok(JSON.parse(missingBinary.stdout).checks.some((c) => c.id === "ffmpeg-path" && c.status === "error"));
   const bin = join(engine, "bin");
   mkdirSync(bin);
-  writeFileSync(join(bin, "npx"), "#!/bin/sh\nexit 99\n"); // Availability only; never launch npx or install anything.
-  chmodSync(join(bin, "npx"), 0o755);
+  for (const name of ["ffmpeg", "ffprobe"]) {
+    writeFileSync(join(bin, name), "#!/bin/sh\nexit 99\n"); // Availability only; never launched.
+    chmodSync(join(bin, name), 0o755);
+  }
   const result = run(t, ["--for", "render", "--json"], { CLIDEO_ENGINE: engine, PATH: bin });
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).ok, true);
