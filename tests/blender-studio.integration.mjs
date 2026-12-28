@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { findBlender } from "../skills/clideo/scripts/blender.mjs";
+import { cleanProfile, findBlender } from "../skills/clideo/scripts/blender.mjs";
 
 test("a saved Blender scene reports a slipping marker, a rotation step and a surface crossing", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "clideo-mesh-"));
@@ -27,7 +27,7 @@ for i in range(1, 4):
         a.keyframe_insert(data_path=key, frame=i)
 bpy.ops.wm.save_as_mainfile(filepath=str(root / "broken.blend"))
 `);
-  const built = spawnSync(findBlender(), ["-b", "--factory-startup", "--python-exit-code", "1", "-P", script, "--", dir]);
+  const built = spawnSync(findBlender(), ["-b", "--factory-startup", "--python-exit-code", "1", "-P", script, "--", dir], { env: cleanProfile() });
   assert.equal(built.status, 0, String(built.stderr));
   const checks = join(dir, "checks.json");
   writeFileSync(checks, JSON.stringify({

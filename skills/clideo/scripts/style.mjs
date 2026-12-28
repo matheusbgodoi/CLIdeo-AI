@@ -2,19 +2,40 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { findBlender } from "./blender.mjs";
+import { cleanProfile, findBlender } from "./blender.mjs";
 import { python } from "./paths.mjs";
 
 const root = fileURLToPath(new URL("../stylized/", import.meta.url));
 const effects = ["fire", "comic", "waterfall", "explosion", "liquid", "smoke", "impact", "slash"];
-const usage =
-  "clideo style setup-three | layers OUT | three JSON OUT | anime JSON OUT [FRAMES] [hero|focus|plates] | pastel|curves OUT [FRAMES] | bake OUT | vfx EFFECT OUT [FRAMES] [ABC]";
+// Cycles and EEVEE studies of 48 or 50 frames. The first variant is the default.
+const studies = {
+  painterly: { count: 48, variants: { paint: ["paint"], smooth: ["smooth"] } },
+  "brush-normal": {
+    count: 48,
+    variants: {
+      paint: ["paint", "metal"],
+      smooth: ["smooth", "metal"],
+      tangent: ["tangent", "metal"],
+      ceramic: ["paint", "ceramic"],
+      "smooth-ceramic": ["smooth", "ceramic"],
+    },
+  },
+  voronoi: { count: 48, variants: { paint: ["paint"], plain: ["plain"] } },
+  organic: { count: 48, variants: { alive: ["alive"], still: ["still"] } },
+  character: { count: 50, variants: { final: ["final"], clay: ["clay"] } },
+};
+const usage = `clideo style setup-three | layers OUT | three JSON OUT | anime JSON OUT [FRAMES] [hero|focus|plates]
+  | pastel|curves OUT [FRAMES] | bake OUT | vfx EFFECT OUT [FRAMES] [ABC]
+  | ${Object.keys(studies).join("|")} OUT [FRAMES] [VARIANT]
+  | brushes OUT [SIZE] | paint-normals FILE.blend OBJECT OUT [--size N] [--stroke K] [--density K] [--seed N] [--normal-only] [--for-animation]
+  | hygiene FILE.blend NAME [COPY.blend]`;
 
-function run(command, args, out) {
+function run(command, args, out, env = process.env) {
   const verbose = !out || process.env.CLIDEO_STYLE_VERBOSE === "1";
   const result = spawnSync(command, args, {
     stdio: verbose ? "inherit" : ["ignore", "pipe", "pipe"],
     encoding: "utf8",
+    env,
     maxBuffer: 16 << 20,
   });
   if (result.error) throw result.error;
@@ -26,7 +47,7 @@ function run(command, args, out) {
   }
   const report = join(out, "report.json");
   const data = JSON.parse(readFileSync(report, "utf8"));
-  const { frames, seconds, engine, gpu } = data;
+  const { frames, seconds, engine, gpu = data.details?.device } = data;
   console.log(
     JSON.stringify({
       report,
@@ -37,6 +58,37 @@ function run(command, args, out) {
       diagnostics: result.stderr.trim().slice(-400) || undefined,
     }),
   );
+}
+
+function blender(scene, script, args, out) {
+  return run(
+    findBlender(),
+    [
+      "-b",
+      "--factory-startup",
+      ...(scene ? ["--disable-autoexec", scene] : []),
+      "-t",
+      "3",
+      "--python-exit-code",
+      "1",
+      "-P",
+      join(root, script),
+      "--",
+      ...args,
+    ],
+    out,
+    cleanProfile(),
+  );
+}
+
+function savedScene(file) {
+  if (!file?.endsWith(".blend") || !existsSync(file)) throw new Error("Expected a saved .blend");
+  return resolve(file);
+}
+
+function fresh(file) {
+  if (existsSync(file)) throw new Error("Use a fresh output path");
+  return resolve(file);
 }
 
 function frames(spec, count) {
@@ -51,6 +103,22 @@ function frames(spec, count) {
 export function style([mode, ...args]) {
   if (mode === "setup-three" && args.length === 0) {
     return run(process.execPath, [join(root, "three", "runtime.mjs")]);
+  }
+  if (mode === "paint-normals") {
+    const [file, object, out, ...flags] = args;
+    if (!object || !out || out.startsWith("--")) throw new Error(usage);
+    return blender(savedScene(file), "object_normal.py", [object, fresh(out), ...flags], resolve(out));
+  }
+  if (mode === "hygiene") {
+    const [file, name, copy, ...rest] = args;
+    if (!/^\w+$/.test(name ?? "") || rest.length || (copy && !copy.endsWith(".blend"))) throw new Error(usage);
+    return blender(savedScene(file), "character_hygiene.py", [name, ...(copy ? [fresh(copy)] : [])]);
+  }
+  if (mode === "brushes") {
+    const [out, size = "1024", ...rest] = args;
+    if (!out || rest.length || !["512", "1024", "2048", "4096"].includes(size)) throw new Error(usage);
+    const [cmd, ...opts] = python();
+    return run(cmd, [...opts, join(root, "brushes.py"), fresh(out), size]);
   }
   const extra = [];
   let count = 24;
@@ -94,6 +162,13 @@ export function style([mode, ...args]) {
       if (!["hero", "focus", "plates"].includes(variant)) throw new Error(usage);
       extra.push(variant);
     }
+  } else if (studies[mode]) {
+    const { variants } = studies[mode];
+    count = studies[mode].count;
+    const maps = mode === "painterly" && args.length === 5 ? args.splice(3).map((f) => resolve(f)) : [];
+    const variant = args.length === 3 ? args.pop() : Object.keys(variants)[0];
+    if (!Object.hasOwn(variants, variant)) throw new Error("Choose from " + Object.keys(variants).join(", "));
+    extra.push(...variants[variant], ...maps);
   } else if (!["layers", "pastel", "bake", "curves"].includes(mode)) throw new Error(usage);
   const maxArgs = ["layers", "three", "bake"].includes(mode) ? 1 : 2;
   if (args.length < 1 || args.length > maxArgs) throw new Error(usage);
@@ -107,20 +182,5 @@ export function style([mode, ...args]) {
   if (mode === "three")
     return run(process.execPath, [join(root, "three", "render.mjs"), ...extra, out], out);
   const job = mode === "bake" ? ["liquid.py", out] : ["build.py", mode, out, selected, ...extra];
-  return run(
-    findBlender(),
-    [
-      "-b",
-      "--factory-startup",
-      "-t",
-      "3",
-      "--python-exit-code",
-      "1",
-      "-P",
-      join(root, job.shift()),
-      "--",
-      ...job,
-    ],
-    out,
-  );
+  return blender(null, job.shift(), job, out);
 }

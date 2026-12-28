@@ -7,7 +7,8 @@ from mathutils import Vector
 
 out = Path(sys.argv[-1]).resolve()
 out.mkdir(parents=True, exist_ok=False)
-bpy.ops.wm.read_factory_settings(use_empty=True)
+# Not read_factory_settings: that also deletes the Python packages of the user's installed extensions
+bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 12

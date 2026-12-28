@@ -7,9 +7,18 @@ The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` 
 
 ```bash
 clideo studio brief|edit|asset|film-2d|film-3d|create|score|sound|vfx|color  # print one guide
-clideo studio pastel|vfx-2d|curves|anime|three|hardware
+clideo studio pastel|painterly|painterly-normal|painterly-voronoi|character|organic
+clideo studio vfx-2d|curves|anime|motion|three|hardware
 clideo style pastel OUT [FRAMES]
 clideo style curves OUT [FRAMES]
+clideo style painterly OUT [FRAMES] [paint|smooth] [DIFFUSE.png NORMAL.png]
+clideo style brush-normal OUT [FRAMES] [paint|smooth|tangent|ceramic|smooth-ceramic]
+clideo style voronoi OUT [FRAMES] [paint|plain]
+clideo style character OUT [FRAMES] [final|clay]
+clideo style organic OUT [FRAMES] [alive|still]
+clideo style brushes OUT [512|1024|2048|4096]           # seamless diffuse and normal strokes
+clideo style paint-normals FILE.blend OBJECT OUT [--size 2048] [--stroke 0.055] [--density 1] [--seed N] [--normal-only] [--for-animation]
+clideo style hygiene FILE.blend NAME [COPY.blend]       # report, or fix a copy
 clideo style vfx EFFECT OUT [FRAMES] [ABC]
 clideo style bake OUT
 clideo style layers OUT

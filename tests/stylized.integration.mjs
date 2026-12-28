@@ -4,11 +4,11 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
-import { findBlender } from "../skills/clideo/scripts/blender.mjs";
+import { cleanProfile, findBlender } from "../skills/clideo/scripts/blender.mjs";
 import { python } from "../skills/clideo/scripts/paths.mjs";
 
 function run(command, ...args) {
-  const p = spawnSync(command, args, { encoding: "utf8", maxBuffer: 8 << 20 });
+  const p = spawnSync(command, args, { encoding: "utf8", maxBuffer: 8 << 20, env: cleanProfile() });
   assert.equal(p.status, 0, String(p.error || p.stderr + p.stdout).slice(-2400));
   return p.stdout;
 }

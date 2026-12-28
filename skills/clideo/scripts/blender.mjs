@@ -149,6 +149,13 @@ export function findBlender() {
   throw new Error("Blender not found: install it (blender.org) or set $CLIDEO_BLENDER");
 }
 
+/** Environment for studies and audits: a profile of their own, so they never read or change the user's Blender setup. */
+export function cleanProfile() {
+  const dir = join(cache, "clideo", "blender-profile");
+  mkdirSync(dir, { recursive: true });
+  return { ...process.env, BLENDER_USER_RESOURCES: dir };
+}
+
 export function fetchHdri(spec) {
   const src = hdriSource(spec);
   if (existsSync(src.file)) return src.file;
@@ -173,7 +180,7 @@ function probe() {
   const tmp = join(cache, "clideo", "blender-probe.py");
   mkdirSync(dirname(tmp), { recursive: true });
   writeFileSync(tmp, GPU_SCRIPT);
-  const g = sh(blender, ["-b", "--factory-startup", "--python", tmp], { timeout: 300000 });
+  const g = sh(blender, ["-b", "--factory-startup", "--python", tmp], { timeout: 300000, env: cleanProfile() });
   const lines = clean(g.stdout).split("\n");
   console.log(`blender: ${blender}\nversion: ${lines.find((l) => /^Blender \d/.test(l)) || "?"}`);
   console.log(lines.find((l) => l.startsWith("CLIDEO_GPU")) || `CLIDEO_GPU ? (exit ${g.status}: ${clean(g.stderr).slice(-300)})`);

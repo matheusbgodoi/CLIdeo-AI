@@ -2,12 +2,12 @@
 // on RGBA frames generated here (Blender itself is exercised by `clideo blender render`, not by this suite).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { blenderCandidates, compArgs, encodeArgs, frameArgs, framePattern, hdriSource, parseArgs } from "../skills/clideo/scripts/blender.mjs";
+import { blenderCandidates, cleanProfile, compArgs, encodeArgs, frameArgs, framePattern, hdriSource, parseArgs } from "../skills/clideo/scripts/blender.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = join(ROOT, "skills/clideo/scripts/clideo.mjs");
@@ -89,4 +89,13 @@ test("comp arguments: frames folder input, mixed audio, no audio", () => {
   const b = compArgs({ background: "bg.mp4", overlay: "o.mov", out: "o.mov", width: 10, height: 20 });
   assert.ok(b.includes("-an"));
   assert.ok(b.join(" ").includes("[1:v]scale=10:20[o]"));
+});
+
+test("studies leave the user's Blender profile alone", () => {
+  // In 5.2 read_factory_settings turns extensions off and deletes their Python packages
+  const own = ["stylized", "scripts", "examples", "templates"].map((d) => join(ROOT, "skills/clideo", d));
+  const files = own.flatMap((d) => readdirSync(d, { recursive: true }).filter((f) => f.endsWith(".py")).map((f) => join(d, f)));
+  assert.ok(files.length > 10);
+  for (const file of files) assert.doesNotMatch(readFileSync(file, "utf8"), /wm\.read_factory_settings\(/, file);
+  assert.match(cleanProfile().BLENDER_USER_RESOURCES, /clideo.blender-profile$/);
 });

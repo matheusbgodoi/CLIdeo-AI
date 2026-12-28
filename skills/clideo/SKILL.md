@@ -1,6 +1,6 @@
 ---
 name: clideo
-description: Script, shoot, edit or animate video. Use for reels, captions, ads, B-roll, sketch assets, full 2D or 3D films, Blender physics, Grease Pencil, Three.js, pastel NPR, VFX, camera and lighting, grading, lip sync, original scoring and SFX. Also handles roteiro, edição viral, tela dividida, legendas, animação, trilha and post copy.
+description: Script, shoot, edit or animate video. Use for reels, captions, ads, B-roll, sketch assets, full 2D or 3D films, Blender physics, Grease Pencil, Three.js, pastel or painterly 3D, stylized characters, VFX, camera and lighting, grading, lip sync, original scoring and SFX. Also handles roteiro, edição viral, tela dividida, legendas, animação, trilha and post copy.
 ---
 
 # CLIdeo AI
@@ -20,6 +20,11 @@ Pick one output. Read its guide **once** using `clideo studio MODE` or the file 
 | Plate integration or simulated effect | vfx | studio-vfx.md |
 | Lighting, matching or grade | color | studio-color.md |
 | Pastel 2.5D prop, toon glass, inverted hull | pastel | studio-pastel.md |
+| Oil paint on lit 3D, brushed facets, broken outline | painterly | studio-painterly.md |
+| Strokes that catch light on metal, gloss or a rigged mesh | painterly-normal | studio-painterly-normal.md |
+| Illustrated low-poly diorama, torn edges | painterly-voronoi | studio-painterly-voronoi.md |
+| Stylized character: skin, eyes, hair, clothes, turntable | character | studio-character.md |
+| Living props, soft clouds, bubbles, grass, line boil | organic | studio-organic.md |
 | Stylized fire, comic, water, blast, smoke, impact or slash | vfx-2d | studio-vfx-2d.md |
 | Shape keys, flips, handles, IK/FK or bounce | curves | studio-curves.md |
 | Anime, Grease Pencil, Line Art, hybrid character | anime | studio-anime.md |
@@ -59,5 +64,6 @@ For a focused task below, go directly to its file. A named technique takes prece
 | Voice and mix | create-voice.md · create-music.md · audio.md · denoise.md · dub.md |
 | Sound library or design · looks | sfx.md · sfx-design.md · lut.md |
 | Reference analysis or reconstruction | analyze.md · reverse.md · video-craft.md · hyperframes-study.md |
+| Known 3D mistakes and their fixes | ANTI_PATTERNS.md |
 | Safe areas, QA, CLI flags | safe-zones.md · qa.md · engine.md |
 | Profiles, updates, evidence | profiles.md · releases.md · references/sources.md |

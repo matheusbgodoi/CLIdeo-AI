@@ -12,9 +12,17 @@ from ink import layout  # noqa: E402
 
 started = time.perf_counter()
 mode, directory, selection, *assets = sys.argv[sys.argv.index("--") + 1 :]
-module = {"pastel": "pastel", "anime": "blender_gp_ghibli", "vfx": "vfx_2d_library", "curves": "curves"}[
-    mode
-]
+module = {
+    "pastel": "pastel",
+    "anime": "blender_gp_ghibli",
+    "vfx": "vfx_2d_library",
+    "curves": "curves",
+    "painterly": "painterly",
+    "brush-normal": "object_normal",
+    "voronoi": "blurry_voronoi",
+    "character": "character",
+    "organic": "organic",
+}[mode]
 out = Path(directory).resolve()
 out.mkdir(parents=True, exist_ok=False)
 frames = [int(i) for i in selection.split(",")]

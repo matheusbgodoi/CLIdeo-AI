@@ -12,7 +12,8 @@ def rgba(hex_color):
 
 
 def scene_setup(sky="141633", transparent=False):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    # Not read_factory_settings: that also deletes the Python packages of the user's installed extensions
+    bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True)
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.eevee.taa_render_samples = 8
@@ -48,6 +49,7 @@ def area(point, power=500):
     obj = bpy.context.object
     obj.rotation_euler = (-Vector(point)).to_track_quat("-Z", "Y").to_euler()
     obj.data.energy, obj.data.shape, obj.data.size = power, "DISK", 4
+    return obj
 
 
 def drive(owner, prop, expression, index=-1):
@@ -162,3 +164,110 @@ def layout(tree):
     for node, level in depth.items():
         node.location = (-310 * level, heights.get(level, 0))
         heights[level] = node.location.y - (720 if node.type == "BSDF_PRINCIPLED" else 380)
+
+
+def cinema(width=640, height=640, samples=32, frames=48, look="AgX - Medium High Contrast"):
+    """A clean Cycles + AgX scene on the best local device. Returns (scene, device)."""
+    scene = scene_setup("0b0c12")
+    scene.render.engine = "CYCLES"
+    scene.render.resolution_x, scene.render.resolution_y = width, height
+    scene.frame_end = frames
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = look
+    cycles = scene.cycles
+    cycles.samples, cycles.use_adaptive_sampling, cycles.adaptive_threshold = samples, True, 0.03
+    cycles.use_denoising = True
+    cycles.transparent_max_bounces = 16
+    cycles.use_animated_seed = True
+    device = "CPU"
+    preferences = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "METAL", "CUDA", "HIP", "ONEAPI"):
+        try:
+            preferences.compute_device_type = kind
+        except TypeError:
+            continue
+        preferences.get_devices()
+        gpus = [d for d in preferences.devices if d.type == kind]
+        if gpus:
+            for d in preferences.devices:
+                d.use = d.type == kind
+            cycles.device, device = "GPU", kind
+            break
+    return scene, device
+
+
+def softbox(name, point, target, size, power, color="ffffff", spread=1.2):
+    """An area light with a gridded spread, aimed at a point."""
+    data = bpy.data.lights.new(name, "AREA")
+    data.shape, data.size, data.energy, data.spread = "DISK", size, power, spread
+    data.color = rgba(color)[:3]
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = point
+    obj.rotation_euler = (Vector(target) - Vector(point)).to_track_quat("-Z", "Y").to_euler()
+    return obj
+
+
+def cyclorama(color, radius=8, floor=-1.0, height=7):
+    """A round floor that curves into a wall. Keep the camera and the lights inside `radius`."""
+    import math
+
+    profile = [(0, 0), (radius * 0.72, 0)]
+    for i in range(1, 9):
+        a = i / 8 * math.pi / 2
+        profile.append((radius * (0.72 + 0.28 * math.sin(a)), radius * 0.28 * (1 - math.cos(a))))
+    profile.append((radius, height))
+    around = 96
+    points = [
+        (r * math.cos(2 * math.pi * j / around), r * math.sin(2 * math.pi * j / around), floor + z)
+        for r, z in profile[1:]
+        for j in range(around)
+    ]
+    points.append((0, 0, floor))
+    faces = [((j + 1) % around, j, len(points) - 1) for j in range(around)]
+    for i in range(len(profile) - 2):
+        for j in range(around):
+            k = (j + 1) % around
+            faces.append((i * around + j, i * around + k, (i + 1) * around + k, (i + 1) * around + j))
+    mesh = bpy.data.meshes.new("Backdrop")
+    mesh.from_pydata(points, [], faces)
+    mesh.shade_smooth()
+    obj = bpy.data.objects.new("Backdrop", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    g = Graph("Backdrop paper")
+    mesh.materials.append(g.output(g.op("BsdfPrincipled", {"Base Color": rgba(color), "Roughness": 0.9})))
+    return obj
+
+
+def group(name, sockets, outputs=("Shader",)):
+    """A shader node group. Hex strings are colours, tuples vectors, numbers floats, None a shader input.
+
+    An output is Shader, Color, Value or a vector name. Write "Name:Shader" to label one of several shaders.
+    """
+    tree = bpy.data.node_groups.new(name, "ShaderNodeTree")
+    for label, default in sockets:
+        kind = {str: "Color", tuple: "Vector", type(None): "Shader"}.get(type(default), "Float")
+        socket = tree.interface.new_socket(name=label, in_out="INPUT", socket_type="NodeSocket" + kind)
+        if default is not None:
+            socket.default_value = rgba(default) if kind == "Color" else default
+    for label in outputs:
+        label, _, kind = label.partition(":")
+        kind = kind or (label if label in ("Shader", "Color") else "Float" if label == "Value" else "Vector")
+        tree.interface.new_socket(name=label, in_out="OUTPUT", socket_type="NodeSocket" + kind)
+    g = Graph("", tree)
+    return g, g.node("NodeGroupInput").outputs
+
+
+def close(g, *values):
+    end = g.node("NodeGroupOutput")
+    for index, value in enumerate(values):
+        g.put(end, index, value)
+    return g.tree
+
+
+def use(g, tree, args=None):
+    """Place a node group and set or link its inputs by name."""
+    n = g.node("ShaderNodeGroup", node_tree=tree)
+    for key, value in (args or {}).items():
+        g.put(n, key, value)
+    return n

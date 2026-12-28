@@ -1,12 +1,12 @@
 import { resolve } from "node:path";
-import { findBlender } from "./blender.mjs";
+import { cleanProfile, findBlender } from "./blender.mjs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { python } from "./paths.mjs";
 import { plan, queue, readJSON } from "./studio-clock.mjs";
 import { readFileSync } from "node:fs";
 
-const modes = ["brief", "edit", "asset", "film-2d", "film-3d", "create", "score", "sound", "vfx", "color", "pastel", "vfx-2d", "curves", "anime", "three", "motion", "hardware"];
+const modes = ["brief", "edit", "asset", "film-2d", "film-3d", "create", "score", "sound", "vfx", "color", "pastel", "painterly", "painterly-normal", "painterly-voronoi", "character", "organic", "vfx-2d", "curves", "anime", "three", "motion", "hardware"];
 
 export function studio([task, ...args]) {
   if (task === "audit" && args.length === 2) {
@@ -15,7 +15,7 @@ export function studio([task, ...args]) {
     if (!scene.endsWith(".blend")) throw new Error("Expected a saved .blend");
     readJSON(checks);
     const r = spawnSync(findBlender(), ["-b", "--factory-startup", "--disable-autoexec", scene,
-      "--python-exit-code", "1", "-P", script, "--", checks], { encoding: "utf8", maxBuffer: 8388608 });
+      "--python-exit-code", "1", "-P", script, "--", checks], { encoding: "utf8", maxBuffer: 8388608, env: cleanProfile() });
     if (r.error) throw r.error;
     const report = r.stdout.split(/\r?\n/).find(line => line.startsWith("CLIDEO_AUDIT "));
     if (!report) throw new Error((r.stderr || r.stdout).slice(-1200) || "Blender returned no audit");
