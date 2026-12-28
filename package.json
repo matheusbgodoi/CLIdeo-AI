@@ -1,6 +1,6 @@
 {
   "name": "clideo",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Agent-first video production with shot planning, editing, 2D and 3D animation, original sound and render checks.",
   "type": "module",
   "bin": {
