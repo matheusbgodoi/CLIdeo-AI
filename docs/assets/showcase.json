@@ -19,7 +19,7 @@
   }
  },
  "painterly": {
-  "seconds": 66.1,
+  "seconds": 56.7,
   "commands": [
    "clideo style painterly owl 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47",
    "clideo style painterly owl-smooth 1 smooth"
@@ -28,12 +28,12 @@
    "painterly.gif": {
     "width": 640,
     "height": 640,
-    "bytes": 3648632
+    "bytes": 3354998
    },
    "painterly-before-after.png": {
     "width": 1286,
     "height": 680,
-    "bytes": 975986
+    "bytes": 977210
    }
   }
  },
@@ -58,21 +58,21 @@
   }
  },
  "painterly-voronoi": {
-  "seconds": 13.4,
+  "seconds": 25,
   "commands": [
-   "clideo style voronoi island 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47",
-   "clideo style voronoi island-plain 1 plain"
+   "clideo style voronoi grove 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47",
+   "clideo style voronoi grove-plain 1 plain"
   ],
   "files": {
    "painterly-voronoi.gif": {
     "width": 640,
     "height": 640,
-    "bytes": 1393368
+    "bytes": 1837080
    },
    "painterly-voronoi-before-after.png": {
     "width": 1286,
     "height": 680,
-    "bytes": 473341
+    "bytes": 876252
    }
   }
  },
@@ -97,15 +97,15 @@
   }
  },
  "organic": {
-  "seconds": 11.1,
+  "seconds": 27.2,
   "commands": [
-   "clideo style organic egg all"
+   "clideo style organic eggs all"
   ],
   "files": {
    "organic.gif": {
     "width": 640,
     "height": 640,
-    "bytes": 1015418
+    "bytes": 3279247
    }
   }
  },

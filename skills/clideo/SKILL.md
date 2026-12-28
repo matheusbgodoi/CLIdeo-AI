@@ -22,7 +22,7 @@ Pick one output. Read its guide **once** using `clideo studio MODE` or the file 
 | Pastel 2.5D prop, toon glass, inverted hull | pastel | studio-pastel.md |
 | Oil paint on lit 3D, brushed facets, broken outline | painterly | studio-painterly.md |
 | Strokes that catch light on metal, gloss or a rigged mesh | painterly-normal | studio-painterly-normal.md |
-| Illustrated low-poly diorama, torn edges | painterly-voronoi | studio-painterly-voronoi.md |
+| Soft gouache diorama, torn edges | painterly-voronoi | studio-painterly-voronoi.md |
 | Stylized character: skin, eyes, hair, clothes, turntable | character | studio-character.md |
 | Living props, soft clouds, bubbles, grass, line boil | organic | studio-organic.md |
 | Stylized fire, comic, water, blast, smoke, impact or slash | vfx-2d | studio-vfx-2d.md |

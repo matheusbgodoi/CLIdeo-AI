@@ -34,13 +34,13 @@ Same M5, 640×640, six frames each, one study at a time, no other Blender runnin
 
 | Study | Engine | Build and bakes | Typical frame after first | Whole command, 6 frames |
 |---|---|---:|---:|---:|
-| `style painterly` | Cycles, AgX | 4.3 s | 1.7 s | 15.8 s |
+| `style painterly` | Cycles, AgX | 4.5 s | 1.7 s | 15.5 s |
 | `style brush-normal`, strokes baked at 1024 px | Cycles, AgX | 2.2 s | 1.5 s | 12.0 s |
 | `style character`, 11,858 strands | Cycles, AgX | 2.8 s | 2.0 s | 15.7 s |
-| `style voronoi` | EEVEE, Standard | 0.1 s | 0.26 s | 2.3 s |
-| `style organic` | EEVEE, Standard | 0.1 s | 0.15 s | 1.7 s |
+| `style voronoi` | EEVEE, Standard | 0.1 s | 0.72 s | 5.0 s |
+| `style organic` | EEVEE, Standard | 0.4 s | 0.27 s | 2.5 s |
 
-**When the Mac is enough.** Scale the typical frame by pixels and frames. A ten-second character turntable (240 frames) comes to about 40 minutes at 1080p and 2.7 hours at 4K. The Voronoi scene at 1080p takes about 5 minutes. These are linear projections from the table, not timed renders, and real scenes with more hair, bounces or samples cost more. Keep EEVEE looks, look development, bakes up to 1024 px and Cycles shots that finish within your review window on the Mac.
+**When the Mac is enough.** Scale the typical frame by pixels and frames. A ten-second character turntable (240 frames) comes to about 40 minutes at 1080p and 2.7 hours at 4K. The Voronoi scene at 1080p takes about 15 minutes. These are linear projections from the table, not timed renders, and real scenes with more hair, bounces or samples cost more. Keep EEVEE looks, look development, bakes up to 1024 px and Cycles shots that finish within your review window on the Mac.
 
 **When to try the RTX 3090.** Move a Cycles shot when the projection runs past the time you have, when a groom or texture set presses on the shared 24 GB, or when the Mac has to stay free for editing. Send the packed scene with its baked maps, never a half-finished cache. Time the same three frames there first. No 3090 time has been measured for these studies.
 

@@ -81,6 +81,19 @@ for name in ("painterly", "metal", "character"):
   await run(py, ...flags, "-c", code, scratch);
 });
 
+test("the egg take loops: its last frame leads back into its first", async () => {
+  const [py, ...flags] = python();
+  await style("organic", dir("loop"), "1,2,24,48", "alive");
+  const code = `
+from PIL import Image, ImageChops, ImageStat
+import sys
+f = {n: Image.open(f"{sys.argv[1]}/f_{n:04}.png").convert("RGB") for n in (1, 2, 24, 48)}
+gap = lambda a, b: sum(ImageStat.Stat(ImageChops.difference(f[a], f[b])).mean) / 3
+assert gap(48, 1) < 0.6 * gap(24, 1), (gap(48, 1), gap(24, 1))
+`;
+  await run(py, ...flags, "-c", code, dir("loop"));
+});
+
 test("a saved prop is painted into a copy, with maps on disk", async () => {
   const scene = join(dir("polished"), "scene.blend");
   const original = hash(scene);

@@ -57,6 +57,7 @@ def shader_group(images, rigged=False):
             ("Impasto Strength", 5.0),
             ("Impasto Mix", 0.35),
             ("Pigment Contrast", 0.7),
+            ("Stroke Variation", 0.5),
         ],
     )
     coord = g.node("ShaderNodeTexCoord")
@@ -101,7 +102,17 @@ def shader_group(images, rigged=False):
     final = g.op("Mix", {0: i["Impasto Mix"], 4: plane, 5: impasto}, 1, data_type="VECTOR")
     patches = g.ramp(cells.outputs["Color"], [(0.12, "000000"), (0.88, "ffffff")])
     mask = g.mix(patches, pigment, i["Pigment Contrast"], "MULTIPLY")
-    color = g.mix(i["Warm Color"], i["Cool Color"], mask)
+    # Every stroke is its own mix on the palette: small hue, chroma and value steps per facet
+    parts = g.node("ShaderNodeSeparateColor")
+    g.put(parts, 0, cells.outputs["Color"])
+
+    def step(channel, base, reach):
+        return g.math("ADD", base, g.math("MULTIPLY", g.math("MULTIPLY", g.math("SUBTRACT", parts.outputs[channel], 0.5), reach), i["Stroke Variation"]))
+
+    color = g.op(
+        "HueSaturation",
+        {"Hue": step(0, 0.5, 0.16), "Saturation": step(1, 1.05, 0.9), "Value": step(2, 1.0, 0.95), "Color": g.mix(i["Warm Color"], i["Cool Color"], mask)},
+    )
     rough = g.ramp(mask, [(0.0, (0.32,) * 3 + (1,)), (0.75, (0.78,) * 3 + (1,))])
     paint = g.op(
         "BsdfPrincipled",
@@ -160,8 +171,11 @@ def store_rest(obj):
     bpy.data.meshes.remove(copy)
 
 
-def apply(obj, warm="d9814a", cool="4b2a63", outline="2a1530", images=None, silhouette=True, rigged=None, **controls):
-    """Paint one mesh. Extra keywords set group inputs, e.g. facet_scale=5, impasto_strength=3, outline_breakup=0.6."""
+def apply(obj, warm="d9814a", cool="4b2a63", outline="2a1530", images=None, silhouette=1.0, rigged=None, **controls):
+    """Paint one mesh. Extra keywords set group inputs, e.g. facet_scale=5, impasto_strength=3, outline_breakup=0.6.
+
+    `silhouette` scales the ragged edge. Keep it low on smooth bodies: real bumps catch light and read as clay.
+    """
     if rigged is None:
         rigged = any(m.type == "ARMATURE" for m in obj.modifiers)
     if rigged:
@@ -182,7 +196,7 @@ def apply(obj, warm="d9814a", cool="4b2a63", outline="2a1530", images=None, silh
         texture.distance_metric, texture.noise_scale = "DISTANCE", extent * 0.14
         rough = obj.modifiers.new("Brushed silhouette", "DISPLACE")
         rough.texture, rough.texture_coords = texture, "LOCAL"
-        rough.strength, rough.mid_level = 0.045 * extent / 2, 0.5
+        rough.strength, rough.mid_level = 0.045 * extent / 2 * float(silhouette), 0.5
         bend = next((i for i, m in enumerate(obj.modifiers) if m.type == "ARMATURE"), None)
         if rigged and bend is not None:  # shape the rest pose, so the ragged edge bends with the limb too
             obj.modifiers.move(len(obj.modifiers) - 1, bend)
@@ -194,7 +208,7 @@ def apply(obj, warm="d9814a", cool="4b2a63", outline="2a1530", images=None, silh
 
 
 def owl():
-    """An original little clay owl. Returns [(object, warm, cool)]."""
+    """An original little owl. Returns [(object, warm, cool)]."""
     parts = []
 
     def ball(name, at, scale, warm, cool, radius=1.0):
@@ -205,17 +219,17 @@ def owl():
         parts.append((o, warm, cool))
         return o
 
-    body = ball("Body", (0, 0, -0.18), (0.72, 0.64, 0.82), "e08a4c", "5a2c66")
+    body = ball("Body", (0, 0, -0.18), (0.72, 0.64, 0.82), "ee7426", "7d1f4f")
     for v in body.data.vertices:  # two ear tufts and a flat base, sculpted from the same surface
         x, y, z = v.co
         top = max(0.0, (z - 0.42) / 0.4)
         v.co.z += 0.62 * top * max(0.0, 1 - abs(abs(x) - 0.33) / 0.2) * max(0.0, 1 - abs(y) / 0.42)
         v.co.z = max(v.co.z, -0.64)
-    ball("Belly", (0, -0.3, -0.36), (0.47, 0.4, 0.5), "f3d3a0", "b06a5e")
+    ball("Belly", (0, -0.3, -0.36), (0.47, 0.4, 0.5), "ffd591", "d8743f")
     for side in (-1, 1):
-        ball("Disc", (side * 0.24, -0.5, 0.2), (0.25, 0.1, 0.25), "f8e3bb", "c77f5b")
+        ball("Disc", (side * 0.24, -0.5, 0.2), (0.25, 0.1, 0.25), "fff0cc", "f0a878")
         ball("Eye", (side * 0.235, -0.57, 0.2), (0.12, 0.08, 0.12), "20243f", "0e0b1c")
-        wing = ball("Wing", (side * 0.62, 0.02, -0.26), (0.17, 0.4, 0.52), "3f8f8c", "2b2f66")
+        wing = ball("Wing", (side * 0.62, 0.02, -0.26), (0.17, 0.4, 0.52), "27a596", "1f3f8f")
         wing.rotation_euler = (0.18, side * -0.2, 0)
     beak = geometry("cone", "Beak", (0, -0.66, 0.07), vertices=64, radius1=0.09, radius2=0.012, depth=0.24, rotation=(2.45, 0, 0))
     beak.data.shade_smooth()
@@ -226,7 +240,8 @@ def owl():
 def stage(target=(0, 0, -0.08)):
     """Short lighting: the key falls on the far cheek, a black card takes the fill from the near side."""
     camera((1.35, -4.3, 0.55), target, None).data.lens = 62
-    softbox("Key", (-2.5, -2.1, 2.5), target, 0.9, 135, "ffd2a0", 1.2)
+    softbox("Key", (-2.3, -2.7, 2.6), target, 0.9, 118, "ffdcb0", 1.2)
+    softbox("Bounce", (2.6, -2.6, 0.2), target, 2.2, 26, "ff9f8a", 1.8)
     softbox("Rim", (1.9, 2.3, 1.9), target, 0.7, 120, "8fb8ff", 1.0)
     softbox("Wash", (0.5, 1.6, 2.2), (-0.4, 7, 0.8), 2.0, 420, "9a86ff", 2.2)
     g = Graph("Negative fill")
@@ -254,12 +269,12 @@ def build(variant="paint", diffuse=None, normal=None):
         obj.parent, obj.matrix_world = turn, keep
         if variant == "paint":
             eye = obj.name.startswith("Eye")
-            apply(obj, warm, cool, images=images, silhouette=obj is not plinth, brush_scale=0.8, impasto_strength=2.0 if eye else 5.0)
+            apply(obj, warm, cool, images=images, silhouette=0 if obj is plinth else 0.3, brush_scale=0.95, facet_scale=4.6, edge_roughness=0.24, impasto_strength=1.5 if eye else 3.4, impasto_mix=0.24, pigment_contrast=0.8, stroke_variation=0.25 if eye else 0.75)
         else:
             g = Graph(obj.name)
             obj.data.materials.append(g.output(g.op("BsdfPrincipled", {"Base Color": rgba(warm), "Roughness": 0.45})))
     if variant == "paint":
-        apply(backdrop, "3a3563", "1d1a38", images=images, silhouette=False, brush_scale=0.35, facet_scale=3.0, impasto_strength=1.5)
+        apply(backdrop, "4a4590", "231f52", images=images, silhouette=False, brush_scale=0.35, facet_scale=3.0, impasto_strength=1.5)
     pair = [brushes.np.empty(len(i.pixels), "f4") for i in images]
     for image, buffer in zip(images, pair):
         image.pixels.foreach_get(buffer)

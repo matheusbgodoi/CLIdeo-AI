@@ -115,9 +115,9 @@ const pieces = {
     return [gif("painterly-normal", sequence(paint, 12)), png("painterly-normal-before-after", (f) => board("pair", f, `smooth metal=${still(smooth, 1)}`, `painted normals=${still(paint, 1)}`, `on ceramic=${still(glaze, 1)}`))];
   },
   "painterly-voronoi"() {
-    const paint = style("island", ["voronoi"], every(1, 47, 2));
-    const plain = style("island-plain", ["voronoi"], "1", "plain");
-    return [gif("painterly-voronoi", sequence(paint, 12)), png("painterly-voronoi-before-after", (f) => board("pair", f, `plain EEVEE=${still(plain, 1)}`, `Blurry_Manhattan_Voronoi + line boil=${still(paint, 1)}`))];
+    const paint = style("grove", ["voronoi"], every(1, 47, 2));
+    const plain = style("grove-plain", ["voronoi"], "1", "plain");
+    return [gif("painterly-voronoi", sequence(paint, 12)), png("painterly-voronoi-before-after", (f) => board("pair", f, `plain EEVEE=${still(plain, 1)}`, `Blurry_Manhattan_Voronoi=${still(paint, 1)}`))];
   },
   character() {
     const turn = style("bust", ["character"], every(3, 49, 2));
@@ -126,7 +126,7 @@ const pieces = {
     return [gif("character", sequence(turn, 12)), png("character-stages", (f) => board("pair", f, `sculpt=${still(clay, 1)}`, `skin, 4-part eyes, groom=${still(faces, 1)}`, `wide, rim light off the backdrop=${still(faces, 2)}`))];
   },
   organic() {
-    return [gif("organic", sequence(style("egg", ["organic"], "all"), 24), { fps: 16 })];
+    return [gif("organic", sequence(style("eggs", ["organic"], "all"), 24), { fps: 16 })];
   },
   pastel() {
     return [gif("pastel", sequence(style("carton", ["pastel"], "all"), 24), { loop: "boomerang" })];
