@@ -146,6 +146,19 @@ for frame in (3, 15, 27):
 assert abs(turns[1][0] - math.pi / 2) < 1e-3 and max(d for _, d in turns) - min(d for _, d in turns) < 1e-4
 assert hygiene.audit("Nilo") == []
 
+# Two meshes from one picture: seating one moves it in depth and leaves the picture as it was
+import art_camera
+import numpy as np
+
+lens = art_camera.ArtCamera((256, 256), 512, 34)
+grid = np.stack(np.meshgrid(np.linspace(-1.5, 1.5, 160), np.linspace(-1.5, 1.5, 160)), -1).reshape(-1, 2)
+face = np.stack([grid[:, 0], 0.3 * (grid**2).sum(1), grid[:, 1]], 1)
+pixels, depth = lens.project(face)
+loose = lens.at(pixels, depth - 0.7 - 0.1 * (pixels[:, 0] - 256) / 150)
+seated, residual = art_camera.seat(lens, loose, face, 512)
+assert residual < 0.02 and np.abs(seated - face).max() < 0.05, (residual, np.abs(seated - face).max())
+assert np.abs(lens.project(seated)[0] - lens.project(loose)[0]).max() < 1e-6
+
 # Rig helpers
 scene_setup()
 lid = geometry("grid", "Lid", (0, 0, 0), x_subdivisions=10, y_subdivisions=4)

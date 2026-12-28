@@ -58,41 +58,21 @@
   }
  },
  "painterly-voronoi": {
-  "seconds": 33.1,
+  "seconds": 33.9,
   "commands": [
-   "clideo style voronoi grove 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47",
-   "clideo style voronoi grove-plain 1 plain"
+   "clideo style voronoi shapes 1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71",
+   "clideo style voronoi shapes-plain 1 plain"
   ],
   "files": {
    "painterly-voronoi.gif": {
     "width": 640,
     "height": 640,
-    "bytes": 1389324
+    "bytes": 3666481
    },
    "painterly-voronoi-before-after.png": {
     "width": 1286,
     "height": 680,
-    "bytes": 767435
-   }
-  }
- },
- "character": {
-  "seconds": 69.2,
-  "commands": [
-   "clideo style character bust 3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49",
-   "clideo style character bust-stills 1,2",
-   "clideo style character bust-clay 1 clay"
-  ],
-  "files": {
-   "character.gif": {
-    "width": 640,
-    "height": 640,
-    "bytes": 2596334
-   },
-   "character-stages.png": {
-    "width": 1932,
-    "height": 680,
-    "bytes": 1102028
+    "bytes": 562855
    }
   }
  },

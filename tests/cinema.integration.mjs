@@ -119,6 +119,24 @@ for n in ("diffuse","normal"):
   await run(py, ...flags, "-c", same, dir("brushes"), "skills/clideo/templates/textures/painterly");
 });
 
+test("hair follows a head turn, keeps its length and settles back into the haircut", async () => {
+  const scene = join(scratch, "wig.blend");
+  await run(findBlender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", "tests/wig_scene.py", "--", scene);
+  const original = hash(scene);
+  await Promise.all([
+    style("hair-motion", scene, "Wig", dir("wig"), "1,13,40", "--collide", "Skull,Shoulders"),
+    style("angles", scene, "Wig", dir("angles"), "--close", "Skull", "--size", "160"),
+  ]);
+  assert.equal(hash(scene), original);
+  const d = report("wig").details;
+  assert.ok(d.stretch < 1e-3 && d.restOffset < 0.02 && d.folded < 0.05, JSON.stringify(d));
+  assert.ok(d.tipLag > 0.01 && d.settled < d.tipLag / 2, JSON.stringify(d));
+  assert.equal(report("angles").details.views.length, 13);
+  assert.ok(readFileSync(join(dir("angles"), "angles.png")).length > 5000);
+  await assert.rejects(style("hair-motion", scene, "Skull", dir("bald"), "1"), /No Curves object/);
+  await assert.rejects(style("angles", scene, "Nobody", dir("nobody")), /No object or collection/);
+});
+
 test("node groups, linked light, rig helpers and repairs", async () => {
   const seen = await run(
     findBlender(), "-b", "--factory-startup", "-t", "3", "--python-exit-code", "1", "-P", resolve("tests/cinema_checks.py"),

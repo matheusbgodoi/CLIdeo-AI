@@ -24,6 +24,7 @@ Pick one output. Read its guide **once** using `clideo studio MODE` or the file 
 | Strokes that catch light on metal, gloss or a rigged mesh | painterly-normal | studio-painterly-normal.md |
 | Soft gouache diorama, torn edges | painterly-voronoi | studio-painterly-voronoi.md |
 | Stylized character: skin, eyes, hair, clothes, turntable | character | studio-character.md |
+| An approved picture turned into a 3D character, hair that moves | character-from-art | studio-character-from-art.md |
 | Living props, soft clouds, bubbles, grass, line boil | organic | studio-organic.md |
 | Stylized fire, comic, water, blast, smoke, impact or slash | vfx-2d | studio-vfx-2d.md |
 | Shape keys, flips, handles, IK/FK or bounce | curves | studio-curves.md |

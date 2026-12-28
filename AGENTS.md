@@ -4,7 +4,7 @@ This repo is the source of the `clideo` agent skill (`skills/clideo/`). To *use*
 
 ## Route production work
 
-Run only `clideo studio MODE` or open the corresponding studio-MODE.md. Choose brief, edit, asset, film-2d, film-3d, create, score, sound, color or vfx by deliverable. For a named technique jump directly to pastel (NPR), painterly, painterly-normal or painterly-voronoi (paint on 3D), character (skin, eyes, hair, turntable), organic (motion without a rig), vfx-2d (stylized passes), curves (poses), anime (GP / Line Art), motion (HTML type, UI and alpha overlays), three (layered parallax) or hardware (placement). Use EEVEE for GP and Shader to RGB, Cycles for physically lit cinema. Keep the clean-room studies separate from production.
+Run only `clideo studio MODE` or open the corresponding studio-MODE.md. Choose brief, edit, asset, film-2d, film-3d, create, score, sound, color or vfx by deliverable. For a named technique jump directly to pastel (NPR), painterly, painterly-normal or painterly-voronoi (paint on 3D), character (skin, eyes, hair, turntable), character-from-art (picture to 3D, hair in motion), organic (motion without a rig), vfx-2d (stylized passes), curves (poses), anime (GP / Line Art), motion (HTML type, UI and alpha overlays), three (layered parallax) or hardware (placement). Use EEVEE for GP and Shader to RGB, Cycles for physically lit cinema. Keep the clean-room studies separate from production.
 
 ## Conventions
 - Everything in English (the skill, code, comments, docs, option names and identifiers). Captions rendered for the user stay in the language spoken; quote speech in another language only as data, with an English gloss.
