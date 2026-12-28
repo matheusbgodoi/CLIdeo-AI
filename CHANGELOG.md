@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.28.0 — 2026-12-28
 
 - Redo three studies against their references. `organic` is now a pan of four eggs with faces, two-tone cel light, sketch marks, boiling ink and a ring of drawn fire. `voronoi` is the plain cube and ball of its tutorial in soft gouache, under a light that circles once per loop. `painterly` reads as oil instead of clay.
 - Add `decal` (pen marks ray cast onto a mesh), `fire_ring` and a hard `cel` ramp to `organic.py`, `fade` and `span` to the Voronoi `paint`, and Stroke Variation plus a `silhouette` amount to the oil shader.
