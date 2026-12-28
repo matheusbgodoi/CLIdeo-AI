@@ -111,15 +111,17 @@ def shape(name, verts, faces, material, collection=None):
 
 
 def hill(x, y):
-    """Height of the ground, shared by the mesh and everything that stands on it."""
-    return 0.55 * math.exp(-((x + 0.2) ** 2) / 9 - ((y - 1.4) ** 2) / 5) - 0.02 * max(0, -y - 1) ** 2
+    """Height of the ground, shared by the mesh and everything that stands on it. It rolls off at the sides."""
+    return 0.35 * math.exp(-((x - 0.2) ** 2) / 14 - ((y - 1.8) ** 2) / 7) - 0.05 * max(0, abs(x) - 3.2) ** 2 - 0.035 * max(0, -y - 1.5) ** 2
 
 
-def meadow(material, size=7.5, cells=60):
+def meadow(material, size=(5.6, 6.2), cells=70):
     verts, faces = [], []
     for j in range(cells + 1):
         for i in range(cells + 1):
-            x, y = size * (2 * i / cells - 1), size * (2 * j / cells - 1)
+            u, v = 2 * i / cells - 1, 2 * j / cells - 1
+            # A rounded sheet, so the edge is a soft curve and never a ruled line
+            x, y = size[0] * u * math.sqrt(1 - v * v / 3), 0.2 + size[1] * v * math.sqrt(1 - u * u / 2.4)
             verts.append((x, y, hill(x, y) + 0.05 * noise.noise((x * 0.8, y * 0.8, 3))))
             if i < cells and j < cells:
                 n = j * (cells + 1) + i
@@ -127,53 +129,67 @@ def meadow(material, size=7.5, cells=60):
     return shape("Meadow", verts, faces, material)
 
 
-def palm(x, y, tall, lean, bark, leaf, seed, frames):
-    """A curved faceted trunk and a crown of folded fronds. The crown sways on noise curves."""
+def palm(x, y, tall, lean, bark, leaf, glow, seed, frames, spread=1.0):
+    """`glow` is the material of the fronds the sun shines through. A stout faceted trunk and broad paddle fronds. The crown sways on noise curves."""
     rng = random.Random(seed)
-    base = Vector((x, y, hill(x, y) - 0.05))
-    line = [base + Vector((lean * (t / 8) ** 1.8, 0.1 * math.sin(seed + t * 0.5), tall * t / 8)) for t in range(9)]
+    base = Vector((x, y, hill(x, y) - 0.08))
+    line = [base + Vector((lean * (t / 4) ** 1.6, 0.05 * math.sin(seed + t), tall * t / 4)) for t in range(5)]
     verts, faces = [], []
     for n, spot in enumerate(line):
-        r = (0.17 - 0.09 * n / 8) * tall / 2.3 * (1.35 if n == 0 else 1) * (1.07 if n % 2 else 0.97)
-        verts += [spot + Vector((r * math.cos(math.tau * j / 8), r * math.sin(math.tau * j / 8), 0)) for j in range(8)]
-        if n:
-            faces += [((n - 1) * 8 + j, (n - 1) * 8 + (j + 1) % 8, n * 8 + (j + 1) % 8, n * 8 + j) for j in range(8)]
+        r = [0.27, 0.21, 0.17, 0.14, 0.115][n] * tall / 2.2
+        twist = 0.25 * n + seed
+        verts += [spot + Vector((r * math.cos(math.tau * j / 7 + twist), r * math.sin(math.tau * j / 7 + twist), 0)) for j in range(7)]
+        if n:  # triangles: each one catches the light alone and shows as a painted wedge
+            for j in range(7):
+                a, b, c, d = (n - 1) * 7 + j, (n - 1) * 7 + (j + 1) % 7, n * 7 + (j + 1) % 7, n * 7 + j
+                faces += [(a, b, c), (a, c, d)]
     trunk = shape("Trunk", verts, faces, bark)
-    verts, faces = [], []
-    for ring, (count, rise, length) in enumerate([(8, 0.18, 1.2), (6, 0.62, 0.92)]):
+    trunk.data.shade_flat()
+    verts, faces, lit = [], [], []
+    for ring, (count, rise, length) in enumerate([(7, 0.12, 1.3), (6, 0.5, 1.2), (3, 0.95, 0.8)]):
         for k in range(count):
-            turn = math.tau * (k + 0.5 * ring) / count + rng.uniform(-0.2, 0.2)
-            reach = length * rng.uniform(0.85, 1.1) * tall / 2.3
+            turn = math.tau * (k + 0.45 * ring) / count + rng.uniform(-0.22, 0.22) + seed
+            reach = spread * length * rng.uniform(0.85, 1.12)
             way, side = Vector((math.cos(turn), math.sin(turn), 0)), Vector((-math.sin(turn), math.cos(turn), 0))
-            first = len(verts)
-            for n in range(8):
-                t = n / 7
-                spine = way * reach * t + Vector((0, 0, reach * (rise * 1.5 * t - (0.62 + rise * 0.9) * t * t)))
-                wide = 0.2 * reach * math.sin(math.pi * min(1, 0.1 + 0.9 * t)) ** 0.75 * (1.12 if n % 2 else 0.86)
-                fold = Vector((0, 0, -wide * 0.55))
-                verts += [spine - side * wide + fold, spine, spine + side * wide + fold]
+            first, steps = len(verts), 5
+            tilt = rng.uniform(-0.25, 0.25)
+            bright = ring == 2 or (ring == 1 and rng.random() < 0.55)
+            for n in range(steps + 1):
+                t = n / steps
+                spine = way * reach * (t - 0.22 * t**3) + Vector((0, 0, reach * ((0.12 + rise * 1.6) * t - (0.74 + 0.8 * rise) * t**2.3)))
+                wide = reach * [0.05, 0.17, 0.215, 0.2, 0.13, 0.0][n]
+                over = side + Vector((0, 0, tilt))
+                fold = Vector((0, 0, -wide * 0.5))
+                verts += [spine - over * wide + fold, spine, spine + over * wide + fold]
                 if n:
                     a = first + 3 * n
                     faces += [(a - 3, a - 2, a + 1, a), (a - 2, a - 1, a + 2, a + 1)]
+                    lit += [bright, bright]
     crown = shape("Crown", verts, faces, leaf)
-    crown.location = line[-1]
-    organic.breathe(crown, 0.11, "XYZ", 13, frames, 1.0, lambda co: min(1.4, co.length), seed=seed * 3.1)
+    crown.data.materials.append(glow)
+    for p, on in zip(crown.data.polygons, lit):
+        p.material_index = on
+    crown.data.shade_flat()
+    crown.location = line[-1] + Vector((0, 0, -0.03))
+    organic.breathe(crown, 0.1, "XYZ", 13, frames, 1.0, lambda co: min(1.4, co.length), seed=seed * 3.1)
     return trunk, crown
 
 
 def pebble_folk(name, body, head, collection, seed, frames, height=0.3):
-    """A small bean of a figure with a round head. It already leans and bobs, so it can be scattered."""
-    around, half = 12, [(0.0, 0.0), (0.2, 0.0), (0.27, 0.12), (0.25, 0.34), (0.17, 0.55), (0.1, 0.62)]
-    ball = [(0.001 if n in (0, 8) else 0.165 * math.sin(math.pi * n / 8), 0.79 - 0.18 * math.cos(math.pi * n / 8)) for n in range(9)]
+    """An egg of a figure in two colours. It already leans and bobs, so it can be scattered."""
+    around, rings = 14, 10
     verts, faces = [], []
-    for profile in (half, ball):
-        base = len(verts)
-        verts += [(r * height * math.cos(math.tau * k / around), r * height * math.sin(math.tau * k / around), z * height) for r, z in profile for k in range(around)]
-        faces += [(base + n * around + k, base + n * around + (k + 1) % around, base + (n + 1) * around + (k + 1) % around, base + (n + 1) * around + k) for n in range(len(profile) - 1) for k in range(around)]
+    for n in range(rings + 1):
+        a = math.pi * n / rings
+        r = max(0.0005, 0.36 * height * math.sin(a) ** 0.9 * (1.1 - 0.28 * n / rings))
+        verts += [(r * math.cos(math.tau * k / around), r * math.sin(math.tau * k / around), height * (1 - math.cos(a)) / 2) for k in range(around)]
+        if n:
+            faces += [((n - 1) * around + k, (n - 1) * around + (k + 1) % around, n * around + (k + 1) % around, n * around + k) for k in range(around)]
     obj = shape(name, verts, faces, body, collection)
     obj.data.materials.append(head)
-    for p in obj.data.polygons[(len(half) - 1) * around :]:
-        p.material_index = 1
+    slant = 0.25 * math.sin(seed * 2.3)
+    for p in obj.data.polygons:
+        p.material_index = p.center.z + slant * p.center.x > height * (0.48 + 0.12 * math.sin(seed))
     obj.shape_key_add(name="Basis", from_mix=False)
     for n, (label, move) in enumerate([("Lean", lambda co: Vector((0.5 * co.z, 0, 0))), ("Hop", lambda co: Vector((0, 0, 0.22 * co.z)))]):
         key = obj.shape_key_add(name=label, from_mix=False)
@@ -184,19 +200,40 @@ def pebble_folk(name, body, head, collection, seed, frames, height=0.3):
     return obj
 
 
+def washed_sky(glows, lime="c9de70", pale="e2eea2", light="f9dfe4"):
+    """The paper backdrop: a lime wash with soft discs of light, broken by the same brushwork."""
+    g = Graph("Paper sky")
+    place = g.op("NewGeometry", output="Position")
+    marks = use(g, voronoi_group(), {"Vector": place, "Scale": 0.55, "Smear": 0.6, "Warp": 0.4, "Warp Scale": 0.7})
+    bent = g.op("VectorMath", {0: place, 1: g.op("VectorMath", {0: marks.outputs["Color"], 1: (0.5, 0.5, 0.5)}, operation="SUBTRACT")}, operation="ADD")
+    color = g.mix(rgba(lime), rgba(pale), g.op("RGBToBW", {0: marks.outputs["Color"]}))
+    for x, z, radius in glows:
+        parts = g.op("SeparateXYZ", {0: bent})
+        flat = g.op("CombineXYZ", {0: parts, 1: parts.node.outputs[2]})
+        away = g.op("VectorMath", {0: flat, 1: (x, z, 0)}, "Value", operation="DISTANCE")
+        color = g.mix(color, rgba(light), g.op("MapRange", {"Value": away, "From Min": radius * 1.12, "From Max": radius * 0.66}))
+    return g.output(g.emit(color, 0.98))
+
+
 def build(variant="paint"):
+    """The palm grove built in lassyla's tutorial, remade here from scratch as a study of that shader."""
     if variant not in ("paint", "plain"):
         raise ValueError("Expected paint or plain")
-    scene = scene_setup("eef2b4")
+    scene = scene_setup("c4d96f")
     scene.render.resolution_x, scene.render.resolution_y, scene.frame_end = 640, 640, 48
     scene.eevee.taa_render_samples = 32
     frames = scene.frame_end
-    cam = camera((0.9, -8.6, 3.5), (0.05, 0.6, 1.05), None)
-    cam.data.lens = 47
+    cam = camera((-0.6, -8.6, 4.0), (0.08, 0.35, 1.0), None)
+    cam.data.lens = 48
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
     scene.collection.objects.link(sun)
-    sun.data.energy, sun.data.angle, sun.rotation_euler = 2.9, 0.1, (-0.5, -0.72, 0.0)
-    scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.2
+    # From behind and above: the top fronds glow and their shadows fall towards the camera
+    sun.data.energy, sun.data.angle, sun.rotation_euler = 3.1, 0.03, (-0.62, 0.3, 0.0)
+    for x, y, power in [(-2.6, -2.9, 26), (0.4, -3.0, 16)]:
+        lamp = bpy.data.objects.new("Pool of light", bpy.data.lights.new("Pool of light", "POINT"))
+        scene.collection.objects.link(lamp)
+        lamp.location, lamp.data.energy, lamp.data.shadow_soft_size = (x, y, 0.9), power, 0.4
+    scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.16
     folk = bpy.data.collections.new("Folk")
     scene.collection.children.link(folk)
 
@@ -206,41 +243,55 @@ def build(variant="paint"):
             return g.output(g.op("BsdfPrincipled", {"Base Color": rgba(palette[len(palette) // 2]), "Roughness": 0.8}))
         return paint(name, palette, **options)
 
-    grass = look("Grass", ["1c5f8c", "2b8a92", "5fb173", "bcd95f", "eef08c"], scale=0.75, breakup=0, ground=True, second=0.26, smear=0.34, fade=("Y", 3.6, -4.2, 0.42), span=(0.1, 0.78))
-    bark = look("Trunk", ["47206f", "7a2f86", "b8508c", "f08a8a"], scale=2.0, relief=0.7, second=0.3, smear=0.22, breakup=0.3, span=(0.04, 0.52))
-    leaf = look("Frond", ["16507f", "1f8a86", "4fae5e", "b9d64a", "f4ef7c"], scale=1.5, relief=0.75, second=0.36, smear=0.26, breakup=0.5, fade=("Z", 1.4, 3.8, 0.16), span=(0.06, 0.74))
-    sky = look("Paper sky", ["b8da6e", "d8e88a", "f3f1b8", "fff8ea", "fffdf8"], scale=0.42, relief=0.3, second=0.3, smear=0.5, breakup=0, fade=("Z", 7.5, 0.3, 0.75), span=(0.1, 0.72))
-    cloths = [look(f"Cloth {n}", c, scale=1.6, relief=0.2, second=0.32, smear=0.25, breakup=0.0, span=(0.05, 0.7)) for n, c in enumerate([["a03a9c", "ee5f9e", "ff9fb4"], ["c9543a", "ff8f3f", "ffd06a"], ["2a6fd0", "3fb9ea", "a4eef2"]])]
-    skins = [look(f"Folk {n}", c, scale=5, relief=0.3, second=0.2, smear=0.06, breakup=0.25, span=(0.03, 0.55)) for n, c in enumerate([["1d3fae", "2f7de0", "7cc6f5"], ["c23f35", "ff7a35", "ffc07a"], ["1f8f8c", "63cf9b", "d5f5b0"], ["d0862c", "ffcf52", "fff2b0"]])]
+    grass = look("Grass", ["1a5a90", "2a7694", "4a9484", "8fbd58", "c6d850"], scale=0.7, relief=0.35, breakup=0, ground=True, second=0.3, smear=0.4, fade=("X", 5.5, -4.5, 0.4), span=(0.14, 0.84))
+    bark = look("Trunk", ["23106b", "4d2484", "8c4a94", "d98a9c"], scale=1.5, relief=0.55, second=0.42, smear=0.2, breakup=0.25, span=(0.08, 0.56))
+    leaf = [
+        look(f"Frond {n}", c, scale=1.45, relief=0.4, second=0.42, smear=0.22, breakup=0.4, span=(0.08, 0.8))
+        for n, c in enumerate([["123a6e", "1c6f7e", "3b7d2c", "8fc02c", "d6f01c"], ["1a4f8a", "2a87a0", "3f9a7c", "8cc27a", "e6d9a4"], ["17456f", "1f6b52", "4d8a24", "a4c832", "e4ef3a"]])
+    ]
+    # Paper-thin leaves: the ones with the sun behind them get a palette that starts where the others end
+    sunlit = [
+        look(f"Sunlit frond {n}", c, scale=1.2, relief=0.35, second=0.4, smear=0.24, breakup=0.3, span=(0.05, 0.6))
+        for n, c in enumerate([["3f8f2a", "93cc14", "c8f000", "eaff4a"], ["3a9a84", "8fcf8a", "dfe59a", "f6dcb8"], ["4c9a1e", "a6d61a", "dcf52a", "f4ff7a"]])
+    ]
+    cloths = [
+        look(f"Cloth {n}", c, scale=1.3, relief=0.2, second=0.34, smear=0.3, breakup=0, span=(0.04, 0.62))
+        for n, c in enumerate([["b04fc4", "ea70c8", "ff9d9a"], ["d9342f", "ff5a3c", "ff8a4a"], ["1ea4cf", "3fcdea", "8eeaf2"], ["d98a1e", "f8b838", "ffe08a"]])
+    ]
+    skins = [
+        look(f"Folk {n}", c, scale=3, relief=0.2, second=0.18, smear=0.08, breakup=0.2, span=(0.04, 0.55))
+        for n, c in enumerate([["1630a8", "1f62d8", "3f9af0"], ["0f7fc0", "22b4e6", "7fe4f4"], ["d94a10", "ff7a1e", "ffb070"], ["3ea07a", "7fd69a", "d8f2a8"], ["e0962a", "ffcf66", "fff0c0"], ["4a1f9c", "7a3fd0", "c08af0"]])
+    ]
 
     ground = meadow(grass)
-    # The backdrop is a curved sheet of paper that the light washes over
+    sky = washed_sky([(-1.5, 3.9, 1.7), (2.3, 3.4, 1.5), (0.6, 1.5, 2.9)])
     wall, faces = [], []
     for i in range(25):
-        a = math.radians(200 - 220 * i / 24)
-        wall += [(8.2 * math.cos(a), 1.0 + 6.4 * math.sin(a), z) for z in (-1.5, 1.5, 4.5, 8.0)]
+        a = math.radians(205 - 230 * i / 24)
+        wall += [(7.4 * math.cos(a), 0.8 + 5.2 * math.sin(a), z) for z in (-2.5, 1.5, 4.5, 8.0)]
         if i:
             faces += [(4 * i - 4 + k, 4 * i + k, 4 * i + 1 + k, 4 * i - 3 + k) for k in range(3)]
     shape("Paper sky", wall, faces, sky)
-    trees = [(-1.55, 0.55, 2.75, -0.45), (-0.75, 1.5, 3.2, 0.12), (0.2, 0.95, 2.5, 0.4), (2.05, 0.9, 2.95, 0.42), (2.75, 2.3, 2.3, -0.12), (-3.3, 2.9, 2.2, -0.3), (1.15, 4.2, 2.0, 0.15)]
-    for n, (x, y, tall, lean) in enumerate(trees):
-        palm(x, y, tall, lean, bark, leaf, n + 2, frames)
-    spots = [(-1.7, -1.15, 0.95, 0.62, 0.3, 0), (1.55, -0.55, 0.9, 0.6, -0.35, 1), (0.05, -2.45, 1.0, 0.62, -0.12, 2)]
+    trees = [(-0.35, 0.2, 2.25, -0.06, 0, 1.1), (1.2, 1.15, 2.5, 0.05, 2, 1.08), (-1.85, 1.45, 2.1, -0.05, 1, 0.98), (0.1, 2.9, 3.35, 0.1, 2, 1.12), (2.6, 2.3, 2.1, 0.0, 1, 1.0), (3.25, 1.6, 2.2, 0.1, 0, 1.02), (-2.95, 3.0, 2.0, -0.1, 1, 0.9)]
+    for n, (x, y, tall, lean, tint, spread) in enumerate(trees):
+        palm(x, y, tall, lean, bark, leaf[tint], sunlit[tint], n + 2, frames, spread)
+    spots = [(-2.0, -0.75, 1.1, 0.72, 0.0, 0), (0.95, 0.0, 0.72, 0.52, -0.1, 1), (-2.05, -2.6, 1.05, 0.95, -0.35, 2), (1.25, -1.75, 1.0, 0.8, -0.32, 3)]
     for n, (x, y, w, d, turn, c) in enumerate(spots):
         verts, faces = [], []
         for j in range(9):
             for i in range(9):
-                u, v = w * (i / 8 - 0.5) * 1.35, d * (j / 8 - 0.5) * 1.35
+                u, v = w * (i / 8 - 0.5), d * (j / 8 - 0.5)
                 px, py = x + u * math.cos(turn) - v * math.sin(turn), y + u * math.sin(turn) + v * math.cos(turn)
-                verts.append((px, py, hill(px, py) + 0.05 + 0.015 * noise.noise((px * 3, py * 3, n))))
+                verts.append((px, py, hill(px, py) + 0.055 + 0.012 * noise.noise((px * 3, py * 3, n))))
                 if i < 8 and j < 8:
                     faces.append((j * 9 + i, j * 9 + i + 1, j * 9 + i + 10, j * 9 + i + 9))
         shape(f"Cloth {n}", verts, faces, cloths[c])
-    people = [pebble_folk(f"Folk {n}", skins[n % 4], skins[(n * 3 + 1) % 4], folk, n, frames, 0.32 + 0.04 * (n % 3)) for n in range(8)]
+    pairs = [(0, 1), (1, 0), (0, 0), (2, 5), (3, 1), (4, 3), (1, 1), (2, 2), (0, 5), (3, 3)]
+    people = [pebble_folk(f"Folk {n}", skins[a], skins[b], folk, n, frames, 0.27 + 0.03 * (n % 3)) for n, (a, b) in enumerate(pairs)]
     bpy.context.view_layer.update()
     trunks = [(x, y) for x, y, *_ in trees]
-    clear = lambda p: abs(p.x) > 3.4 or not -3.1 < p.y < 2.6 or min(math.hypot(p.x - a, p.y - b) for a, b in trunks) < 0.34  # noqa: E731
-    crowd = organic.scatter(ground, people, 58, seed=11, clear=clear, scale=(0.7, 1.15))
-    organic.soft_finish(scene, 0.42, 0.45, 0.1)
+    clear = lambda p: abs(p.x) > 3.7 or not -3.6 < p.y < 2.4 or min(math.hypot(p.x - a, p.y - b) for a, b in trunks) < 0.36  # noqa: E731
+    crowd = organic.scatter(ground, people, 92, seed=19, clear=clear, scale=(0.6, 0.95))
+    organic.soft_finish(scene, 0.5, 1.0, 0.0)
     noisy = sum(any(m.type == "NOISE" for m in c.modifiers) for k in bpy.data.shape_keys for c in channels(k))
     return {"variant": variant, "palms": len(trees), "folk": len(crowd), "noiseCurves": noisy}

@@ -10,6 +10,10 @@ The target is **soft gouache**: turquoise shadows, warm light, no outline. Run `
 5. **Torn edge.** `Fresnel_Edge_Breakup`: Fresnel ramp × noise ramp → Transparent. Flat faces give Fresnel nothing to turn on, so add a light Bevel (0.02 to 0.05 m on a 1 m prop, 3 segments, hardened normals).
 6. **Ground and grass.** `paint(..., ground=True)` reads flat world coordinates. Put the same material on the plane and on every blade, and the blades disappear into the picture.
 7. **No ink.** Edges come from colour against colour. A black line over this shader turns gouache into a sketch. Use `organic.boil` for the drawn look instead (`studio-organic.md`).
-8. **Backdrop.** A curved sheet with the same paint, a wide smear (0.5) and the lightest palette is both sky and light source.
+8. **Backdrop.** `washed_sky([(x, z, radius)])`: a curved sheet with a lime wash and soft pink discs of light, their edges broken by the same cells.
+9. **Backlight.** Put the sun behind and above. Fronds with light through them get their own bright palette on a second material slot, so chartreuse sits against teal inside one crown. Flat-shaded triangles on the trunks catch light as painted wedges.
+10. **Two pigments per small figure**, split across the body. One colour each reads as a toy.
+
+The study rebuilds the palm grove from lassyla's tutorial from scratch. Use your own subject in production.
 
 Common faults: grey mush means the smear is larger than a cell, and black patches mean the ramp starts too high for the light level. The grain is fine: judge it at delivery size, because it disappears when a large frame is scaled down.

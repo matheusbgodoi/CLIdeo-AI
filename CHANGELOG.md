@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Redo three studies against their references. `organic` is now a pan of four eggs with faces, two-tone cel light, sketch marks, boiling ink and a ring of drawn fire. `voronoi` is a soft gouache palm grove without outlines. `painterly` reads as oil instead of clay.
+- Redo three studies against their references. `organic` is now a pan of four eggs with faces, two-tone cel light, sketch marks, boiling ink and a ring of drawn fire. `voronoi` rebuilds the palm grove of its tutorial in soft gouache, without outlines. `painterly` reads as oil instead of clay.
 - Add `decal` (pen marks ray cast onto a mesh), `fire_ring` and a hard `cel` ramp to `organic.py`, `fade` and `span` to the Voronoi `paint`, and Stroke Variation plus a `silhouette` amount to the oil shader.
 
 ## 0.27.0 — 2026-12-28
