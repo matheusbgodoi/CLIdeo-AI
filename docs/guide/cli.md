@@ -6,6 +6,13 @@
 The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` (agents use this form), or `clideo <command>` after `npm i -g github:matheusbgodoi/CLIdeo-AI`.
 
 ```bash
+clideo studio brief|edit|asset|film-2d|film-3d|create|score|sound|vfx|color  # print one guide
+clideo studio plan timeline.json
+clideo studio queue timeline.json fleet.json
+clideo studio sheet video.mp4 0,23,47 review.jpg
+clideo studio audit shot.blend checks.json
+clideo studio stem timeline.json track.json effects.wav
+clideo studio sample timeline.json score.json part.wav
 clideo setup [--skip-pip] [--engine DIR]
 clideo doctor --for plan|render|transcribe|mix [--media] [--transcriber faster|mlx] [--json]  # read-only dependency checks, no setup/render/browser/model download
 clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
@@ -24,7 +31,7 @@ clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA
 clideo blender probe | render SCENE.py FRAMES/ [--preview] [--frames A-B] | encode FRAMES/ OUT.mov | comp TAKE OVERLAY OUT [--at S]   # 3D b-roll in Blender
 clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
 clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
-clideo finalize IN OUT.mp4 [lufs]                   # -14 LUFS, H.264 yuv420p, faststart
+clideo finalize IN OUT.mp4 [lufs] [--copy-video]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo post-caption CAPTION.txt [--platform instagram|tiktok] [--lang pt|en] [--keyword WORD] [--search "TERM"]   # per-platform caption rules
 clideo animate TOOL [args]                          # drawn b-roll: build, still, export, review...

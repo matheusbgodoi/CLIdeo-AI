@@ -1,7 +1,7 @@
 {
   "name": "clideo",
-  "version": "0.26.1",
-  "description": "CLIdeo AI, the agent-first video editor for Claude Code and Codex: cuts talking-head takes in any spoken language into vertical reels with split-screen b-roll, CRIAs-style captions in one fixed place inside the Reels safe zones, leveled voice and synced music.",
+  "version": "0.27.0",
+  "description": "Agent-first video production with shot planning, editing, 2D and 3D animation, original sound and render checks.",
   "type": "module",
   "bin": {
     "clideo": "bin/clideo.mjs"
@@ -25,11 +25,13 @@
     "claude-code",
     "codex",
     "instagram-reels",
-    "openmontage",
     "reels",
     "remotion",
     "split-screen",
-    "video-editing"
+    "video-editing",
+    "blender",
+    "sound-design",
+    "storyboard"
   ],
   "author": "Matheus Godoi",
   "license": "MIT"

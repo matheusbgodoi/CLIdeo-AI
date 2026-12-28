@@ -33,13 +33,13 @@ Output: 48 kHz stereo WAV, not loudness-normalised (`clideo finalize` does that 
 Extract the voice from the cut losslessly (`pcm_s24le`, 48 kHz) and keep it separate from the picture until the final mux.
 
 ## Music (optional — ask or follow the brief)
-- Matheus's taste: clean trap / hip-hop instrumentals, often "slowed" (e.g. "Tell Em" slowed, "Ransom" instrumental). Find with the `youtube-downloader` MCP or `yt-dlp "ytsearch10:<query>"`; prefer high-view instrumental uploads, no vocals.
+- House preference for reels — a clean instrumental bed from an authorized source. For original music see studio-score.md.
 - **Find the drop**: momentary loudness / low-end RMS per 100 ms; the drop is the largest sustained jump (e.g. +55 dB in 20–120 Hz at 7.55 s).
 - **Sync the drop** to the reel's biggest visual beat (reveal, flash, first item): `offsetS = dropInTrack − targetTime` (example: 7.55 − 4.20 → start the track at 3.35 s so the drop hits the Superman flash).
 - **Level — constant bed, never ducking (Matheus's rule, 2026-11-04, every reel and film):** the music sits at one fixed level for the whole piece, low enough that it never fights the voice. Use `"duck": false` with `"bedLuUnderVoice"` (start at 14–16 LU under the voice and measure). No pumping, no dips between phrases, no rises in the gaps. Deliberate editorial effects that the user asked for — a full stop of the track on a climax with a reverb wash, the drop coming back — are cuts, not level automation, and stay allowed.
 - Historical (ducked mixes, superseded): `"gainDb": -7, "duck": true, "duckRatio": 3, "duckThreshold": 0.05` left a trap bed ~12.5 LU under continuous speech; ratio 5 / thr 0.03 left it 19.5 LU under — inaudible on a phone.
 - Fade in 0.3 s, fade out 0.8 s.
-- **Rights**: commercial tracks can get the reel muted or demoted on Instagram. Always also deliver a **version without music** so the track can be added from Instagram's own library at the same drop.
+- **Rights** — replace uncleared music with a licensed or original track before delivery. Supply one finished mix unless the brief requests other versions.
 
 ## B-roll audio
 `"clips": [{"path", "atS", "fromS", "durS", "gainDb": -16..-20}]` — only while the clip is visible, faded 80/150 ms; loud clips (−10 LUFS) at −20 dB.

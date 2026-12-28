@@ -25,7 +25,7 @@ Rhythm: no shot holds more than ~6 s without a mode change, punch-in or panel sw
 - **Top panel**: badge at y 446, subject centred ≈ y 650; keyed subjects on the speaker's own room blurred (`scale 1.35, blur 30px, brightness .62`); page b-roll with spotlight + underline on the line being spoken.
 - **Transitions**: cubic in-out ease over 450 ms, panel slides from the top edge; inside a continuous split a new panel enters with `rise`, or `cut` when it brings its own flash.
 - **Audio**: voice chain on (`level: true`); trap / hip-hop instrumental slowed, a constant bed: `duck: false`, `bedLuUnderVoice` 14–16 (audio.md; ducking retired 2026-11-04), `fadeInS 0.3`, `fadeOutS 0.8`, `offsetS = dropInTrack − revealTime`; whoosh −14 dB on hard mode changes, soft whoosh −16/−17 dB on panel swaps, impact −10 dB on the reveal; b-roll clip audio −16 to −20 dB; final −14 LUFS, TP −1.5.
-- **Delivery**: `~/Desktop/<title> - final.mp4` + `<title> - no music.mp4` (file names in the user's language: Matheus gets `<title> - sem musica.mp4`), 1080×1920 H.264 yuv420p.
+- **Delivery** — one cleared final mix in the user’s language, 1080×1920 H.264 yuv420p.
 
 ## 3. Build it
 1. Copy `examples/five-repos/five-repos.tsx` to `src/clideo/projects/<reel-id>.tsx`; replace `GEO.face` with the new take's measurement, then `SEGMENTS`, the panels and the asset folder.

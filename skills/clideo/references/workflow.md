@@ -13,7 +13,7 @@ Stages, in order. **Gates are internal checkpoints** for a requested finished vi
 | 4 | Re-time | `artifacts/words_cut.json`, `artifacts/spec.json`, `artifacts/plan.json` (checked) | — |
 | 5 | Assets | keyed WebMs, page captures, music, SFX (under `public/clideo/<reel-id>/` and `assets/`) | — |
 | 6 | Compose + render | `src/clideo/projects/<reel-id>.tsx`, `renders/video-muted.mp4` | — |
-| 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `renders/final-no-music.mp4`, `review/` | **Gate 2: inspect, fix and deliver** |
+| 7 | Audio + QA | `assets/mix.wav`, `renders/final.mp4`, `review/` | **Gate 2: inspect, fix and deliver** |
 | 8 | Post caption(s), one per target platform | `artifacts/post-caption-<platform>.txt` (checked), `~/Desktop/<title> - legenda <platform>.txt` | shown first with the video |
 
 ## 0. Preflight
@@ -54,7 +54,7 @@ Write it in the user's language. Show it, end the turn.
 - `clideo check plan.json` must print `OK`; fix warnings about delayed cards, one-word cards and languages without connector lists.
 
 ## 5. Assets (broll.md, audio.md)
-`clideo key` for green/black/white backgrounds (check `--preview`), `clideo capture` for pages, `clideo animate` for drawn panels (animated-broll.md), music via the `youtube-downloader` MCP or `yt-dlp` (find the drop), `clideo sfx` for whooshes/impacts.
+`clideo key` for green/black/white backgrounds (check `--preview`), `clideo capture` for pages, `clideo animate` for drawn panels (animated-broll.md), cleared or original music (studio-score.md), `clideo sfx` for whooshes/impacts.
 
 For an approved motion selection, write its spec from the **cut** transcript, `clideo motion render SPEC OUT`, and preserve the generated event sidecar. `clideo motion resolve ID` supplies an approved private asset; if absent, import the exact source with `clideo motion import ID SOURCE`. `clideo motion cues EVENTS --at S --out CUES.json` maps visible click/typing events into existing mixer entries. Missing assets are explicit errors. For viral edit intent, the split-screen plan, early hook answer and fixed caption place remain the structure; render only effects that earned a place in the plan.
 
@@ -66,10 +66,10 @@ For an approved motion selection, write its spec from the **cut** transcript, `c
 - Final render, muted (audio is mixed separately): `clideo render <id> plan.json ../renders/video-muted.mp4 --muted --crf=16`.
 
 ## 7. Audio, deliver, QA → Gate 2 (audio.md, qa.md)
-- `clideo mix audio-plan.json mix.wav` (and a plan without `music` for the no-music version).
-- Mux: `ffmpeg -i video-muted.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le muxed.mov` → `clideo finalize muxed.mov final.mp4` (−14 LUFS, TP −1.5 target so AAC stays ≤ −1, H.264 yuv420p, AAC 192k, faststart). Same for the no-music mix.
+- `clideo mix audio-plan.json mix.wav`.
+- Mux: `ffmpeg -i video-muted.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le muxed.mov` → `clideo finalize muxed.mov final.mp4` (−14 LUFS, TP −1.5 target so AAC stays ≤ −1, H.264 yuv420p, AAC 256k, faststart). For verified H.264 yuv420p picture add `--copy-video` to keep the existing video stream.
 - Re-transcribe `final.mp4` and diff against `words_cut.json`; measure loudness; contact sheet into `review/`.
-- Deliver: `~/Desktop/<title> - final.mp4` plus the no-music version whenever the reel has music (file names in the user's language: Matheus gets `<title> - sem musica.mp4`). Open the final for the user. Hand-off in the user's language (SKILL.md output contract). End the turn.
+- Deliver one finished mix to the requested location in the user’s language. Include the result, evidence and limitations from SKILL.md.
 
 ## 8. Post caption per target platform (post-caption.md)
 - Which caption(s): from the request or the spec's `"safeZone"` — `instagram-reels` → Instagram (`post-caption-instagram.md`), `tiktok` → TikTok (`post-caption-tiktok.md`), `all-platforms` → both, each written for its platform (post-caption.md §1).

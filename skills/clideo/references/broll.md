@@ -6,7 +6,7 @@
 3. **Drawn animation** — a metaphor, a count or a flow the speaker explains, drawn in code and taped into the panel (`references/animated-broll.md`). Real products stay real (2).
 4. **Your own renders** — e.g. a reel produced by the tool itself inside a phone frame when the speaker says "it becomes your video editor".
 5. **YouTube / web video** via the `youtube-downloader` MCP (`@kevinwatt/yt-dlp-mcp`, installed globally for Claude Code and Codex) or `yt-dlp` — only when the user owns or may use it; note rights in the hand-off.
-6. **AI-generated b-roll (`gflow-cli`)** — for conceptual scenes, backgrounds, or illustrations (never replacing real product UI): `gflow image t2i` (Nano Banana / Imagen 4, 0 Flow credits) or `gflow video t2v|i2v` (Veo 3.1 / Omni, bills Flow credits; note `--aspect 9:16` for vertical). Load the `gflow-cli` skill before invoking.
+6. **AI-generated b-roll** — use studio-design.md for gflow-cli concepts, approved backgrounds and asset continuity. Keep real product UI factual. Verify cost and permissions first.
 7. **Pinterest** (`pinterest` MCP) — references and moodboards only; images there are not cleared for publishing.
 
 ## 2. Keying (`clideo key`, `scripts/key-clip.py`)

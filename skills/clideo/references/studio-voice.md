@@ -1,0 +1,15 @@
+# Dialogue, direction and lip sync
+
+## Performance
+
+Use the recorded performance when it carries the story. For authorized synthesis see create-voice.md. Use a licensed, consented cast, preserve the project's accepted voices and never infer consent to impersonate a real speaker. Keep provider IDs and voice samples private. For presenter work keep first-person speech in the original take.
+
+Build a per-line sheet with speaker, listener, objective, preceding stimulus, subtext, stress, accepted pronunciation, breath and available time. Audition contrasts on the same difficult short line. Try an intimate version and one projected across the room. Judge blind in the neighboring lines. Check names, accent, exact words, pace, voice identity, emotional transition, clean edges, noise and clipped breaths. Preserve dry takes, selected IDs, alternate syllables, nonverbal reactions and the approved cut. A synthesis engine's timecodes are candidates.
+
+## Align on the placed clock
+
+1. Assemble edited dry dialogue with real gaps and room on a separate track. Track cut-in sample, trim, any stretch and placement for every take. Re-align after retiming. `clideo create align placed.wav script.txt words.json --lang pt` gives script-word candidates. Review interpolated words against audio. Align captions independently of facial anticipation.
+2. For hero lines make a pronunciation dictionary of the actual speech, including reductions, stress, syllable boundaries, breaths and laughs. Use a language-matched forced aligner such as Montreal Forced Aligner on isolated dialogue. Check a second phone clock, such as a wav2vec2 alignment constrained to the same phone sequence via Viterbi. Compare boundaries to waveform and spectrogram. Inspect disagreements around 90 ms or larger first (production triage heuristic). Inspect every important closure even when both agree.
+3. Convert sample times to display frames once, from the project origin. Anchor plosive closures and sibilance to audible edges. Group phones by syllable. For Portuguese, close for /p b m/, bring lower lip toward upper teeth for /f v/, round for /o u/ and separate open and nasal vowel shapes. Preserve word-specific reductions. Try preparing the shape one or two frames early at 24 fps (heuristic). Keep the closure through the stop, then release. Avoid a new full mouth pose per letter.
+4. For 2D draw and register the visible extremes. For 3D use the neutral Faceit map and, when available, solve the dry voice through Audio2Face-3D. Map range and sign on a calibration row. Keep jaw, lip seal, cheek, brow and eye controls independent. Blend against the emotional pose. Check teeth and tongue from the hero lens and profile. Fix a visible molar or gum in the rig. Do not hide it by removing an entire facial surface.
+5. Review muted for acting, audio-only for speech, then together at speed. Scrub closures and speaker changes with neighboring frames. Check tongue, teeth, nostrils, corners and the effect of drawing holds. Inspect the final mux for constant offset and accumulating drift. Keep subtitles verbatim and timed to the audible line.

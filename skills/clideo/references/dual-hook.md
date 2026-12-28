@@ -92,5 +92,5 @@ The headline does not select a 3D engine, TTS voice, animation style or sound ef
 - Inspect frame zero, settled hold, just before exit, and each crop/zoom change. Nothing important touches UI, captions, faces or proof. Verify accents, wrapping, contrast and actual rendered bounds at phone size.
 - Listen without looking; view muted; then review both. Confirm one coherent promise and a useful answer that arrives as promised. Do not equate a string-difference check with semantic quality.
 - `clideo check` uses supplied geometry and caption timing. It does not detect an unmeasured face, verify a factual claim or predict engagement.
-- Keep the existing audio QA, no-music delivery, exact cuts, safe zones and source tracking. Use motion/SFX only when tied to a meaningful visual event.
+- Keep the existing audio QA, single-mix delivery, exact cuts, safe zones and source tracking. Use motion/SFX only when tied to a meaningful visual event.
 - After publishing, record the real skip/watch-time/completion/share metrics available for that platform, video length, audience and opening variant. Compare reasonably similar videos or a genuine controlled test; raw view totals across different audiences do not establish causation. Never claim an improvement before measuring it.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Final delivery encode: -14 LUFS integrated, true peak <= -1 dBTP measured on the delivered AAC, H.264 yuv420p
 # (Remotion renders yuvj420p), AAC 256k, faststart.
-#   scripts/finalize.sh <in.mp4|mov> <out.mp4> [target_lufs]
+#   scripts/finalize.sh <in.mp4|mov> <out.mp4> [target_lufs] [--copy-video]
 #
 # Loudness is set with one plain gain; only when that gain would push peaks past the ceiling (spiky audio: typewriter
 # keys, clicks, SFX-only clips) a tanh soft clip and a 4x-oversampled limiter follow it. The encoded AAC is measured and
@@ -11,7 +11,15 @@
 # a typewriter clip), so aac_at is used when this ffmpeg has it. The video is encoded once.
 set -euo pipefail
 export LC_ALL=C   # awk and printf must write 10.87, not 10,87 (pt_BR locale)
-in="$1"; out="$2"; target="${3:--14}"
+in="$1"; out="$2"; shift 2
+target=-14
+if [[ $# -gt 0 && $1 != --copy-video ]]; then
+  [[ "$1" =~ ^-?[0-9]+([.][0-9]+)?$ ]] || { echo "Invalid LUFS target" >&2; exit 2; }
+  target=$1; shift
+fi
+copy_video=false
+if [[ ${1:-} == --copy-video ]]; then copy_video=true; shift; fi
+[[ $# == 0 ]] || { echo "Unexpected finalize argument" >&2; exit 2; }
 tmpd=$(mktemp -d); trap 'rm -rf "$tmpd"' EXIT
 
 # integrated loudness and true peak of a file: "I TP"
@@ -21,7 +29,20 @@ loud() {
 }
 read -r src_i src_tp < <(loud "$in") || { echo "loudness measurement failed (no audio stream?)" >&2; exit 1; }
 
-ffmpeg -v error -y -i "$in" -map 0:v:0 -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -color_range tv "$tmpd/video.mp4" 2>/dev/null || true
+video=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt -of default=noprint_wrappers=1 "$in")
+picture="$tmpd/video.mp4"
+if [[ $copy_video == true ]]; then
+  if ! grep -qx 'codec_name=h264' <<< "$video" || ! grep -qx 'pix_fmt=yuv420p' <<< "$video"; then
+    echo "--copy-video requires approved H.264 yuv420p picture" >&2
+    exit 1
+  fi
+  picture=$in
+elif [[ -n $video ]]; then
+  if ! ffmpeg -v error -xerror -y -i "$in" -map 0:v:0 -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -color_range tv "$picture"; then
+    echo "video encode failed, no output delivered" >&2
+    exit 1
+  fi
+fi
 gain=$(awk -v t="$target" -v i="$src_i" 'BEGIN { printf "%.2f", t - i }')
 ceiling=-1.6   # dBFS at 4x oversampling; AAC adds a few tenths
 if ffmpeg -hide_banner -encoders 2>/dev/null | grep -q " aac_at "; then aac=(-c:a aac_at -b:a 256k); else aac=(-c:a aac -b:a 256k); fi
@@ -45,11 +66,12 @@ for round in 1 2 3 4 5; do
   echo "round $round: I=${out_i} LUFS, TP=${out_tp} dBTP -> gain ${gain} dB, limiter ${ceiling} dBFS"
 done
 
-if [[ -s "$tmpd/video.mp4" ]]; then
-  ffmpeg -v error -y -i "$tmpd/video.mp4" -i "$best" -map 0:v -map 1:a -c copy -movflags +faststart "$out"
+if [[ -n $video ]]; then
+  ffmpeg -v error -y -i "$picture" -i "$best" -map 0:v -map 1:a -c copy -movflags +faststart "$out"
+  if [[ $copy_video == true ]]; then echo "picture copied"; fi
 else
   ffmpeg -v error -y -i "$best" -c copy -movflags +faststart "$out"
 fi
 echo "measured before: I=${src_i} LUFS TP=${src_tp} dBTP$([[ "$spiky" == 1 ]] && echo ' (spiky: soft clip + limiter)')"
 echo "after:    I:  ${best_i} LUFS |    Peak:  ${best_tp} dBFS"
-ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height -of compact "$out"
+ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height,color_space,color_transfer,color_primaries -of compact "$out"

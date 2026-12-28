@@ -6,7 +6,7 @@ Specify the purpose, audience, destination and constraints. Clideo's skill resol
 
 Examples:
 
-> Make this recording into a viral Reel, TikTok and Short. Keep my meaning, answer the opening promise early, and choose visual examples that explain the point. Complete the edit and leave the final and no-music versions on my Desktop.
+> Make this recording into a viral Reel, TikTok and Short. Keep my meaning, answer the opening promise early, and choose visual examples that explain the point. Complete the edit and leave the finished video with its music on my Desktop.
 
 > Create a product ad from these verified features and real screenshots. Prioritize an understandable demonstration and one CTA. Use 3D only where it helps explain the product.
 

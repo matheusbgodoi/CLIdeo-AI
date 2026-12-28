@@ -4,7 +4,22 @@
 
 # CLIdeo AI
 
-**An agent-first video editor for Claude Code and Codex.** Hand it a raw talking-head take; get back a finished vertical reel — cut on measured silences, laid out full-frame or split-screen with b-roll, captioned in one fixed place that never covers your face, with a leveled voice, a music bed synced to the drop, and a QA report.
+**Plan a shoot, cut footage, build an animated film or score a scene.** CLIdeo is a portable agent skill with a local CLI. Pick one job and load its guide. Claude Code, Codex and other file-based agents can use the same project files.
+
+[![An enamel moon crosses a brass orrery in three labeled frames from Blender](docs/images/studio-review.jpg)](docs/videos/orrery.mp4)
+
+[Watch the silent study](docs/videos/orrery.mp4) · [Rebuild it in Blender](docs/guide/studio.md#try-the-miniature) · [Studio guide](docs/guide/studio.md) · [Agent research](docs/studio-research.md)
+
+| You need | Start here |
+|---|---|
+| Ideas, script, camera positions and B-roll before recording | `clideo studio brief` |
+| A finished cut from supplied footage | `clideo studio edit` |
+| A sketch, overlay or 3D insert for another timeline | `clideo studio asset` |
+| A complete animated story | `clideo studio film-2d` or `clideo studio film-3d` |
+| A launch film or ad | `clideo studio create` |
+| A score, Foley, composite or grade | `clideo studio score`, `sound`, `vfx` or `color` |
+
+These commands print a production guide. The agent directs the work and calls tools for frame selection, timing, sample playback, Blender checks, render planning and delivery. Read the [tool contracts](skills/clideo/references/studio-clock.md) before automating. Optional paid add-ons, accounts and remote workers stay under your control.
 
 <p align="center">
   <img src="docs/images/demo.gif" width="240" alt="Excerpt of a reel edited by CLIdeo AI: colour hook, split screen with a GitHub page spotlight and repo badge, editorial line, CTA">
@@ -65,18 +80,11 @@ node ~/.agents/skills/clideo/scripts/clideo.mjs setup
 
 Requirements: ffmpeg, Node ≥ 18 with npm, Python ≥ 3.10, Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. Engine workspace: `CLIDEO_ENGINE` (default `~/Developer/clideo-engine`; `setup` also takes `--engine <dir>`).
 
-Recommended MCP (downloads b-roll and music):
-
-```bash
-claude mcp add youtube-downloader -s user -- npx -y @kevinwatt/yt-dlp-mcp
-codex mcp add youtube-downloader -- npx -y @kevinwatt/yt-dlp-mcp
-```
-
 Optional licensed fonts — Chamberi Display Bold Italic (the CRIAs accent face) and Redaction Italic — are copied by `setup` when installed on the machine; otherwise use the bundled Playfair (`"serifFont": "playfair"`).
 
 ### Use it from Claude Code or Codex
 
-Start a new session after installing, then ask in plain language — the skill's description makes the agent load it for video-editing requests. To call it explicitly: `/clideo` in Claude Code, `$clideo` in Codex.
+Start a new session after installing, then ask in plain language — automatic discovery depends on the host. To call it explicitly: `/clideo` in Claude Code, `$clideo` in Codex.
 
 ```text
 Edit ~/Movies/take-03.mp4 into a reel. Start full-frame, split screen when I point up,
@@ -98,7 +106,7 @@ Stable versions are published as [GitHub releases](https://github.com/matheusbgo
 
 ```bash
 npx github:matheusbgodoi/CLIdeo-AI install                       # update: reinstall the skill
-node ~/.agents/skills/clideo/scripts/clideo.mjs setup --skip-make --skip-pip   # refresh the engine
+node ~/.agents/skills/clideo/scripts/clideo.mjs setup --skip-pip   # refresh the engine
 npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the skill and its links; the engine workspace stays
 ```
 
@@ -121,7 +129,7 @@ Raw take → finished reel · list videos ("5 repos that…") · captions only �
 
 Caption look: CRIAs Captions (Premiere extension by the author). GitHub mark from primer/octicons (MIT). Typewriter face: Special Elite (Apache 2.0, fetched at setup). The vendored animation toolkits keep their own MIT license files: `skills/clideo/animate/` (cth9191/animate) and `skills/clideo/paint/` (JohnHeibel/ClaudeAnimationBase).
 
-MIT for this repository's code and docs (the vendored `animate/` and `paint/` keep their own MIT notices). The demo excerpt and images show the author's own reel.
+MIT for this repository's code and docs (vendored `animate/`, `paint/` and [Cinetic](skills/clideo/cinetic/LICENSE.txt) keep their own MIT notices). The demo excerpt and images show the author's own reel.
 
 ### Reconstruct a reference, locally
 

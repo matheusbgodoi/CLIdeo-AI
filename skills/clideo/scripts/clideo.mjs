@@ -7,6 +7,7 @@
  *   clideo <command>                                    (after npm i -g github:matheusbgodoi/CLIdeo-AI)
  *
  *   npx github:matheusbgodoi/CLIdeo-AI install        skill -> ~/.agents/skills + Claude Code/Codex links
+ *   clideo studio MODE | plan | queue | sheet | audit | stem | sample   production guides and checks
  *   clideo setup [--engine DIR] [--from-old DIR]   engine workspace + fonts + Python venv + tsc
  *   clideo doctor [--for plan|render|transcribe|mix] [--json]   read-only dependency preflight
  *   clideo plan --words W --spec S --out P [--media M]   caption plan from word timestamps
@@ -29,8 +30,8 @@
  *   clideo film list|new|setup|check|render|still|inspect|events|cues ...   isolated Cinetic motion, CLIdeo direction
  *   clideo noir-cut check|render|sound ...                      native 16:9 paper-cut animation, no browser
  *   clideo retention VIDEO [--words W.json] [--lang pt] [--json OUT]   content-engineering check of a finished reel
- *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + ducked music + clips + SFX
- *   clideo finalize IN OUT.mp4 [lufs]              -14 LUFS, yuv420p, faststart
+ *   clideo mix AUDIO_PLAN OUT.wav                  voice leveling + constant music + clips + SFX
+ *   clideo finalize IN OUT.mp4 [lufs] [--copy-video]              -14 LUFS, yuv420p, faststart
  *   clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
  *   clideo animate TOOL [args...]                  drawn b-roll: the vendored animation toolkit's tools
  *              (build, still, tile, export, review, storyboard, gallery...; see references/animated-broll.md)
@@ -56,6 +57,7 @@ import { fileURLToPath } from "node:url";
 import { animateNodePath } from "./animate-runtime/runtime.mjs";
 import { ENGINE, python as clideoPython } from "./paths.mjs";
 import { notice, update, version } from "./update.mjs";
+import { studio } from "./studio.mjs";
 import { doctor } from "./doctor.mjs";
 
 const NAME = "clideo";
@@ -146,6 +148,10 @@ const uninstall = () => {
 };
 
 const commands = {
+  studio: () => {
+    try { studio(rest); }
+    catch (error) { console.error(error.message); process.exitCode = 1; }
+  },
   install,
   uninstall,
   doctor: () => { process.exitCode = doctor(rest); },
@@ -190,9 +196,9 @@ const commands = {
   create,
 };
 
-if (command !== "doctor") notice(command);
+if (!["doctor", "studio"].includes(command)) notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <studio|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

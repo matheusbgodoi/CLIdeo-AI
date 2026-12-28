@@ -1,0 +1,6 @@
+{
+  "first":1, "last":48,
+  "contacts":[{"object":"Base0","from":1,"to":48,"mm":1}],
+  "joints":[{"object":"Camera","degrees":2}],
+  "pairs":[["Sun","Moon"]]
+}

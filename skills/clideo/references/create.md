@@ -48,7 +48,7 @@ transcribe it, check names and the CTA word, then `clideo create align`.
 - For an approved reusable scene, `clideo motion render SPEC OUT.mp4` produces an opaque, silent clip plus
   frame-derived events. Composite it as a scene or cropped panel, then use `clideo motion cues` for the approved
   sounds in the existing mix; see `approved-motion.md` for placement, trimming and private asset resolution.
-- **AI-generated scenes (`gflow-cli`):** when the beat needs non-UI visual scenes, backgrounds, or character shots (`@Name`), `gflow image t2i|i2i` (0 Flow credits) or `gflow video t2v|i2v` (Veo 3.1 / Omni, bills Flow credits) can generate assets to composite into the timeline (keep real product screens real). Load the `gflow-cli` skill before invoking.
+- **AI-generated scenes** — for concept frames or backgrounds use studio-design.md. Check the installed Flow CLI and costs, preserve real product evidence and inspect the selected shot.
 - Captions for the narrated cut sit in the headline zone; the sound-only cut gets kinetic headlines instead.
 
 ## 4 · Fit the voice to the picture

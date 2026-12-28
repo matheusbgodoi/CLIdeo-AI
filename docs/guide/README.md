@@ -7,6 +7,7 @@ One page per topic, with real renders. The agent-facing references (what the ski
 
 | Guide | What's in it |
 |---|---|
+| [Studio](studio.md) | From a shoot brief to film direction, audio, VFX and frame-level review |
 | [Editing intent](edit-intent.md) | Prompt to treatment: complementary viral opening, automatic placement, explicit overrides and capability routing |
 | [Captions](captions.md) | The caption track (hook, simple, editorial, CTA), styles and palettes, post captions for Instagram and TikTok |
 | [Editing](editing.md) | The default viral split-screen preset, reframing 16:9 → 9:16, safe zones per platform, measuring a reference, languages |

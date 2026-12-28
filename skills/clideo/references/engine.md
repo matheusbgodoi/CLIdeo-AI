@@ -24,6 +24,7 @@ The `reverse` workflow additionally uses the existing Pillow dependency and runs
 ## CLI (every command and flag)
 | Command | Script | Arguments and flags (defaults) |
 |---|---|---|
+| `studio` | `studio.mjs` | `MODE` (brief, edit, asset, film-2d, film-3d, create, score, sound, vfx, color), `plan TIMELINE`, `queue TIMELINE FLEET`, `sheet VIDEO N,N,... OUT.jpg`, `audit SCENE.blend CHECKS`, `stem TIMELINE TRACK OUT.wav`, `sample TIMELINE SCORE OUT.wav` ([clock](studio-clock.md), [sampler](studio-sampler.md)) |
 | `setup` | `setup.mjs` | `[--engine DIR] [--from-old DIR] [--skip-npm] [--skip-pip] [--skip-animate]` |
 | `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2; resolved intent and independent opening: dual-hook.md |
 | `check` | `check-plan.mjs` | `PLAN` — prints caption/headline timing and validates supplied headline geometry; exit 1 on violations |
@@ -52,7 +53,7 @@ The `reverse` workflow additionally uses the existing Pillow dependency and runs
 | `typewriter-pack` | `typewriter-pack.py` | `SOURCE_DIR [--name typewriter] [--width 1920] [--strike-x F]` — a typewriter template's assets → `$CLIDEO_ENGINE/public/clideo/packs/<name>/pack.json`, with each strike sequence's impact frame and the strike point measured (`--strike-x` overrides it; broll-effects.md §2) |
 | `retention` | `retention.py` | `VIDEO [--words W.json] [--lang pt] [--json OUT]` — content-engineering check of a finished reel (retention.md) |
 | `mix` | `mix.py` | `AUDIO_PLAN OUT.wav` — fields: audio.md; `voice` optional; `sfx` entries by `path`, catalogue `sfx` id, or `find`/`category` + `seed`, aligned by `align` with `peakDb`, `rate`, `durS`, fades (sfx.md §4) |
-| `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)]` — a measured gain to −14 LUFS (spiky audio: + tanh soft clip and a 4×-oversampled limiter), the encoded AAC re-measured and corrected until TP ≤ −1 dBTP (≤ 5 rounds, best kept); H.264 yuv420p, AAC 256k (AudioToolbox `aac_at` when available), faststart |
+| `finalize` | `finalize.sh` | `IN OUT.mp4 [lufs (−14)] [--copy-video]` (copy only previously checked H.264 yuv420p picture, stop on incompatible input) — a measured gain to −14 LUFS (spiky audio: + tanh soft clip and a 4×-oversampled limiter), the encoded AAC re-measured and corrected until TP ≤ −1 dBTP (≤ 5 rounds, best kept); H.264 yuv420p, AAC 256k (AudioToolbox `aac_at` when available), faststart |
 | `sheet` | `contact-sheet.sh` | `VIDEO OUT.png [every_n (10)] [crop_y:crop_h]` |
 | `post-caption` | `post-caption.mjs` | `CAPTION.txt [--platform instagram\|tiktok (instagram)] [--lang pt\|en (pt)] [--keyword WORD] [--search "TERM"] [--dm-verified] [--allow-trend-tag] [--json]` — per-platform caption rules (post-caption-instagram.md §7, post-caption-tiktok.md §12); exit 1 on errors |
 | `animate` | `animate/tools/<tool>.mjs` | `TOOL [args]` — `build PIECE`, `still PIECE T1,T2 OUT.png [--scale 0.5]`, `tile PIECE OUT.png FRAMES...`, `export PIECE [--no-audio] [--no-captions] [--share] [--from N --to N]`, `review PIECE`, `storyboard`, `gallery`, `capture`, `beats`, `voice`, `textcheck`, `compare`, `framehash` (flags: each tool's header and `animate/ANIMATE.md`) |
@@ -109,7 +110,7 @@ Render: `clideo render <CaptionTrackVideo|project-id> plan.json out.mp4` (= `npx
 ## Delivery pipeline (what produced the example reel)
 1. Cut (personal-media `edit_build_sequence` frames) → frame-exact FFmpeg trim from the 4K source → `cut_video.mp4` 1620×2880 (zoom headroom) + `cut_voice.wav` (pcm_s24le).
 2. `clideo render <reel-id> plan.json video-muted.mp4 --muted --crf=16` (QA first with `--scale=0.4` and `"showSafeZones": true`). `SpeakerStage` always plays the speaker video muted; the voice comes from the mix.
-3. `clideo mix audio-plan.json mix.wav` (and a plan without `music` for the no-music version).
+3. `clideo mix audio-plan.json mix.wav`.
 4. `ffmpeg -i video-muted.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le muxed.mov` → `clideo finalize muxed.mov final.mp4`.
 
 ## Props (`CaptionTrackVideo`, `CaptionTrack`)

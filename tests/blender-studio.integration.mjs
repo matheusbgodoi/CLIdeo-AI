@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { findBlender } from "../skills/clideo/scripts/blender.mjs";
+
+test("a saved Blender scene reports a slipping marker, a rotation step and a surface crossing", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "clideo-mesh-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const script = join(dir, "build.py");
+  writeFileSync(script, `import bpy, math, sys
+from pathlib import Path
+root = Path(sys.argv[-1])
+a = bpy.data.objects["Cube"]
+b = a.copy()
+b.data = a.data.copy()
+b.name = "Shell"
+b.location.x = 4
+bpy.context.scene.collection.objects.link(b)
+bpy.ops.wm.save_as_mainfile(filepath=str(root / "stable.blend"))
+for i in range(1, 4):
+    a.location.x = 2.8 if i == 2 else 0
+    a.rotation_euler.z = math.pi / 2 if i == 2 else 0
+    for key in ["location", "rotation_euler"]:
+        a.keyframe_insert(data_path=key, frame=i)
+bpy.ops.wm.save_as_mainfile(filepath=str(root / "broken.blend"))
+`);
+  const built = spawnSync(findBlender(), ["-b", "--factory-startup", "--python-exit-code", "1", "-P", script, "--", dir]);
+  assert.equal(built.status, 0, String(built.stderr));
+  const checks = join(dir, "checks.json");
+  writeFileSync(checks, JSON.stringify({
+    first: 1, last: 3, contacts: [{object: "Cube", from: 1, to: 3, mm: 5}],
+    joints: [{object: "Cube", degrees: 35}], pairs: [["Cube", "Shell"]],
+  }));
+  const audit = name => spawnSync(process.execPath, ["bin/clideo.mjs", "studio", "audit", join(dir, name), checks], {encoding:"utf8"});
+  const stable = audit("stable.blend");
+  assert.equal(stable.status, 0, stable.stderr);
+  assert.deepEqual(JSON.parse(stable.stdout).hits, []);
+  const broken = audit("broken.blend");
+  assert.equal(broken.status, 1);
+  const {hits} = JSON.parse(broken.stdout);
+  assert.deepEqual(hits.map(h => [h.kind, h.frame]), [["slide_mm",2], ["step_degrees",2], ["surface_pairs",2]]);
+  assert.ok(Math.abs(hits[0].max - 2800) < 0.01);
+  assert.ok(Math.abs(hits[1].max - 90) < 0.01);
+  writeFileSync(checks, "{}");
+  assert.notEqual(audit("stable.blend").status, 0);
+});

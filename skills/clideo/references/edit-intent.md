@@ -12,7 +12,7 @@ Apply defaults in this order:
 2. **Applicable profile or approved project brief:** brand, audience, tone, permitted claims, existing visual language and recurring preferences. A profile supplies defaults, not permission to publish or spend; see [profiles.md](profiles.md).
 3. **Content type and platform inference:** a request to turn a take into a viral Reel, TikTok or Short normally calls for the viral-short approach. A lesson, product ad or long interview on the same platform can have a different purpose. “Vertical” alone does not establish a retention-first brief.
 
-Resolve **mode** independently: supplied footage is edit mode; a script or brief without a take is create mode; supplied footage plus generated scenes is mixed mode. Educational content can be a viral short or a deliberate lesson. An ad can be short without inheriting every talking-head convention.
+The studio router separates deliverables. Within an edit or ad, resolve **source mode** independently: supplied footage is edit mode; a script or brief without a take is create mode; supplied footage plus generated scenes is mixed mode. Educational content can be a viral short or a deliberate lesson. An ad can be short without inheriting every talking-head convention.
 
 | Intent in the request | Editorial priority | Opening and structure |
 |---|---|---|
@@ -118,7 +118,7 @@ These are request examples, not scripts to insert into every video. File names a
 
 **Viral edit with complementary hooks**
 
-> Turn `take.mp4` into a Portuguese Reel and TikTok about the reusable settings component demonstrated in `demo.mp4`. Use my usual viral split-screen style. Choose the strongest complete recorded opening line and a complementary visual hook within roughly the first 3 seconds. Use the real demonstrated result for the visual promise; answer the opening question early, then explain how it works. Keep subtitles faithful to the take, protect my face and the shared safe zone, and select animations/SFX only where they explain an action. Record the hook choice and why in the edit plan. Deliver the final and no-music versions to my Desktop.
+> Turn `take.mp4` into a Portuguese Reel and TikTok about the reusable settings component demonstrated in `demo.mp4`. Use my usual viral split-screen style. Choose the strongest complete recorded opening line and a complementary visual hook within roughly the first 3 seconds. Use the real demonstrated result for the visual promise; answer the opening question early, then explain how it works. Keep subtitles faithful to the take, protect my face and the shared safe zone, and select animations/SFX only where they explain an action. Record the hook choice and why in the edit plan. Deliver the finished video with its music to my Desktop.
 
 **Educational short with deliberate reading time**
 
@@ -134,7 +134,7 @@ These are request examples, not scripts to insert into every video. File names a
 
 **Explicit sound-only exception**
 
-> Create a sound-only product teaser from these real product captures. Use no narration and no spoken-caption track. Make the first frame communicate the product category, reveal the supplied feature through a readable UI sequence and finish with the CTA from the brief. Use a restrained music bed and sounds tied to visible actions. Preserve the brand direction and deliver a no-music version too. This is a visual teaser, not a talking-head viral edit.
+> Create a sound-only product teaser from these real product captures. Use no narration and no spoken-caption track. Make the first frame communicate the product category, reveal the supplied feature through a readable UI sequence and finish with the CTA from the brief. Use a restrained music bed and sounds tied to visible actions. Preserve the brand direction and deliver the finished mix. This is a visual teaser, not a talking-head viral edit.
 
 ## 7. Final editorial check
 

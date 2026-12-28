@@ -1,4 +1,4 @@
 interface:
   display_name: "CLIdeo AI"
-  short_description: "Edit talking-head takes into captioned split-screen reels, with drawn animation"
-  default_prompt: "Use $clideo to edit my video into a vertical reel with the default viral split-screen preset."
+  short_description: "Plan shoots, edit footage, animate films and design sound"
+  default_prompt: "Use $clideo to choose the right production workflow for my brief and verify the requested output."

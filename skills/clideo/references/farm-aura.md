@@ -38,4 +38,4 @@ Only **two** eye close-ups, far apart. Only him on screen. Each take used once.
 - Shutter clicks on burst cuts, a motor-drive run under the 0.15 s flashes, a riser into the drop, a **clean** sub drop (no saturation) at moderate level, a master peak limiter, then −14 LUFS. Check the drop's peak after normalisation (target ≤ −1 dBTP, zero samples ≥ 0.99).
 
 ## 6. Deliver
-`_upload.mp4` + `legenda_instagram.txt` (build-in-public promise, follow CTA), a no-music version, and before the final render a labelled storyboard PNG of real rendered frames (time, shot, line) plus an asset close-up sheet — he likes reviewing the sequence visually.
+`_upload.mp4` + `legenda_instagram.txt` (build-in-public promise, follow CTA), and before the final render a labelled storyboard PNG of real rendered frames (time, shot, line) plus an asset close-up sheet — he likes reviewing the sequence visually.

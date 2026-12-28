@@ -1,0 +1,7 @@
+{
+  "fps": [24, 1],
+  "shots": [
+    {"id":"eclipse_v1", "frames":48, "key":23,
+     "cues":[{"kind":"sfx","id":"detent","frame":23,"attack":0}]}
+  ]
+}

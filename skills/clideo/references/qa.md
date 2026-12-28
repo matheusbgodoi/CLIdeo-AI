@@ -12,13 +12,13 @@ Report only checks you actually ran, with numbers. Write findings, not verdicts 
 | Cuts | no clipped word, false start or dangling phrase; no flash frame; no same-scale jump | re-transcribe `final.mp4` and diff against the plan; stills at each cut −0.1 / 0 / +0.1 s |
 | Opening headline | same truthful topic, complementary angle (unless explicitly overridden); visible/readable at frame 0 and throughout hold; no collision with captions, face or proof | `clideo check plan.json`, muted/audio-only/together review, measured final-frame rectangles; `dual-hook.md` |
 | Overlays | face never covered; facts correct; literalness pass; under captions | stills at each anchor −0.12 / +0.06 / +0.30 s |
-| Audio | −14 LUFS ±1, TP ≤ −1, no clicks at cuts, music under voice | `ffmpeg -i final.mp4 -af ebur128 -f null -` (read the summary) |
+| Audio | −14 LUFS ±1, TP ≤ −1, no clicks at cuts, music under voice | `ffmpeg -i final.mp4 -af ebur128=peak=true -f null -` (read the summary) |
 | Retention | the retention map of the edit plan holds: every rule PASS, or its WARN explained (a deliberate beat) | `clideo retention final.mp4 --words words_final.json --lang pt` — put its table in the Gate 2 report (retention.md §3) |
 | Phone pass | readable at ~390 px wide | scale a contact sheet to 390 px width and look |
 
 Rounds: fix one or two concrete issues per round (frame, problem, fix), two to four rounds. If a check fails, fix it in the stage that owns it (cut → stage 3, words → plan, overlay → project composition, audio → mix).
 
-Hand-off to the user (Gate 2): where the file is (open it), duration, what was cut and why (1–2 lines), caption plan summary (hook / editorial lines / CTA), overlays, audio numbers, what was **not** verified, and 2–3 optional changes.
+Hand-off to the user (Gate 2): where the file is, duration, what was cut and why (1–2 lines), caption plan summary (hook / editorial lines / CTA), overlays, audio numbers, what was **not** verified, and 2–3 optional changes.
 
 ## Drawn marks, labels and people (Graffiti Cut reel, 2026-11-11) [practice]
 - Every arrow, loop, bubble or number drawn over footage: place it from a gridded reference frame, track it to its
