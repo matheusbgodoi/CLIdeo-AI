@@ -2,13 +2,18 @@
 
 [Home](../../README.md) · [Measured hardware routes](../HARDWARE_ROUTING.md) · [All guides](README.md)
 
-Start with one technique. `clideo studio MODE` prints its guide offline. `clideo style` creates a working study. Use the installed CLI or replace `clideo` with `node bin/clideo.mjs` in a checkout. Each job owns a **new** output path. Blender runs in a separate factory process. Keep the current production workspace out of the examples.
+Start with one technique. `clideo studio MODE` prints its guide offline. `clideo style` creates a working study. Use the installed CLI or replace `clideo` with `node bin/clideo.mjs` in a checkout. Each job owns a **new** output path. Blender runs in a separate process with its own profile, so your preferences and extensions stay as they are. Keep the current production workspace out of the examples.
 
 ## Choose the medium
 
 | Goal | Guide | Working source |
 |---|---|---|
 | Illustrated glass prop with a world inside | [pastel](../../skills/clideo/references/studio-pastel.md) | [pastel.py](../../skills/clideo/stylized/pastel.py) |
+| Oil strokes on a lit 3D model | [painterly](../../skills/clideo/references/studio-painterly.md) | [painterly.py](../../skills/clideo/stylized/painterly.py) |
+| Brushed facets on metal, glaze or a rigged mesh | [painterly-normal](../../skills/clideo/references/studio-painterly-normal.md) | [object_normal.py](../../skills/clideo/stylized/object_normal.py) |
+| Illustrated low-poly diorama | [painterly-voronoi](../../skills/clideo/references/studio-painterly-voronoi.md) | [blurry_voronoi.py](../../skills/clideo/stylized/blurry_voronoi.py) |
+| Skin, eyes, hair, clothes and a turntable | [character](../../skills/clideo/references/studio-character.md) | [character.py](../../skills/clideo/stylized/character.py) |
+| Food, clouds and props that breathe | [organic](../../skills/clideo/references/studio-organic.md) | [organic.py](../../skills/clideo/stylized/organic.py) |
 | Transparent effect for a cut | [vfx-2d](../../skills/clideo/references/studio-vfx-2d.md) | [vfx_2d_library.py](../../skills/clideo/stylized/vfx_2d_library.py) |
 | Ballistic timing or rig corrections | [curves](../../skills/clideo/references/studio-curves.md) | [curves.py](../../skills/clideo/stylized/curves.py) |
 | Hand-drawn or hybrid character and camera | [anime](../../skills/clideo/references/studio-anime.md) | [blender_gp_ghibli.py](../../skills/clideo/stylized/blender_gp_ghibli.py) |
@@ -28,6 +33,28 @@ clideo style curves bounce
 ```
 
 Open scene.blend for editable materials, animation and modifiers. Frame selectors are one-based unique comma-separated integers or `all` (default). The Blender studies write RGBA PNGs and report.json. The file records build time, per-frame time and scene-specific checks. The CLI prints one small summary. Set CLIDEO_STYLE_VERBOSE=1 for the full process logs. Inspect the first, strongest and last poses. Compare an edge against the sky and an internal edge passing over the fill.
+
+### Paint, a character and motion without a rig
+
+[![Sculpt, skin with four-part eyes and groom, and the wide stage](../assets/character-stages.png)](../assets/character.gif)
+
+```sh
+clideo style painterly owl 1,13            # add "smooth" for the control render
+clideo style brush-normal jug 1,24         # or "ceramic", "smooth"
+clideo style voronoi island 1,20           # or "plain"
+clideo style character bust 1,2,15         # close, wide, turntable. "clay" shows the sculpt
+clideo style organic egg 1,20,30
+```
+
+The first, second and fourth render in Cycles with AgX. The other two render in EEVEE with Standard. Open scene.blend in the output folder to append the node groups. For your own assets use the tools instead of the studies:
+
+```sh
+clideo style brushes strokes 1024                        # seamless brush maps
+clideo style paint-normals prop.blend Vase painted       # strokes baked into a normal map
+clideo style hygiene character.blend Hero clean.blend    # report, then a repaired copy
+```
+
+Compare each study with its control at the same frame. [Anti-patterns](../../skills/clideo/references/ANTI_PATTERNS.md) lists the failures already met and their fixes.
 
 ### Eight transparent passes
 
@@ -70,6 +97,15 @@ clideo style three valley/layers.json web
 
 The subject is posed on twos with a camera on ones. The foreground writes depth through Dithered alpha. Excluding the PNG planes from Line Art occlusion restored the missing ink. The fixture checks the evaluated line count, named compositor group, four effects, matching authored stroke IDs, and equal initial plane projection. For a different character append the group, assign a new source collection and check the generated contour at every crossing.
 
+### Rebuild the README gallery
+
+```sh
+node scripts/build_readme_showcase.mjs                              # everything
+node scripts/build_readme_showcase.mjs painterly,vfx --work /tmp/show   # some pieces, renders kept for reuse
+```
+
+The builder writes GIFs (two-pass palette, 4 MB at most), PNG comparisons and [showcase.json](../assets/showcase.json) with the commands, sizes and seconds of each piece. It uses only the original scenes of this repository.
+
 ### Measure or regress
 
 Measure whole commands with a system timer. For the EEVEE video comparison, run this separately on a complete continuous opaque sequence. Use the same settings for each variant.
@@ -83,7 +119,7 @@ ffprobe -v error -show_entries stream=codec_name,nb_frames,r_frame_rate web/prev
 node --test tests/stylized.integration.mjs
 ```
 
-The integration test regenerates the art and effects, bakes and reimports a short fluid simulation, samples the camera, tests motion and alpha bounds, rejects invalid rig settings and counts decoded WebGL video frames. It requires the optional tools above and removes its own temporary output. It runs separately from the regular suite. Use [hardware routing](../HARDWARE_ROUTING.md) for performance evidence.
+The integration test regenerates the art and effects, bakes and reimports a short fluid simulation, samples the camera, tests motion and alpha bounds, rejects invalid rig settings and counts decoded WebGL video frames. It requires the optional tools above and removes its own temporary output. It runs separately from the regular suite. `node --test tests/cinema.integration.mjs` does the same for the painterly, character and organic modules. Use [hardware routing](../HARDWARE_ROUTING.md) for performance evidence.
 
 ### Technique references
 
@@ -91,5 +127,7 @@ The brief supplied the following lessons and technical breakdown. Video transcri
 
 - [Pastel carton](https://www.youtube.com/watch?v=c8Jm6bxD4ho).
 - SharpWind on [stylized effects](https://www.youtube.com/watch?v=ooF_vBB41xw), [shape keys](https://www.youtube.com/watch?v=x-lb2ylekSE) and [animation](https://www.youtube.com/watch?v=JQT9sT1YuAI).
+- Paint on 3D: [SouthernShotty](https://www.youtube.com/watch?v=UfSw6428bcc) on procedural strokes, [Cody Gindy](https://www.youtube.com/watch?v=s8N00rjil_4) on painted normals, [lassyla](https://www.youtube.com/watch?v=mNlL77U0IL8) and [Isaac](https://www.youtube.com/watch?v=rjWToAEEcdI) on the blurry Voronoi.
+- [Kenny Praise](https://www.youtube.com/watch?v=qy-wwP-b9HY) on the stylized character. [Zha Art](https://www.youtube.com/shorts/5aHML0L9tyg) and [PolyPaint](https://www.youtube.com/watch?v=yaOEsAOnq7s) on motion without a rig.
 - PolyPaint [course](https://www.youtube.com/playlist?list=PLM5zGRSDPSAfZM2IL1-MAiWX8uYGT-p3O) and [trailer](https://www.youtube.com/watch?v=YvrXe9Xu5n4). Modules cover [layers](https://www.youtube.com/watch?v=ngmHw0apHsI), [lines](https://www.youtube.com/watch?v=DqnylnYPumM), [colour](https://www.youtube.com/watch?v=_xMOjoxsOFI), [timing](https://www.youtube.com/watch?v=DbyW3hCypYE), [turns](https://www.youtube.com/watch?v=j0_J7hA1wXo), [multi-frame paint](https://www.youtube.com/watch?v=aWLi0uIkTRU), [parallax](https://www.youtube.com/watch?v=-gCgqZ07Di4) and [finishing](https://www.youtube.com/watch?v=8fMj429jL2s).
 - [NijiGPen](https://github.com/chsh2/nijiGPen) is optional. The browser implementation uses [postprocessing](https://github.com/pmndrs/postprocessing) and [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0).

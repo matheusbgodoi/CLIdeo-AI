@@ -12,3 +12,4 @@ docs/logo/*/index.html
 
 __pycache__/
 *.pyc
+.hyperframes/

@@ -2,6 +2,7 @@
 // every CLI command documented, every reference reachable from SKILL.md, every relative link alive.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -62,4 +63,18 @@ test("every relative link and image in the Markdown resolves", () => {
     }
   }
   assert.deepEqual(broken, []);
+});
+
+test("the README gallery matches its manifest", () => {
+  const folder = join(ROOT, "docs/assets");
+  const manifest = JSON.parse(read(join(folder, "showcase.json")));
+  const listed = Object.values(manifest).flatMap((piece) => Object.entries(piece.files));
+  assert.deepEqual(readdirSync(folder).filter((f) => f !== "showcase.json").sort(), listed.map(([f]) => f).sort());
+  const readme = read(join(ROOT, "README.md"));
+  for (const [file, { bytes }] of listed) {
+    assert.equal(statSync(join(folder, file)).size, bytes, `${file}: rebuild it with scripts/build_readme_showcase.mjs`);
+    assert.ok(bytes <= 4 << 20, `${file} is too heavy for the README`);
+    assert.ok(readme.includes(`docs/assets/${file}`), `${file} is not in the README`);
+  }
+  assert.ok(!JSON.stringify(manifest).includes(homedir()), "a machine path reached the manifest");
 });

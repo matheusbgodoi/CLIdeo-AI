@@ -18,29 +18,56 @@
 | A complete animated story | `clideo studio film-2d` or `clideo studio film-3d` |
 | A launch film or ad | `clideo studio create` |
 | A score, Foley, composite or grade | `clideo studio score`, `sound`, `vfx` or `color` |
-| A pastel prop, stylized pass or rig timing | `clideo studio pastel`, `vfx-2d` or `curves` |
-| A layered camera move, anime scene or hardware decision | `clideo studio three`, `anime` or `hardware` |
+| Paint on 3D, or a stylized character | `clideo studio painterly`, `painterly-normal`, `painterly-voronoi` or `character` |
+| A pastel prop, stylized pass, rig timing or motion without a rig | `clideo studio pastel`, `vfx-2d`, `curves` or `organic` |
+| Type and overlays, a layered camera move, an anime scene or a hardware decision | `clideo studio motion`, `three`, `anime` or `hardware` |
 
 These commands print a production guide. The agent directs the work and calls tools for frame selection, timing, sample playback, Blender checks, render planning and delivery. Read the [tool contracts](skills/clideo/references/studio-clock.md) before automating. Optional paid add-ons, accounts and remote workers stay under your control.
 
-## From a transparent insert to a whole scene
+## Every style, moving
 
-| [Pastel glass · EEVEE](docs/videos/studio-pastel.mp4) | [Hand-drawn accents and Line Art](docs/videos/studio-anime.mp4) |
-|---|---|
-| [![Ringed planet inside a lilac carton](docs/images/studio-pastel.png)](docs/videos/studio-pastel.mp4) | [![An aerial tram crossing a layered forest](docs/images/studio-anime.png)](docs/videos/studio-anime.mp4) |
+Each picture comes from an original synthetic scene in this repository. `node scripts/build_readme_showcase.mjs` rebuilds all of them, and [showcase.json](docs/assets/showcase.json) keeps the commands and times. Loading one guide costs an agent a few hundred words. The others stay closed. Times were measured on an M5. The RTX 3090 entries are routing advice, not measurements.
 
-[![Eight animated transparent passes over navy](docs/images/studio-vfx.png)](docs/videos/studio-vfx.mp4)
+| | |
+|:---:|:---|
+| <img src="docs/assets/cinema.gif" width="360" alt="An enamel moon crossing a brass orrery"> | **3D cinema**<br><sub>Blender Cycles · AgX</sub><br><br>**Use it for** physically lit shorts, hero products, staged action<br>**Skip it for** a flat graphic look or a same-day sketch<br>**Runs on** the M5 for lookdev and short shots, the RTX 3090 for long or heavy finals<br><br>Load `clideo studio film-3d`<br>Try `clideo studio audit shot.blend checks.json`<br><sub>[Passes and audit board](docs/assets/cinema-qa.png) · [rebuild](docs/guide/studio.md#try-the-miniature)</sub> |
+| <img src="docs/assets/character.gif" width="360" alt="A red-haired character in a knitted collar turning on a stage"> | **Stylized character**<br><sub>Blender Cycles · AgX</sub><br><br>**Use it for** skin, four-part eyes, curves hair, clothes, a 360 for approval<br>**Skip it for** crowds, or a character that already has a finished look<br>**Runs on** the M5 for a bust and turntable, the RTX 3090 for heavy grooms at 4K<br><br>Load `clideo studio character`<br>Try `clideo style character bust 1,2,15`<br><sub>[Sculpt to groom](docs/assets/character-stages.png) · after [Kenny Praise](https://www.youtube.com/watch?v=qy-wwP-b9HY)</sub> |
+| <img src="docs/assets/painterly.gif" width="360" alt="A clay owl painted in visible oil strokes, turning"> | **Procedural oil paint**<br><sub>Blender Cycles · AgX</sub><br><br>**Use it for** painted characters and props inside lit 3D, with no UVs on rigid props<br>**Skip it for** thin geometry, distant crowds, flat graphics<br>**Runs on** the M5 alone<br><br>Load `clideo studio painterly`<br>Try `clideo style painterly owl 1,13`<br><sub>[Before and after](docs/assets/painterly-before-after.png) · after [SouthernShotty](https://www.youtube.com/watch?v=UfSw6428bcc)</sub> |
+| <img src="docs/assets/painterly-normal.gif" width="360" alt="A copper jug with brushed facets under a moving light"> | **Painted normals**<br><sub>Blender Cycles or EEVEE</sub><br><br>**Use it for** metal, glaze and gloss whose strokes answer to a moving light, rigged meshes with the tangent re-bake<br>**Skip it for** meshes without a clean UV map<br>**Runs on** the M5 alone, the RTX 3090 for very large maps<br><br>Load `clideo studio painterly-normal`<br>Try `clideo style paint-normals prop.blend Vase painted`<br><sub>[Before and after](docs/assets/painterly-normal-before-after.png) · after [Cody Gindy](https://www.youtube.com/watch?v=s8N00rjil_4)</sub> |
+| <img src="docs/assets/painterly-voronoi.gif" width="360" alt="A lighthouse on a small floating island, drawn with boiling ink lines"> | **Blurry Voronoi diorama**<br><sub>Blender EEVEE · Standard</sub><br><br>**Use it for** illustrated low-poly B-roll, torn edges, boiling ink, moving grass and clouds<br>**Skip it for** real reflections, AgX shots<br>**Runs on** the M5 alone<br><br>Load `clideo studio painterly-voronoi`<br>Try `clideo style voronoi island 1,20`<br><sub>[Before and after](docs/assets/painterly-voronoi-before-after.png) · after [lassyla](https://www.youtube.com/watch?v=mNlL77U0IL8) and [Isaac](https://www.youtube.com/watch?v=rjWToAEEcdI)</sub> |
+| <img src="docs/assets/organic.gif" width="360" alt="An egg frying in a pan with bubbles popping along its edge"> | **Life without a rig**<br><sub>Blender EEVEE · Standard</sub><br><br>**Use it for** food, clouds and props that breathe, particles on an edge, line boil<br>**Skip it for** weight, contact or acting<br>**Runs on** the M5 alone<br><br>Load `clideo studio organic`<br>Try `clideo style organic egg 1,20,30`<br><sub>after [Zha Art](https://www.youtube.com/shorts/5aHML0L9tyg) and [PolyPaint](https://www.youtube.com/watch?v=yaOEsAOnq7s)</sub> |
+| <img src="docs/assets/pastel.gif" width="360" alt="A see-through lavender carton holding a ringed planet"> | **Pastel NPR**<br><sub>Blender EEVEE · Standard</sub><br><br>**Use it for** 2.5D props, title inserts, glass with a world inside<br>**Skip it for** physical glass or HDRI light<br>**Runs on** the M5 alone<br><br>Load `clideo studio pastel`<br>Try `clideo style pastel carton 1,12,24`<br><sub>after [the pastel carton](https://www.youtube.com/watch?v=c8Jm6bxD4ho)</sub> |
+| <img src="docs/assets/vfx.gif" width="360" alt="Eight transparent effects on navy: comic halftone, fire, explosion, slash, impact, smoke, waterfall, liquid"> | **Eight 2D effects and comic halftone**<br><sub>Blender EEVEE · alpha, Mantaflow to Alembic for liquid</sub><br><br>**Use it for** transparent passes over live action or 3D<br>**Skip it for** simulated realism<br>**Runs on** the M5 alone, a machine with more memory for large fluid domains<br><br>Load `clideo studio vfx-2d`<br>Try `clideo style vfx impact sparks`<br><sub>after [SharpWind](https://www.youtube.com/watch?v=ooF_vBB41xw)</sub> |
+| <img src="docs/assets/smear.gif" width="360" alt="A seed jumping, smearing for two frames and landing with a squash"> | **Smear, bounce and contact**<br><sub>Blender · F-curves and shape keys</sub><br><br>**Use it for** jumps, landings, flips, stretch on two chosen frames<br>**Skip it for** ambient motion, use *Life without a rig*<br>**Runs on** the M5 alone<br><br>Load `clideo studio curves`<br>Try `clideo style curves bounce`<br><sub>after SharpWind on [shape keys](https://www.youtube.com/watch?v=x-lb2ylekSE) and [animation](https://www.youtube.com/watch?v=JQT9sT1YuAI)</sub> |
+| <img src="docs/assets/anime.gif" width="360" alt="A cel-shaded cable car crossing layered pine ridges"> | **Anime, Grease Pencil and parallax**<br><sub>Blender EEVEE · GP Line Art · compositor</sub><br><br>**Use it for** hand-drawn accents, hybrid characters, a camera that trucks through painted layers<br>**Skip it for** UI or type<br>**Runs on** the M5 alone<br><br>Load `clideo studio anime`<br>Try `clideo style anime hills/layers.json tram`<br><sub>after the PolyPaint [course](https://www.youtube.com/playlist?list=PLM5zGRSDPSAfZM2IL1-MAiWX8uYGT-p3O)</sub> |
+| <img src="docs/assets/three.gif" width="360" alt="The same ridges in WebGL with drifting dust"> | **Fast WebGL parallax**<br><sub>Three.js · HyperFrames</sub><br><br>**Use it for** the same layered move in seconds, loops, web looks<br>**Skip it for** character acting<br>**Runs on** the M5 alone<br><br>Load `clideo studio three`<br>Try `clideo style three hills/layers.json web`<br><sub>[HyperFrames](https://github.com/heygen-com/hyperframes)</sub> |
+| <img src="docs/assets/motion.gif" width="360" alt="The words Cut on motion landing with a coral rule"> | **Type, UI and overlays**<br><sub>HTML · HyperFrames</sub><br><br>**Use it for** kinetic titles, lower thirds, alpha over camera footage or 3D<br>**Skip it for** long acted scenes<br>**Runs on** the M5 alone<br><br>Load `clideo studio motion`<br>Try `clideo hyperframes render title -o title.mov --format mov`<br><sub>Alpha in ProRes 4444, VP9 and PNG</sub> |
+| <img src="docs/assets/captions.gif" width="360" alt="The same caption with and without the painted safe zones"> | **Captions inside safe zones**<br><sub>React compositions · HyperFrames</sub><br><br>**Use it for** reels, ads, any vertical cut with speech<br>**Skip it for** widescreen subtitles, deliver an SRT<br>**Runs on** the M5 alone<br><br>Load `clideo studio edit`<br>Try `clideo render CaptionTrackVideo plan.json out.mp4`<br><sub>Left: delivery. Right: the same frame with `"showSafeZones": true` · [Captions](docs/guide/captions.md)</sub> |
 
-[Play the eight effects](docs/videos/studio-vfx.mp4) · [WebGL parallax](docs/videos/studio-three.mp4) · [Same plates in EEVEE](docs/videos/studio-plates.mp4) · [Rebuild each study](docs/guide/stylized.md)
+[Rebuild each study](docs/guide/stylized.md) · [Mac or RTX 3090, with measured times](docs/HARDWARE_ROUTING.md) · [Mistakes already made for you](skills/clideo/references/ANTI_PATTERNS.md)
 
-```sh
-clideo style pastel carton 1,12,24
-clideo style vfx impact sparks
-clideo style layers hills
-clideo style anime hills/layers.json cable-car
+### Sound and delivery on the same clock
+
+```mermaid
+flowchart LR
+  T["timeline.json<br/>fps as a fraction, 24000/1001 included"] --> C["clideo studio plan<br/>every cue as a 48 kHz sample"]
+  C --> M["studio sample<br/>your sampled instruments"]
+  C --> F["studio stem<br/>Foley and SFX on the audible attack"]
+  C --> P["Picture<br/>Blender · HyperFrames · camera"]
+  M --> X["clideo mix"]
+  F --> X
+  V["Voice"] --> X
+  P --> R["DaVinci Resolve Studio<br/>conform and grade, optional"]
+  X --> Z["clideo finalize<br/>−14 LUFS, true peak, H.264"]
+  R --> Z
 ```
 
-These original studies run in separate processes. A 24-frame 640×360 camera move on the M5 reached MP4 in 1.37 seconds with Three.js. EEVEE took 2.82 seconds for the plates plus 0.09 seconds to encode. The looks differ. See the [hardware guide](docs/HARDWARE_ROUTING.md) for exact settings, limits and Windows handoffs. Studio v2 keeps the compatible 0.27.0 CLI and project formats.
+| Step | Load | What it does |
+|---|---|---|
+| Score with sampled instruments | `clideo studio score` | Notes land on picture at 23.976, 24, 25 or 30 fps. Positions are computed from the origin, so nothing drifts |
+| Foley and effects | `clideo studio sound` | The attack hits the frame, not the start of the file |
+| Grade and conform | `clideo studio color` | Resolve Studio through your own MCP bridge, or a manual timeline exchange |
+| Delivery | `clideo finalize` | Sets −14 LUFS and keeps true peak under −1 dBTP, measured on the encoded file. H.264 picture that plays everywhere |
 
 ## Editing example
 
@@ -68,7 +95,7 @@ CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) 
 | Create | No footage: an ad or product film from a brief — script, narration, the real app on 3D devices, music, every channel | [Create mode](docs/guide/create.md) |
 | Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff, loudness, retention report | [CLI](docs/guide/cli.md) |
 
-## Gallery
+## Editing gallery
 
 | | |
 |:---:|:---:|

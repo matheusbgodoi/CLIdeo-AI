@@ -17,7 +17,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -85,13 +85,13 @@ const page = (config, seconds, scale) => `<!doctype html>
 
 function serve(root) {
   const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
-  const files = new Set();
+  const files = new Map(); // path in the page -> file on disk, for every asset the frames asked for
   const server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
     const file = path.startsWith("/files/") ? path.slice(6) : path.startsWith("/public/") ? join(ENGINE, path) : join(root, path);
     try {
       const body = readFileSync(file);
-      if (path.startsWith("/files/")) files.add(file);
+      if (/^\/(files|public)\//.test(path)) files.set(path, file);
       res.writeHead(200, { "content-type": types[extname(file).toLowerCase()] ?? "application/octet-stream" }).end(body);
     } catch {
       res.writeHead(404).end();
@@ -223,10 +223,10 @@ export async function render(argv) {
     const even = (n) => Math.max(2, 2 * Math.round((n * o.scale) / 2));
     job({ start: found.first, videos: pictures(root, found.frames, config.fps) });
     writeFileSync(join(root, "index.html"), page({ ...config, w: even(config.width), h: even(config.height) }, seconds, o.scale));
-    if (existsSync(join(ENGINE, "public"))) symlinkSync(join(ENGINE, "public"), join(root, "public"));
-    for (const file of found.files) {
-      mkdirSync(join(root, "files", dirname(file)), { recursive: true });
-      cpSync(file, join(root, "files", file));
+    // Copies, not links: the HyperFrames server answers 404 for a link that leaves the project
+    for (const [path, file] of found.files) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      cpSync(file, join(root, path));
     }
     const sequence = o.format === "still" || o.format === "png-sequence";
     const picture = join(root, sequence ? "frames" : `picture${extname(o.out)}`);

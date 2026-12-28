@@ -1,14 +1,16 @@
 // node --test tests/render.integration.mjs — real renders through HyperFrames. Needs `clideo setup` in $CLIDEO_ENGINE.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
+import { ENGINE } from "../skills/clideo/scripts/paths.mjs";
 
 const temp = mkdtempSync(join(tmpdir(), "clideo-render-test-"));
 after(() => rmSync(temp, { recursive: true, force: true }));
 const at = (name) => join(temp, name);
+writeFileSync(at("empty.json"), '{"blocks":[]}');
 const run = (bin, args, raw) => {
   const r = spawnSync(bin, args, { encoding: raw ? "buffer" : "utf8", maxBuffer: 1 << 28 });
   assert.equal(r.status, 0, String(r.error || r.stderr).slice(-2000));
@@ -37,6 +39,21 @@ test("a clip keeps its frame clock, trim, sound and colour inside a composition"
   assert.deepEqual(readdirSync(at("part")), ["f_000004.png", "f_000005.png", "f_000006.png"]);
 });
 
+test("a file from the workspace's public folder reaches the final picture", (t) => {
+  const name = `render-test-${process.pid}`;
+  const folder = join(ENGINE, "public", name);
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  mkdirSync(folder, { recursive: true });
+  run("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=0x20c040:s=64x64,format=rgb24", "-frames:v", "1", join(folder, "green one.png")]);
+  writeFileSync(at("entry.tsx"), `import React from "react";
+import { Composition, Img, registerRoot, staticFile } from "remotion";
+const Picture = () => <Img src={staticFile("${name}/green one.png")} style={{ width: 64, height: 64 }} />;
+registerRoot(() => <Composition id="Picture" component={Picture as never} width={64} height={64} fps={24} durationInFrames={2} />);
+`);
+  clideo("render", "Picture", at("empty.json"), at("green.png"), "--entry", at("entry.tsx"));
+  assert.deepEqual(pixel(at("green.png"), 32, 32), [0x20, 0xc0, 0x40, 255]);
+});
+
 test("the motion template keeps a clean alpha in every delivery format", () => {
   cpSync("skills/clideo/templates/motion", at("title"), { recursive: true });
   const check = spawnSync(process.execPath, ["bin/clideo.mjs", "hyperframes", "lint", at("title")], { encoding: "utf8" });
@@ -49,7 +66,6 @@ test("the motion template keeps a clean alpha in every delivery format", () => {
 });
 
 test("an unknown composition names the registered ones", () => {
-  writeFileSync(at("empty.json"), '{"blocks":[]}');
   const r = spawnSync(process.execPath, ["bin/clideo.mjs", "render", "Nope", at("empty.json"), at("no.png")], { encoding: "utf8" });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /CaptionTrackVideo/);
