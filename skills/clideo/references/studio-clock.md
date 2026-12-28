@@ -40,3 +40,5 @@ Use trusted, portable, baked scenes. Script auto-execution is disabled. Unbaked 
 ```
 
 Set thresholds from the rig and approved motion. The example values are heuristics. A marker is an object origin in world space. Displacement from the first contact uses scene scale and assumes a fixed support. A joint uses parent-relative pose rotation, or local object rotation if bone is absent. The shortest rotational step is measured per frame. Each mesh pair counts intersecting evaluated surface pairs in world space with BVHTree. This misses full containment and near misses. Touching surfaces may flag. The report gives kind, zero-based check index, count of affected frames and worst frame/value. Hits and execution errors exit nonzero. An empty list only covers the specified measurements. Inspect between samples, anatomical limits and shutter blur separately.
+
+For named Action curves, add optional arcs, smears or switches as described in [the curves guide](studio-curves.md). These structural checks exit nonzero on failure before evaluated marker sampling.

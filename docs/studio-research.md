@@ -14,7 +14,7 @@ Research and engineering notes, 28 December 2026. The portable workflow is in [s
 
 ## Evidence and limits
 
-The public baseline at `c2e89e8` had a 19,197-byte SKILL.md. Measure the new one with `wc -c skills/clideo/SKILL.md` and add only the active guide for a comparable entry path. That measures text bytes, not token usage. No spend or speed ranking between models is implied.
+The public baseline at `c2e89e8` had a 19,197-byte SKILL.md. The studio router is 4,973 bytes with 16 entry modes. Measure it with `wc -c skills/clideo/SKILL.md` and add only the active guide for a comparable entry path. That measures text bytes, not token usage. No spend or speed ranking between models is implied.
 
 For a fair model evaluation use the same recorded edit, short insert, narrative animation and seeded contact defect. Use identical approved sources, output criteria, model snapshots and tool permissions. Record cold and warm runs separately. Count corrections to words, missed frames, visible artifacts and sync, then compare client-reported input, cached and output tokens, tool calls, wall time and rerendered frames. Blind the viewer to the executor. Reject a faster result that drops a source claim, a sound event or a review check.
 

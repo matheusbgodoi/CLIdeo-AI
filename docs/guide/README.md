@@ -7,6 +7,8 @@ One page per topic, with real renders. The agent-facing references (what the ski
 
 | Guide | What's in it |
 |---|---|
+| [Stylized animation](stylized.md) | Pastel props, eight effects, curve checks, Grease Pencil and Three.js |
+| [Hardware](../HARDWARE_ROUTING.md) | Measured Mac timings and remote handoff conditions |
 | [Studio](studio.md) | From a shoot brief to film direction, audio, VFX and frame-level review |
 | [Editing intent](edit-intent.md) | Prompt to treatment: complementary viral opening, automatic placement, explicit overrides and capability routing |
 | [Captions](captions.md) | The caption track (hook, simple, editorial, CTA), styles and palettes, post captions for Instagram and TikTok |

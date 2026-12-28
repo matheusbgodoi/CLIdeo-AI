@@ -1,5 +1,7 @@
 # Asset · a bounded insert
 
+For a stylized prop choose studio-pastel.md. For layered parallax choose studio-three.md. For a named effect choose studio-vfx-2d.md.
+
 Write the receiving shot, exact entry and exit frames, proof or emotion, protected rectangle, background, alpha convention, fps and sound event. Use the host cut as the clock. Deliver only the requested insert when there is no host project.
 
 | What has to read | Build |

@@ -1,0 +1,11 @@
+{
+  "name": "clideo-parallax",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.170.0",
+    "postprocessing": "6.36.6",
+    "playwright-core": "1.63.0",
+    "esbuild": "0.28.1"
+  }
+}

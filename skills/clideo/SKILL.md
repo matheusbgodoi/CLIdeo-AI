@@ -1,6 +1,6 @@
 ---
 name: clideo
-description: Script, shoot, edit or animate video. Use for reels, captions, ads, B-roll, sketch assets, full 2D or 3D films, Blender physics, VFX, camera and lighting, grading, lip sync, original scoring and SFX. Also handles roteiro, edição viral, tela dividida, legendas, animação, trilha and post copy.
+description: Script, shoot, edit or animate video. Use for reels, captions, ads, B-roll, sketch assets, full 2D or 3D films, Blender physics, Grease Pencil, Three.js, pastel NPR, VFX, camera and lighting, grading, lip sync, original scoring and SFX. Also handles roteiro, edição viral, tela dividida, legendas, animação, trilha and post copy.
 ---
 
 # CLIdeo AI
@@ -19,8 +19,14 @@ Pick one output. Read its guide **once** using `clideo studio MODE` or the file 
 | Foley, SFX or mix | sound | studio-sound.md |
 | Plate integration or simulated effect | vfx | studio-vfx.md |
 | Lighting, matching or grade | color | studio-color.md |
+| Pastel 2.5D prop, toon glass, inverted hull | pastel | studio-pastel.md |
+| Stylized fire, comic, water, blast, smoke, impact or slash | vfx-2d | studio-vfx-2d.md |
+| Shape keys, flips, handles, IK/FK or bounce | curves | studio-curves.md |
+| Anime, Grease Pencil, Line Art, hybrid character | anime | studio-anime.md |
+| Fast UI, layered PNG motion or WebGL parallax | three | studio-three.md |
+| Mac, Windows or render workers | hardware | studio-hardware.md |
 
-For a focused task below, go directly to its file. A 3D insert belongs to asset. A recorded voice can drive a full animated film. A script request ends at the script.
+For a focused task below, go directly to its file. A named technique takes precedence over the general asset or film guide. A recorded voice can drive a full animated film. A script request ends at the script.
 
 ## Working agreement
 

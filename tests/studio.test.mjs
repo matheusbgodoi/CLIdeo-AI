@@ -17,6 +17,8 @@ function workspace(t) {
 
 test("each mode returns one working guide without shared setup or a full catalog", () => {
   for (const [mode, cue] of Object.entries({
+    pastel: "GlassShell", "vfx-2d": "Comic_Halftone_Shader", curves: "VECTOR",
+    anime: "Ghibli_Anime_Comp", three: "setup-three", hardware: "8765",
     brief: "shoot", score: "studio-sampler.md", sound: "clideo sfx", vfx: "plate", color: "Resolve",
     edit: "clideo silences", asset: "clideo animate", "film-2d": "animatic",
     "film-3d": "clideo studio audit", create: "create-script.md",
@@ -152,4 +154,12 @@ test("sampler selects velocity layer, transposes the recorded pitch and releases
   score.notes[0].length = 44000;
   rmSync(out);
   assert.notEqual(render().status, 0);
+});
+
+test("style jobs reject invalid frames, unknown effects and incomplete liquid inputs before rendering", () => {
+  for (const args of [["pastel","out","0"],["vfx","missing","out"],["vfx","liquid","out","3,8"]]) {
+    const r = spawnSync(process.execPath, ["bin/clideo.mjs","style",...args],{encoding:"utf8"});
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /frames|effect|Alembic/);
+  }
 });

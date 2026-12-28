@@ -1,5 +1,7 @@
 # VFX · integrate one event into a plate
 
+For a stylized procedural pass start directly with studio-vfx-2d.md.
+
 1. **Describe the physics.** What causes the effect? Mark contact frame, direction, material, speed change, light interaction, occlusion, tail and sound. Get an untouched plate and handles. For a shoot capture lens/grid data, clean plate, lighting reference, focus distance and a real scale marker.
 2. **Solve.** Preserve source timestamps. Undistort using the measured lens when needed. Track a plane for a sign or screen. For a moving camera with parallax solve depth against stable features and ground scale. Inspect reprojection at edges and through occlusions. Check an anchored grey proxy before look development. Do not apply stabilization twice.
 3. **Build.** For graphic elements use studio-asset.md. For physical geometry use Blender with a matched sensor, shutter and light. Work in layers. A spark impact can have a short hot core at contact, particles whose velocity fans out from the surface, a delayed smoke trail and a decaying light on nearby objects. Cache simulations with preroll, seed and collider revision. Keep background, holdouts and shadow receiver separable.

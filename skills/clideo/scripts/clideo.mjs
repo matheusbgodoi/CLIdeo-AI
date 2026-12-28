@@ -7,6 +7,7 @@
  *   clideo <command>                                    (after npm i -g github:matheusbgodoi/CLIdeo-AI)
  *
  *   npx github:matheusbgodoi/CLIdeo-AI install        skill -> ~/.agents/skills + Claude Code/Codex links
+ *   clideo style setup-three | layers | three | anime | pastel | curves | bake | vfx   isolated stylized studies
  *   clideo studio MODE | plan | queue | sheet | audit | stem | sample   production guides and checks
  *   clideo setup [--engine DIR] [--from-old DIR]   engine workspace + fonts + Python venv + tsc
  *   clideo doctor [--for plan|render|transcribe|mix] [--json]   read-only dependency preflight
@@ -57,6 +58,7 @@ import { fileURLToPath } from "node:url";
 import { animateNodePath } from "./animate-runtime/runtime.mjs";
 import { ENGINE, python as clideoPython } from "./paths.mjs";
 import { notice, update, version } from "./update.mjs";
+import { style } from "./style.mjs";
 import { studio } from "./studio.mjs";
 import { doctor } from "./doctor.mjs";
 
@@ -148,6 +150,10 @@ const uninstall = () => {
 };
 
 const commands = {
+  style: () => {
+    try { style(rest); }
+    catch (error) { console.error(error.message); process.exitCode = 1; }
+  },
   studio: () => {
     try { studio(rest); }
     catch (error) { console.error(error.message); process.exitCode = 1; }
@@ -196,9 +202,9 @@ const commands = {
   create,
 };
 
-if (!["doctor", "studio"].includes(command)) notice(command);
+if (!["doctor", "studio", "style"].includes(command)) notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <studio|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <style|studio|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

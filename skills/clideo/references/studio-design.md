@@ -1,5 +1,7 @@
 # Design studies and editable assets
 
+For PNG parallax and a 24 fps WebGL preview follow studio-three.md.
+
 ## Flow
 
 Use an authorized account and the installed gflow-cli skill, if available. Inspect `gflow capabilities` and the specific command's help. Confirm current cost, upload rights and output license before generating. Keep profiles private. If owner verification appears, pause that action. Work on blocking locally.

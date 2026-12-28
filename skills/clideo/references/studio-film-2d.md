@@ -1,5 +1,7 @@
 # 2D film · animation owns the running time
 
+For GP, cel shading and hybrid characters open studio-anime.md. Use studio-three.md for fast layered camera tests.
+
 Start with studio-direction.md. Resolve a visual question, a costly choice and a changed final image. Board shots in screen direction. Cut an animatic with scratch dialogue, silences and hard sound cues before polishing a single shot. Use `clideo studio plan timeline.json` for timing (studio-clock.md).
 
 Choose one visual grammar. For character films use golden-hour-anime.md or the painted workflow in animated-broll.md. For graphic storytelling use `clideo film list` and film.md, or noir-cut.md for native paper titles. For drawings use animated-broll.md. Open studio-design.md when a design turnaround or parallax pass is needed.

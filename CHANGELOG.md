@@ -4,12 +4,13 @@
 
 ## 0.27.0 — 2026-12-28
 
+- Add `clideo style` with a pastel prop, eight procedural FX, a Quick Liquid to Alembic round trip, a contact rig, Grease Pencil Line Art, a compositor group and a Three.js MP4 renderer. Include isolated integration checks, synthetic previews, Mac measurements and six on-demand guides.
+- Extend `studio audit` with optional arc, smear and IK/FK switch checks.
 - Route briefs, recorded edits, inserts, full 2D and 3D films, ads, scoring, sound design, VFX and colour to individual guides. Keep the existing spec, plan and renderer contracts.
 - Add `clideo studio` tools for rational shot and cue timing, labelled frame selection, sample performance, stem assembly, Blender contact / rotation / surface checks and offline render assignments.
 - Document camera, story, colour, motion, licensed add-on choices, voice and lip sync, Foley, original sample scoring, distributed rendering and shot review. Include a reproducible Blender study and agent research notes.
 - Add `finalize --copy-video` for verified H.264 yuv420p picture and stop if a video encode fails. Keep audio-only mastering for audio inputs.
 - Align handoff guidance with a single cleared mix. Check Flow capabilities and cost on the current account.
-
 - Add optional offline SmolVLM2 descriptions to `clideo analyze` on Apple silicon. The report and JSON relate each description to the measured shot and sampled frames.
 
 ## 0.26.1 — 2026-11-18

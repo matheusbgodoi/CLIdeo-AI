@@ -24,7 +24,8 @@ The `reverse` workflow additionally uses the existing Pillow dependency and runs
 ## CLI (every command and flag)
 | Command | Script | Arguments and flags (defaults) |
 |---|---|---|
-| `studio` | `studio.mjs` | `MODE` (brief, edit, asset, film-2d, film-3d, create, score, sound, vfx, color), `plan TIMELINE`, `queue TIMELINE FLEET`, `sheet VIDEO N,N,... OUT.jpg`, `audit SCENE.blend CHECKS`, `stem TIMELINE TRACK OUT.wav`, `sample TIMELINE SCORE OUT.wav` ([clock](studio-clock.md), [sampler](studio-sampler.md)) |
+| `style` | `style.mjs` | `setup-three`, `layers OUT`, `three JSON OUT`, `anime JSON OUT [FRAMES] [VARIANT]`, `pastel OUT [FRAMES]`, `curves OUT [FRAMES]`, `bake OUT`, `vfx EFFECT OUT [FRAMES] [ABC]`. Fresh paths, one-based CSV or all. [Effects](studio-vfx-2d.md) · [GP](studio-anime.md) · [WebGL](studio-three.md) |
+| `studio` | `studio.mjs` | `MODE` (brief, edit, asset, film-2d, film-3d, create, score, sound, vfx, color, pastel, vfx-2d, curves, anime, three, hardware), `plan TIMELINE`, `queue TIMELINE FLEET`, `sheet VIDEO N,N,... OUT.jpg`, `audit SCENE.blend CHECKS`, `stem TIMELINE TRACK OUT.wav`, `sample TIMELINE SCORE OUT.wav` ([clock](studio-clock.md), [sampler](studio-sampler.md)) |
 | `setup` | `setup.mjs` | `[--engine DIR] [--from-old DIR] [--skip-npm] [--skip-pip] [--skip-animate]` |
 | `plan` | `make-plan.mjs` | `--words W --spec S --out P [--media M]` — spec fields: captions.md §2; resolved intent and independent opening: dual-hook.md |
 | `check` | `check-plan.mjs` | `PLAN` — prints caption/headline timing and validates supplied headline geometry; exit 1 on violations |

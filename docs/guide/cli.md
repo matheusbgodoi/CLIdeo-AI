@@ -7,6 +7,15 @@ The CLI ships inside the skill: `node <skill-dir>/scripts/clideo.mjs <command>` 
 
 ```bash
 clideo studio brief|edit|asset|film-2d|film-3d|create|score|sound|vfx|color  # print one guide
+clideo studio pastel|vfx-2d|curves|anime|three|hardware
+clideo style pastel OUT [FRAMES]
+clideo style curves OUT [FRAMES]
+clideo style vfx EFFECT OUT [FRAMES] [ABC]
+clideo style bake OUT
+clideo style layers OUT
+clideo style anime JSON OUT [FRAMES] [hero|focus|plates]
+clideo style setup-three
+clideo style three JSON OUT
 clideo studio plan timeline.json
 clideo studio queue timeline.json fleet.json
 clideo studio sheet video.mp4 0,23,47 review.jpg

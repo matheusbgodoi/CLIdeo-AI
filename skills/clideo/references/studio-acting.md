@@ -1,5 +1,7 @@
 # Character acting, physics and saved-scene checks
 
+For impact handles, volume, smear and IK switch checks read studio-curves.md.
+
 Production heuristics below assume 24 fps. Adapt to the character, rig, units and register. Read studio-plugins.md only for the current solve.
 
 ## Four visible passes

@@ -2,7 +2,7 @@
   <img src="docs/logo/banner.gif" width="760" alt="CLIdeo AI, the agent-first video editor: an SD card painted orange in boiling ink, a pencil passing across it and drawing the cut">
 </p>
 
-# CLIdeo AI
+# CLIdeo AI · Studio v2
 
 **Plan a shoot, cut footage, build an animated film or score a scene.** CLIdeo is a portable agent skill with a local CLI. Pick one job and load its guide. Claude Code, Codex and other file-based agents can use the same project files.
 
@@ -18,8 +18,31 @@
 | A complete animated story | `clideo studio film-2d` or `clideo studio film-3d` |
 | A launch film or ad | `clideo studio create` |
 | A score, Foley, composite or grade | `clideo studio score`, `sound`, `vfx` or `color` |
+| A pastel prop, stylized pass or rig timing | `clideo studio pastel`, `vfx-2d` or `curves` |
+| A layered camera move, anime scene or hardware decision | `clideo studio three`, `anime` or `hardware` |
 
 These commands print a production guide. The agent directs the work and calls tools for frame selection, timing, sample playback, Blender checks, render planning and delivery. Read the [tool contracts](skills/clideo/references/studio-clock.md) before automating. Optional paid add-ons, accounts and remote workers stay under your control.
+
+## From a transparent insert to a whole scene
+
+| [Pastel glass · EEVEE](docs/videos/studio-pastel.mp4) | [Hand-drawn accents and Line Art](docs/videos/studio-anime.mp4) |
+|---|---|
+| [![Ringed planet inside a lilac carton](docs/images/studio-pastel.png)](docs/videos/studio-pastel.mp4) | [![An aerial tram crossing a layered forest](docs/images/studio-anime.png)](docs/videos/studio-anime.mp4) |
+
+[![Eight animated transparent passes over navy](docs/images/studio-vfx.png)](docs/videos/studio-vfx.mp4)
+
+[Play the eight effects](docs/videos/studio-vfx.mp4) · [WebGL parallax](docs/videos/studio-three.mp4) · [Same plates in EEVEE](docs/videos/studio-plates.mp4) · [Rebuild each study](docs/guide/stylized.md)
+
+```sh
+clideo style pastel carton 1,12,24
+clideo style vfx impact sparks
+clideo style layers hills
+clideo style anime hills/layers.json cable-car
+```
+
+These original studies run in separate processes. A 24-frame 640×360 camera move on the M5 reached MP4 in 1.37 seconds with Three.js. EEVEE took 2.82 seconds for the plates plus 0.09 seconds to encode. The looks differ. See the [hardware guide](docs/HARDWARE_ROUTING.md) for exact settings, limits and Windows handoffs. Studio v2 keeps the compatible 0.27.0 CLI and project formats.
+
+## Editing example
 
 <p align="center">
   <img src="docs/images/demo.gif" width="240" alt="Excerpt of a reel edited by CLIdeo AI: colour hook, split screen with a GitHub page spotlight and repo badge, editorial line, CTA">
