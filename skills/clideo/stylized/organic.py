@@ -1,6 +1,6 @@
 """Life without a rig: noise-driven shape keys, soft lattices, edge particles, scatter and boiling ink.
 
-Every helper works on your own objects. `build` fries an egg with them.
+Every helper works on your own objects. `build` fries four eggs with them.
 """
 
 import math
@@ -8,7 +8,7 @@ import random
 import bpy
 from mathutils import Vector, noise
 from curves import channels
-from ink import Graph, area, camera, geometry, rgba, scene_setup
+from ink import Graph, camera, flat, geometry, rgba, scene_setup
 
 NOISE_SEED = 40
 
@@ -227,7 +227,7 @@ def soft_finish(scene, glow=0.22, soften=0.35, sharpen=0.12):
     return tree
 
 
-def cel(name, stops, gloss=None, mode="EASE"):
+def cel(name, stops, gloss=None, mode="CONSTANT"):
     """Lit colour through a palette, with an optional hard painted highlight."""
     g = Graph(name)
     light = g.op("ShaderToRGB", {0: g.op("BsdfDiffuse", {0: (0.8, 0.8, 0.8, 1)})})
@@ -236,6 +236,98 @@ def cel(name, stops, gloss=None, mode="EASE"):
         shine = g.op("ShaderToRGB", {0: g.op("BsdfAnisotropic", {"Color": (1, 1, 1, 1), "Roughness": 0.18})})
         color = g.mix(color, rgba(gloss), g.ramp(shine, [(0.55, "000000"), (0.7, "ffffff")]))
     return g.output(g.emit(color))
+
+
+def decal(target, lines, material, along=(0, 0, -1), up=(0, 1, 0), lift=0.006):
+    """Draw pen strokes on a mesh. Each line is (points, width, taper) in a flat frame facing `along`.
+
+    The ribbons live in the target's own coordinates: give both objects the same `breathe` call and they move as one.
+    """
+    along = Vector(along).normalized()
+    right = along.cross(Vector(up)).normalized()
+    up = right.cross(along)
+    verts, faces = [], []
+    for points, width, taper in lines:
+        hits = []
+        for u, v in points:
+            ok, spot, normal, _ = target.ray_cast(right * u + up * v - along * 5, along)
+            if ok:
+                hits.append((spot + normal * lift, normal))
+        if len(hits) < 2:
+            continue
+        base = len(verts)
+        for i, (spot, normal) in enumerate(hits):
+            way = hits[min(i + 1, len(hits) - 1)][0] - hits[max(i - 1, 0)][0]
+            t = i / (len(hits) - 1)
+            side = way.cross(normal).normalized() * width / 2 * ((1 - taper) + taper * math.sin(math.pi * min(0.97, max(0.03, t))))
+            verts += [spot - side, spot + side]
+            if i:
+                a = base + 2 * i
+                faces.append((a - 2, a - 1, a + 1, a))
+    mesh = bpy.data.meshes.new(target.name + " drawing")
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(material)
+    obj = bpy.data.objects.new(mesh.name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.matrix_world = target.matrix_world
+    return obj
+
+
+def arc(x, y, rx, ry, start, end, wander=0.0, seed=0, steps=22):
+    """Points of a hand-drawn arc, in degrees."""
+    out = []
+    for i in range(steps):
+        a = math.radians(start + (end - start) * i / (steps - 1))
+        k = 1 + wander * noise.noise((i * 0.21, seed, 0.5))
+        out.append((x + rx * k * math.cos(a), y + ry * k * math.sin(a)))
+    return out
+
+
+def fire_ring(radius=2.26, height=1.25, flare=0.62, frames=48, hold=2, palette=("f4452a", "ff8a3c", "ffd98a")):
+    """A band of drawn flames around a round prop. It loops over `frames` and is redrawn every `hold` frames."""
+    around, rings = 180, 16
+    verts, faces, heights = [], [], []
+    for i in range(rings + 1):
+        v = i / rings
+        for j in range(around):
+            a = math.tau * j / around
+            r = radius + flare * v
+            verts.append((r * math.cos(a), r * math.sin(a), height * v))
+            heights.append(v)
+    for i in range(rings):
+        for j in range(around):
+            k = (j + 1) % around
+            faces.append((i * around + j, i * around + k, (i + 1) * around + k, (i + 1) * around + j))
+    mesh = bpy.data.meshes.new("Fire ring")
+    mesh.from_pydata(verts, [], faces)
+    mesh.shade_smooth()
+    level = mesh.attributes.new("height", "FLOAT", "POINT")
+    level.data.foreach_set("value", heights)
+    obj = bpy.data.objects.new("Fire ring", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    g = Graph("Drawn fire")
+    v = g.node("ShaderNodeAttribute", attribute_name="height").outputs["Fac"]
+    spot = g.op("SeparateXYZ", {0: g.op("NewGeometry", output="Position")})
+    clock = f"(floor((frame-1)/{hold})*{hold}%{frames})/{frames}"
+
+    def tongues(scale, stretch, travel, detail):
+        """Noise that climbs. Two copies one take apart cross-fade, so the last frame meets the first."""
+        layers = []
+        for late in (0, 1):
+            climb = g.op("Value")
+            climb.driver_add("default_value").driver.expression = f"({clock}-{late})*{travel}"
+            place = g.op("CombineXYZ", {0: spot.node.outputs[0], 1: spot.node.outputs[1], 2: g.math("SUBTRACT", g.math("MULTIPLY", v, stretch), climb)})
+            layers.append(g.op("TexNoise", {"Vector": place, "Scale": scale, "Detail": detail, "Roughness": 0.55}, 0))
+        fade = g.op("Value")
+        fade.driver_add("default_value").driver.expression = clock
+        return g.op("Mix", {0: fade, 2: layers[0], 3: layers[1]}, 0)
+
+    big, small = tongues(1.5, 0.55, 2.2, 1), tongues(4.6, 0.42, 1.5, 2)
+    shape = g.math("ADD", g.math("MULTIPLY", g.math("SUBTRACT", big, 0.5), 2.6), g.math("MULTIPLY", g.math("SUBTRACT", small, 0.5), 1.5))
+    heat = g.math("ADD", g.math("SUBTRACT", 1.02, g.math("MULTIPLY", v, 1.75)), shape)
+    color = g.ramp(heat, [(0.0, palette[0]), (0.42, palette[1]), (0.8, palette[2])], "CONSTANT")
+    mesh.materials.append(g.output(g.mask(g.emit(color, 1.12), g.math("GREATER_THAN", heat, 0.06))))
+    return obj
 
 
 def blob(name, radius, height, wobble, seed, material, around=160, rings=24):
@@ -263,41 +355,142 @@ def blob(name, radius, height, wobble, seed, material, around=160, rings=24):
     return obj
 
 
+def lathe(name, profile, material, around=144):
+    """Turn (radius, height) pairs around Z."""
+    verts = [(r * math.cos(math.tau * j / around), r * math.sin(math.tau * j / around), z) for r, z in profile for j in range(around)]
+    faces = [
+        (n * around + j, (n + 1) * around + j, (n + 1) * around + (j + 1) % around, n * around + (j + 1) % around)
+        for n in range(len(profile) - 1)
+        for j in range(around)
+    ]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.shade_smooth()
+    mesh.materials.append(material)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def ring_bubble():
+    """An air bubble as a pen would draw it: a pale ring, a dot of light, nothing in the middle."""
+    g = Graph("Bubble")
+    edge = g.op("LayerWeight", {"Blend": 0.5}, "Facing")
+    return g.output(g.mask(g.emit("fff3d6", 1.0), g.math("GREATER_THAN", edge, 0.62)))
+
+
+# Eyes, brows and mouth of each egg, in yolk radii. (points, width)
+FACES = {
+    "smug": [([(-0.42, 0.10), (-0.30, 0.16), (-0.17, 0.09)], 0.07), ([(0.12, 0.09), (0.25, 0.16), (0.38, 0.10)], 0.07),
+             ([(-0.46, 0.36), (-0.30, 0.44), (-0.16, 0.40)], 0.06), ([(-0.16, -0.20), (0.02, -0.29), (0.22, -0.22), (0.33, -0.10)], 0.07)],
+    "worried": [([(-0.30, 0.12), (-0.28, 0.05)], 0.13), ([(0.26, 0.12), (0.28, 0.05)], 0.13), ([(-0.46, 0.27), (-0.32, 0.38), (-0.2, 0.42)], 0.06),
+                ([(0.18, 0.42), (0.32, 0.38), (0.46, 0.27)], 0.06), ([(-0.2, -0.28), (-0.1, -0.2), (0.0, -0.28), (0.1, -0.2), (0.2, -0.28)], 0.06)],
+    "happy": [([(-0.30, 0.14), (-0.29, 0.05)], 0.13), ([(0.24, 0.14), (0.25, 0.05)], 0.13),
+              ([(-0.24, -0.12), (-0.13, -0.26), (0.0, -0.31), (0.13, -0.26), (0.23, -0.12)], 0.08)],
+    "calm": [([(-0.28, 0.13), (-0.27, 0.05)], 0.12), ([(0.24, 0.13), (0.25, 0.05)], 0.12), ([(-0.12, -0.2), (0.02, -0.22), (0.15, -0.19)], 0.08)],
+}
+
+
+def smooth(points, steps=6):
+    """A Catmull-Rom curve through a few points."""
+    pts = [points[0], *points, points[-1]]
+    out = []
+    for a, b, c, d in zip(pts, pts[1:], pts[2:], pts[3:]):
+        for i in range(steps):
+            t = i / steps
+            out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t**3) for p, q, r, s in zip(a, b, c, d)))
+    return [*out, points[-1]]
+
+
 def build(variant="alive"):
     if variant not in ("alive", "still"):
         raise ValueError("Expected alive or still")
-    scene = scene_setup("f2b56b")
+    scene = scene_setup("3b363b")
     scene.render.resolution_x, scene.render.resolution_y, scene.frame_end = 640, 640, 48
-    scene.eevee.taa_render_samples = 16
-    camera((0, -4.6, 4.9), (0.2, 0.02, 0.05), 4.1)
-    area((-3, 2.2, 5), 260).data.size = 1.4
+    scene.eevee.taa_render_samples = 24
     frames = scene.frame_end
-    table = cel("Table", [(0.0, "c9753f"), (0.35, "eaa35c"), (1, "f6bd74")])
-    iron = cel("Iron", [(0.0, "1c2036"), (0.25, "2d3552"), (1, "4a5679")], "9fb4d8")
-    geometry("plane", "Table", (0, 0, -0.16), table, size=40)
-    pan = geometry("cylinder", "Pan", (0, 0, -0.06), iron, vertices=128, radius=1.62, depth=0.16)
-    pan.modifiers.new("Soft edge", "BEVEL").width = 0.05
-    rim = geometry("torus", "Rim", (0, 0, 0.08), iron, major_radius=1.6, minor_radius=0.075, major_segments=128)
-    handle = geometry("cube", "Handle", (2.35, 0.55, 0.1), iron, size=1)
-    handle.scale, handle.rotation_euler.z = (1.7, 0.3, 0.12), 0.23
-    bevel = handle.modifiers.new("Round", "BEVEL")
-    bevel.width, bevel.segments = 0.14, 6
-    for o in (pan, rim, handle):
-        o.data.shade_smooth()
-    white = cel("Egg white", [(0.0, "b98fae"), (0.3, "e6c3c6"), (0.62, "fff3e2"), (1, "ffffff")])
-    yolk = cel("Yolk", [(0.0, "c85a1c"), (0.2, "f08c1e"), (0.5, "ffb52a"), (1, "ffd35a")], "fff6d0")
-    oil = cel("Oil", [(0.0, "a4622a"), (0.3, "e0a045"), (1, "ffd98a")], "fffbe4")
-    egg = blob("Egg", 1.02, 0.1, 0.42, 3.2, white)
-    egg.location = (-0.12, 0.02, 0.06)
-    dome = geometry("uv_sphere", "Yolk", (-0.02, 0.1, 0.13), yolk, radius=0.4, segments=96, ring_count=48)
-    for v in dome.data.vertices:
-        v.co.z *= 0.62
-    dome.data.shade_smooth()
-    shapes = []
-    if variant == "alive":
-        shapes += breathe(egg, 0.075, "XYZ", 7, frames, 1.8, lambda co: min(1, (co.xy.length / 0.9) ** 2))
-        shapes += breathe(dome, 0.035, "XYZ", 6, frames, 2.2, seed=NOISE_SEED + 5)
-        edge_scatter(egg, oil, spacing=0.045, radius=0.05, spread=0.07, period=24.0)
-        edge_scatter(egg, white, spacing=0.09, radius=0.034, spread=0.05, period=16.0, seed=9)
-    soft_finish(scene)
-    return {"variant": variant, "shapeKeys": [k.name for k in shapes], "noiseCurves": len(shapes)}
+    eye, aim = Vector((0, -5.2, 7.6)), Vector((-0.1, 0.3, 0))
+    camera(eye, aim, 6.15)
+    view = aim - eye
+    sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
+    scene.collection.objects.link(sun)
+    sun.data.energy, sun.data.angle, sun.rotation_euler = 3.2, 0.0, (0.28, -0.88, 0.0)
+    scene.world.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+    inked = bpy.data.collections.new("Inked")
+    scene.collection.children.link(inked)
+
+    iron = cel("Iron", [(0.0, "2a2224"), (0.42, "4d4340"), (0.86, "5f534c")])
+    white = cel("Egg white", [(0.0, "9a7f8c"), (0.36, "fff0c9")])
+    yolk = cel("Yolk", [(0.0, "c96a16"), (0.3, "fdb022")])
+    pen, sketch, shine = flat("Pen", "2a1a1c"), flat("Sketch line", "a98577"), flat("Shine", "fffdf2")
+    herb, metal = flat("Parsley", "66752f"), flat("Metal shine", "85776d")
+
+    pan = lathe("Pan", [(0.001, 0), (1.98, 0), (2.08, 0.05), (2.24, 0.36), (2.32, 0.37), (2.32, 0.30), (2.14, -0.08), (0.001, -0.08)], iron)
+    handle = geometry("cube", "Handle", (-3.35, -0.98, 0.28), iron, size=1)
+    handle.scale, handle.rotation_euler.z = (2.3, 0.44, 0.14), 0.28
+    round_off = handle.modifiers.new("Round", "BEVEL")
+    round_off.width, round_off.segments = 0.09, 5
+    reflections = [
+        (smooth([(0.15, 1.78), (0.8, 1.62), (1.3, 1.3), (1.62, 0.9)]), 0.16, 0.95),
+        (smooth([(1.72, 0.42), (1.84, 0.0), (1.8, -0.45)]), 0.09, 0.95),
+        (smooth([(-1.5, -1.05), (-1.15, -1.42), (-0.7, -1.7)]), 0.07, 0.95),
+        (smooth([(0.1, 0.55), (0.02, 0.0), (0.08, -0.5)]), 0.05, 0.95),
+    ]
+    decal(pan, reflections, metal, lift=0.01)
+
+    shapes, moving = [], variant == "alive"
+    solid = [pan, handle]
+    bubble = ring_bubble()
+    rng = random.Random(12)
+    eggs = [("smug", -0.9, 0.62, 3.2, 0.10), ("worried", 0.82, 0.86, 8.6, -0.05), ("happy", -0.74, -0.92, 14.4, 0.06), ("calm", 0.92, -0.74, 21.7, -0.10)]
+    for n, (mood, x, y, seed, tilt) in enumerate(eggs):
+        egg = blob(f"Egg {mood}", 0.8, 0.085, 0.17, seed, white)
+        egg.location = (x, y, 0.035)
+        size = 0.36
+        ball = geometry("uv_sphere", f"Yolk {mood}", (x + 0.05 * math.sin(seed), y + 0.06, 0.1), yolk, radius=size, segments=72, ring_count=40)
+        for v in ball.data.vertices:
+            v.co.z *= 0.74
+        ball.data.shade_smooth()
+        bpy.context.view_layer.update()
+        off = Vector(ball.location) - Vector(egg.location)
+        # Broken contour strokes around the yolk, as if the pen looked for the shape
+        lines = []
+        for k in range(9):
+            r = 0.47 + 0.052 * (k % 6) + rng.uniform(-0.01, 0.01)
+            start = rng.uniform(0, 360)
+            lines.append((arc(off.x, off.y, r, r * 0.96, start, start + rng.uniform(30, 100), 0.05, seed + k), rng.uniform(0.014, 0.026), 0.9))
+        for _ in range(7):
+            a, r = rng.uniform(0, math.tau), rng.uniform(0.5, 0.74)
+            px, py = r * math.cos(a), r * math.sin(a)
+            lines.append(([(px, py), (px + 0.018, py + 0.008)], 0.02, 0.2))
+        drawing = decal(egg, lines, sketch)
+        greens = []
+        for _ in range(7):
+            a, r = rng.uniform(0, math.tau), rng.uniform(0.44, 0.7)
+            px, py, turn = r * math.cos(a), r * math.sin(a), rng.uniform(0, math.tau)
+            greens.append(([(px, py), (px + 0.03 * math.cos(turn), py + 0.03 * math.sin(turn)), (px + 0.055 * math.cos(turn + 0.5), py + 0.055 * math.sin(turn + 0.5))], 0.034, 0.6))
+        leaves = decal(egg, greens, herb, lift=0.009)
+        spin = lambda p: (size * (p[0] * math.cos(tilt) - p[1] * math.sin(tilt)), size * (p[0] * math.sin(tilt) + p[1] * math.cos(tilt)))  # noqa: E731
+        face = decal(ball, [([spin(p) for p in smooth(points)], size * width, 0.35) for points, width in FACES[mood]], pen, view)
+        glint = decal(ball, [([spin(p) for p in smooth([(-0.56, 0.36), (-0.5, 0.5), (-0.38, 0.6)])], size * 0.2, 0.75), ([spin((-0.62, 0.16)), spin((-0.62, 0.2))], size * 0.1, 0.2)], shine, view)
+        if moving:
+            swell = lambda co: min(1, (co.xy.length / 0.8) ** 2)  # noqa: E731
+            for part in (egg, drawing, leaves):
+                shapes += breathe(part, 0.05, "XYZ", 7, frames, 1.8, swell, seed)[: 3 if part is egg else 0]
+            for part in (ball, face, glint):
+                shapes += breathe(part, 0.03, "XYZ", 6, frames, 2.2, seed=seed + 5)[: 3 if part is ball else 0]
+            # The bubbles sit on a twin that shares the mesh and its keys, so Line Art never inks them
+            twin = bpy.data.objects.new(egg.name + " bubbles", egg.data)
+            scene.collection.objects.link(twin)
+            twin.location = egg.location + Vector((0, 0, -0.004))
+            edge_scatter(twin, bubble, spacing=0.1, radius=0.055, spread=0.09, period=24.0, seed=n)
+        solid += [egg, ball]
+    for o in solid:
+        for owner in list(o.users_collection):
+            owner.objects.unlink(o)
+        inked.objects.link(o)
+    ring = fire_ring(frames=frames)
+    ring.location.z = -0.14
+    boil(inked, "2a1a1c", 0.017, 0.22 if moving else 0.0, 3)
+    soft_finish(scene, 0.3, 0.2, 0.2)
+    return {"variant": variant, "eggs": len(eggs), "shapeKeys": [k.name for k in shapes], "noiseCurves": len(shapes)}

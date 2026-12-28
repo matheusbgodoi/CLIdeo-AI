@@ -1,6 +1,6 @@
 # Stylized character · looks, hair, clothes, helpers and turntable (Cycles + AgX)
 
-Run `clideo style character bust 1,2,15` for an original bust (`clay` for the sculpt alone). Import single modules from `stylized/`. Rigging and acting live in studio-plugins.md and studio-acting.md.
+Run `clideo style character bust 1,2,15` for an original bust (`clay` for the sculpt alone). Import single modules from `stylized/`. Rigging and acting live in studio-plugins.md and studio-acting.md. When an approved picture has to become the character, read studio-character-from-art.md first. `clideo style angles` renders every side on one sheet, `clideo style hair-motion` moves a finished groom.
 
 ## Order before lookdev · `character_hygiene.py`
 

@@ -11,8 +11,9 @@ Start with one technique. `clideo studio MODE` prints its guide offline. `clideo
 | Illustrated glass prop with a world inside | [pastel](../../skills/clideo/references/studio-pastel.md) | [pastel.py](../../skills/clideo/stylized/pastel.py) |
 | Oil strokes on a lit 3D model | [painterly](../../skills/clideo/references/studio-painterly.md) | [painterly.py](../../skills/clideo/stylized/painterly.py) |
 | Brushed facets on metal, glaze or a rigged mesh | [painterly-normal](../../skills/clideo/references/studio-painterly-normal.md) | [object_normal.py](../../skills/clideo/stylized/object_normal.py) |
-| Illustrated low-poly diorama | [painterly-voronoi](../../skills/clideo/references/studio-painterly-voronoi.md) | [blurry_voronoi.py](../../skills/clideo/stylized/blurry_voronoi.py) |
+| Soft gouache diorama | [painterly-voronoi](../../skills/clideo/references/studio-painterly-voronoi.md) | [blurry_voronoi.py](../../skills/clideo/stylized/blurry_voronoi.py) |
 | Skin, eyes, hair, clothes and a turntable | [character](../../skills/clideo/references/studio-character.md) | [character.py](../../skills/clideo/stylized/character.py) |
+| An approved picture as a 3D character, hair in motion | [character-from-art](../../skills/clideo/references/studio-character-from-art.md) | [hair_motion.py](../../skills/clideo/stylized/hair_motion.py), [angles.py](../../skills/clideo/stylized/angles.py), [art_camera.py](../../skills/clideo/stylized/art_camera.py) |
 | Food, clouds and props that breathe | [organic](../../skills/clideo/references/studio-organic.md) | [organic.py](../../skills/clideo/stylized/organic.py) |
 | Transparent effect for a cut | [vfx-2d](../../skills/clideo/references/studio-vfx-2d.md) | [vfx_2d_library.py](../../skills/clideo/stylized/vfx_2d_library.py) |
 | Ballistic timing or rig corrections | [curves](../../skills/clideo/references/studio-curves.md) | [curves.py](../../skills/clideo/stylized/curves.py) |
@@ -36,14 +37,16 @@ Open scene.blend for editable materials, animation and modifiers. Frame selector
 
 ### Paint, a character and motion without a rig
 
-[![Sculpt, skin with four-part eyes and groom, and the wide stage](../assets/character-stages.png)](../assets/character.gif)
+[![The approved picture beside the 3D character, then five other sides](../images/character-jaci-stages.jpg)](../images/character-jaci.gif)
+
+One picture was approved and became this character with [character-from-art](../../skills/clideo/references/studio-character-from-art.md). The commands below make smaller studies of single techniques.
 
 ```sh
 clideo style painterly owl 1,13            # add "smooth" for the control render
 clideo style brush-normal jug 1,24         # or "ceramic", "smooth"
-clideo style voronoi island 1,20           # or "plain"
+clideo style voronoi shapes 1,24           # or "plain"
 clideo style character bust 1,2,15         # close, wide, turntable. "clay" shows the sculpt
-clideo style organic egg 1,20,30
+clideo style organic eggs 1,20,30
 ```
 
 The first, second and fourth render in Cycles with AgX. The other two render in EEVEE with Standard. Open scene.blend in the output folder to append the node groups. For your own assets use the tools instead of the studies:
@@ -52,6 +55,8 @@ The first, second and fourth render in Cycles with AgX. The other two render in 
 clideo style brushes strokes 1024                        # seamless brush maps
 clideo style paint-normals prop.blend Vase painted       # strokes baked into a normal map
 clideo style hygiene character.blend Hero clean.blend    # report, then a repaired copy
+clideo style angles character.blend CH_Hero sides --close Head        # ten sides and close-ups on one sheet
+clideo style hair-motion shot.blend CURV_Hair moving all --collide Head,Body
 ```
 
 Compare each study with its control at the same frame. [Anti-patterns](../../skills/clideo/references/ANTI_PATTERNS.md) lists the failures already met and their fixes.
@@ -123,7 +128,7 @@ The integration test regenerates the art and effects, bakes and reimports a shor
 
 ### Technique references
 
-The brief supplied the following lessons and technical breakdown. Video transcripts and footage were unavailable for independent review. The code, artwork and tests here are original. The scope is the implemented techniques, without a claim of tutorial parity.
+The brief supplied the following lessons and technical breakdown. The pictures of the egg, gouache, 2D-in-3D, oil paint and character references were checked frame by frame on 28 December 2026, sampled rather than watched in full. The others were not reviewed. The code, artwork and tests here are original. The scope is the implemented techniques, without a claim of tutorial parity.
 
 - [Pastel carton](https://www.youtube.com/watch?v=c8Jm6bxD4ho).
 - SharpWind on [stylized effects](https://www.youtube.com/watch?v=ooF_vBB41xw), [shape keys](https://www.youtube.com/watch?v=x-lb2ylekSE) and [animation](https://www.youtube.com/watch?v=JQT9sT1YuAI).

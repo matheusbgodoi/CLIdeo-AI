@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Redo three studies against their references. `organic` is now a pan of four eggs with faces, two-tone cel light, sketch marks, boiling ink and a ring of drawn fire. `voronoi` is the plain cube and ball of its tutorial in soft gouache, under a light that circles once per loop. `painterly` reads as oil instead of clay.
+- Add `decal` (pen marks ray cast onto a mesh), `fire_ring` and a hard `cel` ramp to `organic.py`, `fade` and `span` to the Voronoi `paint`, and Stroke Variation plus a `silhouette` amount to the oil shader.
+- Add `clideo studio character-from-art`: the order, gates and known faults for turning one approved picture into a 3D character.
+- Add `clideo style hair-motion`, a guide-hair solver that keeps the haircut, for any Curves groom, and `clideo style angles`, a sheet of ten sides plus close-ups. `art_camera.py` seats meshes generated from the same picture along its lens rays.
+
 ## 0.27.0 — 2026-12-28
 
 - Render every React composition with HyperFrames 0.10.79 (Apache-2.0) in place of Remotion. Existing compositions keep their imports: `"remotion"` resolves to CLIdeo's own frame API. Still caption frames match the previous renderer within 1/255. `clideo render` now writes MP4, alpha WebM and ProRes 4444, single PNGs and PNG folders, takes absolute media paths and tags BT.709. Node 22.19 or newer is needed to render. Run `clideo setup` once to update a workspace. Cinetic films keep their own isolated runtime.

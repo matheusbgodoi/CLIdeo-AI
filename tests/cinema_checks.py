@@ -43,7 +43,7 @@ assert marks > 20 and np.array_equal(out, flat)
 # Painterly groups and the shell
 load("painterly")
 names = set(bpy.data.node_groups["Painterly_Cycles"].interface.items_tree.keys())
-assert {"Facet Scale", "Brush Scale", "Edge Roughness", "Impasto Strength", "Warm Color", "Cool Color"} <= names
+assert {"Facet Scale", "Brush Scale", "Edge Roughness", "Impasto Strength", "Stroke Variation", "Warm Color", "Cool Color"} <= names
 assert {"Outline Color", "Outline Breakup"} <= set(bpy.data.node_groups["Painterly_Outline_Cycles"].interface.items_tree.keys())
 kinds = {n.type for n in bpy.data.node_groups["Painterly_Outline_Cycles"].nodes}
 assert {"LIGHT_PATH", "NEW_GEOMETRY", "BSDF_TRANSPARENT", "BSDF_PRINCIPLED"} <= kinds
@@ -75,22 +75,24 @@ for folder, space in (("metal", "OBJECT"), ("tangent", "TANGENT")):
     image = node.inputs["Color"].links[0].from_node.image
     assert node.space == space and image.colorspace_settings.name == "Non-Color"
 
-# Blurry Voronoi: Manhattan cells, scalar smear, editable ink
+# Blurry Voronoi: Manhattan cells, scalar smear, no outline
 load("voronoi")
 nodes = bpy.data.node_groups["Blurry_Manhattan_Voronoi"].nodes
 assert next(n for n in nodes if n.type == "TEX_VORONOI").distance == "MANHATTAN"
 assert sum(link.from_node.type == "TEX_NOISE" and link.from_socket.type == "VALUE" for n in nodes for i in n.inputs for link in i.links) == 1
 assert "Fresnel_Edge_Breakup" in bpy.data.node_groups
-ink = next(o for o in bpy.data.objects if o.type == "GREASEPENCIL")
-assert [m.type for m in ink.modifiers] == ["LINEART", "GREASE_PENCIL_NOISE", "GREASE_PENCIL_THICKNESS", "GREASE_PENCIL_TINT"]
+assert not any(o.type == "GREASEPENCIL" for o in bpy.data.objects), "gouache has no ink line"
 
 # Rig-free motion: moves inside the take, rests on both ends, particles sit on the rim
 scene = load("organic")
+ink = next(o for o in bpy.data.objects if o.type == "GREASEPENCIL")
+assert [m.type for m in ink.modifiers] == ["LINEART", "GREASE_PENCIL_NOISE", "GREASE_PENCIL_THICKNESS", "GREASE_PENCIL_TINT"]
+assert not any("bubbles" in o.name or o.name.startswith("Fire") for o in bpy.data.collections["Inked"].objects)
 
 
 def shape(frame):
     scene.frame_set(frame)
-    data = bpy.data.objects["Egg"].evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys
+    data = bpy.data.objects["Egg smug"].evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys
     return [k.value for k in data.key_blocks if k.name.startswith("Breathe")]
 
 
@@ -102,6 +104,10 @@ assert refuses(organic.scatter, ground, [still], 3)
 organic.breathe(still, 0.02)
 assert len(organic.scatter(ground, [still], 5)) == 5
 assert refuses(organic.edge_scatter, ground, None, spacin=1)
+# A drawn stroke lands on the surface it was aimed at, and a stroke that misses draws nothing
+bpy.context.view_layer.update()
+drawn = organic.decal(ground, [([(-0.5, 0), (0, 0.1), (0.5, 0)], 0.1, 0.5), ([(5, 5), (6, 6)], 0.1, 0.5)], None)
+assert len(drawn.data.vertices) == 6 and all(abs(v.co.z - 0.006) < 1e-5 for v in drawn.data.vertices)
 
 # Character: linked light, shadowless outward cornea, lip mask, live strands
 scene = load("character")
@@ -139,6 +145,19 @@ for frame in (3, 15, 27):
     assert scene.camera.name == "Turntable camera"
 assert abs(turns[1][0] - math.pi / 2) < 1e-3 and max(d for _, d in turns) - min(d for _, d in turns) < 1e-4
 assert hygiene.audit("Nilo") == []
+
+# Two meshes from one picture: seating one moves it in depth and leaves the picture as it was
+import art_camera
+import numpy as np
+
+lens = art_camera.ArtCamera((256, 256), 512, 34)
+grid = np.stack(np.meshgrid(np.linspace(-1.5, 1.5, 160), np.linspace(-1.5, 1.5, 160)), -1).reshape(-1, 2)
+face = np.stack([grid[:, 0], 0.3 * (grid**2).sum(1), grid[:, 1]], 1)
+pixels, depth = lens.project(face)
+loose = lens.at(pixels, depth - 0.7 - 0.1 * (pixels[:, 0] - 256) / 150)
+seated, residual = art_camera.seat(lens, loose, face, 512)
+assert residual < 0.02 and np.abs(seated - face).max() < 0.05, (residual, np.abs(seated - face).max())
+assert np.abs(lens.project(seated)[0] - lens.project(loose)[0]).max() < 1e-6
 
 # Rig helpers
 scene_setup()

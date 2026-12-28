@@ -81,6 +81,19 @@ for name in ("painterly", "metal", "character"):
   await run(py, ...flags, "-c", code, scratch);
 });
 
+test("the egg take loops: its last frame leads back into its first", async () => {
+  const [py, ...flags] = python();
+  await style("organic", dir("loop"), "1,2,24,48", "alive");
+  const code = `
+from PIL import Image, ImageChops, ImageStat
+import sys
+f = {n: Image.open(f"{sys.argv[1]}/f_{n:04}.png").convert("RGB") for n in (1, 2, 24, 48)}
+gap = lambda a, b: sum(ImageStat.Stat(ImageChops.difference(f[a], f[b])).mean) / 3
+assert gap(48, 1) < 0.6 * gap(24, 1), (gap(48, 1), gap(24, 1))
+`;
+  await run(py, ...flags, "-c", code, dir("loop"));
+});
+
 test("a saved prop is painted into a copy, with maps on disk", async () => {
   const scene = join(dir("polished"), "scene.blend");
   const original = hash(scene);
@@ -104,6 +117,24 @@ for n in ("diffuse","normal"):
     a,b=[Image.open(f"{d}/brush_{n}.png").convert("RGB") for d in sys.argv[1:3]]
     assert max(hi for lo,hi in ImageChops.difference(a,b).getextrema())<=1,n`;
   await run(py, ...flags, "-c", same, dir("brushes"), "skills/clideo/templates/textures/painterly");
+});
+
+test("hair follows a head turn, keeps its length and settles back into the haircut", async () => {
+  const scene = join(scratch, "wig.blend");
+  await run(findBlender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", "tests/wig_scene.py", "--", scene);
+  const original = hash(scene);
+  await Promise.all([
+    style("hair-motion", scene, "Wig", dir("wig"), "1,13,40", "--collide", "Skull,Shoulders"),
+    style("angles", scene, "Wig", dir("angles"), "--close", "Skull", "--size", "160"),
+  ]);
+  assert.equal(hash(scene), original);
+  const d = report("wig").details;
+  assert.ok(d.stretch < 1e-3 && d.restOffset < 0.02 && d.folded < 0.05, JSON.stringify(d));
+  assert.ok(d.tipLag > 0.01 && d.settled < d.tipLag / 2, JSON.stringify(d));
+  assert.equal(report("angles").details.views.length, 13);
+  assert.ok(readFileSync(join(dir("angles"), "angles.png")).length > 5000);
+  await assert.rejects(style("hair-motion", scene, "Skull", dir("bald"), "1"), /No Curves object/);
+  await assert.rejects(style("angles", scene, "Nobody", dir("nobody")), /No object or collection/);
 });
 
 test("node groups, linked light, rig helpers and repairs", async () => {

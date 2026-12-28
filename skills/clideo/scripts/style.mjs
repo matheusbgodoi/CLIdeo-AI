@@ -20,7 +20,7 @@ const studies = {
       "smooth-ceramic": ["smooth", "ceramic"],
     },
   },
-  voronoi: { count: 48, variants: { paint: ["paint"], plain: ["plain"] } },
+  voronoi: { count: 72, variants: { paint: ["paint"], plain: ["plain"] } },
   organic: { count: 48, variants: { alive: ["alive"], still: ["still"] } },
   character: { count: 50, variants: { final: ["final"], clay: ["clay"] } },
 };
@@ -28,7 +28,9 @@ const usage = `clideo style setup-three | layers OUT | three JSON OUT | anime JS
   | pastel|curves OUT [FRAMES] | bake OUT | vfx EFFECT OUT [FRAMES] [ABC]
   | ${Object.keys(studies).join("|")} OUT [FRAMES] [VARIANT]
   | brushes OUT [SIZE] | paint-normals FILE.blend OBJECT OUT [--size N] [--stroke K] [--density K] [--seed N] [--normal-only] [--for-animation]
-  | hygiene FILE.blend NAME [COPY.blend]`;
+  | hygiene FILE.blend NAME [COPY.blend]
+  | angles FILE.blend SUBJECT OUT [--close A,B] [--size N]
+  | hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z]`;
 
 function run(command, args, out, env = process.env) {
   const verbose = !out || process.env.CLIDEO_STYLE_VERBOSE === "1";
@@ -92,6 +94,7 @@ function fresh(file) {
 }
 
 function frames(spec, count) {
+  if (spec === "all" && count === 10000) return spec; // the saved scene knows its own length
   if (spec === "all") return Array.from({ length: count }, (_, i) => i + 1).join(",");
   const list = spec.split(",");
   if (new Set(list).size !== list.length || list.some((x) => !/^[1-9]\d*$/.test(x) || +x > count)) {
@@ -108,6 +111,15 @@ export function style([mode, ...args]) {
     const [file, object, out, ...flags] = args;
     if (!object || !out || out.startsWith("--")) throw new Error(usage);
     return blender(savedScene(file), "object_normal.py", [object, fresh(out), ...flags], resolve(out));
+  }
+  if (mode === "angles" || mode === "hair-motion") {
+    const [file, subject, out, ...rest] = args;
+    const moving = mode === "hair-motion";
+    const selection = moving ? rest.shift() : undefined;
+    const known = moving ? ["--head", "--collide", "--guides", "--wind"] : ["--close", "--size"];
+    if (!subject || !out || out.startsWith("--") || rest.length % 2 || rest.some((x, i) => i % 2 === 0 && !known.includes(x))) throw new Error(usage);
+    const tail = moving ? [frames(selection ?? "", 10000), ...rest] : rest;
+    return blender(savedScene(file), moving ? "hair_motion.py" : "angles.py", [subject, fresh(out), ...tail], resolve(out));
   }
   if (mode === "hygiene") {
     const [file, name, copy, ...rest] = args;
