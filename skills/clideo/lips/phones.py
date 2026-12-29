@@ -24,7 +24,10 @@ PT_LETTERS = {
 }
 PT_WEAK = set("o a os as e de do da dos das em no na nos nas que se me te lhe por com um uma ao aos ou mas nem".split())
 # x is the one letter rules cannot settle
-PT_X_KS = re.compile(r"^(táxi|fix|sex|nex|anex|reflex|complex|tóxic|intoxic|oxig|óxid|maxil|saxof|flux|box|ax[ie]l|lex|conex|perplex|ortodox|paradox|crucifix|prefix|sufix|marx|max$)")
+PT_X_KS = re.compile(
+    r"^(táxi|fix|sex|nex|anex|reflex|complex|tóxic|intoxic|oxig|óxid|maxil|saxof|flux|box|ax[ie]l|lex|conex"
+    r"|perplex|ortodox|paradox|crucifix|prefix|sufix|marx|max$)"
+)
 PT_X_S = re.compile(r"^(troux|próxim|aproxim|máxim|auxíl|auxil|sintax)")
 PT_WORDS = {
     "muito": "m un+ j t u", "muita": "m un+ j t ax", "muitos": "m un+ j t u s", "muitas": "m un+ j t ax s", "mui": "m un+ j",

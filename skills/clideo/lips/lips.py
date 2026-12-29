@@ -351,7 +351,8 @@ def main(args):
     lips = build(read_words(files[0]), options["--fps"], options["--lang"], options["--audio"], options["--lead"], options["--duration"])
     result = check(lips)
     Path(files[1]).write_text(json.dumps(lips, ensure_ascii=False))
-    print(json.dumps(dict(output=files[1], frames=lips["frames"], fps=lips["fps"], unread=lips["unread"], closuresHeard=lips["closuresHeard"], check=result), ensure_ascii=False))
+    told = {name: lips[name] for name in ("frames", "fps", "unread", "closuresHeard")}
+    print(json.dumps(dict(output=files[1], **told, check=result), ensure_ascii=False))
     sys.exit(0 if result["ok"] else 1)
 
 

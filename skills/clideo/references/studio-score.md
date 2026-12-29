@@ -1,19 +1,20 @@
-# Original scoring · picture, players and room
+# Original score · brief, theme, players, master
 
-For a music-only request set duration, emotional arc, form, instrumentation, rests and delivery stems. For a film, start from the current animatic. Use original composition and cleared samples. A genre, instrument or narrative device is useful direction. Keep distinctive themes and recordings out of the reference brief. For an existing track use the authorized recording and audio.md. For a generated bed see create-music.md. For sample performance read studio-sampler.md.
+`clideo score` plays a score you write as JSON with recorded instruments, seats them in one room, and prints stems, a mix, a master and a report. The composition is yours: no melody, recording or style of a named work goes into it. Generated bed: `create-music.md`. Licensed track: `audio.md`.
 
-## Spot with the director
+## From one line to a master
+"Make an original track for this" is enough. Do not ask for keys or instruments.
 
-Write a cue sheet with picture revision, entry, exit, what changes, hard hits, flexible beats, dialogue, silence and tail destination. Label each event **follow**, **counterpoint**, or **leave alone**. If every footstep gets a note, the decisive step has no weight. Play the cut with only dialogue and effects first.
+1. **Brief.** Length, the feeling at the start and at the end, the one second that matters, where people speak. Take them from the cut. Without a picture: 30 s, three to eight players, one peak at about 60 percent.
+2. **Theme.** One bar a person could hum after two hearings: a rhythm with one long note, one leap, then steps back. Everything else comes from it.
+3. **Form.** Alone, changed, together, remembered. Change one thing at a time: player, register, direction, speed, harmony.
+4. **Score.** Read `score-format.md`, start from `examples/score/score.json`, then `clideo score check score.json` until it reads clean.
+5. **Render.** `clideo score render score.json out/`: seconds for a short piece. Missing instruments are fetched (CC0). `clideo score bank list` shows them, `studio-sampler.md` explains them and your own.
+6. **Judge.** Read `out/report.json` (`score-format.md`, last section) and listen, or let a model that hears audio compare two versions blind. Rewrite notes before touching levels. If nobody could listen, say so: numbers find wrong notes, holes, clicks and buried parts, not a dull tune.
+7. **Place.** Deliver `master.wav`, or put it under a voice.
 
-Give a character an original musical idea that can change. For example, a hesitant pulse in a small instrument can acquire a responding voice only when someone offers help. Withhold the answer at earlier false victories. Let a physical click complete the gesture. Hand the same contour between families as the place changes. Reserve the largest ensemble for a decision. Audition whether the story still reads with half the parts muted.
+## With voice and effects
+In the plan of `clideo mix` (`audio.md`): `"music": {"path": "out/master.wav", "bedLuUnderVoice": 14, "fadeInS": 0.01, "fadeOutS": 0.05}`. The bed stays constant. Give the lines to the score as `speech` windows, so the players step back by themselves, and never duck on top. If one instrument fights a voice, lower that stem or rewrite its bar. Then `clideo finalize`.
 
-## Fit music to picture
-
-Identify two immovable hits. For N quarter-note beats across T seconds, test BPM = 60 × N / T. Move a pickup, change a bar length or place a breath before forcing dialogue onto the grid. Keep sync points absolute, choose subdivisions between them, preserve human offsets inside the phrase. Use `clideo studio plan` to rebase cues. After a recut, recompute the whole clock, then edit affected phrases and decay tails only.
-
-## Engineer the performance
-
-Map a seat and role for each part. Decide who owns the bass, transient and high register during speech. Use the player's real range, breathing, fingering and bow changes. Keep effects in the same tonal world when they carry melody. Record a deliberate exception for dissonance. For sample detail open studio-sampler.md.
-
-Print dry families at the same origin, early reflections per seat and a shared hall return. Check phase, mono, attack timing, dialogue clarity and the tail after the last picture. Listen to isolated stems for dry-run noise, stuck samples, failed loops and hiss. Recombine and compare to the reference mix before mastering. Deliver the commissioned track or the film with its approved mix. Archive the versioned score, bank manifest, rights, cue clock, seeds and stems privately.
+## Film
+Spot with the director first: entry, exit, what changes, hard hits, silences, where the tail goes. Mark each event **follow**, **counterpoint** or **leave alone**. Keep one idea per story and withhold its last note until the character has earned it. After a recut change `hits` and `sections` and render again. Cues on a film clock: `studio-clock.md`. Keep score, instrument list, rights and seed with the project.

@@ -102,7 +102,16 @@ class Clock:
         self.stretch = (change / (np.diff(plain) / np.diff(self.grid)))[inside]
         self.bpm = (60 / change)[inside]
         if self.stretch.max() > 1.45 or self.stretch.min() < 0.69:
-            fail("hits", f"the tempo would run from {self.bpm.min():.0f} to {self.bpm.max():.0f} bpm: move a hit to another beat or change tempo")
+            fail("hits", f"the tempo would run from {self.bpm.min():.0f} to {self.bpm.max():.0f} bpm. {self.advice(start, hits)}")
+
+    def advice(self, start, hits):
+        """The tempo every stretch between hits asks for."""
+        at, now, needed = 0.0, start, []
+        for hit in hits:
+            if hit["beat"] > at:
+                needed.append(f"beats {at:g} to {hit['beat']:g} need {60 * (hit['beat'] - at) / max(1e-3, hit['second'] - now):.0f} bpm")
+            at, now = hit["beat"], hit["second"]
+        return f"Change the tempo or the bars before a hit: {', '.join(needed)}"
 
     def seconds(self, beat):
         """Exact on the hits: the grid is fine, and between its points time is a straight line."""
@@ -110,13 +119,17 @@ class Clock:
 
 
 def monotone(x, y, at):
-    """Smooth curve through the points without overshoot (Fritsch and Carlson), constant outside them."""
+    """Smooth curve through the points without overshoot (Fritsch and Carlson), constant outside them.
+
+    Its ends keep the slope of their stretch, so one hit changes the tempo before it evenly instead of making it swell and sink.
+    """
     x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
     if len(x) == 1:
         return np.full(len(at), y[0])
     width, rise = np.diff(x), np.diff(y)
     slope = rise / width
     tangent = np.zeros(len(x))
+    tangent[0], tangent[-1] = slope[0], slope[-1]
     for i in range(1, len(x) - 1):
         if slope[i - 1] * slope[i] > 0:
             tangent[i] = 2 * slope[i - 1] * slope[i] / (slope[i - 1] + slope[i])

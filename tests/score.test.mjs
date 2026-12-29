@@ -194,13 +194,22 @@ test("a wrong score says what is wrong and where", () => {
     [solo("@B"), /points to a section this part does not play/],
     [{ ...solo("A4:4"), speeed: 3 }, /unknown field speeed/],
     [{ ...solo("A4:4"), hits: [{ beat: 0, second: 3 }, { beat: 2, second: 1 }] }, /wrong order|too close/],
-    [{ ...solo("A4:4"), hits: [{ beat: 0, second: 0 }, { beat: 4, second: 9 }] }, /the tempo would run/],
+    [{ ...solo("A4:4"), hits: [{ beat: 0, second: 0 }, { beat: 4, second: 9 }] }, /the tempo would run .*beats 0 to 4 need 27 bpm/],
     [{ ...solo("A4:4"), parts: [{ instrument: "tick", beats: { A: { boom: "x..." } } }] }, /no stroke 'boom'; it has hit/],
     [{ ...solo("A4:4"), parts: [{ instrument: "tick", beats: { A: { hit: "x....." } } }] }, /6 steps do not fill 16/],
     [{ ...solo("A4:4"), parts: [{ instrument: "theremin", notes: { A: "A4:4" } }] }, /No instrument called theremin/],
   ];
   for (const [piece, message] of cases) assert.match(render(piece, 1), message);
   assert.doesNotMatch(render(solo("H4:4"), 1), /Traceback/);
+});
+
+test("the score printed in the guide is valid", () => {
+  const guide = readFileSync(join(ROOT, "skills/clideo/references/score-format.md"), "utf8");
+  const file = join(TMP, "guide.json");
+  writeFileSync(file, guide.match(/```json\n([\s\S]*?)```/)[1]);
+  const r = score("check", file);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(JSON.parse(r.stdout).sections.B, 9.5);
 });
 
 test("the example is a valid score with a form and a locked hit", () => {

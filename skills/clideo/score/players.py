@@ -100,7 +100,7 @@ class Chooser:
             total = 9 * abs(row["force"] - force) + 0.12 * max(0, 36 - row["clean"])
             if midi is not None:
                 shift = abs(row["midi"] - midi)
-                total += shift + 3 * max(0, shift - REACH)
+                total += shift + 3 * max(0, shift - REACH) + 10 * max(0, row["wander"] - 0.12)
             if "steady" in row:
                 total += 0.6 * max(0, min(seconds, 3) - (row["steady"][1] - row["steady"][0]) / SR)
             total += 2.0 / (1 + self.count - self.age.get(row["path"], -50))
@@ -264,7 +264,9 @@ class Player:
             for event in self.shaped(self.part["notes"]):
                 (held if event["rows"][0]["kind"] == "held" else struck).append(event)
             self.strike(struck)
-            for voice in self.voices(held):
+            voices = self.voices(held)
+            self.cast(voices)
+            for voice in voices:
                 self.line(voice)
         self.log.sort(key=lambda entry: entry["second"])
         return self.out
@@ -420,8 +422,17 @@ class Player:
                     line.append(dict(event, midi=midi, joined=bool(touching)))
         return [lines[k] for k in sorted(lines)]
 
-    def line(self, notes):
+    def cast(self, voices):
+        """Chooses recordings for all voices together, in the order they are heard."""
         chooser = Chooser(self.rng)
+        now = None
+        for note in sorted((note for voice in voices for note in voice), key=lambda note: note["second"]):
+            if note["second"] != now:
+                chooser.next_event()
+                now = note["second"]
+            note["row"] = chooser.pick(note["rows"], note["force"], note["midi"], note["until"] - note["second"])
+
+    def line(self, notes):
         widest = 0.055 if self.instrument.name in BOWED else 0.03
         for i, note in enumerate(notes):
             note["width"] = 0
@@ -431,9 +442,7 @@ class Player:
         voice = np.zeros_like(self.out)
         for i, note in enumerate(notes):
             follower = notes[i + 1] if i + 1 < len(notes) else None
-            chooser.next_event()
-            row = chooser.pick(note["rows"], note["force"], note["midi"], note["until"] - note["second"])
-            self.held(voice, note, follower, Tone(self.instrument, row, note["midi"]), row)
+            self.held(voice, note, follower, Tone(self.instrument, note["row"], note["midi"]), note["row"])
         self.out += voice
 
     def held(self, voice, note, follower, tone, row):

@@ -1,6 +1,6 @@
 # Sound design · event, space, mix
 
-Begin with the placed dialogue or picture clock. Listen with the screen hidden. Describe the distance, materials and offscreen causes you can infer. Mark where removing an effect makes a gesture clearer. For original music use studio-score.md. For speech use studio-voice.md.
+Begin with the placed dialogue or picture clock. Listen with the screen hidden. Describe the distance, materials and offscreen causes you can infer. Mark where removing an effect makes a gesture clearer. For original music use studio-score.md (`clideo score`). For speech and lip sync use studio-voice.md (`clideo lips`).
 
 ## Make new sounds
 
@@ -12,5 +12,7 @@ Begin with the placed dialogue or picture clock. Listen with the screen hidden. 
 ## Mix and listen
 
 Set dialogue first, then room, story-critical effects, score and decoration. For the house mix keep the bed constant. Make space with arrangement, rests, register, filtering and individual competing sounds. Avoid automatic pumping or applying a second gain ride to a premixed score. Listen across quiet joins for hiss, gate chatter, room jumps and lost breaths. A true-peak limiter cannot repair an overloaded input.
+
+When the score comes from `clideo score`, its `speech` windows already make room (at most 3 dB, slow), and its stems let you lower one instrument instead of the whole band. Its percussion and the effects share a role: decide per scene who has the hit. For a tuned effect look up the key in `score.json`.
 
 Print dialogue, music, effects and shared returns with matching start, duration and sample rate. Compare their sum before master processing. Check a phone, mono and headphones at matched loudness. Inspect the **decoded** delivery AAC with `ffmpeg -hide_banner -i final.mp4 -af ebur128=peak=true -f null -`. Use audio.md for house social targets. Preserve an agreed film or broadcaster spec. For a container-only change rewrap compatible streams once with `-c copy -movflags +faststart`. Recheck sync and peaks. A second lossy encode can overshoot.

@@ -6,7 +6,7 @@
     clideo score master IN.wav OUT.wav [--lufs -14] [--peak -1] [--limit 3]
     clideo score measure FILE                             loudness, peaks, mono, phone speaker, clicks and holes
 
-The format of a score is in references/studio-score.md.
+The format of a score is in references/score-format.md.
 """
 
 import json

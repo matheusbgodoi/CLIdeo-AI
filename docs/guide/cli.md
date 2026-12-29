@@ -34,6 +34,14 @@ clideo studio sheet video.mp4 0,23,47 review.jpg
 clideo studio audit shot.blend checks.json
 clideo studio stem timeline.json track.json effects.wav
 clideo studio sample timeline.json score.json part.wav
+clideo score bank list|show NAME|fetch NAMES|index FOLDER NAME ARTICULATION KIND     # recorded instruments, CC0
+clideo score check score.json                        # read a score, print its clock
+clideo score render score.json OUT_DIR               # play, mix and master it: stems, mix, master, report
+clideo score master IN.wav OUT.wav [--lufs -14] [--peak -1] [--limit 3]
+clideo score measure FILE                            # loudness, peaks, mono, phone speaker, clicks, holes
+clideo lips words.json lips.json [--audio dry.wav] [--fps 24] [--lang pt|en]          # word times to mouth shapes
+clideo lips check lips.json
+clideo lips apply face.blend OBJECT lips.json out.blend [--map map.json] [--start 1]
 clideo setup [--skip-pip] [--engine DIR]
 clideo doctor --for plan|render|transcribe|mix [--media] [--transcriber faster|mlx] [--json]  # read-only dependency checks, no setup/render/browser/model download
 clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps

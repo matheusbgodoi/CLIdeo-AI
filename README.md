@@ -67,7 +67,8 @@ flowchart LR
 
 | Step | Load | What it does |
 |---|---|---|
-| Score with sampled instruments | `clideo studio score` | Notes land on picture at 23.976, 24, 25 or 30 fps. Positions are computed from the origin, so nothing drifts |
+| Original music from recorded instruments | `clideo score render score.json out/` | 43 CC0 instruments, phrasing, one room, stems that add up to the mix, a hit on the second you choose |
+| Lip sync | `clideo lips words.json lips.json --lang pt` | Brazilian Portuguese and English, closures on p, b and m, shape keys or 2D mouths |
 | Foley and effects | `clideo studio sound` | The attack hits the frame, not the start of the file |
 | Grade and conform | `clideo studio color` | Resolve Studio through your own MCP bridge, or a manual timeline exchange |
 | Delivery | `clideo finalize` | Sets −14 LUFS and keeps true peak under −1 dBTP, measured on the encoded file. H.264 picture that plays everywhere |

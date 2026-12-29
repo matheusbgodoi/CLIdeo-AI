@@ -22,7 +22,7 @@ import numpy as np
 
 from dsp import SR, decibels, envelope, filtered, k_weight, read
 
-VERSION = 7  # raise it when measure() changes: banks on disk are then measured again without a download
+VERSION = 8  # raise it when measure() changes: banks on disk are then measured again without a download
 HOME = Path.home() / ".cache" / "clideo" / "instruments"
 AUDIO = (".wav", ".flac", ".aif", ".aiff", ".ogg", ".mp3")
 KINDS = ("held", "struck", "drum")
@@ -297,6 +297,26 @@ def fine_pitch(mono, note, partials=6):
     return 69 + 12 * float(np.log2(middle / 440))
 
 
+def right_name(mono, note):
+    """A few files carry the name of the key beside theirs. Move by one semitone when nearly all the sound is there."""
+    spectrum, bin_hz = spectrum_of(mono)
+
+    def energy(candidate):
+        f = 440 * 2 ** ((candidate - 69) / 12)
+        return sum(peak_near(spectrum, h * f, 0.023, bin_hz) ** 2 for h in range(1, 5) if h * f < 9000)
+
+    best = max((note, note - 1, note + 1), key=energy)
+    return best if energy(best) > 10 * energy(note) else note
+
+
+def steady_pitch(mono, note):
+    """The usual pitch over a held tone and how far it wanders, in semitones."""
+    size = SR // 2
+    starts = range(0, max(1, len(mono) - size), max(size, (len(mono) - size) // 8))
+    found = [fine_pitch(mono[at : at + size], note) for at in starts]
+    return float(np.median(found)), float(np.percentile(found, 90) - np.percentile(found, 10))
+
+
 def loudest_note(mono):
     """For kettledrums: their partials are not harmonic, and the loudest one is heard as the note."""
     spectrum, bin_hz = spectrum_of(mono)
@@ -360,8 +380,18 @@ def measure(path, kind):
         tone = mono[onset * hop :]
     row["named"] = guess
     row["octave"], row["sure"] = (0, 1.0) if kind == "tuned" else find_octave(tone, guess)
-    partials = 1 if kind == "tuned" else 6
-    row["pitches"] = {str(o): fine_pitch(tone, guess + o, partials) for o in (-24, -12, 0, 12, 24) if 26 < guess + o < 110}
+    row["pitches"], row["wander"] = {}, 0.0
+    for octave in (-24, -12, 0, 12, 24):
+        if not 26 < guess + octave < 110:
+            continue
+        if kind == "held":
+            note = right_name(tone, guess + octave)
+            row["pitches"][str(octave)], wander = steady_pitch(tone, note)
+            row["wander"] = wander if octave == row["octave"] else row["wander"]
+        elif kind == "tuned":
+            row["pitches"][str(octave)] = fine_pitch(tone, guess + octave, 1)
+        else:
+            row["pitches"][str(octave)] = fine_pitch(tone[: int(1.2 * SR)], right_name(tone, guess + octave))
     return row
 
 
