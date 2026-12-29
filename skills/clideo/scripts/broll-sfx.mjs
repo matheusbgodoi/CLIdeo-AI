@@ -11,7 +11,7 @@
  * Bundles engine/remotion/clideo/lib/brollSfx.ts with the engine workspace's esbuild (run `clideo setup` once).
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -34,7 +34,9 @@ if (!existsSync(esbuild)) {
   console.error(`esbuild not found in the engine workspace (${ENGINE}); run: clideo setup`);
   process.exit(1);
 }
-const out = join(mkdtempSync(join(tmpdir(), "clideo-broll-")), "cues.cjs");
+const temporary = mkdtempSync(join(tmpdir(), "clideo-broll-"));
+process.on("exit", () => rmSync(temporary, { recursive: true, force: true }));
+const out = join(temporary, "cues.cjs");
 const entry = join(HERE, "..", "engine", "remotion", "clideo", "lib", "brollSfxEntry.ts");
 const r = spawnSync(esbuild, [entry, "--bundle", "--platform=node", "--format=cjs", `--outfile=${out}`, "--log-level=warning"]);
 if (r.status !== 0) {

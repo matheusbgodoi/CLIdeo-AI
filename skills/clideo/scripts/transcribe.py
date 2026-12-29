@@ -5,12 +5,13 @@ Engines: faster-whisper (CPU/CUDA, the CLIdeo venv) by default; on Apple silicon
 installed and --engine mlx is given. Model sizes: small for TTS, medium for real takes, large-v3 for final timing.
 Low-probability words (< 0.5) are listed at the end: confirm them (a second pass, or the user) before they
 reach a hook, editorial or CTA card."""
-import argparse, json, os, subprocess, tempfile
+import argparse, atexit, json, os, shutil, subprocess, tempfile
 ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--lang', required=True, help='ISO 639-1 code of the spoken language, e.g. pt, en')
 ap.add_argument('--model', default='medium'); ap.add_argument('--prompt', default=None); ap.add_argument('--engine', choices=['faster', 'mlx'], default='faster')
 a = ap.parse_args()
-tmp = os.path.join(tempfile.mkdtemp(), 'audio.wav')   # 16 kHz mono: what both engines decode anyway, and video inputs work
+folder = tempfile.mkdtemp(prefix='clideo-transcribe-'); atexit.register(shutil.rmtree, folder, ignore_errors=True)
+tmp = os.path.join(folder, 'audio.wav')   # 16 kHz mono: what both engines decode anyway, and video inputs work
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.src, '-vn', '-ac', '1', '-ar', '16000', tmp], check=True)
 words = []
 if a.engine == 'mlx':

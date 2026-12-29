@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Stop leaving temporary files behind: `clideo transcribe` kept the sound of every take, `clideo setup` a copy of your projects, and the test suite its folders.
+
 ## 0.30.0 — 2026-12-29
 
 - Rebuild the character example. Her hair had been cut out of a generated mesh and patched: 70 percent of the strands started in the air and a temple was bare. It now grows from her scalp in one flow from the crown over the ears and across the nape into one braid, as in a new reference set that shows her from six sides. The movement uses gravity at her real size and a calm turn of the head, and each earring hangs from the hole in its lobe.
