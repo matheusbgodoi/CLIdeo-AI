@@ -133,3 +133,74 @@ test("other aspects size the crop; the path is deterministic", { skip }, () => {
   const a = reframe(det), b = reframe(det);
   assert.equal(readFileSync(a.file, "utf8"), readFileSync(b.file, "utf8"));
 });
+
+// ---- the whole face safe, shot by shot (facelib.py)
+
+const faceIn = (path, t, f) => {
+  const n = Math.round(t * FPS), { crop } = path.shots.findLast((s) => s.from <= n), [x, y, w, h] = f.box;
+  return { left: (x - path.x[n]) / crop.w, right: (x + w - path.x[n]) / crop.w, top: (y - path.y[n]) / crop.h, bottom: (y + h - path.y[n]) / crop.h };
+};
+const px = (v) => Math.round(v * 1920);
+
+test("a source cut starts a new framing at once instead of a pan", { skip }, () => {
+  const at = (t) => face(t < 4 ? 500 : 1400, 420, 170);
+  const { path } = reframe({ ...detections(8, (t) => [at(t)]), cuts: [4 * FPS] });
+  assert.equal(path.shots.length, 2);
+  assert.equal(span(path.x.slice(0, 4 * FPS)), 0, "still up to the last frame before the cut");
+  assert.equal(span(path.x.slice(4 * FPS)), 0, "still from the first frame after it");
+  assert.equal(path.stats.max_speed_px_s, 0, "the jump at the cut is not camera motion");
+  for (const t of [0, 3.96, 4, 7.9]) {
+    const f = faceIn(path, t, at(t));
+    assert.ok(Math.abs((f.left + f.right) / 2 - 0.5) < 0.02, `centred at ${t}s`);
+  }
+});
+
+test("punch-in: the whole face, not only the eyes, sits under the top bar and above the captions", { skip }, () => {
+  // a small head near the top of a wide shot: at full height its forehead would be at y 253 of 1920
+  const f = face(960, 200, 110);
+  const { path } = reframe(detections(5, () => [f]));
+  const box = faceIn(path, 2, f);
+  assert.ok(path.shots[0].zoom > 1.2 && path.shots[0].zoom <= 2, `zoom ${path.shots[0].zoom}`);
+  assert.ok(px(box.top) >= 420 - 40 && px(box.bottom) <= 920 + 25, `face from ${px(box.top)} to ${px(box.bottom)}`);
+  assert.equal(path.shots[0].fit, "above-captions");
+  assert.equal(path.stats.face_in_safe_zone_pct, 100);
+  // the same head on TikTok, where the top bar is lower but the buttons start at the shoulder
+  const tiktok = reframe(detections(5, () => [f]), "--platform", "tiktok").path;
+  assert.ok(px(faceIn(tiktok, 2, f).top) >= 252 - 40);
+  assert.equal(tiktok.stats.face_in_safe_zone_pct, 100);
+});
+
+test("a take with no room over the head gets some, under the platform's top bar", { skip }, () => {
+  const f = face(960, 170, 260);
+  const { path } = reframe(detections(4, () => [f]));
+  assert.ok(path.y[30] < 0, "the crop starts above the source");
+  assert.ok(-path.y[30] / path.shots[0].crop.h <= 420 / 1920, "never lower than the top bar");
+  assert.equal(path.stats.face_in_safe_zone_pct, 100);
+  assert.ok(Math.min(...reframe(detections(4, () => [f]), "--no-fill").path.y) >= 0);
+});
+
+test("an already vertical take is followed when the face would leave the zone, and left alone when it is safe", { skip }, () => {
+  const vertical = (at) => ({ ...detections(6, (t) => [at(t)]), width: 2160, height: 3840 });
+  const safe = reframe(vertical(() => face(1080, 1250, 560))).path;
+  assert.deepEqual([safe.crop.w, safe.crop.h, span(safe.x), span(safe.y)], [2160, 3840, 0, 0]);
+  const walking = (t) => face(1100 + 130 * t, 700, 420);
+  const { path } = reframe(vertical(walking));
+  assert.ok(path.shots[0].zoom > 1.1, `zoom ${path.shots[0].zoom}`);
+  assert.ok(span(path.x) > 300, "the crop walks with the speaker");
+  assert.ok(path.stats.face_in_safe_zone_pct >= 95, JSON.stringify(path.stats));
+});
+
+test("a face lost for a moment keeps the framing until it is back; no trip to the centre", { skip }, () => {
+  const { path } = reframe(detections(9, (t) => (t > 3 && t < 6 ? [] : [face(500, 400, 170)])));
+  assert.equal(span(path.x), 0);
+});
+
+test("the same person is kept across a cut even when somebody else is larger", { skip }, () => {
+  const look = (i) => Array.from({ length: 36 }, (_, k) => (k === i ? 1 : 0));
+  const ana = (x, w) => ({ ...face(x, 400, w), look: look(2) }), rui = (x, w) => ({ ...face(x, 400, w), look: look(9) });
+  const det = { ...detections(8, (t) => (t < 4 ? [ana(500, 200)] : [rui(600, 200), ana(1500, 170)])), cuts: [4 * FPS] };
+  const { path } = reframe(det);
+  assert.ok(Math.abs(path.x[6 * FPS] + path.shots[1].crop.w / 2 - 1500) < 20, "still on the first person, now on the right");
+  assert.equal(path.subject_switches.length, 1);
+  assert.ok(reframe(det, "--subject", "left").path.x[6 * FPS] < 500, "--subject left chooses the other one");
+});

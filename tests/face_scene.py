@@ -4,7 +4,7 @@ detector (YuNet) finds, on plain sets, with a voice-like tone. No footage of rea
 SCENE = {"width", "height", "fps", "shots": [{"seconds", "wall": [b, g, r],
           "people": [{"x", "y", "w", "to": [x, y], "skin", "shirt", "hair", "away": [from_s, to_s], "talks": true}],
           "box": {"from", "to"}}],                     # a square that moves: picture activity without a voice
-         "voice": [[start, end], ...], "bangs": [t, ...], "noise": -62, "clicks": false}
+         "voice": [[start, end], ...], "bangs": [t, ...], "noise": -62, "hum": 0.0}   # hum: amplitude of a 100 Hz tone
 x, y is the centre of the face, w its width, all in pixels; times inside a shot count from its start."""
 import json
 import subprocess
@@ -64,6 +64,7 @@ def sound(scene, seconds, rate=48000):
     t = np.arange(int(seconds * rate)) / rate
     rng = np.random.default_rng(3)
     out = rng.normal(0, 10 ** (scene.get("noise", -62) / 20), len(t))
+    out += scene.get("hum", 0) * np.sin(2 * np.pi * 100 * t)
     for a, b in scene.get("voice", []):
         inside = (t >= a) & (t < b)
         local = t[inside] - a

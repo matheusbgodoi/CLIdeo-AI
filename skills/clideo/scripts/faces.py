@@ -3,14 +3,14 @@ Is the speaker's face safe in this video? Samples a finished reel (or a take), f
 stretch where the main face is cut by the frame, sits under the platform's interface, or is covered by the captions.
 
   python faces.py VIDEO [--platform reels|tiktok|shorts|all|none] [--every 0.25] [--captions 920:1000|none]
-                  [--plan PLAN.json] [--ignore 12.5-15,40-42] [--layout auto|full] [--min-face 0.08]
-                  [--min-span 0.5] [--json OUT.json] [--sheet OUT.jpg]
+                  [--plan PLAN.json] [--ignore 12.5-15,40-42] [--min-face 0.08] [--min-span 0.5]
+                  [--json OUT.json] [--sheet OUT.jpg]
 
 Prints JSON. Exit 0: safe, or no face to check. Exit 1: at least one unsafe span, each with a suggested fix.
 
 What does not fail, on purpose (listed under "notes" where it matters):
 - frames without a face, faces narrower than --min-face of the frame width, and --ignore ranges;
-- a split layout: the whole face below the captions. Its eyes must still clear the bottom interface;
+- a split layout: the eyes below the captions. They must still clear the bottom interface;
 - something shorter than --min-span (a slide between two layouts);
 - a cutaway: a person who does not look like the main speaker, on screen for less than 3 s in total;
 - a second face beside the main one.
@@ -42,14 +42,14 @@ WORDS = {
 }
 
 
-def problems_of(face, platform, band, layout):
+def problems_of(face, platform, band):
     """What is wrong with one face, in 1080x1920 pixels: {problem: depth}, and whether it is a split layout."""
     x, y, w, h = face["box"]
     x1, y1 = x + w, y + h
     found = {"cut": max(-x - CUT_SHARE * w, -y - CUT_SHARE * h, x1 - 1080 - CUT_SHARE * w, y1 - 1920 - CUT_SHARE * h)}
     split = False
     if band:
-        split = layout == "auto" and y >= band[1] - UI_TOLERANCE
+        split = eye_point(face)[1] >= band[1] + UI_TOLERANCE
         if not split:
             found["captions"] = min(y1 - band[0] - CAPTION_TOLERANCE, band[1] - UI_TOLERANCE - y)
     if platform != "none":
@@ -117,11 +117,16 @@ def suggest(boxes, problems, area, platform):
         return {"text": "part of the face is outside the picture: crop the original take again "
                         f"(clideo reframe TAKE OUT.mp4 --platform {platform}) or lower the zoom here"}
     height, fit = punch_in([(x, y, w, h)], 1080, 1920, (1080, 1920), area, 2.0)
-    if fit == "tight" or (fit == "safe" and "captions" in problems):
-        room = (area["captions"] or area["bottom"]) - area["top"]
-        return {"scale": round(min(1.0, room * 1920 / h), 2),
-                "text": f"the face is {round(h)} px tall and {round(room * 1920)} px are free: show the take at "
-                        f"{min(1.0, room * 1920 / h):.2f}x its present size, move the captions, or use a split layout"}
+    if fit == "tight" or (fit == "safe" and area["captions"]):
+        top, bottom = area["top"] * 1920, (area["captions"] or area["bottom"]) * 1920
+        if h > bottom - top:
+            scale = (bottom - top) / h
+            return {"scale": round(scale, 2),
+                    "text": f"the face is {round(h)} px tall and {round(bottom - top)} px are free: show the take at "
+                            f"{scale:.2f}x its present size, move the captions, or use a split layout"}
+        down = round(float(np.clip(y, top, bottom - h)) - y)
+        return {"moveDown": down, "text": f"the take has to sit {abs(down)} px {'lower' if down > 0 else 'higher'} here; "
+                f"clideo reframe TAKE OUT.mp4 --platform {platform} does it, and adds room over the head when there is none"}
     cw = height * 9 / 16
     bottom = area["captions"] if fit == "above-captions" else area["bottom"]
     cy = float(np.clip(np.clip(y - 0.22 * height, *face_limits(y, y + h, height, area["top"], bottom)), 0, 1920 - height))
@@ -158,14 +163,14 @@ def check(det, opts, plan):
         shot = int(np.searchsorted(starts, sample["frame"], side="right")) - 1
         captions_on = band if talking is None or any(a <= t <= b for a, b in talking) else None
         big = scaled(face, sx, sy)
-        found, split = problems_of(big, platform, captions_on, opts.layout)
+        found, split = problems_of(big, platform, captions_on)
         if split and platform != "none" and big["box"][1] + big["box"][3] > ZONES[platform]["bottom"] + UI_TOLERANCE:
             briefs.append({"shot": shot, "time": t, "frame": sample["frame"], "kind": "split-chin",
                            "why": "split layout: the chin reaches the platform's text at the bottom, the eyes do not"})
         for other in sample["faces"]:
             area = other["box"][2] * other["box"][3]
             if other is not face and area >= SECOND_FACE * face["box"][2] * face["box"][3]:
-                bad, _ = problems_of(scaled(other, sx, sy), platform, captions_on, opts.layout)
+                bad, _ = problems_of(scaled(other, sx, sy), platform, captions_on)
                 if bad:
                     briefs.append({"shot": shot, "time": t, "frame": sample["frame"], "kind": "second-face",
                                    "why": f"another face is {WORDS[max(bad, key=bad.get)]}"})
@@ -295,8 +300,6 @@ def parse_args(argv=None):
     ap.add_argument("--plan", help="caption plan: gives the platform, the caption baseline and when captions are on screen")
     ap.add_argument("--every", type=float, default=0.25, help="seconds between samples; every source cut is sampled too")
     ap.add_argument("--ignore", type=ranges, default=[], help="deliberate exceptions, seconds: 12.5-15,40-42")
-    ap.add_argument("--layout", choices=["auto", "full"], default="auto",
-                    help="auto: a face wholly below the captions is a split layout; full: there is no split in this video")
     ap.add_argument("--min-face", type=float, default=0.08, help="ignore faces narrower than this share of the frame width")
     ap.add_argument("--min-span", type=float, default=0.5, help="shorter problems are notes, not failures (seconds)")
     ap.add_argument("--min-score", type=float, default=0.7, help="YuNet confidence threshold")
