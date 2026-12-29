@@ -39,7 +39,7 @@ Scope: viral short-form (`edit-intent.md`), not a compulsory template for ads or
 | 9 | A real turn can renew interest; choose a card/SFX only when it explains that turn. Do not manufacture a pivot or noise at a fixed fraction | ~40–55 % is a review heuristic | [H] Kallaway | edit plan, `retention` |
 | 10 | End ≤ 1.5 s after the last word; no end card, no "é isso, pessoal" | 1.5 s | [H] Hoyos | cutting, `retention` |
 | 11 | Loop: the last line or frame leads back into the first | — | [S] + [H] | edit plan, `retention` (similarity) |
-| 12 | Length 25–45 s for a talking head; over 60 s only when the retention graph holds | ~34 s | [H] Hoyos | edit plan, `retention` |
+| 12 | Length 25–45 s for a talking head with one idea (a list or a lesson: 45–90 s, cutting.md §3); over 60 s only when the retention graph holds | ~34 s | [H] Hoyos | edit plan, `retention` |
 | 13 | One "send moment": something specific and useful to forward ("manda pra quem…") | 1 | [P] Mosseri (sends) | script/edit plan, post caption |
 | 14 | Specific: numbers, names, a concrete scene in the script | — | [H] Precht | script |
 | 15 | Sound: leveled voice, bed under it, SFX only on meaningful events, ~≤ 1 per 2 s under speech | — | [P] TikTok + [H] | `sfx.md`, `audio.md` |
