@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { python } from "../skills/clideo/scripts/paths.mjs";
 import { blenderCandidates, cleanProfile, compArgs, encodeArgs, frameArgs, framePattern, hdriSource, parseArgs } from "../skills/clideo/scripts/blender.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -123,6 +124,25 @@ test("a premultiplied master is darkened by its alpha once and composites like t
     assert.ok(Math.abs(seen[1].mov[i] - c / 2) <= 3, `premultiplied ${seen[1].mov}`);
     assert.ok(Math.abs(seen[0].comp[i] - seen[1].comp[i]) <= 3, `composites differ: ${seen[0].comp} / ${seen[1].comp}`);
   });
+});
+
+test("flicker.py names the one frame that lost its texture, not the ones that move", (t) => {
+  const [cmd, ...pre] = python();
+  if (spawnSync(cmd, [...pre, "-c", "import cv2, numpy"]).status !== 0) return t.skip("no OpenCV in the CLIdeo venv");
+  const dir = mkdtempSync(join(TMP, "flicker-"));
+  const film = (name, broken) => {
+    // a patterned part slides across a transparent frame; in the broken film frame 13 shows it plain
+    const pattern = `if(${broken ? "eq(N,12)" : "0"},90,if(mod(floor((X-N*6)/9)+floor(Y/9),2),200,40))`;
+    const file = join(dir, name);
+    const made = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=270x480:r=30:d=0.8,format=rgba", "-vf", `geq=r='${pattern}':g='${pattern}':b='${pattern}':a='255*between(X-N*6,20,110)*between(Y,150,330)'`, "-c:v", "qtrle", file], { encoding: "utf8" });
+    assert.equal(made.status, 0, made.stderr);
+    return spawnSync(cmd, [...pre, join(ROOT, "skills/clideo/examples/blender-broll/flicker.py"), file], { encoding: "utf8" });
+  };
+  const good = film("good.mov", false), bad = film("bad.mov", true);
+  assert.equal(good.status, 0, good.stdout + good.stderr);
+  assert.match(good.stdout, /SUSPECT none/);
+  assert.equal(bad.status, 1, bad.stdout + bad.stderr);
+  assert.match(bad.stdout, /SUSPECT \[13\]/);
 });
 
 test("studies leave the user's Blender profile alone", () => {

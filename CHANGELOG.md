@@ -3,7 +3,9 @@
 ## Unreleased
 
 - Rebuild the 3D b-roll example "Meu servidor de IA local" with real products, modelled from photos and manuals: ZOTAC RTX 3090 Trinity, Ryzen 7 7800X3D, TUF Gaming A620M-Plus WiFi, FURY Beast RGB DDR5, NVMe SSD, EVGA SuperNOVA 1000 G6, DeepCool LE360, six PCYES Sangue Frio fans and a dual-chamber aquarium case. Every cable goes to its own header. The film now runs 22 seconds and ends with a power-on: current along the cables and tracks, sparks, LEDs that fill, moving air. The card lights where the real one does: the side bar and the emblem on the backplate. Its circuit board is measured on a teardown photo, down to the chip resistors, the print and the PCIe pairs (`trinity_pcb.json`).
-- Add `clash.py` (which parts pass through each other, on any frames of a Blender scene) and `finish.py` (lens glow that also reaches the alpha) to the b-roll examples, and `make_sfx.py`, the example's synthesised sound.
+- Add `clash.py` (which parts pass through each other, on any frames of a Blender scene) and `finish.py` (lens glow that also reaches the alpha) to the b-roll examples.
+- Add `flicker.py`, which finds one-frame render faults in a finished film, and use it on the example: two frames had lost the motherboard's small parts.
+- Score the example with ElevenLabs effects: `sfx-cues.json` holds the prompts and `mix_sfx.py` the placement and the mix.
 - `clideo blender encode` writes and tags BT.709. Transparent masters were converted as BT.601 without a tag, so reds and greens shifted in HD players and editors.
 - Add `--premultiplied` to `clideo blender encode` and `comp`, for editors and players on a Mac: Apple's decoder reads alpha as premultiplied, and straight masters showed glaring halos round glows there.
 - Add two sections to `blender-broll.md`: modelling a real product from photos, and light, glass and energy inside a transparent render.

@@ -66,8 +66,9 @@ Blender; the studio HDRI comes from Poly Haven (CC0).
 <p align="center"><sub>With sound: <a href="../videos/blender-broll-with-sound.mp4">blender-broll-with-sound.mp4</a> (22 s, 660 frames, 34 minutes on an RTX 3090 and a MacBook M5 together). The master is transparent; the backdrop here is only for the preview.</sub></p>
 
 The example is a real build, modelled from photos and manuals: every connector, cable and label sits where it does on the
-product. Two small tools come with it. `clash.py` lists parts that pass through each other on any frame, and `finish.py`
-adds a lens glow that also reaches the transparency. Product names and marks belong to their owners.
+product. Three small tools come with it. `clash.py` lists parts that pass through each other on any frame, and `finish.py`
+adds a lens glow that also reaches the transparency; `flicker.py` finds single frames that rendered wrong. The sound is
+made with ElevenLabs effects. Product names and marks belong to their owners.
 
 ```bash
 clideo blender probe                                                   # Blender version and the GPU Cycles will use

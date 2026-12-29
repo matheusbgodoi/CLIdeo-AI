@@ -7,10 +7,10 @@ How to make one: [`references/blender-broll.md`](../../references/blender-broll.
 | `starter.py` | Minimal scene following the contract: a block enters with ease and whizz, holds and turns; the approved lights and render settings. Copy it to start a new scene. |
 | `clash.py` | Which parts pass through each other, on any frames of a scene (BVH triangle overlap). Exit code 1 on an undeclared overlap. |
 | `finish.py` | Lens glow for a transparent render: the halo of an LED reaches the alpha too, so it lies over the footage. |
+| `flicker.py` | One-frame render faults in a finished film (a part or a texture that failed to load). Exit code 1 when a frame is suspect. |
 | `servidor-ia-local/pcbuild.py` | **"Meu servidor de IA local"**, second edition (2026-12-28): a real gaming PC, part by part. |
 | `servidor-ia-local/trinity_pcb.json` | The graphics card's circuit board as measurements (hundredths of a millimetre): 1,146 chip parts, 987 pads, 271 copper dots, the printed outlines, 240 track pieces and 14 PCIe pairs. The scene reads it from its own folder. |
-| `servidor-ia-local/make_sfx.py` | Its synthesised sound: five stems and a master, all original (NumPy, SciPy, soundfile). |
-| `servidor-ia-local/audio-plan.json` | The recorded layer on top: SFX from the user's own library on the same picture events (`clideo mix`). |
+| `servidor-ia-local/sfx-cues.json`, `mix_sfx.py` | Its sound: the 15 ElevenLabs prompts, and the script that places them on the picture and mixes them. |
 
 ## "Meu servidor de IA local" (22 s, 660 frames at 30 fps)
 
@@ -44,11 +44,12 @@ clideo blender render pcbuild.py prev/ --preview --frames 45,108,178,340,396,500
 blender -b prev/.job/pcbuild-preview.blend --python ../clash.py -- 300-478:4           # nothing passes through anything
 clideo blender render pcbuild.py frames/                                               # the full render
 ~/.cache/clideo/venv/bin/python ../finish.py frames/ glow/                             # the CLIdeo venv has NumPy and OpenCV
-uv run --with numpy --with scipy --with soundfile python make_sfx.py                    # stems/ and sfx_master.wav
-clideo blender encode glow/ overlay.mov --audio sfx_master.wav                         # transparent master (add --premultiplied for a Mac editor)
-clideo blender comp take.mp4 overlay.mov comp.mov --at 3 --audio sfx_master.wav        # over the take
+clideo sfx gen --cues sfx-cues.json --out-dir sfx/ --dry-run                            # then without --dry-run: paid, ElevenLabs credits
+uv run --with numpy --with scipy --with soundfile --with pyloudnorm python mix_sfx.py sfx/ sfx.wav
+clideo blender encode glow/ overlay.mov --audio sfx.wav                         # transparent master (add --premultiplied for a Mac editor)
+clideo blender comp take.mp4 overlay.mov comp.mov --at 3 --audio sfx.wav        # over the take
 clideo finalize comp.mov final.mp4
 ```
 
-The `sfx` ids of `audio-plan.json` are entries of the user's own catalogue (sfx.md): change them to yours, or use the
-synthesised track alone.
+The generated sounds are not in the repository: a new generation differs from the one in the film, so listen and set the
+levels again. `../flicker.py overlay.mov` checks the finished master.
