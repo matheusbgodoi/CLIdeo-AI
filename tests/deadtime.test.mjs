@@ -87,7 +87,7 @@ test("a long quiet stretch with movement keeps its busiest part", { skip }, () =
 });
 
 test("the rough cut is frame-exact, in sync, without clicks, with chapters and short candidates", { skip }, () => {
-  // sentences of 4 s with pauses, a new set every 66 s, and a mains hum: joined without a crossfade it steps by up to 0.012
+  // sentences of 4 s with pauses, a new set every 66 s, and a low hum: joined without a crossfade it steps by up to 0.012
   const voice = Array.from({ length: 30 }, (_, i) => [2 + i * 6.5, 6 + i * 6.5 - (i % 3) * 0.3]);
   const scene = { width: 160, height: 90, fps: 25, noise: -80, hum: 0.006, voice, shots: [
     { seconds: 66, people: [person] }, { seconds: 66, wall: [40, 40, 200], people: [person] }, { seconds: 68, wall: [200, 180, 40], people: [person] }] };
