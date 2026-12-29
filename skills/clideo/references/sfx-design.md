@@ -65,7 +65,7 @@ sound plus its tail, a riser lasts exactly the build.
 
 ## 5. Takes and cost
 `takes: 2` for hero sounds, 1 for the rest (heuristic). With several takes `sfx gen` keeps the cleanest by measurement.
-Cost: 40 credits per second with a set duration (official), shared with narration on the same plan; always
+Cost: 40 credits per second with a set duration (official; measured on a Starter plan on 2026-12-28: 10 per second, 832 credits for 83.2 s, so the dry run is an upper bound there and the balance is the truth), shared with narration on the same plan; always
 `--dry-run` the sheet first and report the credits spent in the hand-off.
 
 ## 6. Checking each sound (the command measures; the agent decides)
