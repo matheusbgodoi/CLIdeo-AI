@@ -5,8 +5,9 @@
  *   clideo blender probe
  *   clideo blender render SCENE.py OUT_DIR [--hdri FILE|polyhaven:NAME[@1k|2k|4k|8k]] [--preview]
  *                         [--frames 1-540|20,60,175] [--resume]
- *   clideo blender encode FRAMES_DIR OUT.mov [--fps 30] [--audio FILE]
+ *   clideo blender encode FRAMES_DIR OUT.mov [--fps 30] [--audio FILE] [--premultiplied]
  *   clideo blender comp   BACKGROUND OVERLAY OUT [--at S] [--fps 30] [--audio FILE] [--keep-audio] [--crf 16]
+ *                         [--premultiplied]
  *
  * Scene contract (references/blender-broll.md §2): the scene script builds and animates everything from code and
  * saves a .blend:  blender -b --factory-startup --python SCENE.py -- HDRI.exr OUT.blend [--preview]
@@ -94,27 +95,36 @@ export function framePattern(dir) {
 }
 
 /** ffmpeg arguments: RGBA frames → ProRes 4444 with alpha (10-bit), optional audio. */
-export function encodeArgs({ frames, out, fps = 30, audio }) {
+export function encodeArgs({ frames, out, fps = 30, audio, premultiplied, platform = process.platform }) {
   const { pattern, start } = framePattern(frames);
+  const apple = premultiplied && platform === "darwin";
   return [
     "-v", "error", "-y",
     "-framerate", String(fps), "-start_number", String(start), "-i", pattern,
     ...(audio ? ["-i", audio] : []),
     "-map", "0:v", ...(audio ? ["-map", "1:a", "-c:a", "pcm_s16le", "-shortest"] : []),
-    "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0",
+    // ffmpeg turns RGB into BT.601 unless told otherwise; HD players and editors read BT.709 and every colour shifts
+    ...(premultiplied
+      ? ["-vf", `format=gbrap16le,premultiply=inplace=1,scale=out_color_matrix=bt709:out_range=tv,format=${apple ? "ayuv64le" : "yuva444p10le"}`]
+      : ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuva444p10le"]),
+    // macOS only reports an alpha channel in ProRes files written by Apple's own encoder
+    ...(apple ? ["-c:v", "prores_videotoolbox", "-profile:v", "4444", "-allow_sw", "1"] : ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0"]),
+    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
     out,
   ];
 }
 
 /** ffmpeg arguments: the overlay (frames folder or alpha video) over a background from --at, sized to it. */
-export function compArgs({ background, overlay, out, at = 0, fps = 30, width, height, audio, keepAudio, crf = 16, overlayIsFrames }) {
+export function compArgs({ background, overlay, out, at = 0, fps = 30, width, height, audio, keepAudio, crf = 16, overlayIsFrames, premultiplied }) {
   const inputs = ["-ss", String(at), "-i", background];
   if (overlayIsFrames) {
     const { pattern, start } = framePattern(overlay);
     inputs.push("-framerate", String(fps), "-start_number", String(start), "-i", pattern);
   } else inputs.push("-i", overlay);
   if (audio) inputs.push("-i", audio);
-  const graph = [`[1:v]scale=${width}:${height}[o]`, `[0:v][o]overlay=0:0:shortest=1,format=yuv420p[v]`];
+  // back to straight colour in RGB: ffmpeg's own premultiplied overlay darkens limited-range YUV
+  const straighten = premultiplied ? ",format=gbrap16le,unpremultiply=inplace=1,scale=out_color_matrix=bt709:out_range=tv,format=yuva444p10le" : "";
+  const graph = [`[1:v]scale=${width}:${height}${overlayIsFrames ? ":out_color_matrix=bt709:out_range=tv" : ""}${straighten}[o]`, `[0:v][o]overlay=0:0:shortest=1,format=yuv420p[v]`];
   const map = ["-map", "[v]"];
   if (keepAudio && audio) {
     graph.push(`[0:a][2:a]amix=inputs=2:normalize=0:duration=first[a]`);
@@ -231,26 +241,26 @@ function alphaRange(file, frame) {
 }
 
 function encode(frames, out, opts) {
-  if (!frames || !out) throw new Error("usage: clideo blender encode FRAMES_DIR OUT.mov [--fps 30] [--audio FILE]");
+  if (!frames || !out) throw new Error("usage: clideo blender encode FRAMES_DIR OUT.mov [--fps 30] [--audio FILE] [--premultiplied]");
   const info = framePattern(resolve(frames));
   if (!info.contiguous) throw new Error(`frames in ${frames} have gaps (a preview?): render the full range first`);
-  must(sh("ffmpeg", encodeArgs({ frames: resolve(frames), out: resolve(out), fps: opts.fps || 30, audio: opts.audio && resolve(opts.audio) })), "encode");
+  must(sh("ffmpeg", encodeArgs({ frames: resolve(frames), out: resolve(out), fps: opts.fps || 30, audio: opts.audio && resolve(opts.audio), premultiplied: opts.premultiplied })), "encode");
   const mid = Math.floor(info.count / 2);
   const a = alphaRange(resolve(out), mid);
-  console.log(`${out}: ${info.count} frames, ProRes 4444 + alpha${opts.audio ? " + audio" : ""}`);
+  console.log(`${out}: ${info.count} frames, ProRes 4444 + ${opts.premultiplied ? "premultiplied " : ""}alpha${opts.audio ? " + audio" : ""}`);
   const verdict = !a ? "" : a.min < a.max ? "ok" : a.max === 0 ? "fully transparent (nothing in this frame?)" : "fully opaque: is film_transparent on?";
   console.log(a ? `alpha (frame ${mid}): min ${a.min}, max ${a.max} — ${verdict}` : "alpha: not measured");
 }
 
 function comp(background, overlay, out, opts) {
-  if (!background || !overlay || !out) throw new Error("usage: clideo blender comp BACKGROUND OVERLAY OUT [--at S] [--audio FILE] [--keep-audio]");
+  if (!background || !overlay || !out) throw new Error("usage: clideo blender comp BACKGROUND OVERLAY OUT [--at S] [--audio FILE] [--keep-audio] [--premultiplied]");
   const p = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", resolve(background)]);
   const [width, height] = clean(must(p, "ffprobe").stdout).split(",").map(Number);
   if (!existsSync(overlay)) throw new Error(`overlay not found: ${overlay}`);
   const overlayIsFrames = statSync(overlay).isDirectory();
   must(sh("ffmpeg", compArgs({
     background: resolve(background), overlay: resolve(overlay), out: resolve(out), at: opts.at || 0, fps: opts.fps || 30,
-    width, height, audio: opts.audio && resolve(opts.audio), keepAudio: opts["keep-audio"], crf: opts.crf || 16, overlayIsFrames,
+    width, height, audio: opts.audio && resolve(opts.audio), keepAudio: opts["keep-audio"], crf: opts.crf || 16, overlayIsFrames, premultiplied: opts.premultiplied,
   })), "comp");
   console.log(`${out}: overlay over ${basename(background)} from ${opts.at || 0} s, ${width}×${height}; next: clideo finalize`);
 }
@@ -258,7 +268,7 @@ function comp(background, overlay, out, opts) {
 export function parseArgs(argv) {
   const pos = [];
   const opts = {};
-  const flags = new Set(["preview", "resume", "keep-audio"]);
+  const flags = new Set(["preview", "resume", "keep-audio", "premultiplied"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (!a.startsWith("--")) pos.push(a);

@@ -60,10 +60,14 @@ renders on the best GPU of the machine it runs on (NVIDIA OptiX/CUDA, AMD HIP, A
 Blender; the studio HDRI comes from Poly Haven (CC0).
 
 <p align="center">
-  <img src="../images/blender-broll.gif" width="260" alt="A three-fan graphics card explodes into its layers, the camera closes on the memory chips, then a PC assembles part by part in a glass case and turns">
+  <img src="../images/blender-broll.gif" width="260" alt="An RTX 3090 explodes into its layers, the camera closes on the GPU die, a PC assembles cable by cable in a glass case, powers on and turns">
 </p>
-<p align="center"><img src="../images/blender-broll-strip.jpg" width="760" alt="Seven frames of the 3D b-roll over the speaker's take"></p>
-<p align="center"><sub>Over the take, with sound: <a href="../videos/blender-broll-with-sound.mp4">blender-broll-with-sound.mp4</a> (18 s, 540 frames; 35 min on an RTX 3090).</sub></p>
+<p align="center"><img src="../images/blender-broll-strip.jpg" width="760" alt="Eight frames of the 3D b-roll, from the graphics card to the running PC"></p>
+<p align="center"><sub>With sound: <a href="../videos/blender-broll-with-sound.mp4">blender-broll-with-sound.mp4</a> (22 s, 660 frames, 34 minutes on an RTX 3090 and a MacBook M5 together). The master is transparent; the backdrop here is only for the preview.</sub></p>
+
+The example is a real build, modelled from photos and manuals: every connector, cable and label sits where it does on the
+product. Two small tools come with it. `clash.py` lists parts that pass through each other on any frame, and `finish.py`
+adds a lens glow that also reaches the transparency. Product names and marks belong to their owners.
 
 ```bash
 clideo blender probe                                                   # Blender version and the GPU Cycles will use
@@ -73,7 +77,7 @@ clideo blender encode frames/ overlay.mov --audio sfx.wav             # ProRes 4
 clideo blender comp take.mp4 overlay.mov comp.mov --at 3 --audio sfx.wav && clideo finalize comp.mov final.mp4
 ```
 Start from [`examples/blender-broll/`](../../skills/clideo/examples/blender-broll/README.md): a starter scene and the
-approved "servidor de IA local" build.
+"servidor de IA local" build.
 
 ## LUTs: log conversion and looks
 
