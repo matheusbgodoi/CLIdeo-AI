@@ -9,6 +9,10 @@
  *   npx github:matheusbgodoi/CLIdeo-AI install        skill -> ~/.agents/skills + Claude Code/Codex links
  *   clideo style setup-three | layers | three | anime | pastel | curves | bake | vfx   isolated stylized studies
  *   clideo studio MODE | plan | queue | sheet | audit | stem | sample   production guides and checks
+ *   clideo score check SCORE.json | render SCORE.json OUT_DIR [--bank DIR] | master IN.wav OUT.wav | measure FILE
+ *   clideo score bank list | show NAME | fetch NAMES | index FOLDER NAME ARTICULATION KIND   recorded instruments (CC0)
+ *   clideo lips WORDS.json OUT.json [--audio dry.wav] [--fps 24] [--lang pt|en]   word times to mouth shapes per frame
+ *   clideo lips check LIPS.json | apply FILE.blend OBJECT LIPS.json OUT.blend [--map MAP.json]
  *   clideo setup [--engine DIR] [--from-old DIR]   engine workspace + fonts + Python venv + tsc
  *   clideo doctor [--for plan|render|transcribe|mix] [--json]   read-only dependency preflight
  *   clideo plan --words W --spec S --out P [--media M]   caption plan from word timestamps
@@ -62,6 +66,7 @@ import { ENGINE, python as clideoPython } from "./paths.mjs";
 import { notice, update, version } from "./update.mjs";
 import { style } from "./style.mjs";
 import { studio } from "./studio.mjs";
+import { lips } from "./lips.mjs";
 import { doctor } from "./doctor.mjs";
 import { render } from "./render.mjs";
 import { native } from "./hyperframes.mjs";
@@ -162,6 +167,11 @@ const commands = {
     try { studio(rest); }
     catch (error) { console.error(error.message); process.exitCode = 1; }
   },
+  score: () => run(python[0], [...python.slice(1), join(skillDir, "score", "score.py"), ...rest]),
+  lips: () => {
+    try { lips(rest); }
+    catch (error) { console.error(`lips: ${error.message}`); process.exitCode = 1; }
+  },
   install,
   uninstall,
   doctor: () => { process.exitCode = doctor(rest); },
@@ -206,6 +216,6 @@ const commands = {
 if (!["doctor", "studio", "style"].includes(command)) notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <style|studio|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|hyperframes|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <style|studio|score|lips|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|hyperframes|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

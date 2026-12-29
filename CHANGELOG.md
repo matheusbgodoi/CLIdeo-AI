@@ -7,6 +7,10 @@
 - Rewrite the solver behind `clideo style hair-motion` as position based strands in small steps. It cannot add energy, so hair no longer trembles at rest. `--metre` sets how many scene units make one metre, so gravity is right for the size of the head. The groom settles before frame 1. The report adds `sag`, `jerk` and `headDegreesPerSecond`.
 - Rewrite the hair and motion parts of `character-from-art`: how to grow a haircut that covers the head from every side, hang jewellery and time a head turn, with a table of faults and their causes.
 - `short-request.md` asks for real points of attachment and for gravity and timing at the real size of the thing.
+- Add `clideo score`: original music from a score written by hand as JSON. It fetches recorded instruments (43 from VSCO 2 CE and VCSL, CC0, or your own), measures their pitch, onset, steady part and loudness, and plays them with phrases, real attacks and releases, joined slurs, alternate takes and shared timing. Chosen beats land exactly on seconds. Every player has a seat in one room. It writes 24-bit stems that add up to the mix sample by sample, a master and a report with the balance of every section.
+- Add `clideo score master` and `clideo score measure`: small tonal moves, mono bass, light glue, a true-peak limiter and measurements that agree with FFmpeg. The master stays quieter than its target rather than crush the peaks, and says so.
+- Add `clideo lips`: word times become mouth shapes for every frame, by rule for Brazilian Portuguese and approximately for English, with ARKit names and nine 2D drawings. p, b and m always close; the check fails when one does not. `clideo lips apply` keys the shape keys of a face in a copy of the .blend.
+- Rewrite `studio-score.md` and `studio-sampler.md` around the tools, add `score-format.md`, add lip sync to `studio-voice.md`, and ship an original example piece, `examples/score/`.
 
 ## 0.29.0 — 2026-12-28
 

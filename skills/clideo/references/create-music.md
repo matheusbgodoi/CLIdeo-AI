@@ -4,7 +4,7 @@
 - Sources in order: the user's licensed track · a local generator (ACE-Step 1.5, MIT per its model card) through
   `clideo create music` on this machine or a GPU host over ssh (`--host gpu-box [--wsl]`; `--install` sets it up only
   when the user asks; one AI on the GPU at a time — it aborts on a busy GPU) · a provider the user pays for. Commercial music on Instagram may be
-  muted. Choose a cleared replacement before delivery. See studio-score.md for original sample-based scoring.
+  muted. Choose a cleared replacement before delivery. For music written for this film and played by recorded instruments, with stems and a hit on the second you choose, use `clideo score` (studio-score.md).
 - `clideo create music --prompt "…" --duration <film + 6> --bpm 112 --seeds 11 22 33 --out music/ [--host …]`.
 - Prompt with genre, mood, BPM, instruments, "instrumental, no vocals, ad music"; ask for ~6 s MORE than the film:
   generators often end early (sources.md). Several seeds; the user picks by ear.

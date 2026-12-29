@@ -1,14 +1,31 @@
-# Playing licensed samples
+# Recorded instruments · find, measure, play
 
-The production approach below is a set of techniques. The bundled sampler is a smaller instrument for timed parts. It never downloads a bank, extracts music from references or invents missing samples.
+`clideo score` (`studio-score.md`) does everything on this page by itself. Read on to add instruments of your own, to judge a recording, or to repair a phrase by hand.
 
-## Prepare a bank
+## The catalogue
+```bash
+clideo score bank list                       # 43 instruments: strings, winds, brass, keys, mallets, percussion
+clideo score bank show clarinet              # range, force layers, takes, drum strokes
+clideo score bank fetch flute,harp,shaker    # only these; a render also fetches what it misses
+clideo score bank index ~/Reeds reed sus held   # your own recordings
+```
+All 43 come from VSCO 2 Community Edition and VCSL by Versilian Studios, CC0, at pinned commits. They go to `~/.cache/clideo/instruments/NAME` with the licence beside them, 2 to 180 MB each. Delete a folder to free the space. They need no credit; a thank-you to the players is good manners.
 
-Keep the high-resolution original. Index instrument, articulation, player, take, pitch in Hz, velocity layer, microphone, onset, steady region, release, loop boundaries and license. Measure the fundamental from the steady region and compare to the intended key. Octave names vary across packages. Find the audible attack in a waveform **and** by ear. Remove DC and clicks in a working copy. Match room and noise floor across dynamics without erasing the difference between soft and loud. Compare neighboring notes for timbre jumps.
+**Your own recordings.** One folder per articulation, WAV or FLAC, one note per file, the note in the name: `Reed_A4_v2_rr1.wav` (`v1`, `v2` or `p`, `f` for force, `rr` for takes). KIND is `held` (blown, bowed), `struck` (plucked, keys, mallets, short notes) or `drum` (no note; other words in the name become the stroke). Record every third or fourth semitone, two forces, two takes, dry, close, one second of silence before. Clear the rights of anything you did not record. Another library needs its licence read first: many "free" samples may not be redistributed or used in a paid film.
 
-## Run one part
+## What is measured
+Names disagree about octaves (in one library C3 is middle C, in another C4), so each fundamental is measured and a folder votes. A file named after the key beside its own is found too. Also stored: audible onset, the beat inside a slow attack, steady part, release, loudness as the ear weighs it, wander of the pitch and distance to the noise. Levels between takes differ by up to 40 dB; the player evens them out, then plays the written force. On the whole catalogue, notes in the middle of each range land within a few cents; the lowest tuba and piano notes, tremolo and scoops of brass players measure up to 20 to 45 cents away and are left as recorded.
 
-Use a music cue with zero attack in the timeline (studio-clock.md). Example data below describes an isolated synthetic test tone. Replace it with original material. Times are integer samples at 48000 Hz. Keep bank WAVs under the score folder. Use mono or stereo PCM16. Supply a fresh destination.
+## How it plays
+- **Choice.** Nearest pitch and force, at most 5 semitones while another recording is nearer, alternate takes, never the recording just heard when there is another.
+- **Bow, breath, reed.** A tongued note keeps its real attack, a phrase its real release. Slurred notes join inside the steady parts of two recordings, 30 ms for wind and 55 ms for bows, at the point where the waves agree. A long note goes back inside its steady part at a matching wave.
+- **Force** sets loudness (about 16 dB from pp to ff) and colour together. Notes in a phrase rise a little to its middle; a long tone blooms and gives way.
+- **Strings and keys** are damped at the end of the note, at the bar, or ring. The same string struck again stops itself.
+- **Time.** All players share one slow drift, each has a small lean, drums keep one habit per step. Everything closes up on a hit.
+- **Room.** Direct sound from the seat, its own wall reflections up to the second order, one tail for everybody that is synthesised or yours.
+
+## By hand
+For a single timed part on a film clock there is also `clideo studio sample timeline.json score.json part.wav` (`studio-clock.md`): PCM16 WAVs under the score folder, positions in samples at 48000 Hz.
 
 ```json
 {
@@ -16,15 +33,8 @@ Use a music cue with zero attack in the timeline (studio-clock.md). Example data
   "notes":[{"part":"reed-soft","cue":"breath","offset":120,"hz":222,"velocity":0.4,"length":9600,"release":960,"db":-12}]
 }
 ```
+Set the cue kind to music. `offset` shifts the audible attack from the cue, `velocity` picks the layer, `db` the level. It does not loop, join or place anything in a room. Notes outside the timeline, tails that are too short and clipping sums fail.
 
-`clideo studio sample timeline.json score.json reed-stem.wav` uses NumPy and PyAV. The output has the full timeline length. Set cue kind to music and ID to breath for this example. Offset shifts the audible target relative to that cue, preserving microtiming. The player chooses the closest velocity layer in 0..1, then the nearest pitch within an octave. Ties use bank order. Velocity selects timbre, db sets level. The player resamples to pitch, compensates the scaled attack, sustains for length, then applies a cosine-squared release. It caches repeated transpositions. Use close pitches to avoid formant shifts. Samples are limited to 30 seconds. Out-of-bounds notes, insufficient tails and clipping sums fail.
+**Repair** inside a rendered score: change the bar and render again with the same seed. The recordings chosen before the change stay the same only for the other parts, so compare the whole part. To keep an approved take, cut the new stem in at a rest and crossfade, then check that samples outside the seam are identical.
 
-## Detailed performance beyond the bundled player
-
-- **Wind and bowed lines.** Mark breath, slur, tongued re-entry and bow reversal. Keep the real first attack and last release. For legato join two steady regions near matching waveform phase, listen for beating in mono, and shape the dynamic over the phrase. Use matched dynamic recordings to change brightness with force.
-- **Keys and plucked strings.** Choose the actual string and force. Damp the previous note on that string with a short release as the next starts. Preserve sympathetic ring on free strings. Alternate recorded takes deliberately for repetitions.
-- **Percussion.** From authorized isolated performances measure tempo and grid phase, then onset offset and strength per subdivision. Separate low skin, mid attack and jingles when finding events. Transfer the measured offsets to the new tempo in order. Independent random jitter loses the player's phrasing.
-- **Space.** Give every player a position relative to the same microphone pair. Set initial delay and early reflections by distance, then feed a shared licensed room impulse. Avoid adding a second room to wet samples. Print dry, early and late returns independently. Check the last return across picture cuts.
-- **Repair.** Replace a bad cue within a bounded interval. Align phase, crossfade matched ambience, carry the previous room tail and verify that samples outside the allowed change window stayed identical before mastering. Save a listening excerpt around each seam.
-
-The CLI handles timed sample playback. Legato joins, room modelling, orchestration and the final performance remain authored steps.
+**Groove from life.** From a cleared solo performance measure the tempo, then onset and strength per subdivision. Put the strengths in the pattern (`X`, `x`, `o`) and use `swing` for the lean. Random jitter does not sound like a person.

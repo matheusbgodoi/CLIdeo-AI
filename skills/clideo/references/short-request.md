@@ -29,6 +29,8 @@ Then write one sentence each for: what the viewer must feel, the one image they 
 | "Edit this" with a talking take | `studio-edit.md`, `viral-split.md` (the default look), then `workflow.md` stage by stage. `captions.md`, `layouts.md` and `qa.md` when their stage starts |
 | A real object, device or place as b-roll | `blender-broll.md`, `sfx-design.md` when the picture is locked |
 | A drawn or typographic insert | `studio-asset.md`, then the one style it picks |
+| Original music for something, or on its own | `studio-score.md`, `score-format.md` |
+| A mouth that has to speak a recording | `studio-voice.md` |
 | An ad or launch | `studio-create.md`, `create.md` |
 | Only an idea or a script | `studio-brief.md` |
 
