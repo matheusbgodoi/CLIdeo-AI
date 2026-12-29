@@ -100,6 +100,12 @@ Read `sag`, `settled`, `jerk` and `headDegreesPerSecond` in report.json, then **
 | Collar raised on the chest instead of the nape | sign of an axis assumed | print the axis, look at the back view after every change |
 | Earring invisible in profile | turned to one camera | a leaf faces half way between front and side |
 
+## Speed
+
+- Look at eight close-ups of 800 px before any film: ears, behind both ears, nape, crown. Faults found in a finished film cost a whole render.
+- Render one heavy scene at a time. Two hair scenes of 13 GB each pushed a Mac into swap: 36 s a frame instead of 8 s. Check free memory and disk first.
+- Change one part, rebuild only what depends on it, run the gates by script. Keep the script with the character.
+
 ## Last look
 
 Beside the picture at the same size, then: eyes and lids at 50 degrees both ways, under the chin, parting, crown from above, behind both ears, lobe and hook, nape, collar all the way round. Compare left with right at mirrored angles. The reviewer sees a moving 360, not one flattering frame.
