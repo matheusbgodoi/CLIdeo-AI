@@ -83,6 +83,7 @@ for (const d of keepDirs) {
   if (d === "fonts") { for (const f of readdirSync(join(keep, d))) if (f.endsWith(".woff2")) cpSync(join(keep, d, f), join(target, d, f)); }
   else { rmSync(join(target, d), { recursive: true, force: true }); cpSync(join(keep, d), join(target, d), { recursive: true }); }
 }
+if (keep) rmSync(keep, { recursive: true, force: true }); // only here, once everything is back in place
 for (const [f, body] of ownFiles) {
   mkdirSync(dirname(join(target, f)), { recursive: true });
   writeFileSync(join(target, f), body);
