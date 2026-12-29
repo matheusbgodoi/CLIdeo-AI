@@ -45,7 +45,7 @@ Duration (sources conflict — choose by goal and say which):
 7. **Lip sync**: audio and video share every in/out. After a speed change, caption/overlay time = t / speed factor [H].
 8. **J/L cuts**: only when the picture cuts to B-roll/overlay (single camera) — J: next audio ~0.5 s early; L: current audio ~0.5 s past the cut; hard cuts at topic changes [H].
 9. **Jump-cut mitigation**: alternate scale per block 1.00× / 1.10–1.20× centred on the face — `SpeakerStage` does it at render time (a zoom change on a cut point; layouts.md §4), so nothing is baked into the cut. Never the same scale on both sides of a cut [H]. Or hide the jump with an overlay/B-roll cutaway anchored to block edges (an overlay ending 8 frames early flashes the face for 0.27 s) [PM].
-10. **Reframing**: 16:9 → 9:16 by tracking the face (measure it per segment, layouts.md §3); verify the face stays in frame and downgrade to 4:5 honestly if it does not [H].
+10. **Reframing**: 16:9 → 9:16 by tracking the face (measure it per segment, layouts.md §3); `clideo reframe` does it, across cuts, and `clideo faces` verifies it; downgrade to 4:5 honestly if it cannot hold [H].
 
 ## 5. Pacing
 
@@ -64,9 +64,28 @@ All caption and overlay times live on the **post-cut timeline**. After cutting, 
 | Engine | When | Notes |
 |---|---|---|
 | personal-media MCP (`edit_guide` first, then `edit_plan` → `edit_build_sequence` → `edit_render_final`, or `edit_autocut`) | Optional local MCP (on the author's machine); Premiere XML hand-off | Most rigorous cut-point rules; on any error surface it — never install fallbacks |
+| `clideo deadtime --render` | Long recordings, or a first pass on any take | finds and cuts the waiting by itself (§8) |
 | `clideo silences` + FFmpeg re-encode | Portable path | −35 dB / 0.5 s / 0.08 s padding defaults; add afades |
 
 Hand-off note after cutting [PM]: block table (in/out in s and frames), unused takes with reasons, what the footage is missing, 2–3 optional extra cuts with their cost.
+
+## 8. Long recordings: `clideo deadtime`
+
+An hour with ten good minutes needs no hand work: `clideo deadtime REC.mp4 decisions.json --lang pt --render rough.mov`. With words already made, use `--words words.json` instead of `--lang`. Without either it works from sound and picture alone.
+
+A silence is not dead by itself: somebody may be showing something. Every 0.1 s gets a score from three signals, and only stretches where they agree go. All numbers are heuristics [H], checked on synthetic recordings (`tests/deadtime.test.mjs`), not yet tuned on hours of real footage.
+
+| Signal | Weight | How it is measured |
+|---|---|---|
+| quiet | 0.45 | below a level between this recording's own room noise and voice (−50 to −28 dB). Not used, with a warning, when music or noise leaves less than 12 dB between them |
+| still picture | 0.30 | change in the busiest of 60 tiles, five times a second, against the movement there is while talking: a person is never still |
+| no words | 0.25 | words count only where there is sound: transcribers stretch a word over the silence next to it |
+
+- **Cut**: score ≥ 0.76 for at least 1.2 s (`--min`), leaving 0.25 s after a sound and 0.15 s before the next (`--pad`), so a pause becomes a breath of about 0.4 s. Before the first and after the last words everything goes. Edges sit on the quietest 10 ms nearby and on whole frames.
+- **Kept**: breaths under 1.2 s; quiet moments with more movement than while talking; a loud sound that is not a word (laughter, a clap) with 0.8 s before and 1.2 s after. A quiet stretch over 30 s with movement keeps its busiest 30 s (`--max-quiet`, 0 keeps all: use it for a silent demonstration).
+- **`decisions.json`**: `blocks` (kept ranges in source seconds, the same shape as `clideo silences`), `cuts` with score and reason, `kept` and why, `chapters`, `shorts` (whole phrases, 20 to 60 s, ranked by dense speech, reactions, picture changes, a question or number at the start, a finished last sentence), `warnings`. `decisions.words.json` has the words on the new timeline: `clideo plan --words decisions.words.json --media rough.mov`.
+- **`--render`**: frame-exact re-encode, a 20 ms crossfade of the room sound at every join, chapters in the file (from 2 minutes on; at least three, 10 s or longer, YouTube's own rule). `.mov` keeps the voice as 24-bit PCM for the mix.
+- It removes waiting, nothing else. False starts, repeats and weak arguments are still an editor's choice: work through §2 and §3 on the rough cut.
 
 ## Lines lifted from long takes (Graffiti Cut reel, 2026-11-11) [practice]
 - Keep the word's own decay: ~0.25 s after the measured out-point with a fade; a short tail (≤ 0.07 s) only where the

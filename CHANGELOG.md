@@ -7,6 +7,10 @@
 - Rewrite the solver behind `clideo style hair-motion` as position based strands in small steps. It cannot add energy, so hair no longer trembles at rest. `--metre` sets how many scene units make one metre, so gravity is right for the size of the head. The groom settles before frame 1. The report adds `sag`, `jerk` and `headDegreesPerSecond`.
 - Rewrite the hair and motion parts of `character-from-art`: how to grow a haircut that covers the head from every side, hang jewellery and time a head turn, with a table of faults and their causes.
 - `short-request.md` asks for real points of attachment and for gravity and timing at the real size of the thing.
+- The face always stays in the safe zone. `clideo reframe` now finds the cuts in the source and starts a new framing at each one, keeps the same person across them, and holds still when a face is lost for a moment. It punches in only when the whole face, not just the eye line, needs it to clear the platform's interface and the captions, and adds room above a take that has none over the head (`--no-fill` turns that off). It also follows a face in a take that is already vertical. New options: `--platform`, `--captions`, `--max-zoom`, `--bridge`, `--no-cuts`, `--subject left|right`; `--zoom` is `auto` by default (`--zoom 1` is the old behaviour).
+- Add `clideo faces VIDEO`: finds the faces in any finished video and fails, with a contact sheet and a suggested fix, when the main one is cut by the frame, under the interface of Reels, TikTok or Shorts, or behind the captions. Required before delivery in `qa.md`. Split layouts, tiny faces, slides and short cutaways do not fail.
+- `clideo check` reads an optional `stage` (geometry and segments) and names the zooms that would push the face out of the safe zone, before anything is rendered.
+- Add `clideo deadtime`: takes the waiting out of a long recording without a review step. It cuts only where the sound is quiet, the picture is still and nobody speaks, explains each cut, lists chapters and short candidates, moves the words to the new timeline and renders the rough cut with crossfaded sound.
 
 ## 0.29.0 — 2026-12-28
 

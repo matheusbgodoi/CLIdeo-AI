@@ -39,6 +39,7 @@ const SEGMENTS: StageSegment[] = [
   { fromMs: 51550, mode: "full", zoom: 1.32 },                          // CTA close-up
 ];
 ```
+- Give the same objects to the plan, so that the framing is checked before the render: `"stage": {"geometry": GEO, "segments": SEGMENTS}` in `spec.json` passes through to `plan.json`, and `clideo check` fails on a segment whose zoom puts the forehead under the top bar or the chin behind the captions, with the largest zoom that fits. The composition can read `props.stage` instead of repeating the numbers. `"faceException": "why"` on a segment leaves it out on purpose.
 - Mode changes ease (cubic in-out) over `transitionMs`; the panel slides down from the top edge and back up on exit. Pair each with a whoosh (audio.md).
 - **Hide jump cuts**: put a mode change exactly on a cut point; where a cut falls inside a mode, change the zoom there (hard punch 1.00→1.07 in split, 1.15↔1.25 in full).
 - A new panel inside a continuous split enters with a 0.35 s rise + fade (`enter: "rise"`), or `enter: "cut"` when the panel brings its own transition (flash).

@@ -205,6 +205,13 @@ def check(det, opts, plan):
         for run in group([b for b in briefs if b["kind"] == kind], spacing):
             notes.append({"kind": kind, "start": round(run[0]["time"], 2), "end": round(run[-1]["time"] + spacing, 2),
                           "why": run[0]["why"], "worst": {"time": round(run[0]["time"], 2), "frame": run[0]["frame"]}})
+    for first, last in shots:
+        inside = [(s["frame"] / fps, f is not None) for s, f in zip(det["samples"], chosen) if first <= s["frame"] < last]
+        if 0.3 <= np.mean([ok for _, ok in inside] or [0]) < 1:
+            for run in group([{"shot": 0, "time": t} for t, ok in inside if not ok], spacing):
+                if run[-1]["time"] - run[0]["time"] >= 1.0:
+                    notes.append({"kind": "lost", "start": round(run[0]["time"], 2), "end": round(run[-1]["time"] + spacing, 2),
+                                  "why": "no face found here in a shot that has one: turned away, covered, or outside the picture. Look at it"})
     if tiny:
         notes.append({"kind": "tiny", "why": f"{tiny} samples with a face narrower than {opts.min_face:g} of the frame were not checked"})
     notes.sort(key=lambda n: n.get("start", -1))

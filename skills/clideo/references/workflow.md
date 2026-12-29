@@ -19,7 +19,8 @@ Stages, in order. **Gates are internal checkpoints** for a requested finished vi
 ## 0. Preflight
 - Resolve intent and constraints (`edit-intent.md`): explicit request > profile > video type/platform. For a new viral short, plan a complementary headline and faithful spoken captions; persist `editingIntent`, `hookStrategy` and `openingHook` as documented in `dual-hook.md`. Ads, long-form and caption-only work do not inherit viral pacing automatically.
 - Run `clideo doctor --for plan|render|transcribe|mix --json` for the next stage (choose one workflow; add `--media` for planning with media duration, `--transcriber mlx` for that backend). Resolve only reported missing dependencies. First installation uses `clideo setup`; refresh engine sources with `clideo setup --skip-pip` only when an engine update is needed and the shared workspace is safe to modify. Ordinary preflight does not rewrite engine sources.
-- A horizontal (16:9) take for a vertical reel: `clideo reframe` first (reframe.md), before cutting. Audible room noise: `clideo denoise` before the voice chain (denoise.md). A reference video from the user: `clideo analyze` and read its report before planning (analyze.md).
+- A long recording (a class, a live, a screen session, anything where minutes of nothing separate the good parts): `clideo deadtime REC decisions.json --lang pt --render rough.mov` first. It needs no review, and its chapters and short candidates say where to work (cutting.md §8). Continue with `rough.mov` as the take.
+- A horizontal (16:9) take for a vertical reel, or a vertical one whose face leaves the safe zone: `clideo reframe` first (reframe.md), before cutting. Audible room noise: `clideo denoise` before the voice chain (denoise.md). A reference video from the user: `clideo analyze` and read its report before planning (analyze.md).
 - Probe the take: `ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of json <take>`. Note rotation, fps, audio.
 - If the take already has burned captions or a watermark, stop and say so (captions would collide).
 
@@ -51,6 +52,7 @@ Write it in the user's language and go on to the cut. Stop here only when the us
 - Re-transcribe the cut (it also verifies the edit) → `words_cut.json`. Any clipped word or false start → back to stage 3.
 - Map the approved caption spec onto `words_cut.json` indices → `spec.json` (captions.md §2; `language` required).
 - `clideo plan --words words_cut.json --spec spec.json --out plan.json --media ../assets/cut_video.mp4`
+- With a stage, put its measured geometry and segments in the spec as `stage` (layouts.md §4): the check then also fails when a zoom would push the face under the interface or behind the captions, before anything is rendered.
 - `clideo check plan.json` must print `OK`; fix warnings about delayed cards, one-word cards and languages without connector lists.
 
 ## 5. Assets (broll.md, audio.md)
@@ -68,6 +70,7 @@ For an approved motion selection, write its spec from the **cut** transcript, `c
 ## 7. Audio, deliver, QA → Gate 2 (audio.md, qa.md)
 - `clideo mix audio-plan.json mix.wav`.
 - Mux: `ffmpeg -i video-muted.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s24le muxed.mov` → `clideo finalize muxed.mov final.mp4` (−14 LUFS, TP −1.5 target so AAC stays ≤ −1, H.264 yuv420p, AAC 256k, faststart). For verified H.264 yuv420p picture add `--copy-video` to keep the existing video stream.
+- `clideo faces final.mp4 --plan plan.json --sheet review/faces.jpg` must exit 0 when a person is on camera (qa.md). Fix the framing and render again until it does.
 - Re-transcribe `final.mp4` and diff against `words_cut.json`; measure loudness; contact sheet into `review/`.
 - Deliver one finished mix to the requested location in the user’s language. Include the result, evidence and limitations from SKILL.md.
 
