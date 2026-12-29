@@ -207,6 +207,9 @@ For every video, designed and never pasted on. **Say:** *"Add the sound effects 
 <p align="center"><img src="docs/images/sound-on-frames.jpg" alt="Seven frames of the PC film joined by lines to their sounds on a spectrogram and a waveform, with the loudness of the file before and after mastering below"></p>
 <p align="center"><sub>Measured on the finished <a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4">PC film</a>. The five hits marked "attack" start within 4 ms of their planned time, and one frame lasts 33 ms.</sub></p>
 
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/original-score.mp4"><img src="docs/images/original-score.jpg" alt="The notes of an original piece in coloured bars, one row for each of twelve instruments, with the peak marked at 18.5 seconds"></a></p>
+<p align="center"><sub><b><a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/original-score.mp4">▶ Listen to "Paper Boats"</a></b>, 34 seconds of original music. Twelve recorded instruments play a score the agent wrote, and the peak lands exactly on second 18.5. <a href="skills/clideo/examples/score/score.json">The score</a> is in the repository, and one command plays it again.</sub></p>
+
 | Step | How it is made |
 |---|---|
 | **Voice** | Room noise and hum come down gently, breaths and phrase levels are evened out. Clipped camera audio is repaired first |
@@ -218,7 +221,7 @@ For every video, designed and never pasted on. **Say:** *"Add the sound effects 
 
 **For sound effects we recommend [ElevenLabs](https://elevenlabs.io).** Every effect in the film above came from it. The agent writes the prompts, generates takes, keeps the cleanest one, trims it to its attack and places it. You need your own ElevenLabs key, and each sound costs credits, so the agent shows the estimate first. The free ways are your own sound library, which CLIdeo indexes and searches, and a small set of whooshes, impacts and pops made on your machine.
 
-**Listen:** [PC film](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4) · [painted story, 21 cues](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/sfx-on-animation.mp4) · [app motion on the beat](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/morph-ui-mono.mp4) · [typewriter](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/typewriter-with-sound.mp4) · [page in 3D](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/screen3d-with-sound.mp4) (each one opens in your browser)
+**Listen:** [original music](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/original-score.mp4) · [PC film](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4) · [painted story, 21 cues](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/sfx-on-animation.mp4) · [app motion on the beat](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/morph-ui-mono.mp4) · [typewriter](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/typewriter-with-sound.mp4) · [page in 3D](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/screen3d-with-sound.mp4) (each one opens in your browser)
 
 <details>
 <summary>Commands, one shared clock, and before and after noise reduction</summary>

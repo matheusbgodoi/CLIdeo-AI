@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 /**
  * Rebuild the README's small gallery pictures and its explained figures from material already in this repository:
- *   node scripts/build_readme_figures.mjs [tiles|follow-face|safe-zones|sound|log ...] [--out DIR] [--chrome PATH]
+ *   node scripts/build_readme_figures.mjs [tiles|follow-face|safe-zones|sound|music|log ...] [--out DIR] [--chrome PATH]
  *
  * tiles        crops of the guides' pictures and videos, all 16:9 (the PC is square)
  * follow-face  an original drawn take, reframed by `clideo reframe`
  * safe-zones   the areas of lib/safeZones.ts around the same drawn presenter
  * sound        measurements of the PC film, before and after `clideo finalize`
+ * music        the example score played, drawn from its own notes: a picture and a video with sound
  * log          renders encoded as S-Log3, converted by `clideo lut apply` (needs your own LUT catalogue with
  *              the looks Neutro, Venice and ArriBlue for sony-slog3)
  * Needs FFmpeg, `clideo setup` and the font Inter. Blender is not used.
  */
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -110,6 +111,17 @@ const jobs = {
     for (const t of ["0.74", "4.50", "7.70", "14.14", "15.70", "16.01", "17.40"]) ffmpeg("-ss", t, "-i", film, "-frames:v", "1", join(work, `f_${t}.png`));
     await shoot("sound.html", join(work, "sound.png"), 1600, 1000);
     jpg(join(work, "sound.png"), "sound-on-frames.jpg");
+  },
+  async music() {
+    const piece = join(work, "piece");
+    clideo("score", "render", "skills/clideo/examples/score/score.json", piece);
+    for (const name of ["notes.json", "report.json"]) copyFileSync(join(piece, name), join(work, name));
+    page("music.html");
+    const { seconds, hits } = JSON.parse(readFileSync(join(piece, "report.json")));
+    const frames = join(work, "music");
+    await shoot("music.html", frames, 1280, 720, Math.round(seconds * 30));
+    ffmpeg("-framerate", "30", "-i", join(frames, "%04d.png"), "-i", join(piece, "master.wav"), "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "22", "-preset", "slow", "-tune", "animation", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-t", String(seconds), "-movflags", "+faststart", join(VIDEOS, "original-score.mp4"));
+    jpg(join(frames, `${String(Math.round((hits[0].second + 1.6) * 30)).padStart(4, "0")}.png`), "original-score.jpg");
   },
   async log() {
     page("log.html");

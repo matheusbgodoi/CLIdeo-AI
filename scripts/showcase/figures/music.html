@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf8><style>*{margin:0}body{width:1280px;height:720px;background:#0d1117;overflow:hidden}canvas{display:block}</style><body><canvas id=c width=1280 height=720></canvas><script>
+// Every bar is a note of the finished piece, read from the notes.json and report.json of `clideo score render`.
+const g=c.getContext('2d'),W=1280,H=720,FPS=30,L=168,R=1248,TOP=132,BOTTOM=676;
+const ROWS=[['flute',74,'#ff8a3d'],['clarinet',60,'#ffb066'],['glockenspiel',34,'#ffe08a'],['harp',82,'#f778ba'],['violins',62,'#79c0ff'],['violas',34,'#58a6ff'],['cellos',46,'#3f7fd8'],['bass',36,'#7c8cf0'],['timpani',18,'#7ee0a8'],['shaker',18,'#56b98a'],['tambourine',18,'#56b98a'],['cymbal',18,'#56b98a']];
+const LABEL={water:'Water',alone:'Flute leads',turned:'Clarinet answers',together:'All together',memory:'Memory'};
+let notes,report,end,X;
+window.ready=(async()=>{[notes,report]=await Promise.all(['notes.json','report.json'].map(async f=>(await fetch(f)).json()));end=report.seconds;X=t=>L+t/end*(R-L);
+let y=TOP;const free=(BOTTOM-TOP-ROWS.reduce((a,r)=>a+r[1],0))/(ROWS.length-1);
+for(const r of ROWS){r.y=y;y+=r[1]+free;const n=notes[r[0]],p=n.map(q=>q.midi).filter(Number.isFinite);r.low=Math.min(...p);r.high=Math.max(...p);}
+await document.fonts.ready;window.draw(0);})();
+const mix=(hex,a)=>hex+Math.round(a*255).toString(16).padStart(2,'0');
+window.draw=i=>{const t=i/FPS;g.clearRect(0,0,W,H);g.fillStyle='#0d1117';g.fillRect(0,0,W,H);
+g.fillStyle='#e6edf3';g.font='700 30px Inter';g.fillText(report.title,32,50);g.fillStyle='#8b949e';g.font='500 18px Inter';g.fillText('Written as a score, played by recorded instruments, mixed and mastered by CLIdeo',32,78);
+const S=Object.entries(report.sections);S.forEach(([k,s],j)=>{const e=S[j+1]?.[1]??end,on=t>=s&&t<e;g.fillStyle=j%2?'#0d1117':'#12181f';g.fillRect(X(s),98,X(e)-X(s),BOTTOM-90);g.fillStyle=on?'#ffffff':'#8b949e';g.font=(on?700:500)+' 15px Inter';g.fillText(LABEL[k]??k,X(s)+8,118);});
+const hit=report.hits[0].second;g.strokeStyle='#ff8a3d';g.lineWidth=2;g.setLineDash([5,6]);g.beginPath();g.moveTo(X(hit),98);g.lineTo(X(hit),BOTTOM+10);g.stroke();g.setLineDash([]);g.fillStyle='#ff8a3d';g.font='600 15px Inter';g.fillText(`the peak lands at ${hit} s`,X(hit)+8,BOTTOM+28);
+for(const [name,h,col,] of ROWS){const r=ROWS.find(q=>q[0]===name),n=notes[name],live=n.some(q=>t>=q.second&&t<q.second+Math.max(q.seconds??0,.18));
+g.fillStyle=live?'#ffffff':'#8b949e';g.font=(live?650:500)+' 16px Inter';g.textAlign='right';g.fillText(name[0].toUpperCase()+name.slice(1),L-14,r.y+h/2+6);g.textAlign='left';
+const thick=h<24?h-6:Math.max(5,Math.min(9,h/9));
+for(const q of n){const span=r.high-r.low,k=span>0?(q.midi-r.low)/span:.5,x=X(q.second),w=Math.max(4,Math.min(q.seconds??.1,h<24?.1:99)/end*(R-L)-1),yy=r.y+(h-thick)*(1-k),since=t-q.second,len=Math.max(q.seconds??0,.18);
+let a=t>=q.second?.62:.3;if(since>=0&&since<len+.35){const glow=since<len?1:1-(since-len)/.35;a=.62+.38*glow;g.shadowColor=col;g.shadowBlur=16*glow;}
+g.fillStyle=mix(col,a*(.55+.45*Math.min(1,(q.force??.5)*1.4)));g.beginPath();g.roundRect(x,yy,w,thick,Math.min(thick/2,3));g.fill();g.shadowBlur=0;}}
+g.fillStyle='#ffffff';g.fillRect(X(t)-1,98,2,BOTTOM-88);};
+</script>
