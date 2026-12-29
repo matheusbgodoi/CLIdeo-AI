@@ -1,5 +1,7 @@
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanProfile, findBlender } from "./blender.mjs";
@@ -32,7 +34,9 @@ const usage = `clideo style setup-three | layers OUT | three JSON OUT | anime JS
   | angles FILE.blend SUBJECT OUT [--close A,B] [--size N]
   | hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z] [--metre UNITS]
   | hair-check FILE.blend HAIR[,HAIR] OUT --head MESH [--attach A,B] [--scalp GROUP] [--frames 1,12] [--cut layered]
-  | pairs ART.png RENDER.png OUT [GRID]`;
+  | pairs ART.png RENDER.png OUT [GRID]
+  | views REFS RENDERS OUT [LIMIT]
+  | scan VIDEO|FOLDER OUT [preview|reduced|medium|full]`;
 
 function run(command, args, out, env = process.env) {
   const verbose = !out || process.env.CLIDEO_STYLE_VERBOSE === "1";
@@ -105,6 +109,34 @@ function frames(spec, count) {
   return spec;
 }
 
+/** A turntable video or a folder of pictures becomes a rough textured model plus the camera of every picture. macOS, on the machine. */
+function scan(input, out, detail = "medium", ...rest) {
+  if (!input || !out || rest.length || !["preview", "reduced", "medium", "full"].includes(detail)) throw new Error(usage);
+  if (process.platform !== "darwin") throw new Error("scan uses Apple's photogrammetry: macOS only");
+  if (!existsSync(input)) throw new Error("Nothing at " + input);
+  const folder = fresh(out);
+  const source = join(root, "scan.swift");
+  const tool = join(homedir(), ".cache", "clideo", "bin", "scan-" + createHash("sha256").update(readFileSync(source)).digest("hex").slice(0, 12));
+  mkdirSync(folder, { recursive: true });
+  if (!existsSync(tool)) {
+    mkdirSync(join(tool, ".."), { recursive: true });
+    run("swiftc", ["-O", source, "-o", tool], undefined, { ...process.env, CLANG_MODULE_CACHE_PATH: join(homedir(), ".cache", "clideo", "swift") });
+    if (process.exitCode) return;
+  }
+  let pictures = resolve(input);
+  if (statSync(pictures).isFile()) {
+    pictures = join(folder, "frames");
+    mkdirSync(pictures);
+    run("ffmpeg", ["-v", "error", "-i", resolve(input), join(pictures, "%04d.png")]);
+    if (process.exitCode) return;
+  }
+  // The library writes long warnings of its own; keep them unless something fails.
+  const result = spawnSync(tool, [pictures, folder, detail], { encoding: "utf8", maxBuffer: 64 << 20 });
+  process.exitCode = result.status ?? 1;
+  if (process.exitCode) return console.error((result.stderr || result.stdout || String(result.error)).split("\n").filter((l) => l.startsWith("SCAN")).join("\n") || result.stderr?.slice(-1200));
+  console.log(readFileSync(join(folder, "report.json"), "utf8"));
+}
+
 /** The approved picture and the render, cut into the same tiles and enlarged side by side: colour, edges and gaps show here. */
 function pairs(art, render, out, grid = "3", ...rest) {
   if (!art || !render || !out || rest.length || !/^[2-6]$/.test(grid)) throw new Error(usage);
@@ -142,6 +174,13 @@ export function style([mode, ...args]) {
     return blender(savedScene(file), script, [subject, fresh(out), ...tail], resolve(out));
   }
   if (mode === "pairs") return pairs(...args);
+  if (mode === "views") {
+    const [refs, renders, out, ...limit] = args;
+    if (!refs || !renders || !out || limit.length > 1 || (limit.length && !(+limit[0] > 0 && +limit[0] <= 1))) throw new Error(usage);
+    const [cmd, ...opts] = python();
+    return run(cmd, [...opts, join(root, "views.py"), resolve(refs), resolve(renders), fresh(out), ...limit]);
+  }
+  if (mode === "scan") return scan(...args);
   if (mode === "hygiene") {
     const [file, name, copy, ...rest] = args;
     if (!/^\w+$/.test(name ?? "") || rest.length || (copy && !copy.endsWith(".blend"))) throw new Error(usage);

@@ -17,7 +17,10 @@ clideo style voronoi OUT [FRAMES] [paint|plain]
 clideo style character OUT [FRAMES] [final|clay]
 clideo style angles FILE.blend SUBJECT OUT [--close A,B] [--size N]        # ten sides and close-ups on one sheet
 clideo style hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z] [--metre UNITS]
-clideo style hair-check FILE.blend HAIR[,HAIR] OUT --head MESH [--attach A,B] [--scalp GROUP] [--frames 1,12]
+clideo style hair-check FILE.blend HAIR[,HAIR] OUT --head MESH [--attach A,B] [--scalp GROUP] [--frames 1,12] [--cut layered]
+clideo style pairs ART.png RENDER.png OUT [GRID]            # the same tiles side by side, enlarged
+clideo style views REFS RENDERS OUT [LIMIT]                 # outlines compared from every side
+clideo style scan VIDEO|FOLDER OUT [preview|reduced|medium|full]   # macOS: a turn becomes a rough model and its cameras
 clideo style organic OUT [FRAMES] [alive|still]
 clideo style brushes OUT [512|1024|2048|4096]           # seamless diffuse and normal strokes
 clideo style paint-normals FILE.blend OBJECT OUT [--size 2048] [--stroke 0.055] [--density 1] [--seed N] [--normal-only] [--for-animation]

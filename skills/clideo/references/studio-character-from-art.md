@@ -2,9 +2,32 @@
 
 Use it when a drawing or generated picture **is** the brief: same face, same haircut, now from every side and in motion. For looks and shader groups read studio-character.md. Everything below comes from one production test (Blender 5.2.2, M5, December 2026) unless it names a source. Numbers assume a head about 5 units high. Scale them.
 
+## The goal and the gate
+
+The model is a clone of its reference: proportions, anatomy, hair, skin, cloth, light and expression, from every side. A picture that looks good from the front is not a result. **Show nothing before these pass:**
+
+| Gate | Command | Passes when |
+|---|---|---|
+| Outline from six sides | `clideo style views refs/ renders/ OUT` | every view overlaps 93 percent or more, and red (missing) and blue (too much) have a reason |
+| Detail, side by side | `clideo style pairs ART.png RENDER.png OUT 4` | you looked at **every** tile: colour, edges, gaps, thickness, pattern |
+| Hair and attachments | `clideo style hair-check ...` | no fault, or `--cut layered` with a reason |
+| Movement | `hair-motion` report, then the film at speed | see Motion |
+
+## Step 0: one subject, seen from everywhere
+
+Separate pictures of "the same" character disagree: here the front had loose hair and the back had it tied. Models built on that are wrong before they start. Make the reference set in this order, with an image model that edits from a picture (tested: Nano Banana 3 and Omni Flash in Google Flow, December 2026):
+
+1. **Anchor.** The approved picture. Settle the design now, in words a hairdresser would use: is the hair tied or loose, where is it gathered, where does it go? Edit the anchor until every answer is visible.
+2. **Six views in one picture.** One wide sheet: front, three-quarter, profile, back, other profile, other three-quarter; "the same girl standing still like a statue, only the camera moves", neutral face, even light, plain grey. Describe hidden parts (nape, back of the collar, under the braid). One picture agrees with itself.
+3. **A full turn as video.** Start from a full front view on a **plain** background, whole head and sleeves in frame. A vignette makes the camera turn back half way, and a crop loses the top of the head. Give the back view as the last frame and make the two halves apart if a full turn fails. It settles what the sheet gets wrong: here one profile hid the braid.
+4. **Scan it.** `clideo style scan turn.mp4 OUT` (macOS, local, under a minute) returns a rough textured model and the camera of each picture. Use it for depth: volume of the hair, path of the braid, neck, shoulders. It is too coarse to be the model. Generated turns are not perfectly even: solved angles drifted up to 25 degrees here, so take **angles** from the sheet and **shape** from the scan.
+5. **Contradictions.** List them, decide by majority of views, tell the user which one you followed.
+
+Stop when a service refuses requests as unusual activity. Do not look for a way round it.
+
 ## Order. Do not start a step before the last one holds from every side
 
-1. **One picture decides.** Never rebuild from a separately generated turnaround sheet: it draws another face and another haircut. Make edits of the approved picture itself, such as a hairless twin, and check that both overlay with no offset.
+1. **Measure before modelling.** On the sheet, one unit is the head from hair top to chin. Read positions as numbers: ears, collar at the nape, hem of the sleeves inside and outside, width of the hair at ear height, start and end of the braid. The body stands under the head: check its offset in the front **and** the side view.
 2. **Mesh from that picture, in its own camera.** An image-to-3D model that keeps pixel alignment (tested: Pixal3D in ComfyUI, local) gives a mesh that projects onto the picture. Generate twice: the picture for hair and clothes, the hairless twin for the head, the head from its own closer crop. Read the licence of the weights before commercial use.
 3. **Seat the parts.** Two such meshes agree in the picture and stand at different depths. `art_camera.seat` slides one along the lens rays until the bare faces meet. Here the hair stood 0.77 units in front of the skull, invisible from the front, a trench from the side.
 4. **Head.** Keep the generator's own eyelids. Fit a sphere to the visible eye surface (residual here 0.003), cut that ball out of the head, seat a real eyeball of the same radius. Lid margins are a clean ring of quads around the opening, about 0.04 to 0.05 thick. Iron facets with a signed distance plus fairing, not with subdivision.
@@ -26,13 +49,15 @@ Use it when a drawing or generated picture **is** the brief: same face, same hai
 7. **Locks last, large to small.** Broad waves, small clumps, fine clumps, single hairs, a few flyaways. Vary the length inside every lock. Thin strands with a crisp highlight; a flat emission or thick strands look like plastic.
 8. **Let it hang** under real gravity until it rests, then compare with the picture.
 
+**Tied hair** is one flow that ends in the braid: crown, over the ear, down behind it, across the nape to the gathering point, all roots included. Nothing hangs free. It moves with the head, only the braid is a rope.
+
 ```sh
 clideo style hair-check shot.blend CURV_Hair,CURV_Fringe OUT --head Head --attach Earring_L,Earring_R
 ```
 
-It fails when strands do not start on the head, when part of the scalp is bare, or when something that hangs on the head is loose or drifts. Run it before the first picture is shown and on the moving file.
+It fails when strands do not start on the head, when part of the scalp is bare, when hair lies so flat on one side that it looks shaved (under 65 percent of its usual depth), or when something that hangs on the head is loose or drifts. Run it before the first picture is shown and on the moving file.
 
-- Colour strands from inside the lock. Samples near its edge pick up skin.
+- **Never read a hair's colour from the pixel under it.** At the edge of a brow or lock that pixel is skin: the brows glowed orange. One dark tone per part, varied per hair, finer and sparser at the edges, a tinted skin below.
 - [Groom notes](https://jesusfc.net/blog/digidouble-groom-feedback) on working from silhouette to flyaways.
 
 ## Ears and earrings
@@ -62,6 +87,18 @@ clideo style hair-motion shot.blend CURV_Name_Hair OUT all --head CTL_Head --col
 | The whole head of hair lags | Roots near the skull must follow the head rigidly |
 
 Read `sag`, `settled`, `jerk` and `headDegreesPerSecond` in report.json, then **watch it at speed**: a turn with a stop, a turn back, a nod. Blender 5.2 has its own experimental [Hair Dynamics](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html).
+
+## Faults already made here
+
+| Seen by the user | Cause | Now caught by |
+|---|---|---|
+| "The hair is patched and moves" | hair cut from a generated mesh, gravity guessed | `hair-check`, `--metre` |
+| "Shaved above the ear" | strands present but flat; no layer falling from the crown | depth in `hair-check` |
+| "Orange eyebrows" | colour sampled at the edge | `pairs` |
+| Skin between ear and hair, plank-like lock, braid with twice the turns, blunt tips | only the front was compared | `pairs` at 4 by 4 |
+| Bell-shaped hair, wrong back, purple shoulder, no sleeve border | one picture used as the whole truth | `views`, step 0 |
+| Collar raised on the chest instead of the nape | sign of an axis assumed | print the axis, look at the back view after every change |
+| Earring invisible in profile | turned to one camera | a leaf faces half way between front and side |
 
 ## Last look
 

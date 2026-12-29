@@ -63,7 +63,7 @@ Go through the list and either do it or drop it on purpose.
 2. **Show early.** Post those stills with one line on what comes next; go on without waiting unless a choice is truly theirs.
 3. **Give an honest time**, counted from a measured frame, and a new one when the scope changes.
 4. **Judge it as a critic**: cover the notes and name the three weakest things in the piece. Fix them. Stop when the next fix would not be seen at phone size. For sound, use a model that hears audio and compare versions blind; never sign off a sound by its levels alone.
-5. **Check the finished file**, not the project: every frame (`qa.md`; `clideo faces` for anyone on camera; `flicker.py` for any film and `clash.py` for 3D, both in `examples/blender-broll/`; `clideo style hair-check` for a character), the joins, sync, peaks, alpha in the target player.
+5. **Check the finished file**, not the project: every frame (`qa.md`; `clideo faces` for anyone on camera; `flicker.py` for any film and `clash.py` for 3D, both in `examples/blender-broll/`; for a character `clideo style views`, `pairs` and `hair-check` against a reference set that agrees from every side, step 0 of `studio-character-from-art.md`), the joins, sync, peaks, alpha in the target player.
 6. **Deliver short**: the links to open, what was checked, what was not, what is approximate. Offer the next step in one line.
 
 When the user corrects something, repair the cause, look for the same fault everywhere else, and save the preference in their profile so the next short request already includes it.
