@@ -47,3 +47,29 @@ bpy.ops.wm.save_as_mainfile(filepath=str(root / "broken.blend"))
   writeFileSync(checks, "{}");
   assert.notEqual(audit("stable.blend").status, 0);
 });
+
+test("clash.py names two parts that cross, forgives a declared seat and stays quiet when they are apart", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "clideo-clash-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const script = join(dir, "build.py");
+  writeFileSync(script, `import bpy, json, sys
+from pathlib import Path
+root = Path(sys.argv[-1])
+a = bpy.data.objects["Cube"]; a.name = "tube"; a["part"] = "COOLER"
+b = a.copy(); b.data = a.data.copy(); b.name = "stick"; b["part"] = "RAM"
+bpy.context.scene.collection.objects.link(b)
+for frame, x in ((1, 5), (2, 1.5)):
+    b.location.x = x; b.keyframe_insert("location", frame=frame)
+bpy.ops.wm.save_as_mainfile(filepath=str(root / "scene.blend"))
+bpy.context.scene["clash_seats"] = json.dumps([["tube", "stick"]])
+bpy.ops.wm.save_as_mainfile(filepath=str(root / "seated.blend"))
+`);
+  const run = (...args) => spawnSync(findBlender(), ["-b", ...args], { env: cleanProfile(), encoding: "utf8" });
+  assert.equal(run("--factory-startup", "--python-exit-code", "1", "-P", script, "--", dir).status, 0);
+  const clash = (scene, frames) => run(join(dir, scene), "-P", "skills/clideo/examples/blender-broll/clash.py", "--", frames);
+  assert.equal(clash("scene.blend", "1").status, 0);
+  const hit = clash("scene.blend", "1-2");
+  assert.equal(hit.status, 1);
+  assert.match(hit.stdout, /CLASH COOLER \/ RAM: tube through stick, frames 2-2/);
+  assert.equal(clash("seated.blend", "1-2").status, 0);
+});

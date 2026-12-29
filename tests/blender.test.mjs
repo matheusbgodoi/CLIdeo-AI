@@ -91,6 +91,40 @@ test("comp arguments: frames folder input, mixed audio, no audio", () => {
   assert.ok(b.join(" ").includes("[1:v]scale=10:20[o]"));
 });
 
+test("the transparent master keeps its colours in an HD player", () => {
+  const dir = mkdtempSync(join(TMP, "colour-"));
+  const ff = (args, opts = {}) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], opts);
+  assert.equal(ff(["-f", "lavfi", "-i", "color=c=0xE01020:s=64x64,format=rgba", "-frames:v", "1", join(dir, "f_0001.png")]).status, 0);
+  const mov = join(dir, "red.mov");
+  assert.equal(spawnSync("ffmpeg", encodeArgs({ frames: dir, out: mov })).status, 0);
+  const tags = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=color_space,color_transfer,color_primaries", "-of", "csv=p=0", mov], { encoding: "utf8" });
+  assert.equal(tags.stdout.trim(), "bt709,bt709,bt709");
+  const px = ff(["-i", mov, "-vf", "scale=in_color_matrix=bt709,format=rgb24", "-frames:v", "1", "-f", "rawvideo", "-"]).stdout;
+  [0xe0, 0x10, 0x20].forEach((want, i) => assert.ok(Math.abs(px[i] - want) <= 2, `channel ${i}: ${px[i]} instead of ${want}`));
+});
+
+test("a premultiplied master is darkened by its alpha once and composites like the straight one", () => {
+  const dir = mkdtempSync(join(TMP, "premul-"));
+  const ff = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args]);
+  assert.equal(ff(["-f", "lavfi", "-i", "color=c=0xC08040:s=64x64,format=rgba,colorchannelmixer=aa=0.5", "-frames:v", "1", join(dir, "f_0001.png")]).status, 0);
+  const bg = join(dir, "bg.mp4");
+  assert.equal(ff(["-f", "lavfi", "-i", "color=c=black:s=64x64:r=30:d=0.2", "-c:v", "libx264", "-pix_fmt", "yuv420p", bg]).status, 0);
+  const pixel = (file) => [...ff(["-i", file, "-vf", "scale=in_color_matrix=bt709,format=rgb24", "-frames:v", "1", "-f", "rawvideo", "-"]).stdout.subarray(0, 3)];
+  const seen = [false, true].map((premultiplied) => {
+    const mov = join(dir, `${premultiplied}.mov`), comp = join(dir, `${premultiplied}.mp4`);
+    const enc = spawnSync("ffmpeg", encodeArgs({ frames: dir, out: mov, premultiplied }), { encoding: "utf8" });
+    assert.equal(enc.status, 0, enc.stderr);
+    const over = spawnSync("ffmpeg", compArgs({ background: bg, overlay: mov, out: comp, width: 64, height: 64, premultiplied }), { encoding: "utf8" });
+    assert.equal(over.status, 0, over.stderr);
+    return { mov: pixel(mov), comp: pixel(comp) };
+  });
+  [0xc0, 0x80, 0x40].forEach((c, i) => {
+    assert.ok(Math.abs(seen[0].mov[i] - c) <= 3, `straight ${seen[0].mov}`);
+    assert.ok(Math.abs(seen[1].mov[i] - c / 2) <= 3, `premultiplied ${seen[1].mov}`);
+    assert.ok(Math.abs(seen[0].comp[i] - seen[1].comp[i]) <= 3, `composites differ: ${seen[0].comp} / ${seen[1].comp}`);
+  });
+});
+
 test("studies leave the user's Blender profile alone", () => {
   // In 5.2 read_factory_settings turns extensions off and deletes their Python packages
   const own = ["stylized", "scripts", "examples", "templates"].map((d) => join(ROOT, "skills/clideo", d));
