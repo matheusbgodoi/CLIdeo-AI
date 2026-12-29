@@ -45,7 +45,9 @@
  *   clideo create TOOL [args...]                   create mode (references/create.md): align, retime, extend_music,
  *              frames, finish, qc, eleven_web
  *   clideo denoise IN OUT [--engine deepfilter|rnnoise] [--strength 12]   AI voice noise reduction
- *   clideo reframe IN OUT.mp4 [--aspect 9:16] [--zoom Z]          face-tracking 16:9 → vertical
+ *   clideo reframe IN OUT.mp4 [--platform reels] [--zoom auto]    vertical crop that follows the face and keeps it safe
+ *   clideo faces VIDEO [--platform reels|tiktok|shorts|all] [--sheet OUT.jpg]   is the face in the safe zone? exit 1 when not
+ *   clideo deadtime VIDEO OUT.json [--words W | --lang pt] [--render OUT.mp4]   long recording → rough cut, chapters, shorts
  *   clideo reverse start|frames|events|ink|check|render|compare ...   native reference reconstruction
  *   clideo analyze VIDEO OUTDIR                                   measured breakdown of a reference video
  *   clideo dub prepare|voice|words|mix ...                         dub an edit into another language
@@ -199,6 +201,8 @@ const commands = {
   transcribe: () => run(python[0], [...python.slice(1), script("transcribe.py"), ...rest]),
   denoise: () => run(python[0], [...python.slice(1), script("denoise.py"), ...rest]),
   reframe: () => run(python[0], [...python.slice(1), script("reframe.py"), ...rest]),
+  faces: () => run(python[0], [...python.slice(1), script("faces.py"), ...rest]),
+  deadtime: () => run(python[0], [...python.slice(1), script("deadtime.py"), ...rest]),
   dub: () => run(python[0], [...python.slice(1), script("dub.py"), ...rest]),
   reverse: () => run(python[0], [...python.slice(1), script("reference.py"), ...rest]),
   analyze: () => run(python[0], [...python.slice(1), script("analyze.py"), ...rest]),
@@ -216,6 +220,6 @@ const commands = {
 if (!["doctor", "studio", "style"].includes(command)) notice(command);
 if (commands[command]) commands[command]();
 else {
-  console.log("usage: clideo <style|studio|score|lips|install|setup|doctor|version|update|plan|check|transcribe|silences|denoise|reframe|analyze|reverse|dub|render|hyperframes|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
+  console.log("usage: clideo <style|studio|score|lips|install|setup|doctor|version|update|plan|check|transcribe|silences|deadtime|denoise|reframe|faces|analyze|reverse|dub|render|hyperframes|motion|film|blender|noir-cut|key|capture|sfx|mix|finalize|sheet|post-caption|animate|create|uninstall> [args]\n(see the header of scripts/clideo.mjs in the skill)");
   process.exit(command ? 1 : 0);
 }

@@ -46,6 +46,7 @@ clideo setup [--skip-pip] [--engine DIR]
 clideo doctor --for plan|render|transcribe|mix [--media] [--transcriber faster|mlx] [--json]  # read-only dependency checks, no setup/render/browser/model download
 clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
 clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
+clideo deadtime IN OUT.json [--words words.json | --lang pt] [--render ROUGH.mov]   # long recording: dead time out, chapters, short candidates
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
 clideo check P                                      # validate the caption timeline
 clideo render COMPOSITION P OUT [--frame N | --frames A-B] [--scale K] [--muted]    # .mp4, .webm/.mov with alpha, .png or a PNG folder
@@ -70,7 +71,8 @@ clideo noir-cut check|render|sound [flags]          # approved native 16:9 paper
 clideo beatgrid SONG [--min 90] [--max 150] [--json OUT]   # BPM, first beat, bar starts (Morph UI, beat edits)
 clideo typewriter-pack SOURCE_DIR [--name typewriter]      # a typewriter template's assets → a local pack
 clideo denoise IN OUT [--strength 12]              # AI noise reduction
-clideo reframe IN OUT.mp4 [--aspect 9:16]           # face-tracking vertical crop
+clideo reframe IN OUT.mp4 [--platform reels|tiktok|shorts|all] [--zoom auto]   # vertical crop that follows the face and keeps it in the safe zone
+clideo faces VIDEO [--platform reels|tiktok|shorts|all] [--plan P] [--sheet OUT.jpg]   # is the face safe? exit 1 when not, with a fix
 clideo analyze VIDEO OUTDIR                         # measured breakdown of a reference
 clideo dub prepare|voice|words|mix ...              # localization
 clideo version --check · clideo update              # releases
@@ -130,7 +132,7 @@ skills/clideo/
   animate/                   vendored cth9191/animate (MIT): canvas animation kit, 7 styles, tools
   scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, transcribe, silences, key-clip,
                              capture-page, sfx, sfxlib, broll-sfx, mix, finalize, lut, retention, analyze,
-                             denoise, reframe, dub, create/, contact-sheet, animate-runtime
+                             denoise, reframe, faces, deadtime, dub, create/, contact-sheet, animate-runtime
   templates/                 ReelWithOverlays.tsx
   examples/                  spec.json, five-repos/ and calendario-2030/ (composition + spec + audio plan),
                              animated-broll/ (superpoderes, calendario, codigo, resultados, trofeu: drawn panels)

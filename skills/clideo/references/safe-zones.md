@@ -65,4 +65,5 @@ Captions may cross the speaker's chest; only an explicitly chosen legacy hook ca
 
 - Render with `"showSafeZones": true` (red dead zones drawn over the video) and build a contact sheet: `scripts/contact-sheet.sh out.mp4 sheet.png 10`.
 - Check the frames where each card is fully built (not only mid-entrance): nothing readable may touch red.
+- Faces: `clideo faces out.mp4 --platform reels|tiktok|shorts|all --sheet faces.jpg` finds every face and fails when the main one leaves the zone or meets the captions (qa.md).
 - `scripts/check-plan.mjs` validates timing and, when present, `openingHook` geometry against supplied protected rectangles. It cannot detect an unmeasured face or changed crop; verify the actual frames. Other overlays still need their own frame checks.

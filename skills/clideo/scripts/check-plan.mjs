@@ -15,6 +15,7 @@ import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { ENGINE } from "./paths.mjs";
 import { applyEditingIntent } from "./edit-intent.mjs";
+import { checkStageFaces } from "./stage-faces.mjs";
 
 const args = process.argv.slice(2);
 const propsPath = args.find((a) => !a.startsWith("--"));
@@ -61,6 +62,18 @@ try {
     warnings.push("Headline placement uses supplied final-frame exclusions; inspect the actual face, proof, glyphs and crop in a safe-zone render");
   }
 } catch (error) { errors.push(error.message); }
+
+if (props.stage) {
+  const load = (name) => {
+    const target = join(temporary, `${name}.cjs`);
+    const done = spawnSync(join(composer, "node_modules", ".bin", "esbuild"), [join(composer, "src", "clideo", "lib", `${name}.ts`), "--bundle", "--platform=node", "--format=cjs", `--outfile=${target}`, "--log-level=warning"], { encoding: "utf8" });
+    if (done.status !== 0) throw new Error(done.stderr || `${name} bundle failed`);
+    return createRequire(import.meta.url)(target);
+  };
+  errors.push(...checkStageFaces(props.stage, props.safeZone, { ...load("stage"), ...load("safeZones") }));
+} else if (props.safeZone !== "none") {
+  console.log('face         no "stage" in this plan: check the finished video with clideo faces');
+}
 
 const text = (c) => (c.kind === "hook" ? c.spec.words : c.caption.words).map((w) => w.word).join(" ");
 for (const c of cards) {

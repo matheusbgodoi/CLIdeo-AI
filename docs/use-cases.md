@@ -91,7 +91,7 @@ Each case lists internal checkpoints (Gate 1 = resolved edit plan, Gate 2 = revi
 
 ## 18. A horizontal take for a vertical reel
 > "I recorded this in 16:9, make it a Reels."
-- `clideo reframe take.mp4 take-9x16.mp4 --zoom 1.4` before cutting; check the eye line against the safe area; edit `take-9x16.reframe.json` for a moment that needs a different framing and re-render with `--from-path`.
+- `clideo reframe take.mp4 take-9x16.mp4 --size 1080x1920` before cutting: it follows the face, starts again at every cut and punches in only where the whole face needs it to be safe. `clideo faces` on the finished reel must pass; edit `take-9x16.reframe.json` for a moment that needs a different framing and re-render with `--from-path`.
 
 ## 19. "Make it like this"
 > "Use this video as a reference."
