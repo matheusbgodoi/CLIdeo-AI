@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf8><style>*{margin:0}body{background:#0d1117}</style><canvas id=c width=1600 height=800></canvas><script src="presenter.js"></script><script>
+const g=c.getContext('2d');
+const Z=[null,{t:420,b:1500,l:48,r:1032,rx:840,ry:1100},{t:252,b:1216,l:120,r:960,rx:840,ry:360},{t:240,b:1540,l:60,r:960,rx:880,ry:720}];
+const N=[['Without safe zones','the app writes over your words'],['Instagram Reels','top 420, bottom 420, buttons from y 1100'],['TikTok','top 252, bottom 704, buttons from y 360'],['YouTube Shorts','top 240, bottom 380, buttons from y 720']];
+const txt=(s,x,y,f,c='#fff',a='center')=>{g.font=f;g.textAlign=a;g.fillStyle=c;g.fillText(s,x,y)};
+const pill=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+function ui(k){const G='rgba(255,255,255,.92)',sh=()=>{g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=14};sh();
+ // top bar
+ if(k<2){txt('Reels',70,190,'700 54px Inter',G,'left')}else if(k==2){txt('Following   For You',540,170,'650 44px Inter',G)}else txt('Shorts',70,170,'700 54px Inter',G,'left');
+ const x=960,top=k==2?760:k==3?860:1130,st=k==2?175:k==3?165:140;
+ g.lineWidth=9;g.strokeStyle=G;g.lineJoin=g.lineCap='round';
+ for(let i=0;i<(k==2?4:k==3?4:3);i++){const y=top+i*st;g.beginPath();
+  if(i==0){g.moveTo(x,y+34);g.bezierCurveTo(x-70,y-14,x-34,y-56,x,y-20);g.bezierCurveTo(x+34,y-56,x+70,y-14,x,y+34)}
+  else if(i==1){g.arc(x,y,36,.8,6.9);g.lineTo(x+34,y+36);g.closePath()}
+  else if(i==2){g.moveTo(x-38,y-30);g.lineTo(x+40,y-34);g.lineTo(x+4,y+38);g.lineTo(x-6,y+2);g.closePath()}
+  else{g.moveTo(x-24,y-36);g.lineTo(x+24,y-36);g.lineTo(x+24,y+36);g.lineTo(x,y+12);g.lineTo(x-24,y+36);g.closePath()}
+  g.stroke()}
+ const by=k==2?1500:k==3?1620:1560;pill(60,by,84,84,42,'#ffd08a');pill(168,by+22,260,38,19,G);pill(60,by+112,620,26,13,'rgba(255,255,255,.7)');pill(60,by+156,430,26,13,'rgba(255,255,255,.7)');
+ if(k==2){pill(0,1780,1080,140,0,'rgba(0,0,0,.85)');for(let i=0;i<5;i++)pill(90+i*195,1826,70,44,12,'rgba(255,255,255,.6)')}
+ g.shadowBlur=0;}
+for(let k=0;k<4;k++){const px=20+k*400,s=1/3;g.save();g.translate(px,16);g.beginPath();g.roundRect(0,0,360,640,26);g.clip();g.scale(s,s);
+ g.save();g.translate(-900,0);room(g,3413,1920);g.restore();
+ const bad=k==0;
+ if(bad){P(g,540,400,2.05,{mouth:.6});g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=16;
+  txt('3 things I wish',540,170,'800 92px Inter');txt('I knew at 20',540,272,'800 92px Inter');txt('Start before you feel ready.',540,1600,'700 70px Inter');txt('Nobody feels ready.',540,1690,'700 70px Inter');g.shadowBlur=0;}
+ else{P(g,540,760,1.12,{mouth:.5});
+  const z=Z[k];g.fillStyle='rgba(255,60,60,.30)';g.beginPath();g.rect(0,0,1080,1920);
+  const p=()=>{g.moveTo(z.l,z.t);g.lineTo(z.l,z.b);g.lineTo(z.rx,z.b);g.lineTo(z.rx,z.ry);g.lineTo(z.r,z.ry);g.lineTo(z.r,z.t);g.closePath()};p();g.fill('evenodd');
+  g.strokeStyle='#56d364';g.lineWidth=8;g.setLineDash([26,18]);g.beginPath();p();g.stroke();g.setLineDash([]);
+  g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;txt('3 things I wish',540,512,'800 72px Inter');txt('I knew at 20',540,590,'800 72px Inter','#ffd08a');txt('Start before',540,1010,'700 66px Inter');txt('you feel ready.',540,1088,'700 66px Inter');g.shadowBlur=0;}
+ ui(k);g.restore();
+ g.strokeStyle='#30363d';g.lineWidth=2;g.beginPath();g.roundRect(px,16,360,640,26);g.stroke();
+ g.fillStyle=bad?'#f85149':'#3fb950';g.beginPath();g.arc(px+16,696,13,0,7);g.fill();g.strokeStyle='#0d1117';g.lineWidth=3.5;g.lineCap='round';g.beginPath();if(bad){g.moveTo(px+11,691);g.lineTo(px+21,701);g.moveTo(px+21,691);g.lineTo(px+11,701)}else{g.moveTo(px+10,697);g.lineTo(px+14.5,701.5);g.lineTo(px+22,691)}g.stroke();
+ txt(N[k][0],px+40,704,'700 25px Inter','#e6edf3','left');txt(N[k][1],px,744,'500 18.5px Inter','#8b949e','left');}
+</script>
