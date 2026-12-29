@@ -100,6 +100,7 @@ Read `sag`, `settled`, `jerk` and `headDegreesPerSecond` in report.json, then **
 | Collar raised on the chest instead of the nape | sign of an axis assumed | print the axis, look at the back view after every change |
 | Earring invisible in profile | turned to one camera | a leaf faces half way between front and side |
 | Grainy white dot in the eye, iris too orange | mirror cornea (roughness 0) under a light bright enough to clip | `pairs` on the eyes at 4x: cornea roughness about 0.12, light lowered until the glint stays under white, iris colour set beside the picture |
+| A view scores low and the model looks right | the reference crop was cut or stitched, not the sheet itself | cut each view whole from the sheet and look at the crops before measuring |
 | One frame missing from a finished film | a render resumed after a stop | list the frame numbers before encoding: `ffmpeg` with `%03d` ends at the gap without an error |
 
 ## Speed

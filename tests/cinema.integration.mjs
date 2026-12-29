@@ -144,10 +144,10 @@ test("the check passes a wig that grows on the head and names a hole, a floating
   await style("hair-check", scene, "Wig", dir("sound"), "--head", "Skull", "--attach", "Stud");
   assert.deepEqual(report("sound").faults, []);
   await assert.rejects(style("hair-check", scene, "Patchy", dir("faulty"), "--head", "Skull", "--attach", "Loose"), /do not start on the head/);
-  const [floating, hole, loose] = report("faulty").faults;
-  assert.match(floating, /do not start on the head/);
-  assert.match(hole, /scalp has no hair/);
-  assert.match(loose, /Loose is not fixed/);
+  // By name, not by place in the list: the tuft in the air also makes the rest look flat, which is a fourth fault.
+  const { faults } = report("faulty");
+  for (const fault of [/do not start on the head/, /scalp has no hair/, /Loose is not fixed/])
+    assert.equal(faults.filter((f) => fault.test(f)).length, 1, `${fault} in ${faults.join("; ")}`);
   assert.ok(report("faulty").bareAt[1] > 0, "the hole is at the back");
   await style("hair-check", scene, "Wig", dir("crown"), "--head", "Bust", "--scalp", "Crown", "--frames", "1");
   await assert.rejects(style("hair-check", scene, "Wig", dir("chin"), "--head", "Bust", "--scalp", "Chin", "--frames", "1"), /scalp has no hair/);
