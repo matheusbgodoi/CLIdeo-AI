@@ -110,7 +110,14 @@ node scripts/build_readme_showcase.mjs                              # everything
 node scripts/build_readme_showcase.mjs painterly,vfx --work /tmp/show   # some pieces, renders kept for reuse
 ```
 
-The builder writes GIFs (two-pass palette, 4 MB at most), PNG comparisons and [showcase.json](../assets/showcase.json) with the commands, sizes and seconds of each piece. It uses only the original scenes of this repository.
+The small tiles and the explained figures (follow the face, safe zones, sound, log) have their own builder. They come from pictures and videos already here and from an original drawn presenter. `log` needs your own LUT catalogue.
+
+```sh
+node scripts/build_readme_figures.mjs                         # everything
+node scripts/build_readme_figures.mjs safe-zones --out /tmp/figures
+```
+
+The first builder writes GIFs (two-pass palette, 4 MB at most), PNG comparisons and [showcase.json](../assets/showcase.json) with the commands, sizes and seconds of each piece. It uses only the original scenes of this repository.
 
 ### Measure or regress
 

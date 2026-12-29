@@ -52,7 +52,7 @@ clideo film list | new DIR --spec SPEC | setup DIR | check DIR [--manifest-only]
 clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA] | compare IN OUT.png --look NAME
 clideo blender probe | render SCENE.py FRAMES/ [--preview] [--frames A-B] | encode FRAMES/ OUT.mov | comp TAKE OVERLAY OUT [--at S]   # 3D b-roll in Blender
 clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
-clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
+clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + constant music bed + clips + SFX
 clideo finalize IN OUT.mp4 [lufs] [--copy-video]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo post-caption CAPTION.txt [--platform instagram|tiktok] [--lang pt|en] [--keyword WORD] [--search "TERM"]   # per-platform caption rules
