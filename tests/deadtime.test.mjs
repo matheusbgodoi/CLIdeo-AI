@@ -76,6 +76,14 @@ test("without words the same silences go; without contrast in the sound it says 
   const noisy = deadtime(record("noisy", { ...SCENE, noise: -20 }), "noisy");
   assert.match(noisy.warnings.join(), /silence is not used/);
   assert.ok(noisy.cuts.every((c) => c.end - c.start >= 4), "only long still stretches");
+
+  // a recording without a sound track: somebody who talks is not dead time, a frozen picture is
+  const mute = join(tmp, "mute.mp4");
+  const talker = record("talker", { shots: [{ seconds: 9, people: [{ ...person, talks: true }] }, { seconds: 9, people: [person] }] });
+  assert.equal(spawnSync("ffmpeg", ["-v", "error", "-y", "-i", talker, "-an", "-c:v", "copy", mute]).status, 0);
+  const silent = deadtime(mute, "mute", "--render", join(tmp, "mute.cut.mp4"));
+  assert.equal(cutAt(silent, 5), undefined);
+  assert.equal(cutAt(silent, 13).reason, "picture still");
 });
 
 test("a long quiet stretch with movement keeps its busiest part", { skip }, () => {

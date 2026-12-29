@@ -35,6 +35,7 @@ PICTURE_FPS = 5
 PICTURE_WIDTH = 320      # px, wide enough for typing or a cursor on a screen to change something
 MOVING = 2.5             # grey levels of change in the busiest tile of the picture that count as movement ...
 MOVING_VS_TALK = 1.3     # ... and this many times the movement there is while talking (a person is never still)
+FROZEN = 0.95            # with nothing but the picture to go by, only a frozen one is dead
 BLIP_S = 0.3             # a small noise this short does not end a dead stretch
 REACTION_DB = 3          # a sound this much above the loudest speech is a reaction ...
 REACTION_AWAY_S = 0.3    # ... and so is one as loud as the voice, this far from any word (laughter, a clap)
@@ -201,7 +202,7 @@ def decide(s, opts):
     """Which stretches go, and which quiet ones stay. Times in source seconds."""
     cells, duration = s["cells"], s["duration"]
     score, parts = dead_scores(s)
-    dead = score >= DEAD
+    dead = score >= (DEAD if len(parts) > 1 else FROZEN)
     # a small noise inside a dead stretch (a chair, a click) does not save it
     if s["quiet"] is not None:
         faint = s["db"] < s["threshold"] + 10
@@ -577,8 +578,10 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     if not Path(args.video).is_file():
         ap.error(f"no such file: {args.video}")
-    if args.render and Path(args.render).resolve() == Path(args.video).resolve():
-        ap.error("--render must not overwrite the recording")
+    if Path(args.video).resolve() in (Path(args.out).resolve(), Path(args.render or args.out).resolve()):
+        ap.error("the outputs must not overwrite the recording")
+    if Path(args.out).suffix.lower() != ".json":
+        ap.error("OUT must end in .json")
     if args.min < 2 * args.pad:
         ap.error("--min must be at least twice --pad")
     return args

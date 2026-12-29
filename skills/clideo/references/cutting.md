@@ -85,6 +85,7 @@ A silence is not dead by itself: somebody may be showing something. Every 0.1 s 
 - **Kept**: breaths under 1.2 s; quiet moments with more movement than while talking; a loud sound that is not a word (laughter, a clap) with 0.8 s before and 1.2 s after. A quiet stretch over 30 s with movement keeps its busiest 30 s (`--max-quiet`, 0 keeps all: use it for a silent demonstration).
 - **`decisions.json`**: `blocks` (kept ranges in source seconds, the same shape as `clideo silences`), `cuts` with score and reason, `kept` and why, `chapters`, `shorts` (whole phrases, 20 to 60 s, ranked by dense speech, reactions, picture changes, a question or number at the start, a finished last sentence), `warnings`. `decisions.words.json` has the words on the new timeline: `clideo plan --words decisions.words.json --media rough.mov`.
 - **`--render`**: frame-exact re-encode, a 20 ms crossfade of the room sound at every join, chapters in the file (from 2 minutes on; at least three, 10 s or longer, YouTube's own rule). `.mov` keeps the voice as 24-bit PCM for the mix.
+- With nothing but the picture to go by (no sound track, or music all along and no words), only a frozen picture of 5 s or more goes.
 - It removes waiting, nothing else. False starts, repeats and weak arguments are still an editor's choice: work through §2 and §3 on the rough cut.
 
 ## Lines lifted from long takes (Graffiti Cut reel, 2026-11-11) [practice]

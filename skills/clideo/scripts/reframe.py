@@ -133,6 +133,7 @@ def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone, headroo
         above = fit == "above-captions"
         bottom = area["captions"] if above else area["bottom"]
         window = {"y": (area["top"], bottom, ui, captions if above else ui)}
+
         def beside(y, face_bottom):
             """The x window of a face whose bottom lands at this height: narrower next to the button rail."""
             low = (face_bottom - np.clip(y, highest, H - ch)) / ch > area["rail_top"]
