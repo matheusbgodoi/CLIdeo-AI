@@ -48,7 +48,7 @@ const span = (values) => Math.max(...values) - Math.min(...values);
 const wobble = (t, amp) => amp * Math.sin(t * 7.3) * Math.cos(t * 3.1); // deterministic noise
 
 test("a still speaker with detector noise gives a perfectly still frame", { skip }, () => {
-  const { path } = reframe(detections(10, (t) => [face(900 + wobble(t, 6), 400 + wobble(t + 1, 4))]));
+  const { path } = reframe(detections(10, (t) => [face(900 + wobble(t, 6), 400 + wobble(t + 1, 4))]), "--zoom", "1");
   assert.deepEqual([path.crop.w, path.crop.h], [CROP_W, H]);
   assert.equal(span(path.x), 0);
   assert.ok(Math.abs(centreAt(path, 5) - 900) < 6);
@@ -123,7 +123,7 @@ test("--zoom frees the vertical axis and --face-y places the eye line", { skip }
   assert.deepEqual([path.crop.w, path.crop.h, path.output.w, path.output.h], [404, 720, 1080, 1920]);
   const eyeLine = (500 - path.y[90]) / path.crop.h;
   assert.ok(Math.abs(eyeLine - 0.38) < 0.01, `eye line at ${eyeLine}`);
-  assert.equal(path.stats.eyes_in_reels_band_pct, 100);
+  assert.equal(path.stats.face_in_safe_zone_pct, 100);
 });
 
 test("other aspects size the crop; the path is deterministic", { skip }, () => {

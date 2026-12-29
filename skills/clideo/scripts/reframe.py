@@ -1,320 +1,54 @@
 #!/usr/bin/env python3
 """
-Reframe a horizontal talking-head take into a vertical crop that follows the
-speaker like a camera operator: still while the head moves a little, eased pans
-when the speaker really moves, the eye line held at a chosen height.
+Reframe a talking-head take into a vertical crop that follows the speaker like a camera operator: still
+while the head moves a little, eased pans when the speaker really moves, the whole face kept inside the
+platform's safe area and above the captions. A source cut starts a new framing instead of a pan.
 
-  python reframe.py IN OUT.mp4 [--aspect 9:16|4:5|1:1] [--face-y 0.38] [--zoom 1.0]
-                    [--smooth 0.35] [--deadzone PX] [--hold 1.0] [--detect-fps 5]
-                    [--subject auto|largest|center|speaking] [--size native|WxH]
+  python reframe.py IN OUT.mp4 [--aspect 9:16|4:5|1:1] [--platform reels|tiktok|shorts|all|none]
+                    [--zoom auto|Z] [--max-zoom 2.0] [--face-y 0.38] [--captions 920:1000|none]
+                    [--subject auto|largest|center|left|right|speaking] [--size native|WxH]
+                    [--smooth 0.35] [--deadzone PX] [--hold 1.0] [--bridge 4.0] [--detect-fps 5]
                     [--path PATH.json] [--path-only] [--from-path PATH.json]
                     [--detections DET.json] [--save-detections DET.json]
 
 Pipeline (each step writes JSON the agent can inspect or edit):
-1. detect   YuNet faces (OpenCV FaceDetectorYN) on every K-th frame, K = fps / --detect-fps,
-            plus mouth activity (frame k vs k+1) for --subject speaking.
-2. select   one subject per sample: tracks faces across samples and switches subject only
-            when another face scores 1.25x better for --switch-after seconds (a new face that
-            appears as the subject vanishes is taken at once: the subject moved fast).
-3. path     per-frame crop (top-left, source pixels): dead-zone holds (the frame does not move
-            while the target stays inside +-deadzone), a zero-phase Gaussian of --smooth seconds
-            that turns steps into eased pans, then a clamp that keeps the face inside the crop.
-            Lost face: hold the last framing for --hold seconds, then ease to the centre.
+1. detect   source cuts, then YuNet faces on every K-th frame, K = fps / --detect-fps (facelib.py).
+2. select   one subject per shot: tracks faces across samples and switches only when another face scores
+            1.25x better for --switch-after seconds. A person recognised after a cut is kept.
+3. path     per shot: a punch-in when the whole face needs one to be safe, then a per-frame crop (top-left,
+            source pixels): dead-zone holds, a zero-phase Gaussian of --smooth seconds that turns steps into
+            eased pans, then a clamp that keeps the face safe. Lost face: hold the last framing until the
+            face is back (--bridge), else after --hold seconds ease to the centre.
 4. render   decode every frame (fps filter = constant frame count), sub-pixel crop + scale,
             pipe to libx264 (CRF 16), copy the audio stream aligned to the video start.
 
 Modes: --path-only stops after 3; --from-path renders an edited path (per-frame "x"/"y"
 arrays, or "keys": [{"frame", "x", "y"}] eased between keys); --detections reuses saved
 (or hand-written) detections instead of running the model.
-
-Model: YuNet face_detection_yunet_2023mar.onnx from opencv_zoo (MIT), downloaded on first use
-into $XDG_CACHE_HOME/clideo/models (default ~/.cache/clideo/models) and checked by SHA-256.
 Needs ffmpeg/ffprobe, numpy and opencv-python-headless (the CLIdeo venv, `clideo setup`).
 """
 import argparse
 import bisect
-import hashlib
 import json
 import math
-import os
 import subprocess
 import sys
 import time
-import urllib.request
-from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
 
-MODEL_NAME = "face_detection_yunet_2023mar.onnx"
-MODEL_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/"
-             "face_detection_yunet/" + MODEL_NAME)
-MODEL_SHA256 = "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from facelib import (  # noqa: E402
+    CAPTION_TOLERANCE, PLATFORM_ALIASES, PLATFORMS, UI_TOLERANCE, ZONES, detect, eye_point, ffmpeg_threads, find_cuts,
+    import_cv2, load_detections, parse_band, platform_name, probe, select_subject, shots_of)
 
-ANALYSIS_MAX_WIDTH = 1280
-SWITCH_RATIO = 1.25          # a challenger must score this much better than the subject
-SPEECH_MIN_GAIN = 0.5        # and, in speaking mode, be this many grey levels more active
-SPEECH_WINDOW_S = 1.5        # centred window of the mouth-activity average
-TRACK_TTL_S = 2.0            # forget a face track unseen for this long
 NOISE_SIGMA_S = 0.15         # denoise the detector before the dead zone
 MIN_HOLD_S = 0.5             # shorter holds become follow segments (continuous motion)
 EXCURSION_S = 0.7            # leaving the dead zone for less than this does not end a hold
-TRACK_SPEED = 3.0            # face widths per second a tracked face may move between samples
 CLAMP_SIGMA_S = 0.08         # soften the corners the keep-in-frame clamp introduces
-REELS_EYE_BAND = (420 / 1920, 1000 / 1920)  # below the top dead zone, above the caption baseline
-
-
-# ---------------------------------------------------------------- media
-
-def probe(path):
-    out = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries",
-         "stream=index,codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,"
-         "nb_frames,duration,start_time:stream_side_data=rotation:format=duration",
-         "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout
-    data = json.loads(out)
-    video = next(s for s in data["streams"] if s["codec_type"] == "video")
-    audio = next((s for s in data["streams"] if s["codec_type"] == "audio"), None)
-    rate, avg = Fraction(video["r_frame_rate"]), Fraction(video.get("avg_frame_rate", "0/1") or "0/1")
-    fps = avg if avg and rate > avg * Fraction(3, 2) else rate  # VFR phone footage: use the average
-    w, h = int(video["width"]), int(video["height"])
-    rotation = next((int(d.get("rotation", 0)) for d in video.get("side_data_list", []) if "rotation" in d), 0)
-    if abs(rotation) % 180 == 90:
-        w, h = h, w
-    duration = float(video.get("duration") or data["format"]["duration"])
-    nb = int(video["nb_frames"]) if video.get("nb_frames", "").isdigit() and fps == rate else 0
-    return {
-        "width": w, "height": h, "fps": f"{fps.numerator}/{fps.denominator}", "fps_value": float(fps),
-        "frames": nb or int(round(duration * float(fps))),
-        "video_start": float(video.get("start_time") or 0),
-        "audio": None if audio is None else {
-            "codec": audio["codec_name"], "start": float(audio.get("start_time") or 0)},
-    }
-
-
-def ensure_model():
-    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "clideo" / "models"
-    model = cache / MODEL_NAME
-    if model.exists():
-        return model
-    cache.mkdir(parents=True, exist_ok=True)
-    print(f"downloading {MODEL_NAME} (opencv_zoo, MIT) ...", file=sys.stderr)
-    tmp = model.with_suffix(".part")
-    with urllib.request.urlopen(MODEL_URL, timeout=60) as r:
-        tmp.write_bytes(r.read())
-    digest = hashlib.sha256(tmp.read_bytes()).hexdigest()
-    if digest != MODEL_SHA256:
-        tmp.unlink()
-        sys.exit(f"model checksum mismatch: {digest}")
-    tmp.rename(model)
-    return model
-
-
-def import_cv2():
-    os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
-    import cv2
-    return cv2
-
-
-# ---------------------------------------------------------------- 1. detect
-
-def mouth_activity(cv2, prev_gray, gray, face):
-    """How much the mouth changes from frame k to k+1 once head motion is taken out.
-
-    The head shift is measured by phase correlation over the face box and undone; what
-    still differs around the mouth (minus half the residual over the eyes, which blink
-    and catch reflections) is the score, in grey levels."""
-    H, W = gray.shape
-    x, y, w, h = face["box"]
-    fx0, fy0 = int(max(x, 0)), int(max(y, 0))
-    fx1, fy1 = int(min(x + w, W)), int(min(y + h, H))
-    if fx1 - fx0 < 16 or fy1 - fy0 < 16:
-        return 0.0
-    a = prev_gray[fy0:fy1, fx0:fx1].astype(np.float32)
-    b = gray[fy0:fy1, fx0:fx1].astype(np.float32)
-    (dx, dy), _ = cv2.phaseCorrelate(a, b, cv2.createHanningWindow((a.shape[1], a.shape[0]), cv2.CV_32F))
-    if abs(dx) > w / 4 or abs(dy) > h / 4:
-        return 0.0  # not a head shift: a cut or a detection jump
-    b = cv2.warpAffine(b, np.float32([[1, 0, -dx], [0, 1, -dy]]), (a.shape[1], a.shape[0]),
-                       borderMode=cv2.BORDER_REPLICATE)
-    (rx, ry), (lx, ly) = face["eyes"]
-    nose_y, mouth_y = face["nose"][1], (face["mouth"][0][1] + face["mouth"][1][1]) / 2
-    d = max(mouth_y - nose_y, h * 0.06)
-    eye_y = (ry + ly) / 2
-    x0, x1 = int(0.15 * w), int(0.85 * w)
-
-    def diff(y0, y1):
-        y0, y1 = int(max(y0 - fy0, 0)), int(min(y1 - fy0, a.shape[0]))
-        if y1 - y0 < 2:
-            return 0.0
-        return float(np.abs(b[y0:y1, x0:x1] - a[y0:y1, x0:x1]).mean())
-
-    return max(0.0, diff(nose_y + 0.4 * d, mouth_y + 1.4 * d) - 0.5 * diff(eye_y - 0.6 * d, eye_y + 0.6 * d))
-
-
-def detect(path, info, detect_fps, min_score):
-    cv2 = import_cv2()
-    W, H = info["width"], info["height"]
-    aw = min(W, ANALYSIS_MAX_WIDTH)
-    aw -= aw % 2
-    ah = int(round(H * aw / W / 2)) * 2
-    scale = W / aw
-    step = max(2, int(round(info["fps_value"] / detect_fps)))
-    detector = cv2.FaceDetectorYN_create(str(ensure_model()), "", (aw, ah), min_score, 0.3, 50)
-    # frames k and k+1 of every K-th frame; same fps filter as the render, so indices match
-    dec = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v:0", "-vf",
-         f"fps={info['fps']},select='lt(mod(n\\,{step})\\,2)',scale={aw}:{ah}",
-         "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
-        stdout=subprocess.PIPE)
-    size = aw * ah * 3
-    samples, pending, received = [], None, 0
-    while True:
-        buf = dec.stdout.read(size)
-        if len(buf) < size:
-            break
-        index = (received // 2) * step + received % 2
-        received += 1
-        img = np.frombuffer(buf, np.uint8).reshape(ah, aw, 3)
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        if index % step == 1:
-            if pending is not None:
-                for face, small in zip(pending["sample"]["faces"], pending["small"]):
-                    face["speech"] = round(mouth_activity(cv2, pending["gray"], gray, small), 3)
-                pending = None
-            continue
-        _, raw = detector.detect(img)
-        faces, small_faces = [], []
-        for r in ([] if raw is None else raw):
-            small = {"box": [float(v) for v in r[0:4]], "eyes": [r[4:6].tolist(), r[6:8].tolist()],
-                     "nose": r[8:10].tolist(), "mouth": [r[10:12].tolist(), r[12:14].tolist()]}
-            small_faces.append(small)
-            faces.append({
-                "box": [round(float(v) * scale, 1) for v in r[0:4]],
-                "eyes": [[round(float(v) * scale, 1) for v in r[4:6]], [round(float(v) * scale, 1) for v in r[6:8]]],
-                "score": round(float(r[14]), 3), "speech": 0.0})
-        sample = {"frame": index, "faces": faces}
-        samples.append(sample)
-        pending = {"sample": sample, "small": small_faces, "gray": gray}
-    dec.wait()
-    last = samples[-1]["frame"] if samples else 0
-    frames = max(info["frames"], last + 1)
-    return {"source": str(path), "width": W, "height": H, "fps": info["fps"],
-            "fps_value": info["fps_value"], "frames": frames, "detect_step": step, "samples": samples}
-
-
-# ---------------------------------------------------------------- 2. select
-
-def eye_point(face):
-    x, y, w, h = face["box"]
-    if face.get("eyes"):
-        (rx, ry), (lx, ly) = face["eyes"]
-        return (rx + lx) / 2, (ry + ly) / 2
-    return x + w / 2, y + 0.42 * h  # boxes only (hand-written detections)
-
-
-def face_score(face, mode, width, speech_avg):
-    x, y, w, h = face["box"]
-    off_centre = abs(x + w / 2 - width / 2) / (width / 2)
-    if mode == "largest":
-        return w * h
-    if mode == "center":
-        return 1.0 - off_centre + 1e-9 * w * h
-    auto = w * h * (1.0 - 0.5 * off_centre)
-    if mode == "speaking":
-        return speech_avg + 1e-9 * auto
-    return auto
-
-
-def track_faces(det):
-    """Give every face a track id: greedy nearest-centre matching of similar sizes, with a gate
-    that grows with the time since the track was last seen. Returns per-sample {id: face} and
-    the ids created at each sample."""
-    fps = det["fps_value"]
-    tracks, next_id, per_sample, created = {}, 0, [], []
-    for sample in det["samples"]:
-        t = sample["frame"] / fps
-        pairs = []
-        for fi, face in enumerate(sample["faces"]):
-            x, y, w, h = face["box"]
-            for tid, tr in tracks.items():
-                dist = math.hypot(x + w / 2 - tr["cx"], y + h / 2 - tr["cy"])
-                gate = (0.6 + TRACK_SPEED * (t - tr["last"])) * max(w, tr["w"])
-                if dist < gate and 0.6 < w / tr["w"] < 1.6:
-                    pairs.append((dist, fi, tid))
-        seen, used_t = {}, set()
-        for _, fi, tid in sorted(pairs):
-            if fi not in seen.values() and tid not in used_t:
-                used_t.add(tid)
-                seen[tid] = fi
-        fresh = set()
-        for fi in range(len(sample["faces"])):
-            if fi not in seen.values():
-                seen[next_id] = fi
-                fresh.add(next_id)
-                next_id += 1
-        for tid, fi in seen.items():
-            x, y, w, h = sample["faces"][fi]["box"]
-            tracks[tid] = {"cx": x + w / 2, "cy": y + h / 2, "w": w, "last": t}
-        for tid in [k for k, tr in tracks.items() if t - tr["last"] > TRACK_TTL_S]:
-            del tracks[tid]
-        per_sample.append({tid: sample["faces"][fi] for tid, fi in seen.items()})
-        created.append(fresh)
-    return per_sample, created
-
-
-def speech_averages(det, per_sample):
-    """Centred moving average of each track's mouth activity (offline, so no lag)."""
-    fps = det["fps_value"]
-    times = np.array([s["frame"] / fps for s in det["samples"]])
-    averages = [dict() for _ in per_sample]
-    for tid in {tid for faces in per_sample for tid in faces}:
-        idx = [i for i, faces in enumerate(per_sample) if tid in faces]
-        t = times[idx]
-        a = np.array([per_sample[i][tid].get("speech", 0.0) for i in idx])
-        for j, i in enumerate(idx):
-            near = np.abs(t - t[j]) <= SPEECH_WINDOW_S / 2
-            averages[i][tid] = float(a[near].mean())
-    return averages
-
-
-def select_subject(det, mode, hold_s, switch_after_s):
-    """One face per sample (or None): the best-scoring track, changed only when another one
-    keeps scoring SWITCH_RATIO better for switch_after_s, or when the subject is gone."""
-    fps, W = det["fps_value"], det["width"]
-    per_sample, created = track_faces(det)
-    speech = speech_averages(det, per_sample)
-    subject, last_seen, challenger, challenger_since = None, None, None, None
-    chosen, switches = [], []
-    for sample, faces, fresh, talk in zip(det["samples"], per_sample, created, speech):
-        t = sample["frame"] / fps
-        scores = {tid: face_score(face, mode, W, talk[tid]) for tid, face in faces.items()}
-        best = max(scores, key=scores.get) if scores else None
-        if subject is None or (subject not in faces and t - last_seen > hold_s):
-            subject, challenger = best, None        # nobody yet, or the subject is gone
-        elif subject not in faces:
-            if fresh:                               # a new face where none was: the subject
-                subject, challenger = max(fresh, key=scores.get), None  # jumped (fast move, cut)
-        elif best != subject:
-            current = scores[subject]
-            better = scores[best] > SWITCH_RATIO * current
-            if mode == "speaking":
-                better = better and scores[best] - current > SPEECH_MIN_GAIN
-            if better and challenger == best:
-                if t - challenger_since >= switch_after_s:
-                    subject, challenger = best, None
-            elif better:
-                challenger, challenger_since = best, t
-            else:
-                challenger = None
-        else:
-            challenger = None
-        if subject in faces:
-            last_seen = t
-        if subject is not None and (not switches or switches[-1]["track"] != subject):
-            switches.append({"frame": sample["frame"], "track": subject})
-        chosen.append(faces.get(subject))
-    return chosen, switches
+PLAN_SLACK = 0.7             # plan with this share of the tolerance `clideo faces` allows, so noise stays inside it
+SAME_ZOOM = 1.10             # neighbouring shots whose zooms differ by less than this share one
 
 
 # ---------------------------------------------------------------- 3. path
@@ -369,41 +103,122 @@ def crop_size(W, H, aspect, zoom):
     return even(cw), even(ch)
 
 
-def build_path(det, opts):
-    W, H, fps, n = det["width"], det["height"], det["fps_value"], det["frames"]
-    cw, ch = crop_size(W, H, opts.aspect, opts.zoom)
-    deadzone = opts.deadzone if opts.deadzone is not None else round(0.10 * cw)
-    centre = ((W - cw) / 2, (H - ch) / 2)
-    chosen, switches = select_subject(det, opts.subject, opts.hold, opts.switch_after)
+def safe_area(opts):
+    """Where a face may sit, as fractions of the output: {"left", "top", "right", "bottom"} of the platform zone,
+    the captions' top, and the button rail. None when the output has no platform zone."""
+    if opts.platform == "none" or opts.aspect != "9:16":
+        return None
+    z = ZONES[opts.platform]
+    return {"top": z["top"] / 1920, "bottom": z["bottom"] / 1920, "left": z["left"] / 1080, "right": z["right"] / 1080,
+            "rail_top": z["rail_top"] / 1920, "rail_left": z["rail_left"] / 1080,
+            "captions": opts.captions[0] / 1920 if opts.captions else None}
 
-    # per-sample target in crop coordinates: eye midpoint centred, eye line at face_y
-    frames = [s["frame"] for s in det["samples"]]
-    seen_at = [i for i, f in enumerate(chosen) if f is not None]
-    # the zero-phase easing starts ~3 sigma before a change: extend the hold by that much so
-    # the camera stays put for --hold seconds after the face is lost
-    hold_lost = opts.hold + 3 * opts.smooth
-    sx, sy, sfw, sfh, real = [], [], [], [], []
+
+def punch_in(boxes, W, H, full, area, max_zoom):
+    """Crop height that lets the whole face sit in the safe area on nearly every sample, and which area that is.
+
+    The crop cannot leave the source, so a face near the source's edge needs a tighter crop to get away from
+    the output's edge, and a big face needs a wide one. Returns (height, "above-captions" | "safe" | "tight")."""
+    fw, fh = full
+    ratio = fw / fh
+    x0, y0, w, h = np.array(boxes, float).T
+    x1, y1 = x0 + w, y0 + h
+    slack = PLAN_SLACK * UI_TOLERANCE / 1920
+    tightest = fh / max_zoom
+    fits = []
+    limits = [("safe", area["bottom"] + slack)]
+    if area["captions"]:
+        limits.insert(0, ("above-captions", area["captions"] + PLAN_SLACK * CAPTION_TOLERANCE / 1920))
+    for name, bottom in limits:
+        top = area["top"] - slack
+        left = max(0.0, area["left"] - slack)
+        beside_rail = bottom > area["rail_top"] and top + np.percentile(h, 95) / fh > area["rail_top"]
+        right = min(1.0, (area["rail_left"] if beside_rail else area["right"]) + slack)
+        smallest = np.percentile(np.maximum(h / (bottom - top), w / ratio / (right - left)), 95)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            rooms = [np.where(top > 0, np.maximum(y0, 1) / top, np.inf), np.maximum(H - y1, 1) / (1 - bottom),
+                     np.where(left > 0, np.maximum(x0, 1) / max(left, 1e-9) / ratio, np.inf),
+                     np.maximum(W - x1, 1) / max(1 - right, 1e-9) / ratio]
+        largest = min(fh, *(np.percentile(r, 5) for r in rooms))
+        if max(smallest, tightest) <= largest:
+            # a little tighter than the limit when there is room: the detector's box moves a few pixels
+            return (largest if largest >= fh else max(smallest, tightest, 0.98 * largest)), name
+        fits.append(smallest)
+    # no crop makes it safe: a face too big for the area keeps the full height, one at the edge gets what the zoom allows
+    return min(fh, max(min(fits), tightest)), "tight"
+
+
+def share_zoom(shots):
+    """Neighbouring shots that need nearly the same crop get the tighter of the two: no tiny size jump at the cut."""
+    for a, b in [*zip(shots, shots[1:]), *reversed([*zip(shots, shots[1:])])]:
+        if None in (a["height"], b["height"]):
+            continue
+        low, high = sorted((a["height"], b["height"]))
+        if high / low < SAME_ZOOM and "tight" not in (a["fit"], b["fit"]):
+            a["height"] = b["height"] = low
+
+
+def face_limits(lo_edge, hi_edge, span, near, far, near_slack=1.0, far_slack=1.0):
+    """Range of crop positions (lowest, highest) that keep [lo_edge, hi_edge] between near and far of the span.
+    A face larger than that overflows both ends, in proportion to the slack each end allows."""
+    lowest, highest = hi_edge - far * span, lo_edge - near * span
+    split = lowest - (lowest - highest) * far_slack / (near_slack + far_slack)
+    return np.where(lowest > highest, split, lowest), np.where(lowest > highest, split, highest)
+
+
+def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone):
+    """Crop positions of one shot (frames first..last-1)."""
+    W, H, fps, n = det["width"], det["height"], det["fps_value"], last - first
+    cw, ch = crop
+    centre = ((W - cw) / 2, (H - ch) / 2)
+    inside = [i for i, s in enumerate(det["samples"]) if first <= s["frame"] < last]
+    frames = [det["samples"][i]["frame"] for i in inside]
+    faces = [chosen[i] for i in inside]
+    seen_at = [i for i, f in enumerate(faces) if f is not None]
+    if not seen_at:
+        return np.full(n, centre[0]), np.full(n, centre[1]), 0
+
+    # which part of the output the face must stay in, per axis: (near edge, far edge, tolerance of each)
+    window = None
+    if area:
+        ui, captions = PLAN_SLACK * UI_TOLERANCE / 1920, PLAN_SLACK * CAPTION_TOLERANCE / 1920
+        above = fit == "above-captions"
+        bottom = area["captions"] if above else area["bottom"]
+        window = {"y": (area["top"], bottom, ui, captions if above else ui)}
+        def beside(y, face_bottom):
+            """The x window of a face whose bottom lands at this height: narrower next to the button rail."""
+            low = (face_bottom - np.clip(y, 0, H - ch)) / ch > area["rail_top"]
+            return area["left"], np.where(low, area["rail_left"], area["right"]), ui, ui
+
+    # per-sample target in crop coordinates: face centred, eye line at face_y unless the whole face needs another height
+    hold_lost = opts.hold + 3 * opts.smooth   # the zero-phase easing starts ~3 sigma before a change
+    tx, ty, boxes, real = [], [], [], []
     for i, frame in enumerate(frames):
-        face, is_real = chosen[i], chosen[i] is not None
-        if face is None and seen_at:
-            t = frame / fps
-            k = bisect.bisect_left(seen_at, i)
-            if k > 0 and t - frames[seen_at[k - 1]] / fps <= hold_lost:
-                face = chosen[seen_at[k - 1]]  # hold the last framing
-            elif k == 0 and frames[seen_at[0]] / fps - t <= opts.hold:
-                face = chosen[seen_at[0]]      # face appears shortly after the start
+        face, is_real, t = faces[i], faces[i] is not None, frame / fps
         if face is None:
-            sx.append(centre[0]), sy.append(centre[1]), sfw.append(0.0), sfh.append(0.0), real.append(False)
+            k = bisect.bisect_left(seen_at, i)
+            before = seen_at[k - 1] if k > 0 else None
+            after = seen_at[k] if k < len(seen_at) else None
+            lost_for = (t - frames[before] / fps) if before is not None else math.inf
+            back_in = (frames[after] / fps - t) if after is not None else math.inf
+            if before is not None and (lost_for <= hold_lost or lost_for + back_in <= opts.bridge):
+                face = faces[before]          # hold the last framing; if the face returns soon, ease straight to it
+            elif before is None and back_in <= opts.bridge:
+                face = faces[after]           # the face appears shortly after the start of the shot
+        if face is None:
+            tx.append(centre[0]), ty.append(centre[1]), boxes.append((W / 2, H / 2, 0.0, 0.0)), real.append(False)
             continue
         ex, ey = eye_point(face)
-        sx.append(ex - cw / 2), sy.append(ey - opts.face_y * ch)
-        sfw.append(face["box"][2]), sfh.append(face["box"][3]), real.append(is_real)
+        x, y = ex - cw / 2, ey - opts.face_y * ch
+        if window:
+            bx, by, bw, bh = face["box"]
+            y = float(np.clip(y, *face_limits(by, by + bh, ch, *window["y"])))
+            x = float(np.clip(x, *face_limits(bx, bx + bw, cw, *beside(y, by + bh))))
+        tx.append(x), ty.append(y), boxes.append(tuple(face["box"])), real.append(is_real)
 
-    idx = np.arange(n, dtype=float)
-    if not frames:
-        frames, sx, sy, sfw, sfh, real = [0], [centre[0]], [centre[1]], [0.0], [0.0], [False]
+    idx = np.arange(first, last, dtype=float)
     interp = lambda v: np.interp(idx, frames, v)
-    tx, ty, fw, fh = interp(sx), interp(sy), interp(sfw), interp(sfh)
+    bx, by, bw, bh = (interp(v) for v in np.array(boxes, float).T)
     # a frame counts as "face seen" when its nearest sample saw the subject
     nearest = np.clip(np.searchsorted(frames, idx), 0, len(frames) - 1)
     seen = np.array(real)[nearest]
@@ -411,38 +226,72 @@ def build_path(det, opts):
     noise, smooth = NOISE_SIGMA_S * fps, opts.smooth * fps
     min_hold, excursion = max(2, int(round(MIN_HOLD_S * fps))), int(round(EXCURSION_S * fps))
     out, hold_count = [], 0
-    # per axis: target, face size, crop span, eye offset inside the crop,
-    # margins (face sizes) the eye keeps from the near / far crop edge
-    for target, size, span, full, offset, (near, far) in (
-            (tx, fw, cw, W, cw / 2, (0.6, 0.6)),
-            (ty, fh, ch, H, opts.face_y * ch, (0.5, 0.8))):
+    for axis, target, edge, size, span, full in (("y", interp(ty), by, bh, ch, H), ("x", interp(tx), bx, bw, cw, W)):
         limit = full - span
         if limit <= 0:
             out.append(np.zeros(n))
             continue
-        intent, holds = dead_zone_intent(gaussian(target, noise), deadzone, min_hold, excursion)
+        if n < min_hold:
+            intent, holds = np.full(n, np.median(target)), [(0, n)]
+        else:
+            intent, holds = dead_zone_intent(gaussian(target, noise), deadzone, min_hold, excursion)
         hold_count = max(hold_count, len(holds))
         # zero-phase on purpose: a delayed (reactive) ease lagged ~90 px behind a walking
         # speaker and needed the keep-in-frame clamp to snap the frame on fast moves
         path = gaussian(intent, smooth)
-        # keep the face inside the crop where it is seen
-        eye = target + offset
-        lo = np.where(seen, eye - span + far * size, -np.inf)
-        hi = np.where(seen, eye - near * size, np.inf)
-        clamped = np.clip(path, np.minimum(lo, hi), hi)
+        if window:
+            near, far, near_slack, far_slack = window["y"] if axis == "y" else beside(out[0], by + bh)
+            lo, hi = face_limits(edge, edge + size, span, near - near_slack, far + far_slack, near_slack, far_slack)
+        else:   # no platform zone: a tenth of a face of air on each side
+            lo, hi = face_limits(edge - 0.1 * size, edge + 1.1 * size, span, 0.0, 1.0)
+        clamped = np.where(seen, np.clip(path, lo, hi), path)
         if np.any(clamped != path):
             path = gaussian(clamped, CLAMP_SIGMA_S * fps)
+            # the softened corners may lag behind a very fast move: never let them cut the face
+            path = np.where(seen, np.clip(path, *face_limits(edge, edge + size, span, 0.0, 1.0)), path)
         out.append(np.clip(path, 0, limit))
-    x, y = out
+    return out[1], out[0], hold_count
+
+
+def build_path(det, opts):
+    W, H, fps, n = det["width"], det["height"], det["fps_value"], det["frames"]
+    auto = opts.zoom == "auto"
+    full = crop_size(W, H, opts.aspect, 1.0 if auto else opts.zoom)
+    area = safe_area(opts)
+    chosen, switches = select_subject(det, opts.subject, opts.hold, opts.switch_after)
+
+    shots = []
+    for first, last in shots_of(det):
+        boxes = [f["box"] for s, f in zip(det["samples"], chosen) if f is not None and first <= s["frame"] < last]
+        shot = {"from": first, "to": last, "height": None, "fit": "no-face"}
+        if boxes:
+            limit = opts.max_zoom if auto else 1.0
+            shot["height"], shot["fit"] = punch_in(boxes, W, H, full, area, limit) if area else (full[1], "in-frame")
+        shots.append(shot)
+    share_zoom(shots)
+
+    x, y, holds = [], [], 0
+    for shot in shots:
+        height = shot.pop("height") or full[1]
+        even = lambda v: max(2, int(v / 2) * 2)
+        cw, ch = full if height >= full[1] - 1 else (even(height * full[0] / full[1]), even(height))
+        shot["crop"] = {"w": cw, "h": ch}
+        shot["zoom"] = round(H / ch, 3)
+        deadzone = opts.deadzone if opts.deadzone is not None else round(0.10 * cw)
+        sx, sy, count = shot_path(det, chosen, shot["from"], shot["to"], (cw, ch), shot["fit"], area, opts, deadzone)
+        x.append(sx), y.append(sy)
+        holds += count
+    x, y = np.concatenate(x), np.concatenate(y)
+    widest = max((s["crop"] for s in shots), key=lambda c: c["h"])
     return {
-        "version": 1, "source": det.get("source"), "width": W, "height": H,
+        "version": 2, "source": det.get("source"), "width": W, "height": H,
         "fps": det["fps"], "fps_value": fps, "frames": n,
-        "crop": {"w": cw, "h": ch}, "output": output_size(opts.size or "native", cw, ch),
-        "options": {"aspect": opts.aspect, "face_y": opts.face_y, "zoom": opts.zoom,
-                    "smooth": opts.smooth, "deadzone": deadzone, "hold": opts.hold,
-                    "subject": opts.subject, "switch_after": opts.switch_after},
+        "crop": widest, "output": output_size(opts.size or "native", widest["w"], widest["h"]), "shots": shots,
+        "options": {"aspect": opts.aspect, "platform": opts.platform, "captions": opts.captions, "face_y": opts.face_y,
+                    "zoom": opts.zoom, "max_zoom": opts.max_zoom, "smooth": opts.smooth, "deadzone": opts.deadzone,
+                    "hold": opts.hold, "bridge": opts.bridge, "subject": opts.subject, "switch_after": opts.switch_after},
         "subject_switches": switches,
-        "stats": path_stats(det, chosen, x, y, cw, ch, fps, opts, hold_count),
+        "stats": path_stats(det, chosen, x, y, shots, fps, area, holds),
         "x": [round(float(v), 2) for v in x], "y": [round(float(v), 2) for v in y],
     }
 
@@ -454,36 +303,53 @@ def output_size(size, cw, ch):
     return {"w": w, "h": h}
 
 
-def path_stats(det, chosen, x, y, cw, ch, fps, opts, holds):
+def shot_at(shots, frame):
+    return shots[max(0, bisect.bisect_right([s["from"] for s in shots], frame) - 1)]
+
+
+def path_stats(det, chosen, x, y, shots, fps, area, holds):
     dx, dy = np.abs(np.diff(x)), np.abs(np.diff(y))
+    for s in shots[1:]:   # the jump at a source cut is not camera motion
+        dx[s["from"] - 1] = dy[s["from"] - 1] = 0
     moving = (dx > 0.05) | (dy > 0.05)
-    inside = clipped = total = 0
-    eye_out = []
+    outside = clipped = safe = clear = total = 0
+    eyes = []
     for sample, face in zip(det["samples"], chosen):
         if face is None or sample["frame"] >= len(x):
             continue
         f = sample["frame"]
+        crop = shot_at(shots, f)["crop"]
+        cw, ch = crop["w"], crop["h"]
         bx, by, bw, bh = face["box"]
         ex, ey = eye_point(face)
+        x0, y0, x1, y1 = (bx - x[f]) / cw, (by - y[f]) / ch, (bx + bw - x[f]) / cw, (by + bh - y[f]) / ch
         total += 1
-        inside += x[f] <= ex <= x[f] + cw and y[f] <= ey <= y[f] + ch
-        clipped += not (x[f] <= bx and bx + bw <= x[f] + cw and y[f] <= by and by + bh <= y[f] + ch)
-        eye_out.append((ey - y[f]) / ch)
+        outside += not (0 <= (ex - x[f]) / cw <= 1 and 0 <= (ey - y[f]) / ch <= 1)
+        clipped += x0 < 0 or y0 < 0 or x1 > 1 or y1 > 1
+        eyes.append((ey - y[f]) / ch)
+        if area:
+            slack = UI_TOLERANCE / 1920 + 1e-6
+            right = area["rail_left"] if y1 > area["rail_top"] else area["right"]
+            safe += (y0 >= area["top"] - slack and y1 <= area["bottom"] + slack
+                     and x0 >= area["left"] - slack and x1 <= right + slack)
+            clear += area["captions"] is None or y1 <= area["captions"] + CAPTION_TOLERANCE / 1920 + 1e-6
+    share = lambda count: round(100 * float(count) / max(1, total), 2)
     stats = {
         "samples": len(det["samples"]),
+        "source_cuts": len(shots) - 1,
         "subject_seen_pct": round(100 * total / max(1, len(det["samples"])), 1),
-        "eye_outside_crop_pct": round(100 * (total - inside) / max(1, total), 2),
-        "face_box_clipped_pct": round(100 * clipped / max(1, total), 2),
-        "still_frames_pct": round(100 * (1 - moving.mean()), 1) if len(moving) else 100.0,
+        "eye_outside_crop_pct": share(outside),
+        "face_box_clipped_pct": share(clipped),
+        "still_frames_pct": round(100 * (1 - float(moving.mean())), 1) if len(moving) else 100.0,
         "max_speed_px_s": round(float(max(dx.max(initial=0), dy.max(initial=0)) * fps), 1),
         "holds": holds,
     }
-    if eye_out:
-        p5, p50, p95 = np.percentile(eye_out, [5, 50, 95])
+    if eyes:
+        p5, p50, p95 = (float(v) for v in np.percentile(eyes, [5, 50, 95]))
         stats["eye_line_pct_of_height"] = {"p5": round(100 * p5, 1), "p50": round(100 * p50, 1), "p95": round(100 * p95, 1)}
-        if opts.aspect == "9:16":
-            band = [REELS_EYE_BAND[0] <= v <= REELS_EYE_BAND[1] for v in eye_out]
-            stats["eyes_in_reels_band_pct"] = round(100 * sum(band) / len(band), 1)
+        if area:
+            stats["face_in_safe_zone_pct"] = share(safe)
+            stats["face_above_captions_pct"] = share(clear)
     return stats
 
 
@@ -501,6 +367,7 @@ def load_path(file):
             e = (1 - math.cos(math.pi * u)) / 2
             x[i], y[i] = a["x"] + e * (b["x"] - a["x"]), a["y"] + e * (b["y"] - a["y"])
         path["x"], path["y"] = x.tolist(), y.tolist()
+    path.setdefault("shots", [{"from": 0, "to": path["frames"], "crop": path["crop"]}])
     return path
 
 
@@ -511,12 +378,14 @@ MP4_AUDIO = {"aac", "mp3", "alac", "ac3", "eac3", "opus", "flac"}
 
 def render(src, out, path, info, crf, preset):
     cv2 = import_cv2()
-    W, H, cw, ch = path["width"], path["height"], path["crop"]["w"], path["crop"]["h"]
+    W, H = path["width"], path["height"]
     ow, oh = path["output"]["w"], path["output"]["h"]
-    s = ow / cw
+    crops = [None] * len(path["x"])
+    for shot in path["shots"]:
+        crops[shot["from"]:shot["to"]] = [(shot["crop"]["w"], shot["crop"]["h"])] * (shot["to"] - shot["from"])
     xs, ys = np.asarray(path["x"], float), np.asarray(path["y"], float)
     dec = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-i", str(src), "-map", "0:v:0", "-vf", f"fps={path['fps']}",
+        ["ffmpeg", "-v", "error", *ffmpeg_threads(), "-i", str(src), "-map", "0:v:0", "-vf", f"fps={path['fps']}",
          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
     audio = info["audio"]
     first = min(info["video_start"], audio["start"]) if audio else info["video_start"]
@@ -527,7 +396,7 @@ def render(src, out, path, info, crf, preset):
         enc_cmd += ["-i", str(src), "-map", "0:v", "-map", "1:a:0",
                     *(["-c:a", "copy"] if audio["codec"] in MP4_AUDIO else ["-c:a", "aac", "-b:a", "320k"])]
     enc_cmd += ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                "-c:v", "libx264", "-crf", str(crf), "-preset", preset, "-profile:v", "high",
+                "-c:v", "libx264", *ffmpeg_threads(), "-crf", str(crf), "-preset", preset, "-profile:v", "high",
                 "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                 "-movflags", "+faststart", str(out)]
     enc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE)
@@ -539,7 +408,8 @@ def render(src, out, path, info, crf, preset):
             break
         frame = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
         i = min(count, len(xs) - 1)  # decoder gave a frame more than probed: hold the last crop
-        enc.stdin.write(crop_frame(cv2, frame, xs[i], ys[i], cw, ch, ow, oh, s, interp).tobytes())
+        cw, ch = crops[i]
+        enc.stdin.write(crop_frame(cv2, frame, xs[i], ys[i], cw, ch, ow, oh, ow / cw, interp).tobytes())
         count += 1
     enc.stdin.close()
     dec.wait()
@@ -570,21 +440,30 @@ def crop_frame(cv2, frame, x, y, cw, ch, ow, oh, s, interp):
 # ---------------------------------------------------------------- CLI
 
 def parse_args(argv=None):
-    ap = argparse.ArgumentParser(description="Face-tracking vertical reframe of a horizontal take.")
-    ap.add_argument("input", nargs="?", help="horizontal video (not needed with --detections --path-only)")
+    ap = argparse.ArgumentParser(description="Vertical reframe that follows the face and keeps it in the safe zone.")
+    ap.add_argument("input", nargs="?", help="the take (not needed with --detections --path-only)")
     ap.add_argument("output", nargs="?", help="output .mp4 (not needed with --path-only)")
     ap.add_argument("--aspect", default="9:16", help="crop aspect W:H (9:16, 4:5, 1:1)")
+    ap.add_argument("--platform", default="reels", type=platform_name, metavar="|".join(PLATFORMS),
+                    help="whose interface the face must stay clear of (9:16 only; also " + ", ".join(PLATFORM_ALIASES) + ")")
+    ap.add_argument("--captions", default="920:1000", type=parse_band, metavar="TOP:BOTTOM|none",
+                    help="caption band in 1080x1920 pixels; the face stays above it when the take allows")
     ap.add_argument("--face-y", type=float, default=0.38,
-                    help="eye line as a fraction of the output height from the top (needs --zoom > 1 "
-                         "when the crop already spans the full source height)")
-    ap.add_argument("--zoom", type=float, default=1.0, help="crop height = source height / zoom")
+                    help="wished eye line as a fraction of the output height; the safe area comes first")
+    ap.add_argument("--zoom", default="auto", type=lambda v: v if v == "auto" else float(v),
+                    help="auto (default: punch in per shot only when the face needs it) or a number: "
+                         "crop height = source height / zoom")
+    ap.add_argument("--max-zoom", type=float, default=2.0, help="the tightest punch-in --zoom auto may choose")
     ap.add_argument("--smooth", type=float, default=0.35, help="pan easing, Gaussian sigma in seconds")
     ap.add_argument("--deadzone", type=float, help="source px the target may move without moving the frame "
                                                     "(default 10%% of the crop width)")
     ap.add_argument("--hold", type=float, default=1.0, help="seconds to hold the framing on a lost face")
+    ap.add_argument("--bridge", type=float, default=4.0,
+                    help="a face lost for up to this many seconds inside a shot keeps its framing until it is back")
+    ap.add_argument("--no-cuts", action="store_true", help="treat the source as one shot")
     ap.add_argument("--detect-fps", type=float, default=5.0)
     ap.add_argument("--min-score", type=float, default=0.7, help="YuNet confidence threshold")
-    ap.add_argument("--subject", choices=["auto", "largest", "center", "speaking"], default="auto")
+    ap.add_argument("--subject", choices=["auto", "largest", "center", "left", "right", "speaking"], default="auto")
     ap.add_argument("--switch-after", type=float, default=1.0,
                     help="seconds another face must keep winning before the subject changes")
     ap.add_argument("--size", help="native (crop pixels, default) or WxH, e.g. 1080x1920; "
@@ -599,7 +478,7 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     if args.input and not Path(args.input).is_file():
         ap.error(f"no such file: {args.input}")
-    if args.zoom < 1.0:
+    if args.zoom != "auto" and args.zoom < 1.0:
         ap.error("--zoom must be >= 1 (the crop cannot be taller than the source)")
     if not args.detections and not args.from_path and not args.input:
         ap.error("IN is required")
@@ -608,6 +487,17 @@ def parse_args(argv=None):
     if args.path_only and not args.path and not args.output:
         ap.error("--path-only needs --path")
     return args
+
+
+def warn_unsafe(path):
+    stats, fps = path["stats"], path["fps_value"]
+    for shot in path["shots"]:
+        if shot["fit"] == "tight":
+            print(f"warning: {shot['from'] / fps:.1f}-{shot['to'] / fps:.1f} s: the take is framed too tight or too close to "
+                  "the edge for the whole face to be safe; use a wider take, a split layout, or a higher --max-zoom", file=sys.stderr)
+    for key, what in (("face_in_safe_zone_pct", "inside the safe zone"), ("face_above_captions_pct", "above the caption band")):
+        if stats.get(key, 100) < 95:
+            print(f"warning: whole face {what} on only {stats[key]}% of samples", file=sys.stderr)
 
 
 def main(argv=None):
@@ -621,24 +511,22 @@ def main(argv=None):
     else:
         started = time.time()
         if args.detections:
-            det = json.loads(Path(args.detections).read_text())
-            det.setdefault("fps_value", float(Fraction(str(det["fps"]))))
+            det = load_detections(args.detections)
         else:
-            det = detect(args.input, info, args.detect_fps, args.min_score)
+            cuts = [] if args.no_cuts else find_cuts(args.input, info)
+            det = detect(args.input, info, args.detect_fps, args.min_score, cuts)
             report["analysis_fps"] = round(det["frames"] / max(1e-6, time.time() - started), 1)
         if args.save_detections:
             Path(args.save_detections).write_text(json.dumps(det))
         path = build_path(det, args)
         if not any(s["faces"] for s in det["samples"]):
             print("warning: no face found; holding a centred crop", file=sys.stderr)
-        band = path["stats"].get("eyes_in_reels_band_pct")
-        if band is not None and band < 90:
-            print(f"warning: eyes inside the Reels band (y 420-1000 of 1920) on only {band}% of samples; "
-                  "the crop spans the full height, so --face-y cannot move them: raise --zoom", file=sys.stderr)
+        warn_unsafe(path)
         out_json = args.path or str(Path(args.output).with_suffix(".reframe.json"))
         Path(out_json).write_text(json.dumps(path))
         report["path"] = out_json
     report.update(crop=path["crop"], output_size=path["output"], frames=path["frames"],
+                  shots=[{k: s[k] for k in ("from", "to", "zoom", "fit") if k in s} for s in path["shots"]],
                   stats=path.get("stats"))
     if not args.path_only:
         started = time.time()
