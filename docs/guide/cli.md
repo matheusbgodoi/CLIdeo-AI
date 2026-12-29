@@ -16,7 +16,11 @@ clideo style brush-normal OUT [FRAMES] [paint|smooth|tangent|ceramic|smooth-cera
 clideo style voronoi OUT [FRAMES] [paint|plain]
 clideo style character OUT [FRAMES] [final|clay]
 clideo style angles FILE.blend SUBJECT OUT [--close A,B] [--size N]        # ten sides and close-ups on one sheet
-clideo style hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z]
+clideo style hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z] [--metre UNITS]
+clideo style hair-check FILE.blend HAIR[,HAIR] OUT --head MESH [--attach A,B] [--scalp GROUP] [--frames 1,12] [--cut layered]
+clideo style pairs ART.png RENDER.png OUT [GRID]            # the same tiles side by side, enlarged
+clideo style views REFS RENDERS OUT [LIMIT]                 # outlines compared from every side
+clideo style scan VIDEO|FOLDER OUT [preview|reduced|medium|full]   # macOS: a turn becomes a rough model and its cameras
 clideo style organic OUT [FRAMES] [alive|still]
 clideo style brushes OUT [512|1024|2048|4096]           # seamless diffuse and normal strokes
 clideo style paint-normals FILE.blend OBJECT OUT [--size 2048] [--stroke 0.055] [--density 1] [--seed N] [--normal-only] [--for-animation]
@@ -33,10 +37,19 @@ clideo studio sheet video.mp4 0,23,47 review.jpg
 clideo studio audit shot.blend checks.json
 clideo studio stem timeline.json track.json effects.wav
 clideo studio sample timeline.json score.json part.wav
+clideo score bank list|show NAME|fetch NAMES|index FOLDER NAME ARTICULATION KIND     # recorded instruments, CC0
+clideo score check score.json                        # read a score, print its clock
+clideo score render score.json OUT_DIR               # play, mix and master it: stems, mix, master, report
+clideo score master IN.wav OUT.wav [--lufs -14] [--peak -1] [--limit 3]
+clideo score measure FILE                            # loudness, peaks, mono, phone speaker, clicks, holes
+clideo lips words.json lips.json [--audio dry.wav] [--fps 24] [--lang pt|en]          # word times to mouth shapes
+clideo lips check lips.json
+clideo lips apply face.blend OBJECT lips.json out.blend [--map map.json] [--start 1]
 clideo setup [--skip-pip] [--engine DIR]
 clideo doctor --for plan|render|transcribe|mix [--media] [--transcriber faster|mlx] [--json]  # read-only dependency checks, no setup/render/browser/model download
 clideo transcribe IN words.json --lang pt [--model medium]  # word timestamps
 clideo silences IN silences.json [--words words.json]      # silences, valleys, speech blocks
+clideo deadtime IN OUT.json [--words words.json | --lang pt] [--render ROUGH.mov]   # long recording: dead time out, chapters, short candidates
 clideo plan --words W --spec S --out P [--media M]   # caption plan from word timestamps
 clideo check P                                      # validate the caption timeline
 clideo render COMPOSITION P OUT [--frame N | --frames A-B] [--scale K] [--muted]    # .mp4, .webm/.mov with alpha, .png or a PNG folder
@@ -51,7 +64,7 @@ clideo film list | new DIR --spec SPEC | setup DIR | check DIR [--manifest-only]
 clideo lut index DIR | list | detect IN | apply IN OUT --look NAME [--log CAMERA] | compare IN OUT.png --look NAME
 clideo blender probe | render SCENE.py FRAMES/ [--preview] [--frames A-B] | encode FRAMES/ OUT.mov | comp TAKE OVERLAY OUT [--at S]   # 3D b-roll in Blender
 clideo retention VIDEO [--words W.json] [--lang pt]  # content-engineering check of a finished reel
-clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + ducked music + clips + SFX
+clideo mix AUDIO_PLAN OUT.wav                       # voice leveling + constant music bed + clips + SFX
 clideo finalize IN OUT.mp4 [lufs] [--copy-video]                   # -14 LUFS, H.264 yuv420p, faststart
 clideo sheet VIDEO OUT.png [every_n] [crop_y:crop_h]
 clideo post-caption CAPTION.txt [--platform instagram|tiktok] [--lang pt|en] [--keyword WORD] [--search "TERM"]   # per-platform caption rules
@@ -61,7 +74,8 @@ clideo noir-cut check|render|sound [flags]          # approved native 16:9 paper
 clideo beatgrid SONG [--min 90] [--max 150] [--json OUT]   # BPM, first beat, bar starts (Morph UI, beat edits)
 clideo typewriter-pack SOURCE_DIR [--name typewriter]      # a typewriter template's assets → a local pack
 clideo denoise IN OUT [--strength 12]              # AI noise reduction
-clideo reframe IN OUT.mp4 [--aspect 9:16]           # face-tracking vertical crop
+clideo reframe IN OUT.mp4 [--platform reels|tiktok|shorts|all] [--zoom auto]   # vertical crop that follows the face and keeps it in the safe zone
+clideo faces VIDEO [--platform reels|tiktok|shorts|all] [--plan P] [--sheet OUT.jpg]   # is the face safe? exit 1 when not, with a fix
 clideo analyze VIDEO OUTDIR                         # measured breakdown of a reference
 clideo dub prepare|voice|words|mix ...              # localization
 clideo version --check · clideo update              # releases
@@ -121,7 +135,7 @@ skills/clideo/
   animate/                   vendored cth9191/animate (MIT): canvas animation kit, 7 styles, tools
   scripts/                   clideo.mjs (CLI), setup, make-plan, check-plan, transcribe, silences, key-clip,
                              capture-page, sfx, sfxlib, broll-sfx, mix, finalize, lut, retention, analyze,
-                             denoise, reframe, dub, create/, contact-sheet, animate-runtime
+                             denoise, reframe, faces, deadtime, dub, create/, contact-sheet, animate-runtime
   templates/                 ReelWithOverlays.tsx
   examples/                  spec.json, five-repos/ and calendario-2030/ (composition + spec + audio plan),
                              animated-broll/ (superpoderes, calendario, codigo, resultados, trofeu: drawn panels)

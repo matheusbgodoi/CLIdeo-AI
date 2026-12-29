@@ -129,12 +129,28 @@ test("hair follows a head turn, keeps its length and settles back into the hairc
   ]);
   assert.equal(hash(scene), original);
   const d = report("wig").details;
-  assert.ok(d.stretch < 1e-3 && d.restOffset < 0.02 && d.folded < 0.05, JSON.stringify(d));
-  assert.ok(d.tipLag > 0.01 && d.settled < d.tipLag / 2, JSON.stringify(d));
+  assert.ok(d.stretch < 1e-3 && d.restOffset < 0.005 && d.folded < 0.05, JSON.stringify(d));
+  assert.ok(d.tipLag > 0.01 && d.settled < d.tipLag / 20, JSON.stringify(d)); // it swings, then it is still
+  assert.ok(d.jerk < 0.03 && d.headDegreesPerSecond > 100, JSON.stringify(d));
   assert.equal(report("angles").details.views.length, 13);
   assert.ok(readFileSync(join(dir("angles"), "angles.png")).length > 5000);
   await assert.rejects(style("hair-motion", scene, "Skull", dir("bald"), "1"), /No Curves object/);
   await assert.rejects(style("angles", scene, "Nobody", dir("nobody")), /No object or collection/);
+});
+
+test("the check passes a wig that grows on the head and names a hole, a floating tuft and a loose earring", async () => {
+  const scene = join(scratch, "check.blend");
+  await run(findBlender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", "tests/wig_scene.py", "--", scene);
+  await style("hair-check", scene, "Wig", dir("sound"), "--head", "Skull", "--attach", "Stud");
+  assert.deepEqual(report("sound").faults, []);
+  await assert.rejects(style("hair-check", scene, "Patchy", dir("faulty"), "--head", "Skull", "--attach", "Loose"), /do not start on the head/);
+  // By name, not by place in the list: the tuft in the air also makes the rest look flat, which is a fourth fault.
+  const { faults } = report("faulty");
+  for (const fault of [/do not start on the head/, /scalp has no hair/, /Loose is not fixed/])
+    assert.equal(faults.filter((f) => fault.test(f)).length, 1, `${fault} in ${faults.join("; ")}`);
+  assert.ok(report("faulty").bareAt[1] > 0, "the hole is at the back");
+  await style("hair-check", scene, "Wig", dir("crown"), "--head", "Bust", "--scalp", "Crown", "--frames", "1");
+  await assert.rejects(style("hair-check", scene, "Wig", dir("chin"), "--head", "Bust", "--scalp", "Chin", "--frames", "1"), /scalp has no hair/);
 });
 
 test("node groups, linked light, rig helpers and repairs", async () => {

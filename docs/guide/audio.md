@@ -5,9 +5,9 @@
 
 ## Cut, voice and music
 
-Measured on the example reel's real audio: where the raw take was cut, how even the voice gets, and how the music bed ducks under the speech.
+Measured on the example reel's real audio: where the raw take was cut, how even the voice gets, and how the music sat under the speech. That reel still ducked its music. Since then the bed stays at one constant level under the voice, about 15 LU below it.
 
-![Cut on measured silences, voice leveling before and after, music ducked under the voice](../images/cut-and-audio.png)
+![Cut on measured silences, voice leveling before and after, the older ducked music bed](../images/cut-and-audio.png)
 
 ## Noise reduction
 `clideo denoise take.mp4 take-clean.mp4` removes room noise, hiss and hum with DeepFilterNet3, locally (≈ 6 s for a 3.5 min take on an M-series Mac). Gentle by default (12 dB) so the room still sounds like a room; a recording through a noise-cancelling mic usually needs nothing or the default.
@@ -27,6 +27,22 @@ Measured on the example reel's real audio: where the raw take was cut, how even 
 | 52.1 | Daqui um ano, em 2027, como que as coisas vão estar, cara? | In a year, in 2027, where will we be? |
 
 <sub>The calendário 2030 reel in English: 15 phrases, 2 needed a tempo change (max 1.12×), none too long; final mix −14.0 LUFS.</sub>
+
+## Sound on the frame, measured
+
+![Seven frames of the PC film joined to their sounds on a spectrogram and a waveform, with the loudness before and after mastering](../images/sound-on-frames.jpg)
+
+Fifteen ElevenLabs effects, placed by `mix_sfx.py` of the [example](../../skills/clideo/examples/blender-broll/README.md) and mastered by `clideo finalize`: −16.3 LUFS and −0.9 dBTP before, −14.5 LUFS and −3.5 dBTP after. The hits marked "attack" start within 4 ms of their planned time. [Hear the film](../videos/blender-broll-with-sound.mp4).
+
+## Generate the missing sounds
+
+[ElevenLabs](https://elevenlabs.io) is the recommended generator. It needs your own key and spends credits, so print the estimate first. With several takes the cleanest is kept by measurement, and each sound is trimmed to its attack.
+
+```bash
+clideo sfx gen "heavy glass door closing softly, close, dry, no music" glass.wav --dur 1.2 --takes 2 --dry-run
+```
+
+How the agent writes the prompts, places and checks the sounds: [`sfx-design.md`](../../skills/clideo/references/sfx-design.md). Without a key use your own library, or the local `clideo sfx whoosh|impact|pop`.
 
 ## Sound effects from your own library
 

@@ -1,0 +1,7 @@
+<!doctype html><style>*{margin:0}</style><canvas id=c width=1280 height=720></canvas><script src="presenter.js"></script><script>
+const g=c.getContext('2d'),E=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+window.X=t=>330+E((t-1.1)/1.9)*640-E((t-5)/1.7)*640;               // walks right, stays, walks back
+window.draw=i=>{const t=i/24;room(g,1280,720);const v=(X(t+.02)-X(t-.02))/.04/900,syl=Math.abs(Math.sin(t*8.3)+.6*Math.sin(t*13.1+1))/1.6,pause=(t%2.6)>2.2?0:1;
+ const step=Math.abs(v)*Math.abs(Math.sin(t*9))*-12;
+ P(g,X(t),330,.92,{turn:v*1.6+.12*Math.sin(t*1.7),mouth:Math.min(1,syl)*pause,blink:[.8,2.9,4.6,6.9].some(b=>Math.abs(t-b)<.07)?1:0,lean:v*.07+.02*Math.sin(t*2.1),bob:step+3*Math.sin(t*3.1),wave:t>3.2&&t<4.9?[232,250-60*E((t-3.2)/.3)*E((4.9-t)/.3)+10*Math.sin(t*9)]:null});};draw(0);
+</script>

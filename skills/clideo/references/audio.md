@@ -33,7 +33,7 @@ Output: 48 kHz stereo WAV, not loudness-normalised (`clideo finalize` does that 
 Extract the voice from the cut losslessly (`pcm_s24le`, 48 kHz) and keep it separate from the picture until the final mux.
 
 ## Music (optional — ask or follow the brief)
-- House preference for reels — a clean instrumental bed from an authorized source. For original music see studio-score.md.
+- House preference for reels — a clean instrumental bed from an authorized source. For original music see studio-score.md: `clideo score render` writes `master.wav`, which goes in `music.path`. Give it the lines as `speech` windows instead of ducking.
 - **Find the drop**: momentary loudness / low-end RMS per 100 ms; the drop is the largest sustained jump (e.g. +55 dB in 20–120 Hz at 7.55 s).
 - **Sync the drop** to the reel's biggest visual beat (reveal, flash, first item): `offsetS = dropInTrack − targetTime` (example: 7.55 − 4.20 → start the track at 3.35 s so the drop hits the Superman flash).
 - **Level — constant bed, never ducking (Matheus's rule, 2026-11-04, every reel and film):** the music sits at one fixed level for the whole piece, low enough that it never fights the voice. Use `"duck": false` with `"bedLuUnderVoice"` (start at 14–16 LU under the voice and measure). No pumping, no dips between phrases, no rises in the gaps. Deliberate editorial effects that the user asked for — a full stop of the track on a climax with a reverb wash, the drop coming back — are cuts, not level automation, and stay allowed.

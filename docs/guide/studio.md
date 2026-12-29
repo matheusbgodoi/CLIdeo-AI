@@ -12,7 +12,7 @@ Start with the result you want. You can ask for a single sound, a shoot plan or 
 | “Make a hand-drawn film about a kite afraid of heights.” | [film-2d](../../skills/clideo/references/studio-film-2d.md) | Silhouettes, storyboard and timed animatic |
 | “Direct a 3D short about an apprentice moon keeper.” | [film-3d](../../skills/clideo/references/studio-film-3d.md) | Continuity ledger and blocked camera |
 | “Show the product solving this problem in a launch film.” | [create](../../skills/clideo/references/studio-create.md) | Claims and proof, voice and picture plan |
-| “Write a new score around my sound of a latch closing.” | [score](../../skills/clideo/references/studio-score.md) | Spotting map, original parts and rests |
+| “Write a new score around my sound of a latch closing.” | [score](../../skills/clideo/references/studio-score.md) | Original parts from recorded instruments, stems and a master (`clideo score`) |
 | “Design the latch and a room heard from outside.” | [sound](../../skills/clideo/references/studio-sound.md) | Foley layers and cue sheet |
 | “Put a halo behind the prop, occluded by the fingers.” | [vfx](../../skills/clideo/references/studio-vfx.md) | Tracked test composite |
 | “Keep this face connected to the practical light.” | [color](../../skills/clideo/references/studio-color.md) | Matched A/B frames through the output transform |

@@ -65,6 +65,16 @@ test("every relative link and image in the Markdown resolves", () => {
   assert.deepEqual(broken, []);
 });
 
+test("every section link in the README lands on a heading", () => {
+  const slug = (h) => h.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, "").trim().replace(/ /g, "-");
+  const headings = (file) => [...read(file).replace(/```[\s\S]*?```/g, "").matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1]));
+  const readme = join(ROOT, "README.md");
+  const lost = [...read(readme).matchAll(/(?:\]\(|href=")(?!https?:)([^)"\s#]*)#([^)"\s]+)/g)]
+    .filter(([, file, anchor]) => !headings(file ? join(ROOT, file) : readme).includes(anchor))
+    .map((m) => m[1] + "#" + m[2]);
+  assert.deepEqual(lost, []);
+});
+
 test("the README gallery matches its manifest", () => {
   const folder = join(ROOT, "docs/assets");
   const manifest = JSON.parse(read(join(folder, "showcase.json")));

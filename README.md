@@ -2,75 +2,13 @@
   <img src="docs/logo/banner.gif" width="760" alt="CLIdeo AI, the agent-first video editor: an SD card painted orange in boiling ink, a pencil passing across it and drawing the cut">
 </p>
 
-# CLIdeo AI · Studio v2
+# CLIdeo AI
 
-**Plan a shoot, cut footage, build an animated film or score a scene.** CLIdeo is a portable agent skill with a local CLI. Pick one job and load its guide. Claude Code, Codex and other file-based agents can use the same project files.
+**Send footage or one sentence. Get back a finished video.** Your agent does the cutting, captions, colour, animation, 3D, music, sound effects and mastering. You never open an editor.
 
-[![An enamel moon crosses a brass orrery in three labeled frames from Blender](docs/images/studio-review.jpg)](docs/videos/orrery.mp4)
+It is a skill for Claude Code, Codex and other agents that read files, plus the command line tools the agent calls. The work runs on your own machine, macOS or Linux.
 
-[Watch the silent study](docs/videos/orrery.mp4) · [Rebuild it in Blender](docs/guide/studio.md#try-the-miniature) · [Studio guide](docs/guide/studio.md) · [Agent research](docs/studio-research.md)
-
-| You need | Start here |
-|---|---|
-| Ideas, script, camera positions and B-roll before recording | `clideo studio brief` |
-| A finished cut from supplied footage | `clideo studio edit` |
-| A sketch, overlay or 3D insert for another timeline | `clideo studio asset` |
-| A complete animated story | `clideo studio film-2d` or `clideo studio film-3d` |
-| A launch film or ad | `clideo studio create` |
-| A score, Foley, composite or grade | `clideo studio score`, `sound`, `vfx` or `color` |
-| Paint on 3D, or a stylized character | `clideo studio painterly`, `painterly-normal`, `painterly-voronoi` or `character` |
-| A character built from a picture you approved | `clideo studio character-from-art` |
-| A pastel prop, stylized pass, rig timing or motion without a rig | `clideo studio pastel`, `vfx-2d`, `curves` or `organic` |
-| Type and overlays, a layered camera move, an anime scene or a hardware decision | `clideo studio motion`, `three`, `anime` or `hardware` |
-
-One sentence is enough: "make a b-roll of my PC turning on" or "edit this take". The agent writes the [full brief](skills/clideo/references/short-request.md), researches the real thing and shows stills early.
-
-These commands print a production guide. The agent directs the work and calls tools for frame selection, timing, sample playback, Blender checks, render planning and delivery. Read the [tool contracts](skills/clideo/references/studio-clock.md) before automating. Optional paid add-ons, accounts and remote workers stay under your control.
-
-## Every style, moving
-
-Each picture comes from an original synthetic scene. `node scripts/build_readme_showcase.mjs` rebuilds all of them except the character, whose picture and meshes stay outside the repository, and [showcase.json](docs/assets/showcase.json) keeps the commands and times. Loading one guide costs an agent a few hundred words. The others stay closed. Times were measured on an M5. The RTX 3090 entries are routing advice, not measurements.
-
-| | |
-|:---:|:---|
-| <img src="docs/assets/cinema.gif" width="360" alt="An enamel moon crossing a brass orrery"> | **3D cinema**<br><sub>Blender Cycles · AgX</sub><br><br>**Use it for** physically lit shorts, hero products, staged action<br>**Skip it for** a flat graphic look or a same-day sketch<br>**Runs on** the M5 for lookdev and short shots, the RTX 3090 for long or heavy finals<br><br>Load `clideo studio film-3d`<br>Try `clideo studio audit shot.blend checks.json`<br><sub>[Passes and audit board](docs/assets/cinema-qa.png) · [rebuild](docs/guide/studio.md#try-the-miniature)</sub> |
-| <img src="docs/images/character-jaci.gif" width="360" alt="A girl with a black fringe, a braid and leaf earrings turns her head, stops and looks back while her hair follows"> | **A character from one approved picture**<br><sub>Blender Cycles · local image-to-3D · NumPy hair</sub><br><br>**Use it for** a drawn or generated hero who must keep the same face and haircut from every side, with hair that moves<br>**Skip it for** crowds, or a face that speaks before it has been rigged<br>**Runs on** the M5 alone: 216,000 strands, 24 s for a 1600 px still<br><br>Load `clideo studio character-from-art`, or `character` for skin, eye and groom node groups<br>Try `clideo style hair-motion shot.blend CURV_Hair out all --collide Head,Body`<br><sub>[Picture to 3D, every side](docs/images/character-jaci-stages.jpg) · groups after [Kenny Praise](https://www.youtube.com/watch?v=qy-wwP-b9HY)</sub> |
-| <img src="docs/assets/painterly.gif" width="360" alt="An owl painted in visible oil strokes, turning"> | **Procedural oil paint**<br><sub>Blender Cycles · AgX</sub><br><br>**Use it for** painted characters and props inside lit 3D, with no UVs on rigid props<br>**Skip it for** thin geometry, distant crowds, flat graphics<br>**Runs on** the M5 alone<br><br>Load `clideo studio painterly`<br>Try `clideo style painterly owl 1,13`<br><sub>[Before and after](docs/assets/painterly-before-after.png) · after [SouthernShotty](https://www.youtube.com/watch?v=UfSw6428bcc)</sub> |
-| <img src="docs/assets/painterly-normal.gif" width="360" alt="A copper jug with brushed facets under a moving light"> | **Painted normals**<br><sub>Blender Cycles or EEVEE</sub><br><br>**Use it for** metal, glaze and gloss whose strokes answer to a moving light, rigged meshes with the tangent re-bake<br>**Skip it for** meshes without a clean UV map<br>**Runs on** the M5 alone, the RTX 3090 for very large maps<br><br>Load `clideo studio painterly-normal`<br>Try `clideo style paint-normals prop.blend Vase painted`<br><sub>[Before and after](docs/assets/painterly-normal-before-after.png) · after [Cody Gindy](https://www.youtube.com/watch?v=s8N00rjil_4)</sub> |
-| <img src="docs/assets/painterly-voronoi.gif" width="360" alt="A gouache cube running from cream to indigo and a lilac ball, with the light circling them"> | **Gouache diorama, blurry Voronoi**<br><sub>Blender EEVEE · Standard</sub><br><br>**Use it for** soft illustrated B-roll, painted places, torn edges, colour shadows without an outline<br>**Skip it for** real reflections, AgX shots<br>**Runs on** the M5 alone<br><br>Load `clideo studio painterly-voronoi`<br>Try `clideo style voronoi shapes 1,24`<br><sub>[Before and after](docs/assets/painterly-voronoi-before-after.png) · after [lassyla](https://www.youtube.com/watch?v=mNlL77U0IL8) and [Isaac](https://www.youtube.com/watch?v=rjWToAEEcdI)</sub> |
-| <img src="docs/assets/organic.gif" width="360" alt="Four fried eggs with faces in a pan ringed by drawn fire"> | **Life without a rig**<br><sub>Blender EEVEE · Standard</sub><br><br>**Use it for** food, creatures and props that breathe, boiling ink, drawn fire, bubbles on an edge<br>**Skip it for** weight, contact or acting<br>**Runs on** the M5 alone<br><br>Load `clideo studio organic`<br>Try `clideo style organic eggs 1,20,30`<br><sub>after [Zha Art](https://www.youtube.com/shorts/5aHML0L9tyg) and [PolyPaint](https://www.youtube.com/watch?v=yaOEsAOnq7s)</sub> |
-| <img src="docs/assets/pastel.gif" width="360" alt="A see-through lavender carton holding a ringed planet"> | **Pastel NPR**<br><sub>Blender EEVEE · Standard</sub><br><br>**Use it for** 2.5D props, title inserts, glass with a world inside<br>**Skip it for** physical glass or HDRI light<br>**Runs on** the M5 alone<br><br>Load `clideo studio pastel`<br>Try `clideo style pastel carton 1,12,24`<br><sub>after [the pastel carton](https://www.youtube.com/watch?v=c8Jm6bxD4ho)</sub> |
-| <img src="docs/assets/vfx.gif" width="360" alt="Eight transparent effects on navy: comic halftone, fire, explosion, slash, impact, smoke, waterfall, liquid"> | **Eight 2D effects and comic halftone**<br><sub>Blender EEVEE · alpha, Mantaflow to Alembic for liquid</sub><br><br>**Use it for** transparent passes over live action or 3D<br>**Skip it for** simulated realism<br>**Runs on** the M5 alone, a machine with more memory for large fluid domains<br><br>Load `clideo studio vfx-2d`<br>Try `clideo style vfx impact sparks`<br><sub>after [SharpWind](https://www.youtube.com/watch?v=ooF_vBB41xw)</sub> |
-| <img src="docs/assets/smear.gif" width="360" alt="A seed jumping, smearing for two frames and landing with a squash"> | **Smear, bounce and contact**<br><sub>Blender · F-curves and shape keys</sub><br><br>**Use it for** jumps, landings, flips, stretch on two chosen frames<br>**Skip it for** ambient motion, use *Life without a rig*<br>**Runs on** the M5 alone<br><br>Load `clideo studio curves`<br>Try `clideo style curves bounce`<br><sub>after SharpWind on [shape keys](https://www.youtube.com/watch?v=x-lb2ylekSE) and [animation](https://www.youtube.com/watch?v=JQT9sT1YuAI)</sub> |
-| <img src="docs/assets/anime.gif" width="360" alt="A cel-shaded cable car crossing layered pine ridges"> | **Anime, Grease Pencil and parallax**<br><sub>Blender EEVEE · GP Line Art · compositor</sub><br><br>**Use it for** hand-drawn accents, hybrid characters, a camera that trucks through painted layers<br>**Skip it for** UI or type<br>**Runs on** the M5 alone<br><br>Load `clideo studio anime`<br>Try `clideo style anime hills/layers.json tram`<br><sub>after the PolyPaint [course](https://www.youtube.com/playlist?list=PLM5zGRSDPSAfZM2IL1-MAiWX8uYGT-p3O)</sub> |
-| <img src="docs/assets/three.gif" width="360" alt="The same ridges in WebGL with drifting dust"> | **Fast WebGL parallax**<br><sub>Three.js · HyperFrames</sub><br><br>**Use it for** the same layered move in seconds, loops, web looks<br>**Skip it for** character acting<br>**Runs on** the M5 alone<br><br>Load `clideo studio three`<br>Try `clideo style three hills/layers.json web`<br><sub>[HyperFrames](https://github.com/heygen-com/hyperframes)</sub> |
-| <img src="docs/assets/motion.gif" width="360" alt="The words Cut on motion landing with a coral rule"> | **Type, UI and overlays**<br><sub>HTML · HyperFrames</sub><br><br>**Use it for** kinetic titles, lower thirds, alpha over camera footage or 3D<br>**Skip it for** long acted scenes<br>**Runs on** the M5 alone<br><br>Load `clideo studio motion`<br>Try `clideo hyperframes render title -o title.mov --format mov`<br><sub>Alpha in ProRes 4444, VP9 and PNG</sub> |
-| <img src="docs/assets/captions.gif" width="360" alt="The same caption with and without the painted safe zones"> | **Captions inside safe zones**<br><sub>React compositions · HyperFrames</sub><br><br>**Use it for** reels, ads, any vertical cut with speech<br>**Skip it for** widescreen subtitles, deliver an SRT<br>**Runs on** the M5 alone<br><br>Load `clideo studio edit`<br>Try `clideo render CaptionTrackVideo plan.json out.mp4`<br><sub>Left: delivery. Right: the same frame with `"showSafeZones": true` · [Captions](docs/guide/captions.md)</sub> |
-
-[Rebuild each study](docs/guide/stylized.md) · [Mac or RTX 3090, with measured times](docs/HARDWARE_ROUTING.md) · [Mistakes already made for you](skills/clideo/references/ANTI_PATTERNS.md)
-
-### Sound and delivery on the same clock
-
-```mermaid
-flowchart LR
-  T["timeline.json<br/>fps as a fraction, 24000/1001 included"] --> C["clideo studio plan<br/>every cue as a 48 kHz sample"]
-  C --> M["studio sample<br/>your sampled instruments"]
-  C --> F["studio stem<br/>Foley and SFX on the audible attack"]
-  C --> P["Picture<br/>Blender · HyperFrames · camera"]
-  M --> X["clideo mix"]
-  F --> X
-  V["Voice"] --> X
-  P --> R["DaVinci Resolve Studio<br/>conform and grade, optional"]
-  X --> Z["clideo finalize<br/>−14 LUFS, true peak, H.264"]
-  R --> Z
-```
-
-| Step | Load | What it does |
-|---|---|---|
-| Score with sampled instruments | `clideo studio score` | Notes land on picture at 23.976, 24, 25 or 30 fps. Positions are computed from the origin, so nothing drifts |
-| Foley and effects | `clideo studio sound` | The attack hits the frame, not the start of the file |
-| Grade and conform | `clideo studio color` | Resolve Studio through your own MCP bridge, or a manual timeline exchange |
-| Delivery | `clideo finalize` | Sets −14 LUFS and keeps true peak under −1 dBTP, measured on the encoded file. H.264 picture that plays everywhere |
+[Example](#editing-example) · [Gallery](#gallery): [edit](#edit-footage) · [safe zones](#safe-zones-on-every-vertical-video) · [colour](#colour-and-log) · [animate](#animate) · [3D](#3d) · [sound](#sound) · [create](#create-from-a-sentence) · [Install](#install) · [Guides](#documentation)
 
 ## Editing example
 
@@ -79,43 +17,273 @@ flowchart LR
 </p>
 <p align="center"><sub>Excerpt of the example reel (Brazilian Portuguese, posted on Instagram). Hook → split screen with the real repo page, spotlight on the spoken line and a GitHub badge → editorial line → CTA.</sub></p>
 
-CLIdeo AI (skill and CLI: `clideo`) is a skill (instructions the agent follows) plus a toolkit (a CLI, a render workspace and scripts the agent calls). React compositions and HTML motion render locally with [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0), installed by `clideo setup` into a workspace on your machine; nothing else is cloned. Everything the agent reads is English; the videos can be in any language.
+### What you say, what you get
 
-## What it does
+| You say | You get |
+|---|---|
+| "Edit take-03.mp4 into a reel" | The pauses and false starts are gone, the captions follow your voice, real pages and b-roll sit on the right words, the sound is mastered, and the post caption is written |
+| "I shot this in S-Log3, give it colour" | Log converted and graded, checked on a frame with skin first |
+| "This is horizontal, make it a Reel" | A 9:16 version whose frame follows your face |
+| "Make a b-roll of my PC turning on" | A 3D scene of that exact model with its sound, transparent, ready to lay over your take |
+| "Add the sound effects" | One sound per picture event, on its frame |
+| "A 30 second ad for my product" | Script, voice, your real app on screen, music, and one file per channel |
+| "Make it like this video" | The reference measured first (pace, shots, colour, loudness), then your version |
 
-| Stage | How | Guide |
+The agent fills in the [rest of the brief](skills/clideo/references/short-request.md) itself, shows stills early when the picture is hard, watches the finished file and fixes what is wrong before it hands it over. It asks only what it cannot find out: which exact product, a claim that needs proof, anything that costs extra, publishing, or using someone's voice.
+
+## Gallery
+
+One gallery, grouped by what you want to make. Each group starts with a sentence you could say. The technical part is folded under the pictures.
+
+### Edit footage
+
+For talking takes, lists, lessons, news and podcasts. **Say:** *"Edit this take."*
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/captions.md"><img src="docs/images/tiles/captions.gif" alt="Caption hooks animating: a violet glow, giant capitals, a serif word"></a><br><b>Captions&nbsp;on&nbsp;the&nbsp;word</b><br><sub>Word&nbsp;by&nbsp;word,&nbsp;in&nbsp;one&nbsp;fixed&nbsp;place</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/editing.md"><img src="docs/images/tiles/split-screen.jpg" alt="Three split-screen moments: a cut-out character, a product page and a lit line of a real page above the speaker"></a><br><b>Split&nbsp;screen&nbsp;with&nbsp;proof</b><br><sub>The&nbsp;real&nbsp;page&nbsp;when&nbsp;you&nbsp;point&nbsp;up</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/editing.md#horizontal-take--vertical-reel"><img src="docs/images/tiles/follow-face.gif" alt="A presenter walks across a wide room and the vertical frame follows her face"></a><br><b>Follow&nbsp;the&nbsp;face</b><br><sub>Horizontal&nbsp;take,&nbsp;vertical&nbsp;result</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#animation-styles"><img src="docs/images/tiles/drawn-panels.gif" alt="Three reels with a drawn panel above the speaker"></a><br><b>Drawings&nbsp;that&nbsp;explain</b><br><sub>Cued&nbsp;to&nbsp;the&nbsp;word&nbsp;you&nbsp;say</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/effects.md#3d-screen-camera-over-a-page-capture"><img src="docs/images/tiles/page-3d.gif" alt="A GitHub page filmed by a moving 3D camera with highlights drawn on it"></a><br><b>A&nbsp;page&nbsp;filmed&nbsp;in&nbsp;3D</b><br><sub>The&nbsp;highlight&nbsp;is&nbsp;drawn&nbsp;on&nbsp;the&nbsp;page</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/stylized.md#eight-transparent-passes"><img src="docs/images/tiles/effects.gif" alt="Eight drawn effects on navy: fire, halftone, waterfall, explosion, liquid, smoke, impact, slash"></a><br><b>Effects&nbsp;over&nbsp;your&nbsp;shot</b><br><sub>Fire,&nbsp;smoke,&nbsp;impact,&nbsp;slash,&nbsp;liquid</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>How it is done: commands, defaults and limits</summary>
+<br>
+
+| Part | What happens | Command or guide |
 |---|---|---|
-| Resolve the intention | Viral short, long-form, ad or standard; complementary written/spoken opening, faithful captions and measured automatic placement | [Editing intent](docs/guide/edit-intent.md) |
-| Understand the take | Word-level transcript in the spoken language + speech blocks; finds the hook, claims, payoffs, CTA, restarts; checks spoken facts | [Editing](docs/guide/editing.md) |
-| Cut and frame | Cuts only on speech-block edges or measured silence valleys (≤ −38 dB), frame-exact; `full` on the problem, `split` with b-roll on top when the speaker points up; face-tracking 16:9 → 9:16 | [Editing](docs/guide/editing.md) |
-| Captions | The CRIAs caption track — colour **hook**, **simple**, **editorial**, **CTA** — word-synced on one fixed baseline inside each platform's safe zones | [Captions](docs/guide/captions.md) |
-| Post captions | The text to paste, written per platform: **Instagram Reels** (≤ 5 tags, comment → DM) and **TikTok** (For You + Search wording, relevant tags, no untested DM promise), checked by `clideo post-caption` | [Captions](docs/guide/captions.md#post-captions-for-instagram-and-tiktok) |
-| B-roll and effects | Keyed clips, real page captures, GitHub badges; a **3D screen camera** over a page with highlights drawn on it; **typewriter** titles; realistic **3D b-roll rendered in Blender** (transparent, over the take); **LUTs** for log footage and looks | [Effects](docs/guide/effects.md) |
-| Animation | 14 named styles: drawn b-roll that explains the line being said (Sketchbook, Crosshatch, Cut Paper, Riso, Math, Pixel, Isometric light/dark), **Spot Ink** isometric ink scenes for tech/AI reels, **Painted Storybook** and **Golden Hour Anime** character films, **Morph UI · Mono / · Flood** app motion, and **[Noir Cut / Noir](docs/guide/animation.md#noir-cut--noir)** organic titles | [Animation](docs/guide/animation.md) |
-| Approved motion | Chooses search, comment and title treatments from the narrative; original procedural scenes, exact-hash private shutter/audio assets, frame-derived sound events | [Approved motion](docs/guide/approved-motion.md) |
-| Audio | Voice leveling, AI noise reduction, a music bed under the voice, **SFX from your own library** landed on picture events, dubbing into another language, −14 LUFS | [Audio](docs/guide/audio.md) |
-| Retention | Content-engineering rules with sources (hook by 3 s, ≤ 3 s without an interrupt, re-hook, loop, length) and a check of the finished reel | [Retention](docs/guide/retention.md) |
-| Create | No footage: an ad or product film from a brief — script, narration, the real app on 3D devices, music, every channel | [Create mode](docs/guide/create.md) |
-| Verify | Timeline check, safe-zone render, contact sheets, re-transcription diff, loudness, retention report | [CLI](docs/guide/cli.md) |
+| Cut | Word timestamps in the spoken language. Cuts fall on measured silence, never inside a word | `clideo transcribe`, `silences` · [Editing](docs/guide/editing.md) |
+| Long recordings | Dead time is found where sound, picture and words agree that nothing happens. The rough cut comes out finished, with chapters and ideas for shorts. Tested on synthetic recordings so far | `clideo deadtime rec.mp4 cuts.json --render rough.mp4` |
+| Hook | A written headline that adds to the spoken line, clear of the measured face | [Editing intent](docs/guide/edit-intent.md) |
+| Captions | Hook, simple, editorial and CTA cards on one baseline | `clideo plan`, `check`, `render` · [Captions](docs/guide/captions.md) |
+| Follow the face | A dead zone keeps the frame still, eased pans follow a real move. A cut in the take starts a new framing, and the crop closes in only when the whole face needs it to stay in the safe zone. Works on faces, not on people seen from behind. Choosing the speaker among several people is a heuristic, not yet tested on a real conversation | `clideo reframe take.mp4 out.mp4` · [Editing](docs/guide/editing.md#horizontal-take--vertical-reel) |
+| B-roll | Page captures, cut-out clips, GitHub badges | `clideo capture`, `key` · [Effects](docs/guide/effects.md) |
+| Another language | Translated voice fitted to your timing, same music and effects, new captions. The mouth is not changed | `clideo dub` · [Audio](docs/guide/audio.md#the-same-reel-in-another-language) |
+| [Drawn effects](docs/assets/vfx.gif) | Eight passes with alpha for live action or 3D. Drawn, not simulated realism | `clideo studio vfx-2d`, `clideo style vfx` · [Stylized](docs/guide/stylized.md#eight-transparent-passes) |
+| Post caption | Written for Instagram or TikTok, with each platform's own rules | `clideo post-caption` · [Captions](docs/guide/captions.md#post-captions-for-instagram-and-tiktok) |
+| Attention check | Hook, pace and dead air measured on the finished reel | `clideo retention` · [Retention](docs/guide/retention.md) |
 
-## Editing gallery
+The room of the *Follow the face* picture is an original drawing. The crop is the real output of `clideo reframe` on it.
+</details>
 
-| | |
-|:---:|:---:|
-| <img src="docs/images/caption-hooks.gif" width="360" alt="Caption hooks animating"><br><sub>**Caption hooks** — four styles, six palettes; post captions for Instagram and TikTok · [Captions](docs/guide/captions.md)</sub> | <img src="docs/images/morph-ui.gif" width="360" alt="One UI shape morphing through app states: mono and colourful flood"><br><sub>**Morph UI** · Mono (clean) and · Flood (colourful) · [Animation](docs/guide/animation.md#morph-ui--mono-and--flood)</sub> |
-| <img src="docs/images/screen3d.gif" width="300" alt="A GitHub page filmed in 3D with highlights"><br><sub>**3D screen camera** with highlights · [Effects](docs/guide/effects.md)</sub> | <img src="docs/images/typewriter.gif" width="300" alt="A real typewriter typing on paper"><br><sub>**Typewriter** — the AE opener look, a key sound per letter · [Effects](docs/guide/effects.md#typewriter-titles)</sub> |
-| <img src="docs/images/animation-styles.gif" width="360" alt="Twelve animation styles in a grid"><br><sub>**12 styles in this grid**: drawn b-roll, Painted Storybook, Golden Hour Anime, Morph UI · [Animation](docs/guide/animation.md#animation-styles)</sub> | <img src="docs/images/create-walkthrough.gif" width="360" alt="The real app as a browser card"><br><sub>**Create mode**: a product ad from a brief · [Create](docs/guide/create.md)</sub> |
-| <img src="docs/images/golden-hour-anime.gif" width="220" alt="A hand-painted golden-hour anime film: city, glasshouse, the robot waking, origami birds"><br><sub>**Golden Hour Anime** character films · [Animation](docs/guide/animation.md#golden-hour-anime)</sub> | <img src="docs/images/painted-storybook.gif" width="360" alt="A painted character at night under a shooting star"><br><sub>**Painted Storybook** · [Animation](docs/guide/animation.md#painted-storybook)</sub> |
-| <img src="docs/images/lut-looks.jpg" width="360" alt="Original and three LUT looks"><br><sub>**LUTs** from your own packs · [Effects](docs/guide/effects.md)</sub> | <img src="docs/images/reframe.png" width="360" alt="16:9 frame with a moving vertical crop"><br><sub>**Reframe** 16:9 → 9:16 following the face · [Editing](docs/guide/editing.md)</sub> |
-| <img src="docs/images/spot-ink-rig-sheet.jpg" width="220" alt="Spot Ink rig sheet: two brand robots, hands, tools in the grip, an isometric set, energy entities"><br><sub>**Spot Ink** — isometric ink scenes, two spot colours, energy entities · [Animation](docs/guide/animation.md#spot-ink)</sub> | <img src="docs/images/spot-ink-reel-strip.jpg" width="360" alt="Frames of a reel: ink panels above the speaker"><br><sub>"Com animação" on a tech/AI reel · [example](skills/clideo/examples/spot-ink/gpt-cirurgia-ia/README.md)</sub> |
-| <img src="docs/images/blender-broll.gif" width="220" alt="An RTX 3090 explodes, its GPU die in close-up, a PC assembles, powers on and turns"><br><sub>**3D b-roll in Blender** — real parts, rendered transparent · [Effects](docs/guide/effects.md#3d-b-roll-in-blender)</sub> | <img src="docs/images/blender-broll-strip.jpg" width="360" alt="Eight frames of the 3D b-roll"><br><sub>22 seconds, [with sound](docs/videos/blender-broll-with-sound.mp4)</sub> |
+### Safe zones, on every vertical video
 
-<p align="center">
-  <a href="docs/guide/animation.md#noir-cut--noir"><img src="docs/images/noir-cut.gif" width="480" alt="Noir Cut: one brief opening burst, then focused letter morphs on textured dark paper"></a><br>
-  <sub><b>Noir Cut / Noir</b> — the approved MATHEUS study: a brief opening burst, organic letter morphs, grain and restrained accents · <a href="skills/clideo/references/noir-cut.md">Runtime and workflow</a></sub>
-</p>
+**This is not optional.** Reels, TikTok and Shorts draw their own name, text and buttons over your video. CLIdeo keeps the **face, the hook and the captions** inside the area each app leaves free.
 
-<p align="center"><img src="docs/images/sfx-on-events.jpg" width="760" alt="Frames of an animation above the waveform of its sound effects, each sound on its event"><br><sub><b>Sound on every event</b>, from your own SFX library (<a href="docs/videos/sfx-on-animation.mp4">listen</a>) · <a href="docs/guide/audio.md">Audio</a> · and every rule of the edit checked for retention · <a href="docs/guide/retention.md">Retention</a></sub></p>
+<p align="center"><img src="docs/images/safe-zones.png" alt="Four phones. Without safe zones the app writes over the captions. On Reels, TikTok and Shorts the headline, the face and the captions stay inside a dashed green area"></p>
+<p align="center"><sub>The same drawn presenter with the areas CLIdeo uses, in pixels of a 1080×1920 frame.</sub></p>
+
+<p align="center"><img src="docs/images/safe-zones-platforms.png" alt="A frame of a real reel with the unsafe areas painted red for Reels, TikTok, Shorts and all platforms together"></p>
+<p align="center"><sub>The check on a real take: the agent renders the frame with the covered areas in red and looks at it. Hair may touch the edge. Eyes, mouth and words may not.</sub></p>
+
+One render can go to all three: ask for *"all platforms"* and the common area is used. The numbers were measured on the author's reference sheets of each app, and apps change their screens.
+
+<details>
+<summary>How it is checked</summary>
+<br>
+
+- Choose the area with `"safeZone"`: `instagram-reels` (default), `tiktok`, `youtube-shorts` or `all-platforms`. `"showSafeZones": true` paints the red areas on a test render ([synthetic example](docs/assets/captions.gif)).
+- The face is measured on each take before the layout is set. In split screen the head sits under the seam and above the bottom text.
+- `clideo faces video.mp4 --platform all` checks the finished file. It fails when a face is cut by the frame, under the app's buttons or behind the captions, and suggests the fix. The agent runs it before every delivery.
+- `clideo check` stops a plan whose headline crosses a protected face. It cannot see a face nobody measured, so the frames are always looked at.
+
+More: [layout pictures](docs/images/reels-safe-zones.png) · [Editing](docs/guide/editing.md#safe-zones-reels-tiktok-and-shorts) · [every number](skills/clideo/references/safe-zones.md)
+</details>
+
+### Colour and log
+
+For grey, flat camera footage, or to give any video a look. **Say:** *"I shot this in S-Log3, give it the Venice look."*
+
+<p align="center"><img src="docs/images/log-to-colour.jpg" alt="Three scenes split in half, flat S-Log3 on the left and graded on the right, then one frame flat and with the looks Neutro, Venice and ArriBlue"></p>
+<p align="center"><sub>Renders from this repository encoded as S-Log3, then converted by <code>clideo lut apply --log sony-slog3</code> with the author's own LUTs. A simulation of log footage, not a camera test.</sub></p>
+
+| Sony | Apple | Canon | DJI | Fujifilm | Nikon | Samsung |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **S-Log3**, S-Log2 | Apple Log | C-Log | D-Log | F-Log | N-Log | Samsung Log |
+
+You bring the `.cube` pack made for your camera. CLIdeo ships no LUTs, because packs are sold for use and not for sharing. It indexes your folder once, keeps log LUTs apart from normal looks, and compares before and after on a frame with skin. A LUT is made for one exact profile and gamut, so the agent asks how you recorded. Panasonic V-Log and ARRI LogC are not on the list yet.
+
+<details>
+<summary>Commands, and looks for normal footage</summary>
+<br>
+
+```bash
+clideo lut index "<pack folder>"                                       # once
+clideo lut compare take.mov check.png --look Venice --log sony-slog3    # before | after
+clideo lut apply take.mov graded.mp4 --look Venice --log sony-slog3 --strength 0.8 [--prores]
+```
+
+![The same normal take with no look, Venice, Warm and ArriBlue](docs/images/lut-looks.jpg)
+
+A log LUT on normal footage turns skin orange, and a normal look leaves log footage grey. `clideo lut detect` gives a hint, not a verdict. Conforming and grading in DaVinci Resolve Studio is also possible: [colour guide](skills/clideo/references/studio-color.md) · [LUT reference](skills/clideo/references/lut.md)
+</details>
+
+### Animate
+
+For ideas you cannot film. **Say:** *"Explain this with an animation in the sketchbook style."*
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#golden-hour-anime"><img src="docs/images/tiles/golden-hour.gif" alt="Three vertical moments of a hand-painted anime film"></a><br><b>Anime&nbsp;film</b><br><sub>Characters,&nbsp;painted&nbsp;skies,&nbsp;low&nbsp;sun</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#painted-storybook"><img src="docs/images/painted-storybook.gif" alt="A painted box character under a shooting star"></a><br><b>Painted&nbsp;storybook</b><br><sub>Watercolour,&nbsp;with&nbsp;your&nbsp;own&nbsp;mascot</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/stylized.md#one-camera-three-treatments"><img src="docs/assets/anime.gif" alt="A cel-shaded cable car crossing layered pine ridges"></a><br><b>Drawn&nbsp;world&nbsp;with&nbsp;depth</b><br><sub>A&nbsp;camera&nbsp;through&nbsp;painted&nbsp;layers</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#spot-ink"><img src="docs/images/tiles/spot-ink.gif" alt="Isometric ink scenes with robots and light in blue and purple"></a><br><b>Spot&nbsp;Ink</b><br><sub>Ink scenes for tech and AI topics</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#animation-styles"><img src="docs/images/tiles/eight-looks.gif" alt="Eight drawing looks in a grid"></a><br><b>Paper,&nbsp;print,&nbsp;pixel,&nbsp;maths</b><br><sub>Eight looks for one explained idea</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/stylized.md#a-folded-sky"><img src="docs/assets/pastel.gif" alt="A see-through lavender carton holding a ringed planet"></a><br><b>Pastel&nbsp;props</b><br><sub>Glass&nbsp;with&nbsp;a&nbsp;small&nbsp;world&nbsp;inside</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#morph-ui--mono-and--flood"><img src="docs/images/tiles/morph-ui.gif" alt="One shape becoming a player, a slider and other app screens"></a><br><b>App&nbsp;motion</b><br><sub>One&nbsp;shape&nbsp;becomes&nbsp;every&nbsp;screen</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/animation.md#noir-cut--noir"><img src="docs/images/tiles/noir-cut.gif" alt="Letters cut from paper morph on dark textured paper"></a><br><b>Noir&nbsp;Cut&nbsp;titles</b><br><sub>Paper letters that change shape</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/effects.md#typewriter-titles"><img src="docs/images/typewriter.gif" alt="A real typewriter typing a title on paper"></a><br><b>Typed&nbsp;titles</b><br><sub>One key strike per letter, with its sound</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>Which style for what, engines and commands</summary>
+<br>
+
+| Style | Good for | Not for | Engine · start with |
+|---|---|---|---|
+| Golden Hour Anime | Short character films | Same-hour sketches | Painted in code · [guide](docs/guide/animation.md#golden-hour-anime) |
+| Painted Storybook (the picture is the demo of the bundled MIT kit by John Heibel) | Small stories with emotion, no text | Data | p5.brush · `clideo paint new` |
+| Drawn world, Grease Pencil | Hand-drawn accents, a camera through painted layers | UI or type | Blender EEVEE · `clideo studio anime` |
+| [The same move in WebGL](docs/assets/three.gif) | Loops and web looks in seconds | Acting | Three.js · `clideo studio three` |
+| Spot Ink | Tech and AI news | Soft, warm stories | React canvas · [guide](docs/guide/animation.md#spot-ink) |
+| Sketchbook, Crosshatch, Cut Paper, Riso, Math, Pixel, Isometric light and dark | One idea per line | Long acted scenes | `clideo animate` · [guide](docs/guide/animation.md#animation-styles) |
+| Pastel | 2.5D props, glass with a world inside | Physical glass | Blender EEVEE · `clideo studio pastel` |
+| Morph UI, Mono and Flood | Product demos on a song's beat | Real screen recordings | React canvas · `clideo beatgrid` |
+| Noir Cut | 16:9 titles | Vertical clips | Python and FFmpeg · `clideo noir-cut` |
+| [Type, UI, overlays](docs/assets/motion.gif) | Titles and lower thirds with alpha | Long acted scenes | HTML, HyperFrames · `clideo studio motion` |
+| [Smear, bounce, contact](docs/assets/smear.gif) | Jumps and landings | Ambient motion | Blender curves · `clideo studio curves` |
+</details>
+
+### 3D
+
+For real products, characters and places you cannot film. **Say:** *"Make a b-roll of my graphics card opening up."*
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/effects.md#3d-b-roll-in-blender"><img src="docs/images/tiles/pc-broll.gif" alt="A graphics card opens into its layers, a PC assembles, lights up and turns"></a><br><b>Real&nbsp;products</b><br><sub>From&nbsp;photos&nbsp;and&nbsp;manuals,&nbsp;<a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4">with&nbsp;sound</a></sub></td>
+<td width="33%" valign="top"><a href="docs/images/character-jaci-stages.jpg"><img src="docs/images/character-jaci.gif" alt="A girl with a black fringe, one braid over her shoulder and leaf earrings turns her head, and the braid and earrings follow"></a><br><b>Character&nbsp;from&nbsp;a&nbsp;picture</b><br><sub>Hair&nbsp;grown&nbsp;from&nbsp;the&nbsp;scalp,&nbsp;real&nbsp;gravity, compared with its references from six sides</sub></td>
+<td width="33%" valign="top"><a href="docs/assets/painterly-before-after.png"><img src="docs/assets/painterly.gif" alt="An owl painted in visible oil strokes, turning"></a><br><b>Oil&nbsp;paint&nbsp;on&nbsp;3D</b><br><sub>Visible&nbsp;strokes&nbsp;inside&nbsp;real&nbsp;light</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/assets/painterly-voronoi-before-after.png"><img src="docs/assets/painterly-voronoi.gif" alt="A gouache cube and ball with the light circling them"></a><br><b>Gouache,&nbsp;soft&nbsp;Voronoi</b><br><sub>Illustrated objects and places</sub></td>
+<td width="33%" valign="top"><a href="docs/assets/painterly-normal-before-after.png"><img src="docs/assets/painterly-normal.gif" alt="A copper jug with brushed facets under a moving light"></a><br><b>Brushed&nbsp;metal&nbsp;and&nbsp;glaze</b><br><sub>Strokes that answer to the light</sub></td>
+<td width="33%" valign="top"><a href="docs/guide/stylized.md#paint-a-character-and-motion-without-a-rig"><img src="docs/assets/organic.gif" alt="Four fried eggs with faces in a pan ringed by drawn fire"></a><br><b>Food&nbsp;that&nbsp;breathes</b><br><sub>Life without a skeleton</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>Engines, commands, limits and lesson credits</summary>
+<br>
+
+| Piece | Good for | Not for | Start with |
+|---|---|---|---|
+| Product b-roll | Hardware and objects, transparent over a take | Parts that no photo shows: they are approximated and said so | `clideo blender render` · [guide](docs/guide/effects.md#3d-b-roll-in-blender) |
+| Character from a picture | A hero who keeps the same face and haircut from every side. 200,000 strands | Crowds, or a talking face before it is rigged | `clideo studio character-from-art` · [stages](docs/images/character-jaci-stages.jpg) |
+| Oil paint | Characters and props, no UV maps on rigid props | Very thin shapes, distant crowds | `clideo studio painterly` |
+| Brushed normals | Metal, glaze, gloss | Meshes without a clean UV map | `clideo studio painterly-normal` |
+| Gouache | Soft illustrated b-roll, coloured shadows | Real reflections | `clideo studio painterly-voronoi` |
+| Life without a rig | Food, props, boiling ink, drawn fire | Weight, contact or acting | `clideo studio organic` |
+
+Blender is free. The character also starts from an image-to-3D model on your machine. These studies run on a MacBook M5. Long finals are faster on an NVIDIA card: [measured times](docs/HARDWARE_ROUTING.md). [Mistakes already made for you](skills/clideo/references/ANTI_PATTERNS.md).
+
+The code and scenes are original. The techniques were learned from lessons by [SouthernShotty](https://www.youtube.com/watch?v=UfSw6428bcc), [Cody Gindy](https://www.youtube.com/watch?v=s8N00rjil_4), [lassyla](https://www.youtube.com/watch?v=mNlL77U0IL8), [Isaac](https://www.youtube.com/watch?v=rjWToAEEcdI), [Kenny Praise](https://www.youtube.com/watch?v=qy-wwP-b9HY), [Zha Art](https://www.youtube.com/shorts/5aHML0L9tyg), SharpWind and PolyPaint: [all links](docs/guide/stylized.md#technique-references).
+</details>
+
+### Sound
+
+For every video, designed and never pasted on. **Say:** *"Add the sound effects and an original score."*
+
+<p align="center"><img src="docs/images/sound-on-frames.jpg" alt="Seven frames of the PC film joined by lines to their sounds on a spectrogram and a waveform, with the loudness of the file before and after mastering below"></p>
+<p align="center"><sub>Measured on the finished <a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4">PC film</a>. The five hits marked "attack" start within 4 ms of their planned time, and one frame lasts 33 ms.</sub></p>
+
+| Step | How it is made |
+|---|---|
+| **Voice** | Room noise and hum come down gently, breaths and phrase levels are evened out. Clipped camera audio is repaired first |
+| **Original music** | Written for your picture and played with recorded instruments that are free to use (CC0). The big note lands on the cut that needs it. You can also hand over a track of yours |
+| **Sound effects** | One sound per visible event. A hit lands by its attack, a whoosh by its loudest point, a riser by its end, on the exact frame |
+| **Mix** | The music stays at one constant level under the voice. It does not pump up and down between phrases |
+| **Master** | −14 LUFS and a true peak under −1 dBTP, measured on the encoded file you receive, not on the project |
+| **Mouths** | Drawn and 3D characters get mouth shapes from the recorded line |
+
+**For sound effects we recommend [ElevenLabs](https://elevenlabs.io).** Every effect in the film above came from it. The agent writes the prompts, generates takes, keeps the cleanest one, trims it to its attack and places it. You need your own ElevenLabs key, and each sound costs credits, so the agent shows the estimate first. The free ways are your own sound library, which CLIdeo indexes and searches, and a small set of whooshes, impacts and pops made on your machine.
+
+**Listen:** [PC film](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4) · [painted story, 21 cues](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/sfx-on-animation.mp4) · [app motion on the beat](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/morph-ui-mono.mp4) · [typewriter](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/typewriter-with-sound.mp4) · [page in 3D](https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/screen3d-with-sound.mp4) (each one opens in your browser)
+
+<details>
+<summary>Commands, one shared clock, and before and after noise reduction</summary>
+<br>
+
+| Job | Command | Guide |
+|---|---|---|
+| Instruments, score, music master | `clideo score bank`, `score render`, `score master` | [score](skills/clideo/references/studio-score.md) |
+| Generate effects with ElevenLabs | `clideo sfx gen "heavy glass door closing softly, close, dry" glass.wav --dur 1.2 --dry-run` | [sound design](skills/clideo/references/sfx-design.md) |
+| Your library | `clideo sfxlib index`, `sfxlib find "whoosh short"` | [effects](skills/clideo/references/sfx.md) |
+| Free local effects | `clideo sfx whoosh`, `impact`, `pop` | [effects](skills/clideo/references/sfx.md) |
+| Clean a noisy take | `clideo denoise take.mp4 clean.mp4` | [audio](docs/guide/audio.md#noise-reduction) |
+| Mouth shapes | `clideo lips` | [voice](skills/clideo/references/studio-voice.md) |
+| Mix, then master and encode | `clideo mix plan.json mix.wav`, `clideo finalize in.mov out.mp4` | [audio](skills/clideo/references/audio.md) |
+
+```mermaid
+flowchart LR
+  T["One timeline<br/>exact frame rate, 24000/1001 included"] --> C["Every cue becomes<br/>a 48 kHz sample"]
+  C --> M["Score"]
+  C --> F["Effects"]
+  C --> P["Picture"]
+  V["Voice"] --> X["Mix"]
+  M --> X
+  F --> X
+  X --> Z["clideo finalize<br/>−14 LUFS, true peak, H.264"]
+  P --> Z
+```
+
+![Spectrogram of seven seconds of speech, with room noise and after noise reduction](docs/images/denoise.jpg)
+
+The author's take with noise added on purpose: the pauses went from −39.9 to −57.6 dB, the speech lost 1.1 dB. The default is gentler than this test. A very spiky mix can land a little under the target: the PC film finished at −14.5 LUFS.
+</details>
+
+### Create from a sentence
+
+For when there is no footage. **Say:** *"Make a 30 second ad for my product."*
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="docs/guide/create.md"><img src="docs/images/tiles/product-ad.gif" alt="A real app filling in a form, choosing a post and sending a message"></a><br><b>Ad&nbsp;with&nbsp;your&nbsp;real&nbsp;product</b><br><sub>Your&nbsp;app&nbsp;is&nbsp;captured,&nbsp;not&nbsp;invented</sub></td>
+<td width="33%" valign="top"><a href="docs/images/create-formats.png"><img src="docs/images/tiles/every-format.jpg" alt="The same moment composed for vertical and for widescreen"></a><br><b>Every&nbsp;channel</b><br><sub>Vertical&nbsp;and&nbsp;wide,&nbsp;composed&nbsp;apart</sub></td>
+<td width="33%" valign="top"><a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/orrery.mp4"><img src="docs/assets/cinema.gif" alt="An enamel moon crossing a brass orrery"></a><br><b>Short&nbsp;film</b><br><sub>Story&nbsp;and&nbsp;light,&nbsp;in&nbsp;2D&nbsp;or&nbsp;3D</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>Studio modes: start one job at a time</summary>
+<br>
+
+Each command prints one production guide and calls no service, so the agent reads only what the job needs.
+
+| You need | Start here |
+|---|---|
+| Ideas, script, camera positions and b-roll before recording | `clideo studio brief` |
+| A finished cut from supplied footage | `clideo studio edit` |
+| A sketch, overlay or 3D insert for another timeline | `clideo studio asset` |
+| A complete animated story | `clideo studio film-2d` or `film-3d` |
+| A launch film or ad | `clideo studio create` |
+| A score, Foley, composite or grade | `clideo studio score`, `sound`, `vfx` or `color` |
+| One technique | `clideo studio painterly`, `painterly-normal`, `painterly-voronoi`, `character`, `character-from-art`, `pastel`, `vfx-2d`, `curves`, `organic`, `motion`, `three`, `anime` or `hardware` |
+
+[Studio guide](docs/guide/studio.md) · [Rebuild the orrery](docs/guide/studio.md#try-the-miniature) · [Audit board of that shot](docs/assets/cinema-qa.png) · [Tool contracts](skills/clideo/references/studio-clock.md)
+
+A reference can also be rebuilt as an editable project and compared frame by frame with `clideo reverse`. The tool measures; the agent does the rebuilding: [workflow and limits](skills/clideo/references/reverse.md).
+</details>
 
 ## Install
 
@@ -126,34 +294,26 @@ npx skills add matheusbgodoi/CLIdeo-AI -g -y
 # or the bundled installer: one copy in ~/.agents/skills, linked into ~/.claude/skills and ~/.codex/skills
 npx github:matheusbgodoi/CLIdeo-AI install
 
-# then, once per machine: the engine workspace (pinned HyperFrames and React), a Python venv,
-# fonts, type-check
+# then, once per machine: the render workspace, a Python environment, fonts and a type-check
 node ~/.agents/skills/clideo/scripts/clideo.mjs setup
 ```
 
-Requirements: ffmpeg, Node ≥ 22.19 with npm, Python ≥ 3.10, Google Chrome/Chromium for page captures and animation renders (`setup` adds `playwright-core` to drive it; no browser download). macOS or Linux. Engine workspace: `CLIDEO_ENGINE` (default `~/Developer/clideo-engine`; `setup` also takes `--engine <dir>`).
-
-Optional licensed fonts — Chamberi Display Bold Italic (the CRIAs accent face) and Redaction Italic — are copied by `setup` when installed on the machine; otherwise use the bundled Playfair (`"serifFont": "playfair"`).
-
-### Use it from Claude Code or Codex
-
-Start a new session after installing, then ask in plain language — automatic discovery depends on the host. To call it explicitly: `/clideo` in Claude Code, `$clideo` in Codex.
-
-```text
-Edit ~/Movies/take-03.mp4 into a reel. Start full-frame, split screen when I point up,
-b-roll of each repo on top, my usual captions, trap instrumental with the drop on the reveal.
-Put it on my Desktop.
-```
+You can also paste this page's link to your agent and ask it to install CLIdeo. Then start a new session and ask in plain language, in any language. To call it by name: `/clideo` in Claude Code, `$clideo` in Codex.
 
 ```text
 Edita ~/Movies/take-03.mov em um reel com a edição viral tela dividida e deixa na minha mesa.
 ```
 
-The agent owns production decisions for a requested finished video: it plans, chooses capabilities, renders, inspects and corrects before delivery. Plans and QA remain internal checkpoints unless you request plan review. Hand-offs and delivered file names follow your language.
+That asks for the viral split screen edit, left on the desktop. The reply and the captions come in the language you use.
 
-### Releases and updates
+### Requirements
 
-Stable versions are published as [GitHub releases](https://github.com/matheusbgodoi/CLIdeo-AI/releases) with their notes. Once a day the CLI checks for a new one and prints a one-line notice; `clideo update` installs it and refreshes the engine. Agents running the skill check at the start of a session and offer the update. `CLIDEO_NO_UPDATE_CHECK=1` turns the check off.
+- **Needed:** macOS or Linux, ffmpeg, Node 22.19 or newer with npm, Python 3.10 or newer, Google Chrome or Chromium.
+- **For 3D and the Blender styles:** Blender, free. Tested with 5.2.
+- **Optional, with your own accounts:** ElevenLabs for sound effects and voices, DaVinci Resolve Studio for conforming.
+- **Optional fonts:** Chamberi Display and Redaction Italic are used if you own them. The bundled Playfair is the alternative (`"serifFont": "playfair"`).
+
+`setup` installs [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) and React at fixed versions in `~/Developer/clideo-engine`. Change the place with `CLIDEO_ENGINE` or `setup --engine <dir>`.
 
 ### Update and uninstall
 
@@ -163,27 +323,18 @@ node ~/.agents/skills/clideo/scripts/clideo.mjs setup --skip-pip   # refresh the
 npx github:matheusbgodoi/CLIdeo-AI uninstall                     # removes the skill and its links; the engine workspace stays
 ```
 
-## Use cases
-
-Raw take → finished reel · list videos ("5 repos that…") · captions only · post captions for Instagram and TikTok · long source → clips · animated explainer panels · a tech/AI news reel with ink animation · a page shown in 3D · typed titles · colour with your LUTs · sound on a silent animation · a noisy take cleaned · horizontal → vertical · "make it like this" from a reference · the same reel in another language · a product ad from a brief · source-backed Cinetic motion · "does it hold attention?". Each one, with the agent's production steps and review checkpoints: [`docs/use-cases.md`](docs/use-cases.md).
+Stable versions are [GitHub releases](https://github.com/matheusbgodoi/CLIdeo-AI/releases) with notes. The CLI looks for a new one once a day and `clideo update` installs it. `CLIDEO_NO_UPDATE_CHECK=1` turns the check off.
 
 ## Documentation
 
-- **Guides** (for people, with renders): [`docs/guide/`](docs/guide/README.md) — captions, editing, effects, audio, animation, retention, create mode, CLI.
-- **Agent references** (what the skill reads): [`SKILL.md`](skills/clideo/SKILL.md) and [`skills/clideo/references/`](skills/clideo/references) — one topic per file; every number states its source in [`sources.md`](skills/clideo/references/sources.md).
-- **Every command and flag**: [`docs/guide/cli.md`](docs/guide/cli.md) and [`engine.md`](skills/clideo/references/engine.md).
-- **Changes**: [`CHANGELOG.md`](CHANGELOG.md) and the [releases](https://github.com/matheusbgodoi/CLIdeo-AI/releases).
-
-## Development
-
-`npm test` runs the suite (plan, timeline, stage, create, b-roll effects, the Spot Ink motion kit, SFX catalogue, LUTs, retention, denoise, reframe, analyze, dub, updates; the engine-bundled tests are skipped before `clideo setup`). Conventions for changing the skill: [`AGENTS.md`](AGENTS.md).
+- **[Guides with pictures](docs/guide/README.md)**: captions, editing, effects, audio, animation, retention, create mode, studio, CLI.
+- **[29 use cases](docs/use-cases.md)**: what to say and what the agent does.
+- **For agents**: [`SKILL.md`](skills/clideo/SKILL.md) and one [reference per topic](skills/clideo/references). Numbers state their source in [`sources.md`](skills/clideo/references/sources.md).
+- **[Every command and flag](docs/guide/cli.md)** · **[Changes](CHANGELOG.md)** · **[Research behind the studio](docs/studio-research.md)**
+- **Development**: `npm test` runs the suite. Conventions are in [`AGENTS.md`](AGENTS.md). The pictures of this page [can be rebuilt](docs/guide/stylized.md#rebuild-the-readme-gallery).
 
 ## Credits and license
 
-Caption look: CRIAs Captions (Premiere extension by the author). GitHub mark from primer/octicons (MIT). Typewriter face: Special Elite (Apache 2.0, fetched at setup). The vendored animation toolkits keep their own MIT license files: `skills/clideo/animate/` (cth9191/animate) and `skills/clideo/paint/` (JohnHeibel/ClaudeAnimationBase).
+MIT for this repository's code and docs. The vendored kits keep their own MIT notices: `skills/clideo/animate/` (cth9191/animate), `skills/clideo/paint/` (JohnHeibel/ClaudeAnimationBase) and [Cinetic](skills/clideo/cinetic/LICENSE.txt).
 
-MIT for this repository's code and docs (vendored `animate/`, `paint/` and [Cinetic](skills/clideo/cinetic/LICENSE.txt) keep their own MIT notices). The demo excerpt and images show the author's own reel.
-
-### Reconstruct a reference, locally
-
-`clideo reverse start reference.mp4 project/` opens a measured reconstruction project. The agent inspects native frame/ROI strips and ink bounds, rebuilds editable layers, renders with local Pillow/FFmpeg and compares every aligned frame, spatial cells, cut candidates, picture duration and audio offset. No HyperFrames runtime/account or browser is used by this path. Start creates pending shots; it does not automatically recover arbitrary source layers. [Workflow and limits](skills/clideo/references/reverse.md), [video craft](skills/clideo/references/video-craft.md), [upstream engineering study](skills/clideo/references/hyperframes-study.md).
+Caption look: CRIAs Captions (Premiere extension by the author). GitHub mark from primer/octicons (MIT). Typewriter face: Special Elite (Apache 2.0, fetched at setup). The demo excerpt and the photos of a speaker show the author's own reels. Product names and marks in the 3D scenes belong to their owners.

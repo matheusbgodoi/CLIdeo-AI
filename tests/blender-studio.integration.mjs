@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -72,4 +72,46 @@ bpy.ops.wm.save_as_mainfile(filepath=str(root / "seated.blend"))
   assert.equal(hit.status, 1);
   assert.match(hit.stdout, /CLASH COOLER \/ RAM: tube through stick, frames 2-2/);
   assert.equal(clash("seated.blend", "1-2").status, 0);
+});
+
+test("clideo lips apply keys a face in a copy, shuts it on p, b and m, and refuses another frame rate", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "clideo-lips-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const script = join(dir, "face.py");
+  writeFileSync(script, `import bpy, sys
+face = bpy.data.objects["Cube"]
+face.name = "Face"
+for name in ("Basis", "jawOpen", "mouthClose", "mouthSmile_L"):
+    face.shape_key_add(name=name)
+bpy.context.scene.render.fps = 24
+bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
+`);
+  const read = join(dir, "read.py");
+  writeFileSync(read, `import bpy, json
+scene, keys = bpy.context.scene, bpy.data.objects["Face"].data.shape_keys.key_blocks
+values = []
+for frame in range(1, 40):
+    scene.frame_set(frame)
+    values.append([keys["jawOpen"].value, keys["mouthClose"].value, keys["mouthSmile_L"].value])
+print("VALUES " + json.dumps(values))
+`);
+  const face = join(dir, "face.blend");
+  const spoken = join(dir, "spoken.blend");
+  const run = (...args) => spawnSync(findBlender(), ["-b", ...args], { env: cleanProfile(), encoding: "utf8" });
+  assert.equal(run("--factory-startup", "--python-exit-code", "1", "-P", script, "--", face).status, 0);
+  const cli = (...args) => spawnSync(process.execPath, ["skills/clideo/scripts/clideo.mjs", "lips", ...args], { encoding: "utf8" });
+  writeFileSync(join(dir, "words.json"), JSON.stringify([{ w: "mamãe", s: 0.3, e: 0.8 }, { w: "bebe", s: 0.8, e: 1.2 }]));
+  const lips = join(dir, "lips.json");
+  assert.equal(cli(join(dir, "words.json"), lips).status, 0);
+  const applied = cli("apply", face, "Face", lips, spoken);
+  assert.equal(applied.status, 0, applied.stderr);
+  assert.deepEqual(JSON.parse(applied.stdout).shapeKeys, ["jawOpen", "mouthClose", "mouthSmile_L"]);
+  const values = JSON.parse(run(spoken, "-P", read).stdout.match(/VALUES (.*)/)[1]);
+  const { closures } = JSON.parse(readFileSync(lips, "utf8"));
+  assert.equal(closures.length, 4);
+  for (const { frames } of closures) for (const f of frames) assert.ok(values[f][1] >= values[f][0] - 0.02 && values[f][1] > 0, `frame ${f + 1} is open`);
+  assert.ok(Math.max(...values.map((v) => v[0])) > 0.25);
+  assert.match(cli("apply", face, "Lamp", lips, join(dir, "x.blend")).stderr, /has no shape keys. Objects that do: Face/);
+  cli(join(dir, "words.json"), lips, "--fps", "30");
+  assert.match(cli("apply", face, "Face", lips, join(dir, "x.blend")).stderr, /make them again with --fps 24/);
 });

@@ -86,6 +86,9 @@ Your `.cube` packs stay in your folder; `clideo lut index` catalogues them as **
 Apple Log, S-Log2/3, C-Log, D-Log, F-Log, N-Log, Samsung) or **normal** (a look over Rec.709 footage), so a look is
 picked by name and, for log footage, by camera.
 
+![Three scenes split in half, flat S-Log3 on the left and graded on the right, then one frame with the looks Neutro, Venice and ArriBlue](../images/log-to-colour.jpg)
+<p align="center"><sub>Renders of this repository encoded as S-Log3, then converted by <code>clideo lut apply --log sony-slog3</code> with the author's LUTs. A simulation, not a camera test.</sub></p>
+
 ![Original take and the Venice, Warm and ArriBlue looks](../images/lut-looks.jpg)
 <p align="center"><sub>Original · Venice · Warm · ArriBlue (normal LUTs on a Rec.709 take). The same take through an Apple Log LUT turns skin orange — a log LUT only belongs on log footage.</sub></p>
 

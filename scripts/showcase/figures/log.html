@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><style>*{margin:0;box-sizing:border-box}body{width:1600px;height:884px;background:#0d1117;font:650 26px Inter;color:#fff;position:relative}
+.s{position:absolute;top:0;width:528px;height:600px;overflow:hidden;background:#000}.s img{position:absolute;height:600px;left:50%;transform:translateX(-50%)}
+.s .a{clip-path:none}.h{position:absolute;inset:0;overflow:hidden;clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)}
+.s svg{position:absolute;inset:0}.p{position:absolute;bottom:18px;padding:8px 16px;border-radius:99px;background:rgba(13,17,23,.78);font-size:24px}
+.r{position:absolute;top:616px;width:388px}.r img{width:388px;display:block}.r p{padding:14px 4px;font-size:25px}.r span{color:#8b949e;font-weight:500}
+</style><body><script>
+[['owl',''],['jug',''],['pc','bottom']].forEach(([n],i)=>{document.body.insertAdjacentHTML('beforeend',`<div class=s style="left:${i*536}px"><img src="${n}-log.png"><div class=h><img src="${n}-${['Neutro','Neutro','Neutro'][i]}.png"></div><svg width=528 height=600><line x1=295.7 y1=0 x2=232.3 y2=600 stroke=#fff stroke-width=3 /></svg><div class=p style="left:16px">S-Log3</div><div class=p style="right:16px">graded</div></div>`)});
+[['log','S-Log3','flat log picture'],['Neutro','Neutro','clean Rec.709'],['Venice','Venice','teal, cool'],['ArriBlue','ArriBlue','deep, warm metal']].forEach(([k,a,b],i)=>document.body.insertAdjacentHTML('beforeend',`<div class=r style="left:${i*404}px"><img src="orrery-${k}.png"><p>${a} <span>${b}</span></p></div>`));
+window.ready=Promise.all([...document.images].map(i=>i.decode()));
+</script>

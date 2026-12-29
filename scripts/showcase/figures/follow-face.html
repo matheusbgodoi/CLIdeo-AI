@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><style>*{margin:0}</style><canvas id=c width=640 height=360></canvas><script>
+const g=c.getContext('2d');let im=[],d;window.ready=(async()=>{d=await(await fetch('path.json')).json();})();
+window.draw=async i=>{const m=new Image;m.src='take/'+String(i*2).padStart(4,'0')+'.png';await m.decode();const x=d.x[i*2];g.imageSmoothingQuality='high';g.fillStyle='#0d1117';g.fillRect(0,0,640,360);
+ const w=420,h=236.25,ox=12,oy=62,k=w/1280;g.save();g.beginPath();g.roundRect(ox,oy,w,h,8);g.clip();g.drawImage(m,ox,oy,w,h);g.fillStyle='rgba(13,17,23,.58)';g.fillRect(ox,oy,x*k,h);g.fillRect(ox+(x+404)*k,oy,w,h);g.restore();
+ g.strokeStyle='#ffd08a';g.lineWidth=3;g.strokeRect(ox+x*k,oy+1.5,404*k,h-3);
+ g.save();g.beginPath();g.roundRect(446,13,182,334,16);g.clip();g.drawImage(m,x+(404-392)/2,0,392,720,446,13,182,334);g.restore();
+ g.fillStyle='#8b949e';g.font='600 15px Inter';g.fillText('horizontal take',14,48);g.textAlign='right';g.fillText('follows the face',432,48);g.textAlign='left';};
+</script>

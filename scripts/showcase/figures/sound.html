@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><style>*{margin:0;box-sizing:border-box}body{width:1600px;height:1000px;background:#0d1117;color:#e6edf3;font:500 20px Inter;position:relative;overflow:hidden}
+.f{position:absolute;top:20px;width:210px;height:236px;overflow:hidden;border-radius:10px;background:#000}.f img{position:absolute;width:320px;left:-54px;top:-222px}
+.t{position:absolute;top:264px;width:226px;font-size:19px;line-height:25px}.t b{display:block;font-weight:700;font-size:20px}.t i{font-style:normal;color:#8b949e}
+canvas{position:absolute;left:0;top:0}.l{position:absolute;left:40px;font-size:20px;color:#8b949e}.l b{color:#e6edf3;font-weight:650}
+</style><body><canvas id=c width=1600 height=1010></canvas><script>
+const Q=[[.74,'Card flies in','whoosh, peak'],[4.5,'Dive into the chip','sub drop, peak'],[7.7,'Card closes','vault, attack'],[14.14,'Into its slot','metal lock, attack'],[15.7,'Glass closes','glass, attack'],[16.01,'Power button','one press, attack'],[17.4,'It starts','impact + fans, attack']];
+const file={.74:'0.74',4.5:'4.50',7.7:'7.70',14.14:'14.14',15.7:'15.70',16.01:'16.01',17.4:'17.40'};
+const g=c.getContext('2d'),X=t=>40+t/22*1520;
+window.ready=(async()=>{const d=await (await fetch('data.json')).json();const im=new Image;im.src='spec.png';await im.decode();
+const y0=390,sh=250,wy=690,wh=46,ly=800,lh=150;
+g.drawImage(im,40,y0,1520,sh);
+g.fillStyle='#ff8a3d';d.peaks.forEach(([a,b],i)=>g.fillRect(40+i,wy-b*wh,1,Math.max(1,(b-a)*wh)));
+const Y=v=>ly+(-6-Math.max(-42,v))/36*lh;
+g.strokeStyle='#30363d';g.lineWidth=1;g.fillStyle='#8b949e';g.font='16px Inter';
+g.setLineDash([8,6]);g.strokeStyle='#3fb950';g.beginPath();g.moveTo(40,Y(-14));g.lineTo(1560,Y(-14));g.stroke();g.setLineDash([]);
+g.fillStyle='#3fb950';g.fillText('−14',8,Y(-14)+5);
+for(const [k,col,w] of [['before','#6e7681',2],['after','#ffd08a',3]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();d[k].filter(p=>p[0]>.4&&p[0]<=22).forEach(([t,v],i)=>i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v)));g.stroke();}
+Q.forEach(([t,n,s],i)=>{const x=20+i*225,mx=x+105,cx=X(t);
+ const e=document.createElement('div');e.className='f';e.style.left=x+'px';e.innerHTML=`<img src="f_${file[t]}.png">`;document.body.append(e);
+ const q=document.createElement('div');q.className='t';q.style.left=x+4+'px';q.innerHTML=`<b>${n}</b><i>${s}<br>${t.toFixed(2)} s · frame ${Math.round(t*30)}</i>`;document.body.append(q);
+ g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2;g.beginPath();g.moveTo(mx,352);g.lineTo(cx,y0-8);g.lineTo(cx,ly-22);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(cx,y0-6,5,0,7);g.fill();});
+const L=(y,h)=>{const e=document.createElement('div');e.className='l';e.style.top=y+'px';e.innerHTML=h;document.body.append(e)};
+L(754,'');L(958,'<b>Loudness of the finished file.</b> <span style="color:#8b949e">Grey: the mix, −16.3 LUFS, peak −0.9 dBTP.</span> <span style="color:#ffd08a">Gold: mastered, −14.5 LUFS, peak −3.5 dBTP.</span> <span style="color:#3fb950">Green: the −14 target.</span>');
+await Promise.all([...document.images].map(i=>i.decode()));})();
+</script>

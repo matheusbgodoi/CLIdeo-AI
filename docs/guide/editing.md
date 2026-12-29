@@ -8,13 +8,25 @@
 Resolve [editing intent](edit-intent.md) first. New narrated viral shorts pair a complementary headline with faithful simple captions; the following posted reference demonstrates the legacy/verbatim opening: hook full-frame with a colour hook, a keyed-character reveal on the music drop, then for each item the problem full-frame and the answer split-screen with real proof (repo page, product clip) and a GitHub badge, captions on one fixed line at the seam, and a close-up editorial CTA. Beats, numbers and the starting files: [`references/viral-split.md`](../../skills/clideo/references/viral-split.md).
 
 ## Horizontal take → vertical reel
-`clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, the eyes held at a set height inside the Reels safe area, and a JSON path you can edit and re-render.
+`clideo reframe take-16x9.mp4 take-9x16.mp4` follows the face like a camera operator: a dead zone keeps the frame still while you talk, eased pans when you move, a new framing at every cut of the source. Your whole face stays inside the platform's safe zone and above the captions: when it needs a punch-in, or a little more room over your head, it gets it. Works on vertical takes too. The path is JSON you can edit and re-render.
+
+`clideo faces final.mp4 --sheet faces.jpg` checks any finished video: it finds the face in every part of it and fails, with a suggested fix, when it is cut by the frame, under the interface of Reels, TikTok or Shorts, or behind the captions.
+
+<p align="center"><img src="../images/tiles/follow-face.gif" width="480" alt="A drawn presenter walks across a wide room and the vertical frame follows her face"></p>
+<p align="center"><sub>An original drawn take. The frame is the real output of <code>clideo reframe</code>.</sub></p>
 
 ![Left: the 16:9 frame with the moving 9:16 crop; right: the vertical result](../images/reframe.png)
 
 <sub>On a 30 s test with a pan, a fast move and 2 s without a face: eyes in frame 100 % of the time, 0.005 px/frame of jitter while the speaker is still, ~44 fps from 4K on an M5.</sub>
 
+## Long recordings
+`clideo deadtime recording.mp4 decisions.json --lang pt --render rough.mp4` removes the waiting from a class, a live or a screen session and hands you a finished rough cut. A silence only goes when the picture is still and nobody speaks; reactions, breaths and quiet demonstrations stay. The JSON explains every cut and lists chapters and the best candidates for shorts.
+
 ## Safe zones: Reels, TikTok and Shorts
+
+They are used on every vertical video. The face, the hook and the captions stay inside the area each app leaves free.
+
+![Four phones: without safe zones the app writes over the captions, then Reels, TikTok and Shorts with everything inside the free area](../images/safe-zones.png)
 
 ![Reels safe zones: full frame and split screen](../images/reels-safe-zones.png)
 

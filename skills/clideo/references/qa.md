@@ -7,6 +7,7 @@ Report only checks you actually ran, with numbers. Write findings, not verdicts 
 | Spec | 1080×1920, H.264, yuv420p, audio present, fps as planned, duration ±5% of plan | `ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate:format=duration -of json final.mp4` |
 | Timeline | `check-plan.mjs` prints OK; no delayed card > 1.5 s; no one-word running cards | `node scripts/check-plan.mjs plan.json` |
 | Safe zones | nothing readable touches a dead zone or the button rail on fully-built cards | render once with `"showSafeZones": true`; `scripts/contact-sheet.sh qa.mp4 sheet.png 10` |
+| **Face in the safe zone** (required with a person on camera) | `clideo faces` exits 0: no span where the main face is cut by the frame, under the interface or behind the captions | `clideo faces final.mp4 --plan plan.json --sheet review/faces.jpg`; open the sheet; see below |
 | Caption text | every spoken-caption word is what is said; independent headline checked separately against its promise/source; low-confidence words confirmed | read `plan.json` blocks against the re-transcription |
 | Caption sync | each card appears on its first word (±0.1 s) unless delayed by a hold | stills at word starts (`ffmpeg -ss <t> -i final.mp4 -frames:v 1`) |
 | Cuts | no clipped word, false start or dangling phrase; no flash frame; no same-scale jump | re-transcribe `final.mp4` (`clideo transcribe final.mp4 words_final.json --lang pt`) and diff against the plan; stills at each cut −0.1 / 0 / +0.1 s |
@@ -16,6 +17,8 @@ Report only checks you actually ran, with numbers. Write findings, not verdicts 
 | Retention | the retention map of the edit plan holds: every rule PASS, or its WARN explained (a deliberate beat) | `clideo retention final.mp4 --words words_final.json --lang pt` — put its table in the Gate 2 report (retention.md §3) |
 | Single frames | no frame that differs from both neighbours, no empty frame between two beats | `python <skill-dir>/examples/blender-broll/flicker.py final.mp4`; look at each frame it names |
 | Phone pass | readable at ~390 px wide | scale a contact sheet to 390 px width and look |
+
+**When `clideo faces` fails**, fix the framing, not the check: each span comes with a crop, a shift or a smaller zoom. Correct the stage zoom or run `clideo reframe` on the take, render again, check again. `--ignore 12.5-15` is only for a frame that is meant to be like that (an extreme close-up as a joke), and goes in the hand-off. The check already lets pass: frames without a face, faces under 8 % of the width, split layouts whose eyes clear the bottom text, slides under 0.5 s and short cutaways of other people (all [H], listed under `notes`). It cannot see a face that is wholly outside the picture: read the `lost` notes. `--captions none` for a video without captions.
 
 Rounds: fix one or two concrete issues per round (frame, problem, fix), two to four rounds. If a check fails, fix it in the stage that owns it (cut → stage 3, words → plan, overlay → project composition, audio → mix).
 

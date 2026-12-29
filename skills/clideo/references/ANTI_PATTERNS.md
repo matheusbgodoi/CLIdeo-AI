@@ -14,3 +14,5 @@
 | Unlink an object from all of its collections | Light Linking receivers are collections too | Unlink only from collections in the scene |
 | Bind Surface Deform to a proxy with n-gon caps | The bind fails with only a log warning | Triangles and quads, then check `is_bound` |
 | Redraw boil or noise on every frame | Flicker | Hold 2 or 3 frames |
+| Cut a character's hair out of a generated mesh | Strands start in the air, the scalp shows through, sheets end in straight cuts | Grow it from the scalp in one flow, then run `clideo style hair-check` |
+| Simulate with a gravity guessed by eye | Hair and earrings float | Work out how many scene units make a metre and pass `--metre` |

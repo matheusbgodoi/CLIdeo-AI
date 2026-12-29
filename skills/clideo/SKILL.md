@@ -17,7 +17,7 @@ Pick one output. Read its guide **once** using `clideo studio MODE` or the file 
 | Animation tells the whole story in drawings or motion graphics | film-2d | studio-film-2d.md |
 | 3D short or hero sequence with staged action | film-3d | studio-film-3d.md |
 | Ad, launch or explainer from a brief | create | studio-create.md |
-| Original music | score | studio-score.md |
+| Original music ("faça uma trilha original"), played and mastered by `clideo score` | score | studio-score.md |
 | Foley, SFX or mix | sound | studio-sound.md |
 | Plate integration or simulated effect | vfx | studio-vfx.md |
 | Lighting, matching or grade | color | studio-color.md |
@@ -41,7 +41,7 @@ For a focused task below, go directly to its file. A named technique takes prece
 
 - The current brief and locked material lead. Read relevant defaults from `$CLIDEO_PROFILE` or `~/.config/clideo/profile.md` when present. Profiles never authorize uploads, publishing, voice use, external jobs or spending beyond the quota of a tool they name.
 - Own routine direction and QA. Keep decisions, source rights, clock, accepted ranges and remaining issues in the project. Keep one writer per scene. Preserve approved versions. Use original or cleared material.
-- Measured cuts, faithful speech in the spoken language, safe placement clear of faces, real product evidence. Never insert headlines into transcript words. Align on placed audio.
+- Measured cuts, faithful speech in the spoken language, safe placement clear of faces, real product evidence. A person on camera stays whole inside the safe zone: `clideo reframe` follows them, `clideo faces` must pass before delivery. Never insert headlines into transcript words. Align on placed audio.
 - Preflight only the next stage. Keep shared engines and active renders intact. Use short command results and selected frames. For motion or sync inspect adjacent frames and listen to the actual cut.
 - Deliver in the user's language. Include requested files, duration, decisions, checks actually run and remaining limitations. One finished music mix by default. Keep intermediates private. A render is not approval.
 
@@ -54,11 +54,11 @@ For a focused task below, go directly to its file. A named technique takes prece
 | Story, blocking, lens and movement | studio-direction.md |
 | Flow concepts or Three.js | studio-design.md |
 | Rig, plugins, acting, cloth, farm | studio-plugins.md · studio-acting.md · studio-render.md |
-| Casting or lip sync · sample instruments | studio-voice.md · studio-sampler.md |
+| Casting, lip sync ("sincronize a boca", `clideo lips`) · recorded instruments and score format | studio-voice.md · studio-sampler.md · score-format.md |
 | Proxy, VFR, multicam · procedure | studio-editing.md · workflow.md |
 | Intent, dual hook, evidence, pacing | edit-intent.md · dual-hook.md · dual-hook-evidence.md · retention.md |
 | Viral preset, founder, event | viral-split.md · farm-aura.md · graffiti-cut.md |
-| Cut, reframe, layout, captions, language | cutting.md · reframe.md · layouts.md · captions.md · language.md |
+| Cut (long recordings: `clideo deadtime`), reframe, layout, captions, language | cutting.md · reframe.md · layouts.md · captions.md · language.md |
 | Post copy by platform | post-caption.md · post-caption-instagram.md · post-caption-tiktok.md · post-caption-tiktok-evals.md |
 | Plates, overlays, drawings, 3D | broll.md · broll-effects.md · animated-broll.md · blender-broll.md |
 | Styles | spot-ink.md · spot-ink-api.md · morph-ui.md · golden-hour-anime.md · noir-cut.md |

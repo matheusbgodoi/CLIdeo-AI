@@ -8,7 +8,7 @@ Take each answer from the first source that has it: the request, the files and l
 | Question | Default when nothing says otherwise |
 |---|---|
 | What is it for? | Footage given → a finished vertical edit. A thing named, no footage → an insert over their take. A product, launch or offer → an ad. A story → a film. |
-| Format | 1080×1920, 30 fps, safe areas clear, the speaker's face free |
+| Format | 1080×1920, 30 fps, safe areas clear. **The speaker's face always whole, inside the safe zone and clear of the captions**, following them when they move (`clideo reframe`), checked with `clideo faces` |
 | Length | Edit: one idea 25 to 45 s, a list or lesson 45 to 90 s. Insert: one beat per idea, 6 to 22 s. Ad: 15 to 30 s. |
 | Delivery | A file they can use at once, plus a light preview when the main file is heavy. An insert as a transparent master (`--premultiplied` for a Mac editor). Folder: the profile's, else beside the source footage, else `~/Downloads/<title>/`. |
 | Sound | Always designed. Music when the piece stands alone, none baked into an insert. |
@@ -26,9 +26,12 @@ Then write one sentence each for: what the viewer must feel, the one image they 
 ### What to read, and no more
 | Request | Read after this page |
 |---|---|
+| "Edit this" with an hour of recording | the same; start with `clideo deadtime REC decisions.json --lang pt --render rough.mov` (`cutting.md` §8). Never hand the user a list of cuts to approve |
 | "Edit this" with a talking take | `studio-edit.md`, `viral-split.md` (the default look), then `workflow.md` stage by stage. `captions.md`, `layouts.md` and `qa.md` when their stage starts |
 | A real object, device or place as b-roll | `blender-broll.md`, `sfx-design.md` when the picture is locked |
 | A drawn or typographic insert | `studio-asset.md`, then the one style it picks |
+| Original music for something, or on its own | `studio-score.md`, `score-format.md` |
+| A mouth that has to speak a recording | `studio-voice.md` |
 | An ad or launch | `studio-create.md`, `create.md` |
 | Only an idea or a script | `studio-brief.md` |
 
@@ -46,9 +49,9 @@ Go through the list and either do it or drop it on purpose.
 
 | Area | The user should not have to say |
 |---|---|
-| Physical things | Real materials and edges; screws, seams, cables, supports; nothing floats and nothing passes through anything; no large empty wall or bare surface the real object does not have |
+| Physical things | Real materials and edges; screws, seams, cables, supports; nothing floats and nothing passes through anything; whatever hangs or grows starts at a real point of attachment; no large empty wall or bare surface the real object does not have |
 | Light | A key, an edge and a reflection that shape the subject, also on a transparent background; practical lights lead when they come on |
-| Movement | Ease and whizz, overlap, weight on arrival, motion blur; every part enters from outside the frame; no empty beat between two shots |
+| Movement | Gravity and timing at the real size of the thing; ease and whizz, overlap, weight on arrival, motion blur; every part enters from outside the frame; no empty beat between two shots |
 | Living detail | What would move in reality moves: fans, light patterns, air, cables, breathing |
 | Camera | A chosen lens, focus on the subject, a reason for each move, one close-up of what matters most |
 | Edits | Dead air and false starts out, no clipped word, hook in the first second, captions checked for names, a picture change at each new idea |
@@ -60,7 +63,7 @@ Go through the list and either do it or drop it on purpose.
 2. **Show early.** Post those stills with one line on what comes next; go on without waiting unless a choice is truly theirs.
 3. **Give an honest time**, counted from a measured frame, and a new one when the scope changes.
 4. **Judge it as a critic**: cover the notes and name the three weakest things in the piece. Fix them. Stop when the next fix would not be seen at phone size. For sound, use a model that hears audio and compare versions blind; never sign off a sound by its levels alone.
-5. **Check the finished file**, not the project: every frame (`qa.md`; `flicker.py` for any film and `clash.py` for 3D, both in `examples/blender-broll/`), the joins, sync, peaks, alpha in the target player.
+5. **Check the finished file**, not the project: every frame (`qa.md`; `clideo faces` for anyone on camera; `flicker.py` for any film and `clash.py` for 3D, both in `examples/blender-broll/`; for a character `clideo style views`, `pairs` and `hair-check` against a reference set that agrees from every side, step 0 of `studio-character-from-art.md`), the joins, sync, peaks, alpha in the target player.
 6. **Deliver short**: the links to open, what was checked, what was not, what is approximate. Offer the next step in one line.
 
 When the user corrects something, repair the cause, look for the same fault everywhere else, and save the preference in their profile so the next short request already includes it.
