@@ -8,7 +8,7 @@ The model is a clone of its reference: proportions, anatomy, hair, skin, cloth, 
 
 | Gate | Command | Passes when |
 |---|---|---|
-| Outline from six sides | `clideo style views refs/ renders/ OUT` | every view overlaps 93 percent or more, and red (missing) and blue (too much) have a reason |
+| Outline from six sides | `clideo style views refs/ renders/ OUT` | every view overlaps 93 percent or more. Below that, name the cause of each red (missing) and blue (too much) area to the user |
 | Detail, side by side | `clideo style pairs ART.png RENDER.png OUT 4` | you looked at **every** tile: colour, edges, gaps, thickness, pattern |
 | Hair and attachments | `clideo style hair-check ...` | no fault, or `--cut layered` with a reason |
 | Movement | `hair-motion` report, then the film at speed | see Motion |
@@ -21,7 +21,7 @@ Separate pictures of "the same" character disagree: here the front had loose hai
 2. **Six views in one picture.** One wide sheet: front, three-quarter, profile, back, other profile, other three-quarter; "the same girl standing still like a statue, only the camera moves", neutral face, even light, plain grey. Describe hidden parts (nape, back of the collar, under the braid). One picture agrees with itself.
 3. **A full turn as video.** Start from a full front view on a **plain** background, whole head and sleeves in frame. A vignette makes the camera turn back half way, and a crop loses the top of the head. Give the back view as the last frame and make the two halves apart if a full turn fails. It settles what the sheet gets wrong: here one profile hid the braid.
 4. **Scan it.** `clideo style scan turn.mp4 OUT` (macOS, local, under a minute) returns a rough textured model and the camera of each picture. Use it for depth: volume of the hair, path of the braid, neck, shoulders. It is too coarse to be the model. Generated turns are not perfectly even: solved angles drifted up to 25 degrees here, so take **angles** from the sheet and **shape** from the scan.
-5. **Contradictions.** List them, decide by majority of views, tell the user which one you followed.
+5. **Contradictions.** List them. The approved anchor wins, then the majority of views. Tell the user which one you followed. In the example the sheet sets the body 3 percent further to one side than the anchor, so its views stay between 90 and 94 percent.
 
 Stop when a service refuses requests as unusual activity. Do not look for a way round it.
 

@@ -171,7 +171,7 @@ For real products, characters and places you cannot film. **Say:** *"Make a b-ro
 <table>
 <tr>
 <td width="33%" valign="top"><a href="docs/guide/effects.md#3d-b-roll-in-blender"><img src="docs/images/tiles/pc-broll.gif" alt="A graphics card opens into its layers, a PC assembles, lights up and turns"></a><br><b>Real&nbsp;products</b><br><sub>From&nbsp;photos&nbsp;and&nbsp;manuals,&nbsp;<a href="https://cdn.jsdelivr.net/gh/matheusbgodoi/CLIdeo-AI@main/docs/videos/blender-broll-with-sound.mp4">with&nbsp;sound</a></sub></td>
-<td width="33%" valign="top"><a href="docs/images/character-jaci-stages.jpg"><img src="docs/images/character-jaci.gif" alt="A girl with a black fringe, a braid and leaf earrings turns her head and her hair follows"></a><br><b>Character&nbsp;from&nbsp;a&nbsp;picture</b><br><sub>Hair&nbsp;grown&nbsp;from&nbsp;the&nbsp;scalp,&nbsp;real&nbsp;gravity, checked against front, side and back references</sub></td>
+<td width="33%" valign="top"><a href="docs/images/character-jaci-stages.jpg"><img src="docs/images/character-jaci.gif" alt="A girl with a black fringe, one braid over her shoulder and leaf earrings turns her head, and the braid and earrings follow"></a><br><b>Character&nbsp;from&nbsp;a&nbsp;picture</b><br><sub>Hair&nbsp;grown&nbsp;from&nbsp;the&nbsp;scalp,&nbsp;real&nbsp;gravity, compared with its references from six sides</sub></td>
 <td width="33%" valign="top"><a href="docs/assets/painterly-before-after.png"><img src="docs/assets/painterly.gif" alt="An owl painted in visible oil strokes, turning"></a><br><b>Oil&nbsp;paint&nbsp;on&nbsp;3D</b><br><sub>Visible&nbsp;strokes&nbsp;inside&nbsp;real&nbsp;light</sub></td>
 </tr>
 <tr>
@@ -188,7 +188,7 @@ For real products, characters and places you cannot film. **Say:** *"Make a b-ro
 | Piece | Good for | Not for | Start with |
 |---|---|---|---|
 | Product b-roll | Hardware and objects, transparent over a take | Parts that no photo shows: they are approximated and said so | `clideo blender render` · [guide](docs/guide/effects.md#3d-b-roll-in-blender) |
-| Character from a picture | A hero who keeps the same face and haircut from every side. 170,000 strands | Crowds, or a talking face before it is rigged | `clideo studio character-from-art` · [stages](docs/images/character-jaci-stages.jpg) |
+| Character from a picture | A hero who keeps the same face and haircut from every side. 200,000 strands | Crowds, or a talking face before it is rigged | `clideo studio character-from-art` · [stages](docs/images/character-jaci-stages.jpg) |
 | Oil paint | Characters and props, no UV maps on rigid props | Very thin shapes, distant crowds | `clideo studio painterly` |
 | Brushed normals | Metal, glaze, gloss | Meshes without a clean UV map | `clideo studio painterly-normal` |
 | Gouache | Soft illustrated b-roll, coloured shadows | Real reflections | `clideo studio painterly-voronoi` |

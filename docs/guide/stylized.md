@@ -37,7 +37,7 @@ Open scene.blend for editable materials, animation and modifiers. Frame selector
 
 ### Paint, a character and motion without a rig
 
-[![The approved picture beside the 3D character, then five other sides](../images/character-jaci-stages.jpg)](../images/character-jaci.gif)
+[![Six reference views of the character above the same six views of the 3D model, and the approved picture beside its render](../images/character-jaci-stages.jpg)](../images/character-jaci.gif)
 
 One picture was approved and became this character with [character-from-art](../../skills/clideo/references/studio-character-from-art.md). The commands below make smaller studies of single techniques.
 

@@ -2,7 +2,7 @@
 
 ## 0.30.0 — 2026-12-28
 
-- Rebuild the character example. Her hair had been cut out of a generated mesh and patched: 70 percent of the strands started in the air and a temple was bare. It now grows from her scalp in one flow from the crown, with a fan for the fringe and a braid made of rooted hairs. The movement uses gravity at her real size and a calm turn of the head, and each earring hangs from the hole in its lobe.
+- Rebuild the character example. Her hair had been cut out of a generated mesh and patched: 70 percent of the strands started in the air and a temple was bare. It now grows from her scalp in one flow from the crown over the ears and across the nape into one braid, as in a new reference set that shows her from six sides. The movement uses gravity at her real size and a calm turn of the head, and each earring hangs from the hole in its lobe.
 - Add `clideo style hair-check`. It fails when strands do not start on the head, when part of the scalp is bare, or when an earring, clip or hat is loose or drifts between frames. The character guide asks for it before the first picture is shown.
 - Add `clideo style views` (outline of the model against its references from every side, with a board of what is missing and what is too much), `clideo style pairs` (picture and render cut into the same enlarged tiles) and `clideo style scan` (a turntable video becomes a rough textured model and its cameras, with Apple's photogrammetry on the Mac).
 - The character guide starts from a reference set that agrees with itself: one approved picture, six views in one sheet, a full turn as video, a scan. It lists the gates a model has to pass before anyone sees it and the faults already made.
