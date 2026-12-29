@@ -7,6 +7,8 @@ description: Script, shoot, edit or animate video. Use for reels, captions, ads,
 
 Pick one output. Read its guide **once** using `clideo studio MODE` or the file in `references/`. No installed binary? Run `node <skill-dir>/scripts/clideo.mjs`. Open another guide only when that task starts. Never preload the library.
 
+**Short request?** One or two sentences are enough. Read `references/short-request.md` first: it turns them into the full brief, covers what a good director would not wait to be told, and sets the bar for the first delivery. Real things are reproduced one to one.
+
 | Deliverable | Mode | Guide |
 |---|---|---|
 | Idea, script, camera plan, pickups before recording | brief | studio-brief.md |
@@ -37,7 +39,7 @@ For a focused task below, go directly to its file. A named technique takes prece
 
 ## Working agreement
 
-- The current brief and locked material lead. Read relevant defaults from `$CLIDEO_PROFILE` or `~/.config/clideo/profile.md` when present. Profiles never authorize uploads, spending, voice use, publishing or external jobs.
+- The current brief and locked material lead. Read relevant defaults from `$CLIDEO_PROFILE` or `~/.config/clideo/profile.md` when present. Profiles never authorize uploads, publishing, voice use, external jobs or spending beyond the quota of a tool they name.
 - Own routine direction and QA. Keep decisions, source rights, clock, accepted ranges and remaining issues in the project. Keep one writer per scene. Preserve approved versions. Use original or cleared material.
 - Measured cuts, faithful speech in the spoken language, safe placement clear of faces, real product evidence. Never insert headlines into transcript words. Align on placed audio.
 - Preflight only the next stage. Keep shared engines and active renders intact. Use short command results and selected frames. For motion or sync inspect adjacent frames and listen to the actual cut.

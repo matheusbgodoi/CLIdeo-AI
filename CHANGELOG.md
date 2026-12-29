@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.29.0 — 2026-12-28
 
+- Add `short-request.md`, read first when a request is only a sentence or two: how to fill the brief from the profile and defaults, research the real thing one to one, cover the details a user should not have to list, and judge the first delivery before showing it. Two agents with no context tested it on one-line requests; their findings fixed contradictions between older guides (when to stop, target length, silence threshold, versions without music, brand versus personal pieces).
+- `qa.md` gets a check list for transparent inserts, and `flicker.py` also lists sudden arrivals and empty frames.
 - Rebuild the 3D b-roll example "Meu servidor de IA local" with real products, modelled from photos and manuals: ZOTAC RTX 3090 Trinity, Ryzen 7 7800X3D, TUF Gaming A620M-Plus WiFi, FURY Beast RGB DDR5, NVMe SSD, EVGA SuperNOVA 1000 G6, DeepCool LE360, six PCYES Sangue Frio fans and a dual-chamber aquarium case. Every cable goes to its own header. The film now runs 22 seconds and ends with a power-on: current along the cables and tracks, sparks, LEDs that fill, moving air. The card lights where the real one does: the side bar and the emblem on the backplate. Its circuit board is measured on a teardown photo, down to the chip resistors, the print and the PCIe pairs (`trinity_pcb.json`).
 - Add `clash.py` (which parts pass through each other, on any frames of a Blender scene) and `finish.py` (lens glow that also reaches the alpha) to the b-roll examples.
 - Add `flicker.py`, which finds one-frame render faults in a finished film, and use it on the example: two frames had lost the motherboard's small parts.

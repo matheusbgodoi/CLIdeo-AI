@@ -23,6 +23,8 @@
 | A pastel prop, stylized pass, rig timing or motion without a rig | `clideo studio pastel`, `vfx-2d`, `curves` or `organic` |
 | Type and overlays, a layered camera move, an anime scene or a hardware decision | `clideo studio motion`, `three`, `anime` or `hardware` |
 
+One sentence is enough: "make a b-roll of my PC turning on" or "edit this take". The agent writes the [full brief](skills/clideo/references/short-request.md), researches the real thing and shows stills early.
+
 These commands print a production guide. The agent directs the work and calls tools for frame selection, timing, sample playback, Blender checks, render planning and delivery. Read the [tool contracts](skills/clideo/references/studio-clock.md) before automating. Optional paid add-ons, accounts and remote workers stay under your control.
 
 ## Every style, moving

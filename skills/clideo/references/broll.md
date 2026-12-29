@@ -33,5 +33,5 @@
 - B-roll audio: keep it low (−16 to −20 dB, `mix.py` `clips`) and only while visible; never over the voice.
 
 ## 6. Facts and rights
-- On-screen facts come from the transcript or the page itself (stars, counts). Check spoken claims against the source (`gh api repos/<o>/<r>`, README) and report mismatches in the hand-off; cut an overstated clause if the take allows it (example: "atualizada de outubro de 2026" ("updated through October 2026") removed — the repo itself says it is not complete).
-- Commercial music and third-party clips can be muted or claimed: deliver a version without them (audio.md).
+- On-screen facts come from the transcript or the page itself (stars, counts). Check spoken claims against the source (`gh api repos/<o>/<r>`, README) and report mismatches in the hand-off, and never repeat a wrong claim in a headline, card or post caption; cut an overstated clause if the take allows it (example: "atualizada de outubro de 2026" ("updated through October 2026") removed — the repo itself says it is not complete).
+- Commercial music and third-party clips can be muted or claimed: say so in the hand-off and use cleared material where it exists. One finished mix is delivered; a version without music only when the user asks for it.

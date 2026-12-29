@@ -4,7 +4,7 @@ Stages, in order. **Gates are internal checkpoints** for a requested finished vi
 
 `clideo <command>` = `node <skill-dir>/scripts/clideo.mjs <command>` (SKILL.md). Work in `$CLIDEO_ENGINE/reels/<reel-id>/` (kebab-case id; default workspace `~/Developer/clideo-engine`); run `clideo mix` from there (audio-plan paths are relative to the current directory). Put media the renderer reads under `$CLIDEO_ENGINE/public/clideo/<reel-id>/`.
 
-| # | Stage | Output (in `projects/<reel-id>/`) | Gate |
+| # | Stage | Output (in the reel's folder) | Gate |
 |---|---|---|---|
 | 0 | Preflight | engine ready, take probed | — |
 | 1 | Understand | `artifacts/words_raw.json`, speech blocks, content model notes | — |
@@ -40,7 +40,7 @@ One short internal decision record, shown early only when requested:
 - **Audio**: music source/decision and drop target, SFX events, loudness target.
 - **Retention map for viral intent** (retention.md §2), each with its planned time in the cut: the topic said by 3 s and the hook complete by 6 s (first frame already content); the longest planned stretch without an interrupt (≤ 3 s: cut, punch-in, b-roll, panel or graphic) and no bursts of 3+ cuts under 0.8 s; a real turn if useful (40–55 % is only a review prompt), the first useful answer early and deeper proof afterwards; the one "send moment"; the ending (≤ 1.5 s after the last word; loop back into the first line or frame when the material allows); the target length (25–45 s for a talking head). A rule the take cannot meet is named in the plan with the reason (e.g. a deliberate silent hook hold).
 - **Words to confirm**: low-confidence words that will appear in hook/editorial/CTA.
-Write it in the user's language. Show it, end the turn.
+Write it in the user's language and go on to the cut. Stop here only when the user asked to see the plan, or a fact or a yes that nobody else can give is missing.
 
 ## 3. Cut (cutting.md §4)
 - Validated cut list: personal-media `edit_build_sequence` (checks every cut point, writes Premiere XML) when available; else cut points from `silence_cutter` / measured valleys.
