@@ -30,7 +30,8 @@ const usage = `clideo style setup-three | layers OUT | three JSON OUT | anime JS
   | brushes OUT [SIZE] | paint-normals FILE.blend OBJECT OUT [--size N] [--stroke K] [--density K] [--seed N] [--normal-only] [--for-animation]
   | hygiene FILE.blend NAME [COPY.blend]
   | angles FILE.blend SUBJECT OUT [--close A,B] [--size N]
-  | hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z]`;
+  | hair-motion FILE.blend HAIR OUT FRAMES [--head OBJECT] [--collide A,B] [--guides N] [--wind X,Y,Z] [--metre UNITS]
+  | hair-check FILE.blend HAIR[,HAIR] OUT --head MESH [--attach A,B] [--scalp GROUP] [--frames 1,12]`;
 
 function run(command, args, out, env = process.env) {
   const verbose = !out || process.env.CLIDEO_STYLE_VERBOSE === "1";
@@ -112,14 +113,15 @@ export function style([mode, ...args]) {
     if (!object || !out || out.startsWith("--")) throw new Error(usage);
     return blender(savedScene(file), "object_normal.py", [object, fresh(out), ...flags], resolve(out));
   }
-  if (mode === "angles" || mode === "hair-motion") {
+  if (mode === "angles" || mode === "hair-motion" || mode === "hair-check") {
     const [file, subject, out, ...rest] = args;
     const moving = mode === "hair-motion";
+    const script = { angles: "angles.py", "hair-motion": "hair_motion.py", "hair-check": "hair_check.py" }[mode];
     const selection = moving ? rest.shift() : undefined;
-    const known = moving ? ["--head", "--collide", "--guides", "--wind"] : ["--close", "--size"];
+    const known = { angles: ["--close", "--size"], "hair-motion": ["--head", "--collide", "--guides", "--wind", "--metre"], "hair-check": ["--head", "--attach", "--scalp", "--frames"] }[mode];
     if (!subject || !out || out.startsWith("--") || rest.length % 2 || rest.some((x, i) => i % 2 === 0 && !known.includes(x))) throw new Error(usage);
     const tail = moving ? [frames(selection ?? "", 10000), ...rest] : rest;
-    return blender(savedScene(file), moving ? "hair_motion.py" : "angles.py", [subject, fresh(out), ...tail], resolve(out));
+    return blender(savedScene(file), script, [subject, fresh(out), ...tail], resolve(out));
   }
   if (mode === "hygiene") {
     const [file, name, copy, ...rest] = args;

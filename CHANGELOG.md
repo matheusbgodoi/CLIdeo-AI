@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.30.0 — 2026-12-28
+
+- Rebuild the character example. Her hair had been cut out of a generated mesh and patched: 70 percent of the strands started in the air and a temple was bare. It now grows from her scalp in one flow from the crown, with a fan for the fringe and a braid made of rooted hairs. The movement uses gravity at her real size and a calm turn of the head, and each earring hangs from the hole in its lobe.
+- Add `clideo style hair-check`. It fails when strands do not start on the head, when part of the scalp is bare, or when an earring, clip or hat is loose or drifts between frames. The character guide asks for it before the first picture is shown.
+- Rewrite the solver behind `clideo style hair-motion` as position based strands in small steps. It cannot add energy, so hair no longer trembles at rest. `--metre` sets how many scene units make one metre, so gravity is right for the size of the head. The groom settles before frame 1. The report adds `sag`, `jerk` and `headDegreesPerSecond`.
+- Rewrite the hair and motion parts of `character-from-art`: how to grow a haircut that covers the head from every side, hang jewellery and time a head turn, with a table of faults and their causes.
+- `short-request.md` asks for real points of attachment and for gravity and timing at the real size of the thing.
+
 ## 0.29.0 — 2026-12-28
 
 - Add `short-request.md`, read first when a request is only a sentence or two: how to fill the brief from the profile and defaults, research the real thing one to one, cover the details a user should not have to list, and judge the first delivery before showing it. Two agents with no context tested it on one-line requests; their findings fixed contradictions between older guides (when to stop, target length, silence threshold, versions without music, brand versus personal pieces).

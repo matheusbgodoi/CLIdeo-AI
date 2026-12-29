@@ -129,12 +129,26 @@ test("hair follows a head turn, keeps its length and settles back into the hairc
   ]);
   assert.equal(hash(scene), original);
   const d = report("wig").details;
-  assert.ok(d.stretch < 1e-3 && d.restOffset < 0.02 && d.folded < 0.05, JSON.stringify(d));
-  assert.ok(d.tipLag > 0.01 && d.settled < d.tipLag / 2, JSON.stringify(d));
+  assert.ok(d.stretch < 1e-3 && d.restOffset < 0.005 && d.folded < 0.05, JSON.stringify(d));
+  assert.ok(d.tipLag > 0.01 && d.settled < d.tipLag / 20, JSON.stringify(d)); // it swings, then it is still
+  assert.ok(d.jerk < 0.03 && d.headDegreesPerSecond > 100, JSON.stringify(d));
   assert.equal(report("angles").details.views.length, 13);
   assert.ok(readFileSync(join(dir("angles"), "angles.png")).length > 5000);
   await assert.rejects(style("hair-motion", scene, "Skull", dir("bald"), "1"), /No Curves object/);
   await assert.rejects(style("angles", scene, "Nobody", dir("nobody")), /No object or collection/);
+});
+
+test("the check passes a wig that grows on the head and names a hole, a floating tuft and a loose earring", async () => {
+  const scene = join(scratch, "check.blend");
+  await run(findBlender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", "tests/wig_scene.py", "--", scene);
+  await style("hair-check", scene, "Wig", dir("sound"), "--head", "Skull", "--attach", "Stud");
+  assert.deepEqual(report("sound").faults, []);
+  await assert.rejects(style("hair-check", scene, "Patchy", dir("faulty"), "--head", "Skull", "--attach", "Loose"), /do not start on the head/);
+  const [floating, hole, loose] = report("faulty").faults;
+  assert.match(floating, /do not start on the head/);
+  assert.match(hole, /scalp has no hair/);
+  assert.match(loose, /Loose is not fixed/);
+  assert.ok(report("faulty").bareAt[1] > 0, "the hole is at the back");
 });
 
 test("node groups, linked light, rig helpers and repairs", async () => {

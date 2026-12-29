@@ -15,35 +15,53 @@ Use it when a drawing or generated picture **is** the brief: same face, same hai
 
 ## Hair layout
 
-- Every strand has a root: on the scalp, or hidden under a layer that does. A sheet that simply starts or stops shows a cut edge. Sink the first and last 20 percent of a partial strand by 0.2 to 0.3.
-- Fringe as locks, not as a surface: about 20 locks with uneven widths, five sub-clumps each, pinched towards the tip, tip heights that vary per lock and per hair. It leaves the crown and hangs **0.05 to 0.1 clear of the forehead**, more at the tip. A fringe traced on a surface sticks to the skin.
-- Locks in front of the ear: one centre curve, flat oval section, pointed end.
-- A smooth cap from the crown hides the seams between generated sheets. Clamp what lies under it, or ridges break through.
+**Hair is grown, never copied.** The first edition cut its hair out of the generated mesh and patched the gaps. It matched the picture from the front, and `hair-check` finds that 70 percent of its strands start in the air: skin above the ears, a sheet that ends in a straight cut, a notch at the crown. The user saw all three. Use the generated mesh to measure proportions, then build:
+
+1. **Scalp.** Draw the hairline on the skull as one closed line: forehead, temple, over the ear, behind it, nape. Darken the skin inside it with a soft edge, so a parting shows scalp and not a hole.
+2. **One flow.** Choose the crown. Lay a family of curves from it over the skull to a line that runs behind both ears and round the nape. Scatter the roots evenly over the whole scalp, and let each root join the flow where it stands. Coverage is then a property of the method.
+3. **Layers.** A root near the crown travels on top, one near the exit line underneath. Height above the skull grows with the distance from the root, up to about a tenth of the head's height.
+4. **Ears.** Lift the flow over the ear and bring it down behind. Give the solver an ellipsoid for each ear.
+5. **Fringe.** Its own fan, from the crown to the cut line in the picture. It leaves the forehead where that bulges most and falls from there. It is one sheet at the crown and parts into locks only in the lower half. Lower its outer edge into the side hair, or it reads as a helmet.
+6. **Braid.** Three strands crossing on a centre line, made of hairs that start on the scalp and gather behind the ear. Start the crossing below the earring.
+7. **Locks last, large to small.** Broad waves, small clumps, fine clumps, single hairs, a few flyaways. Vary the length inside every lock. Thin strands with a crisp highlight; a flat emission or thick strands look like plastic.
+8. **Let it hang** under real gravity until it rests, then compare with the picture.
+
+```sh
+clideo style hair-check shot.blend CURV_Hair,CURV_Fringe OUT --head Head --attach Earring_L,Earring_R
+```
+
+It fails when strands do not start on the head, when part of the scalp is bare, or when something that hangs on the head is loose or drifts. Run it before the first picture is shown and on the moving file.
+
 - Colour strands from inside the lock. Samples near its edge pick up skin.
-- Large to small: silhouette, big clumps, small clumps, hairline, flyaways last ([groom notes](https://jesusfc.net/blog/digidouble-groom-feedback)).
+- [Groom notes](https://jesusfc.net/blog/digidouble-groom-feedback) on working from silhouette to flyaways.
 
 ## Ears and earrings
 
-- No strand may start on the jaw, cross the inner ear, or end on the ear. Hair that reaches a braid comes from **behind** the ear and passes under the lobe. Delete any lone hair within reach of the ear.
-- The hook goes through the lobe. Find the lobe on the mesh, not in the picture. The pendant hangs along gravity from that point, faces outward, and hair gives way to it at rest and in every frame.
+- No strand may start on the jaw, cross the inner ear, or end on the ear. Hair that reaches a braid comes from **behind** the ear and passes under the lobe.
+- The hook goes through the lobe. Find the lobe on the mesh, not in the picture. The pendant is a damped pendulum of its real length that turns about that point: a 4 cm earring in calm acting swings 3 or 4 degrees. Put the origin of its control at the hole, so `hair-check --attach` can measure it. Keep the hair clear of it in the groom, not by pushing hair away while it moves.
 
 ## Motion · `hair_motion.py`
 
 ```sh
-clideo style hair-motion shot.blend CURV_Name_Hair OUT all --head CTL_Head --collide Head,Body
+clideo style hair-motion shot.blend CURV_Name_Hair OUT all --head CTL_Head --collide Head,Body --metre 21.7
 ```
 
-Few guides, many strands: Disney drove about 400,000 hairs on Elsa with some 120 simulated curves ([talk](https://media.disneyanimation.com/uploads/production/publication_asset/121/asset/hairPipeline.pdf)). The solver keeps the haircut (Han and Harada 2012) and strand length ([Müller et al. 2012](https://matthias-research.github.io/pages/publications/FTLHairFur.pdf)). Give the Curves an integer `group` attribute: 0 long, 1 fringe, 2 braid. A braid moves as one rope, and loose hairs lying on it belong to it.
+- **Scale first.** `--metre` is how many scene units make one metre. A child's head is about 22 cm from chin to crown, so a head 4.78 units high gives 21.7, and gravity is 213 units/s2. The first edition used 98: everything floated, and the earring swung like a slow bell.
+- **A person's timing.** A calm turn of 20 degrees takes about a second and peaks under 60 degrees per second. The first edition turned 54 degrees in 14 frames, 170 degrees per second. The head dips a little in the middle of the turn, tilts slightly and stops softly. The eyes stay on the viewer for part of it.
+- **A solver that cannot add energy.** Position based strands ([XPBD](https://matthias-research.github.io/pages/publications/XPBD.pdf), [small steps](https://matthias-research.github.io/pages/publications/smallsteps.pdf)): the speed comes from what really moved. The earlier shape-keeping solver fed its corrections back as speed and trembled when gravity was set right.
+- Few guides, many strands: Disney drove about 400,000 hairs on Elsa with some 120 simulated curves ([talk](https://media.disneyanimation.com/uploads/production/publication_asset/121/asset/hairPipeline.pdf)). Give the Curves an integer `group` attribute: 0 long, 1 fringe, 2 braid. A braid moves as one rope with grip on the cloth.
+- For a loop, simulate two laps and keep the second.
 
 | Fault | Cause and fix |
 |---|---|
-| Hair crumples like straw after a turn | Nothing stands for its weight. Raise `hang` |
-| Fringe turns wavy | Collision noise passed to the strand. Smooth the motion along the strand, never the haircut |
-| Spikes at the crown | Hair near the skull must follow the head rigidly |
-| Single strands shoot out | Neighbours do not drag each other. Raise `drag` |
-| Hair sags on frame 1 | Rest shape is not at rest. `restOffset` must stay under 0.02 |
+| Hair or jewellery floats | Gravity does not match the size. Set `--metre` |
+| It trembles at rest | `jerk` above 0.03 or `settled` not near 0. Shorten the step before softening anything |
+| Fringe swings like a curtain | It is short and stiff: raise its `set` |
+| Long hair falls into straight sheets | Lower `soft` so waves survive their weight, keep a few percent of `set` |
+| Hair slides off the shoulder in one go | Raise `grip` |
+| The whole head of hair lags | Roots near the skull must follow the head rigidly |
 
-Read `stretch` (near 0), `folded` and `settled` in report.json, then **watch it**: a sharp turn with a stop, a turn back, a nod, a breath of wind. Blender 5.2 has its own experimental [Hair Dynamics](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html). Its page lists no input that pulls hair back to a haircut.
+Read `sag`, `settled`, `jerk` and `headDegreesPerSecond` in report.json, then **watch it at speed**: a turn with a stop, a turn back, a nod. Blender 5.2 has its own experimental [Hair Dynamics](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html).
 
 ## Last look
 

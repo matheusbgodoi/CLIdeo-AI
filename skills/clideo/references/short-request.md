@@ -46,9 +46,9 @@ Go through the list and either do it or drop it on purpose.
 
 | Area | The user should not have to say |
 |---|---|
-| Physical things | Real materials and edges; screws, seams, cables, supports; nothing floats and nothing passes through anything; no large empty wall or bare surface the real object does not have |
+| Physical things | Real materials and edges; screws, seams, cables, supports; nothing floats and nothing passes through anything; whatever hangs or grows starts at a real point of attachment; no large empty wall or bare surface the real object does not have |
 | Light | A key, an edge and a reflection that shape the subject, also on a transparent background; practical lights lead when they come on |
-| Movement | Ease and whizz, overlap, weight on arrival, motion blur; every part enters from outside the frame; no empty beat between two shots |
+| Movement | Gravity and timing at the real size of the thing; ease and whizz, overlap, weight on arrival, motion blur; every part enters from outside the frame; no empty beat between two shots |
 | Living detail | What would move in reality moves: fans, light patterns, air, cables, breathing |
 | Camera | A chosen lens, focus on the subject, a reason for each move, one close-up of what matters most |
 | Edits | Dead air and false starts out, no clipped word, hook in the first second, captions checked for names, a picture change at each new idea |
@@ -60,7 +60,7 @@ Go through the list and either do it or drop it on purpose.
 2. **Show early.** Post those stills with one line on what comes next; go on without waiting unless a choice is truly theirs.
 3. **Give an honest time**, counted from a measured frame, and a new one when the scope changes.
 4. **Judge it as a critic**: cover the notes and name the three weakest things in the piece. Fix them. Stop when the next fix would not be seen at phone size. For sound, use a model that hears audio and compare versions blind; never sign off a sound by its levels alone.
-5. **Check the finished file**, not the project: every frame (`qa.md`; `flicker.py` for any film and `clash.py` for 3D, both in `examples/blender-broll/`), the joins, sync, peaks, alpha in the target player.
+5. **Check the finished file**, not the project: every frame (`qa.md`; `flicker.py` for any film and `clash.py` for 3D, both in `examples/blender-broll/`; `clideo style hair-check` for a character), the joins, sync, peaks, alpha in the target player.
 6. **Deliver short**: the links to open, what was checked, what was not, what is approximate. Offer the next step in one line.
 
 When the user corrects something, repair the cause, look for the same fault everywhere else, and save the preference in their profile so the next short request already includes it.

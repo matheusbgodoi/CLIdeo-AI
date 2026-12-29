@@ -13,7 +13,7 @@ Start with one technique. `clideo studio MODE` prints its guide offline. `clideo
 | Brushed facets on metal, glaze or a rigged mesh | [painterly-normal](../../skills/clideo/references/studio-painterly-normal.md) | [object_normal.py](../../skills/clideo/stylized/object_normal.py) |
 | Soft gouache diorama | [painterly-voronoi](../../skills/clideo/references/studio-painterly-voronoi.md) | [blurry_voronoi.py](../../skills/clideo/stylized/blurry_voronoi.py) |
 | Skin, eyes, hair, clothes and a turntable | [character](../../skills/clideo/references/studio-character.md) | [character.py](../../skills/clideo/stylized/character.py) |
-| An approved picture as a 3D character, hair in motion | [character-from-art](../../skills/clideo/references/studio-character-from-art.md) | [hair_motion.py](../../skills/clideo/stylized/hair_motion.py), [angles.py](../../skills/clideo/stylized/angles.py), [art_camera.py](../../skills/clideo/stylized/art_camera.py) |
+| An approved picture as a 3D character, hair in motion | [character-from-art](../../skills/clideo/references/studio-character-from-art.md) | [hair_check.py](../../skills/clideo/stylized/hair_check.py), [hair_motion.py](../../skills/clideo/stylized/hair_motion.py), [angles.py](../../skills/clideo/stylized/angles.py), [art_camera.py](../../skills/clideo/stylized/art_camera.py) |
 | Food, clouds and props that breathe | [organic](../../skills/clideo/references/studio-organic.md) | [organic.py](../../skills/clideo/stylized/organic.py) |
 | Transparent effect for a cut | [vfx-2d](../../skills/clideo/references/studio-vfx-2d.md) | [vfx_2d_library.py](../../skills/clideo/stylized/vfx_2d_library.py) |
 | Ballistic timing or rig corrections | [curves](../../skills/clideo/references/studio-curves.md) | [curves.py](../../skills/clideo/stylized/curves.py) |
@@ -56,6 +56,7 @@ clideo style brushes strokes 1024                        # seamless brush maps
 clideo style paint-normals prop.blend Vase painted       # strokes baked into a normal map
 clideo style hygiene character.blend Hero clean.blend    # report, then a repaired copy
 clideo style angles character.blend CH_Hero sides --close Head        # ten sides and close-ups on one sheet
+clideo style hair-check shot.blend CURV_Hair checked --head Head --attach Earring_L,Earring_R
 clideo style hair-motion shot.blend CURV_Hair moving all --collide Head,Body
 ```
 
