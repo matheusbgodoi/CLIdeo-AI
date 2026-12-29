@@ -59,9 +59,10 @@ For talking takes, lists, lessons, news and podcasts. **Say:** *"Edit this take.
 | Part | What happens | Command or guide |
 |---|---|---|
 | Cut | Word timestamps in the spoken language. Cuts fall on measured silence, never inside a word | `clideo transcribe`, `silences` · [Editing](docs/guide/editing.md) |
+| Long recordings | Dead time is found where sound, picture and words agree that nothing happens. The rough cut comes out finished, with chapters and ideas for shorts. Tested on synthetic recordings so far | `clideo deadtime rec.mp4 cuts.json --render rough.mp4` |
 | Hook | A written headline that adds to the spoken line, clear of the measured face | [Editing intent](docs/guide/edit-intent.md) |
 | Captions | Hook, simple, editorial and CTA cards on one baseline | `clideo plan`, `check`, `render` · [Captions](docs/guide/captions.md) |
-| Follow the face | A dead zone keeps the frame still, eased pans follow a real move, the path is an editable file. Works on faces, not on people seen from behind. Choosing the speaker among several people is a heuristic, not yet tested on a real conversation | `clideo reframe take.mp4 out.mp4` · [Editing](docs/guide/editing.md#horizontal-take--vertical-reel) |
+| Follow the face | A dead zone keeps the frame still, eased pans follow a real move. A cut in the take starts a new framing, and the crop closes in only when the whole face needs it to stay in the safe zone. Works on faces, not on people seen from behind. Choosing the speaker among several people is a heuristic, not yet tested on a real conversation | `clideo reframe take.mp4 out.mp4` · [Editing](docs/guide/editing.md#horizontal-take--vertical-reel) |
 | B-roll | Page captures, cut-out clips, GitHub badges | `clideo capture`, `key` · [Effects](docs/guide/effects.md) |
 | Another language | Translated voice fitted to your timing, same music and effects, new captions. The mouth is not changed | `clideo dub` · [Audio](docs/guide/audio.md#the-same-reel-in-another-language) |
 | [Drawn effects](docs/assets/vfx.gif) | Eight passes with alpha for live action or 3D. Drawn, not simulated realism | `clideo studio vfx-2d`, `clideo style vfx` · [Stylized](docs/guide/stylized.md#eight-transparent-passes) |
@@ -89,7 +90,7 @@ One render can go to all three: ask for *"all platforms"* and the common area is
 
 - Choose the area with `"safeZone"`: `instagram-reels` (default), `tiktok`, `youtube-shorts` or `all-platforms`. `"showSafeZones": true` paints the red areas on a test render ([synthetic example](docs/assets/captions.gif)).
 - The face is measured on each take before the layout is set. In split screen the head sits under the seam and above the bottom text.
-- `clideo reframe` reports how many frames hold the eyes in the Reels band and how many clip the face.
+- `clideo faces video.mp4 --platform all` checks the finished file. It fails when a face is cut by the frame, under the app's buttons or behind the captions, and suggests the fix. The agent runs it before every delivery.
 - `clideo check` stops a plan whose headline crosses a protected face. It cannot see a face nobody measured, so the frames are always looked at.
 
 More: [layout pictures](docs/images/reels-safe-zones.png) · [Editing](docs/guide/editing.md#safe-zones-reels-tiktok-and-shorts) · [every number](skills/clideo/references/safe-zones.md)
