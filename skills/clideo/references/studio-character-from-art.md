@@ -49,7 +49,7 @@ Stop when a service refuses requests as unusual activity. Do not look for a way 
 7. **Locks last, large to small.** Broad waves, small clumps, fine clumps, single hairs, a few flyaways. Vary the length inside every lock. Thin strands with a crisp highlight; a flat emission or thick strands look like plastic.
 8. **Let it hang** under real gravity until it rests, then compare with the picture.
 
-**Tied hair** is one flow that ends in the braid: crown, over the ear, down behind it, across the nape to the gathering point, all roots included. Nothing hangs free. It moves with the head, only the braid is a rope.
+**Tied hair** is one flow that ends in the braid: crown, over the ear, down behind it, across the nape to the gathering point, all roots included. Nothing hangs free. It moves with the head, only the braid is a rope: simulated guides near an ear were pushed aside and tore tufts out of a smooth nape. Lift the strands that would cross an ear over its rim and let them fall behind it; cutting them leaves the skin behind the ear bare. Name the scalp with `--scalp GROUP`, because the ears are surrounded by hair now.
 
 ```sh
 clideo style hair-check shot.blend CURV_Hair,CURV_Fringe OUT --head Head --attach Earring_L,Earring_R

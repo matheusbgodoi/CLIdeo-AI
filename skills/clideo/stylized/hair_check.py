@@ -4,7 +4,8 @@ blender -b FILE.blend -P hair_check.py -- HAIR OUT --head MESH [--attach A,B] [-
 
 HAIR is one Curves object or several, joined by commas. MESH is the skin the hair grows on. --attach names what hangs on
 the head, such as an earring: the origin of each object must be the point where it is fixed. --scalp names a vertex
-group that must be covered; without it the scalp is what the roots surround. A patch where the hair lies much flatter
+group that must be covered; without it the scalp is what the roots surround, which takes in the ears when tied hair goes
+round them: name the group then. A patch where the hair lies much flatter
 than on the rest of the head looks shaved: it fails too, unless --cut layered says the haircut wants that. Exit code 1
 when something fails.
 """
@@ -95,7 +96,7 @@ def main(hair, out, *flags):
     rng = np.random.default_rng(0)
     sample = lambda a, k: a[rng.choice(len(a), min(len(a), k), replace=False)]
     tall = head_height(v)
-    top = v[:, 2] > v[:, 2].max() - tall
+    top = np.where(v[:, 2] > v[:, 2].max() - tall)[0]  # the head without neck and shoulders
     v = v[top]
     faults, report = [], dict(mode="hair-check", height=tall, frames=frames)
 
@@ -108,7 +109,7 @@ def main(hair, out, *flags):
     pick = rng.choice(len(v), min(len(v), 9000), replace=False)
     if "--scalp" in opts:
         g = head.vertex_groups[opts["--scalp"]].index
-        scalp = np.array([any(w.group == g and w.weight > 0.5 for w in head.data.vertices[i].groups) for i in pick])
+        scalp = np.array([any(w.group == g and w.weight > 0.5 for w in head.data.vertices[top[i]].groups) for i in pick])
     else:
         scalp = surrounded(v[pick], grown[far < 0.03 * tall], 0.30 * tall)
     points = v[pick][scalp]

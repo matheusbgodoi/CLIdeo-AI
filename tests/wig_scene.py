@@ -52,6 +52,18 @@ data.points.foreach_set("position", patchy.astype("f4").ravel())
 bad = bpy.data.objects.new("Patchy", data)
 scene.collection.objects.link(bad)
 bad.parent, bad.hide_render = head, True
+# head and shoulders in one mesh, shoulders first, with the crown named: the check looks at the head only
+parts = [bpy.data.objects[n] for n in ("Shoulders", "Skull")]
+corners = [np.array([o.matrix_basis @ v.co for v in o.data.vertices]) for o in parts]
+faces = [[tuple(i + shift for i in f.vertices) for f in o.data.polygons] for o, shift in zip(parts, (0, len(corners[0])))]
+mesh = bpy.data.meshes.new("Bust")
+mesh.from_pydata(np.concatenate(corners).tolist(), [], faces[0] + faces[1])
+bust = bpy.data.objects.new("Bust", mesh)
+scene.collection.objects.link(bust)
+bust.hide_render = True
+high = np.concatenate(corners)[:, 2]
+bust.vertex_groups.new(name="Crown").add(np.where(high > 0.06)[0].tolist(), 1, "REPLACE")
+bust.vertex_groups.new(name="Chin").add(np.where((high < -0.06) & (np.arange(len(high)) >= len(corners[0])))[0].tolist(), 1, "REPLACE")
 for name, parent in (("Stud", head), ("Loose", None)):  # one earring in the ear, one that stays behind when the head turns
     o = bpy.data.objects.new(name, None)
     scene.collection.objects.link(o)

@@ -149,6 +149,8 @@ test("the check passes a wig that grows on the head and names a hole, a floating
   assert.match(hole, /scalp has no hair/);
   assert.match(loose, /Loose is not fixed/);
   assert.ok(report("faulty").bareAt[1] > 0, "the hole is at the back");
+  await style("hair-check", scene, "Wig", dir("crown"), "--head", "Bust", "--scalp", "Crown", "--frames", "1");
+  await assert.rejects(style("hair-check", scene, "Wig", dir("chin"), "--head", "Bust", "--scalp", "Chin", "--frames", "1"), /scalp has no hair/);
 });
 
 test("node groups, linked light, rig helpers and repairs", async () => {
