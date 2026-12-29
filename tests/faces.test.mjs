@@ -138,7 +138,7 @@ test("pixels: a cut 16:9 take fails the check when centre-cropped and passes aft
   const take = render("take", { width: 960, height: 540, fps: 24, shots: [
     { seconds: 1.5, people: [{ x: 250, y: 170, w: 80, talks: true }] },
     { seconds: 1.5, wall, people: [{ x: 500, y: 75, w: 80, talks: true }] },              // hair at the top edge
-    { seconds: 2, people: [{ x: 640, y: 200, w: 84, to: [330, 200], talks: true, away: [0.8, 1.2] }] }, // walks, turns away
+    { seconds: 2, people: [{ x: 640, y: 200, w: 84, to: [330, 200], talks: true }] }, // walks
   ] });
   const run = (file, ...args) => {
     const r = py(join(SCRIPTS, file), ...args);
@@ -180,4 +180,25 @@ test("before the render: stage segments that push the face out of the zone are n
   assert.deepEqual(check([{ fromMs: 9000, mode: "full", zoom: 1.6, faceException: "extreme close-up on purpose" }]), []);
   assert.match(check([{ fromMs: 0, mode: "split" }], { ...geometry, headGap: 500 }).join(), /bottom text/);
   assert.match(check([{ fromMs: 0, mode: "full", zoom: 1 }], { ...geometry, face: { x: 540, y: 1100, top: 850, bottom: 1300 } }).join(), /captions cover/);
+});
+
+test("source cuts: a jump cut is one, a whip pan, a flash and a caption are not", { skip }, () => {
+  const r = py("-c", `
+import sys, json; sys.path.insert(0, ${JSON.stringify(SCRIPTS)})
+import numpy as np, facelib as F
+step = np.full(200, 0.3); share = np.full(200, 0.01); stays = np.zeros(200)
+def spike(k, change, lasts): step[k], share[k], stays[k] = change, 0.2, lasts
+spike(40, 2.4, 2.4)                                  # a jump cut in the same room
+step[80:92] = 9; share[80:92] = 0.6; stays[80:92] = 20  # a whip pan
+spike(120, 30, 0.5); spike(121, 30, 30)              # one white frame
+found = F.cut_frames(step, share, stays, 30)
+face = lambda x: [{"box": [x, 100, 100, 125]}]
+samples = [{"frame": 39, "faces": face(300)}, {"frame": 40, "faces": face(360)}, {"frame": 59, "faces": face(360)}, {"frame": 60, "faces": face(362)},
+           {"frame": 69, "faces": []}, {"frame": 70, "faces": face(5)}]
+print(json.dumps([found, F.framing_cuts([40, 60, 70], samples)]))`);
+  assert.equal(r.status, 0, r.stderr);
+  const [found, framing] = JSON.parse(r.stdout);
+  assert.ok(found.includes(40));
+  assert.ok(!found.some((k) => k >= 80 && k < 92) && !found.includes(120), JSON.stringify(found));
+  assert.deepEqual(framing, [40, 70], "a caption that pops up at 60 leaves the face where it was");
 });

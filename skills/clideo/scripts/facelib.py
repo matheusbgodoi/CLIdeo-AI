@@ -35,9 +35,10 @@ TRACK_SPEED = 3.0            # face widths per second a tracked face may move be
 SAME_LOOK = 0.75             # colour-histogram overlap (head and clothes) of one person on both sides of a cut
 
 CUT_WIDTH = 96               # px, width of the grey frames compared to find cuts
-CUT_MIN_CHANGE = 3.0         # mean change in grey levels: a jump cut in one room changes about this much or more
-CUT_MIN_SHARE = 0.08         # ... over at least this share of the picture
-CUT_RATIO = 4.0              # ... and this many times the motion around it (a whip pan stays high for many frames)
+CUT_MIN_CHANGE = 1.0         # mean change in grey levels; a jump cut against a plain wall changes little
+CUT_MIN_SHARE = 0.02         # ... over at least this share of the picture
+CUT_RATIO = 3.0              # ... and this many times the motion around it (a whip pan stays high for many frames)
+SAME_PLACE = 0.12            # face widths: a "cut" that leaves the face where it was needs no new framing
 
 # Platform interfaces in 1080x1920 pixels, the same numbers as SAFE_ZONE_PRESETS in
 # engine/remotion/clideo/lib/safeZones.ts (tests/faces.test.mjs compares them). `sides` tells whether the
@@ -226,12 +227,27 @@ def cut_frames(step, share, stays, fps):
         k = int(k)
         around = np.r_[step[max(1, k - half):max(1, k - 1)], step[k + 2:k + half]]
         motion = float(np.percentile(around, 80)) if len(around) else 0.0
-        if step[k] < CUT_RATIO * (motion + 0.4) or step[k] < step[max(0, k - 3):k + 4].max():
+        if step[k] < CUT_RATIO * (motion + 0.2) or step[k] < step[max(0, k - 3):k + 4].max():
             continue
         if k < n - 2 and stays[k] < 0.6 * step[k]:
             continue
         cuts.append(k)
     return cuts
+
+
+def framing_cuts(cuts, samples):
+    """The cuts that matter to a camera following a face: not a flash, a caption or a lamp that left it in place."""
+    at = {s["frame"]: s["faces"] for s in samples}
+    largest = lambda faces: max(faces, key=lambda f: f["box"][2] * f["box"][3])["box"]
+    out = []
+    for c in cuts:
+        if at.get(c - 1) and at.get(c):
+            (ax, ay, aw, ah), (bx, by, bw, bh) = largest(at[c - 1]), largest(at[c])
+            moved = max(abs(ax + aw / 2 - bx - bw / 2), abs(ay + ah / 2 - by - bh / 2), abs(aw - bw))
+            if moved < SAME_PLACE * aw:
+                continue
+        out.append(c)
+    return out
 
 
 def shots_of(det):
@@ -354,7 +370,7 @@ def detect(path, info, detect_fps, min_score, cuts=(), speech=True):
     dec.wait()
     last = samples[-1]["frame"] if samples else 0
     return {"source": str(path), "width": W, "height": H, "fps": info["fps"], "fps_value": info["fps_value"],
-            "frames": max(info["frames"], last + 1), "detect_step": step, "cuts": sorted(cuts), "samples": samples}
+            "frames": max(info["frames"], last + 1), "detect_step": step, "cuts": framing_cuts(sorted(cuts), samples), "samples": samples}
 
 
 def load_detections(file):

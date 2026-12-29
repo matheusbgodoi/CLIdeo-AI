@@ -218,10 +218,13 @@ def build_path(det, opts):
         if boxes:
             limit = opts.max_zoom if auto else 1.0
             shot["height"], shot["fit"] = punch_in(boxes, W, H, full, area, limit) if area else (full[1], "in-frame")
-            if shot["fit"] == "tight" and opts.fill:   # no room above the head: add some, under the platform's top bar
-                shot["headroom"] = HEADROOM * area["top"]
-                shot["height"], shot["fit"] = punch_in(boxes, W, H, full, area, limit, shot["headroom"])
-                shot["head"] = [round(min(b[0] - 0.4 * b[2] for b in boxes)), round(max(b[0] + 1.4 * b[2] for b in boxes))]
+            if area and opts.fill and shot["fit"] != ("above-captions" if opts.captions else "safe"):
+                # no room above the head: when that is what is missing, add some under the platform's top bar
+                headroom = HEADROOM * area["top"]
+                height, fit = punch_in(boxes, W, H, full, area, limit, headroom)
+                if fit != shot["fit"]:
+                    shot.update(height=height, fit=fit, headroom=headroom)
+                    shot["head"] = [round(min(b[0] - 0.4 * b[2] for b in boxes)), round(max(b[0] + 1.4 * b[2] for b in boxes))]
         shots.append(shot)
     share_zoom(shots)
 
