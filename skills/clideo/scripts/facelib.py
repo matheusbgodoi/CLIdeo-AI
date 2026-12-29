@@ -52,7 +52,8 @@ PLATFORM_ALIASES = {"instagram-reels": "reels", "youtube-shorts": "shorts", "all
 PLATFORMS = [*ZONES, "none"]
 CAPTION_BAND = (920, 1000)   # one running caption card on the fixed baseline (layouts.md section 2)
 UI_TOLERANCE = 40            # px of forehead or chin that may enter a platform zone (layouts.md: hairline >= 380 for 420)
-CAPTION_TOLERANCE = 20       # px of chin that may touch the caption band
+CAPTION_TOLERANCE = 25       # px of chin that may touch the caption band
+PLAN_SLACK = 0.4             # reframe plans with this share of the tolerance, so detector noise stays inside it
 
 
 def platform_name(value):
@@ -80,6 +81,62 @@ def is_vertical(width, height):
 def ffmpeg_threads():
     n = os.environ.get("CLIDEO_THREADS")
     return ["-threads", n] if n else []
+
+
+# ---------------------------------------------------------------- where a face may sit
+
+def safe_area(platform, captions):
+    """Where a face may sit, as fractions of a 9:16 output: the platform zone, its button rail and the captions'
+    top. None without a platform."""
+    if platform == "none":
+        return None
+    z = ZONES[platform]
+    return {"top": z["top"] / 1920, "bottom": z["bottom"] / 1920, "left": z["left"] / 1080, "right": z["right"] / 1080,
+            "rail_top": z["rail_top"] / 1920, "rail_left": z["rail_left"] / 1080,
+            "captions": captions[0] / 1920 if captions else None}
+
+
+def punch_in(boxes, W, H, full, area, max_zoom, headroom=0.0):
+    """Crop height that lets the whole face sit in the safe area on nearly every sample, and which area that is.
+
+    The crop cannot leave the source, so a face near the source's edge needs a tighter crop to get away from
+    the output's edge, and a big face needs a wide one. `headroom` is the share of the output's height that may
+    be added above the source. Returns (height, "above-captions" | "safe" | "tight")."""
+    fw, fh = full
+    ratio = fw / fh
+    x0, y0, w, h = np.array(boxes, float).T
+    x1, y1 = x0 + w, y0 + h
+    slack = PLAN_SLACK * UI_TOLERANCE / 1920
+    tightest = fh / max_zoom
+    fits = []
+    limits = [("safe", area["bottom"] + slack)]
+    if area["captions"]:
+        limits.insert(0, ("above-captions", area["captions"] + PLAN_SLACK * CAPTION_TOLERANCE / 1920))
+    for name, bottom in limits:
+        top = area["top"] - slack
+        left = max(0.0, area["left"] - slack)
+        beside_rail = bottom > area["rail_top"] and top + np.percentile(h, 95) / fh > area["rail_top"]
+        right = min(1.0, (area["rail_left"] if beside_rail else area["right"]) + slack)
+        smallest = np.percentile(np.maximum(h / (bottom - top), w / ratio / (right - left)), 95)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            rooms = [np.where(top > headroom, np.maximum(y0, 1) / max(top - headroom, 1e-9), np.inf), np.maximum(H - y1, 1) / (1 - bottom),
+                     np.where(left > 0, np.maximum(x0, 1) / max(left, 1e-9) / ratio, np.inf),
+                     np.maximum(W - x1, 1) / max(1 - right, 1e-9) / ratio]
+        largest = min(fh, *(np.percentile(r, 5) for r in rooms))
+        if max(smallest, tightest) <= largest:
+            # a little tighter than the limit when there is room: the detector's box moves a few pixels
+            return (largest if largest >= fh else max(smallest, tightest, 0.98 * largest)), name
+        fits.append(smallest)
+    # no crop makes it safe: a face too big for the area keeps the full height, one at the edge gets what the zoom allows
+    return min(fh, max(min(fits), tightest)), "tight"
+
+
+def face_limits(lo_edge, hi_edge, span, near, far, near_slack=1.0, far_slack=1.0):
+    """Range of crop positions (lowest, highest) that keep [lo_edge, hi_edge] between near and far of the span.
+    A face larger than that overflows both ends, in proportion to the slack each end allows."""
+    lowest, highest = hi_edge - far * span, lo_edge - near * span
+    split = lowest - (lowest - highest) * far_slack / (near_slack + far_slack)
+    return np.where(lowest > highest, split, lowest), np.where(lowest > highest, split, highest)
 
 
 # ---------------------------------------------------------------- media

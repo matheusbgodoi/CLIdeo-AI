@@ -40,14 +40,15 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from facelib import (  # noqa: E402
-    CAPTION_TOLERANCE, PLATFORM_ALIASES, PLATFORMS, UI_TOLERANCE, ZONES, detect, eye_point, ffmpeg_threads, find_cuts,
-    import_cv2, load_detections, parse_band, platform_name, probe, select_subject, shots_of)
+    CAPTION_TOLERANCE, PLAN_SLACK, PLATFORM_ALIASES, PLATFORMS, UI_TOLERANCE, detect, eye_point, face_limits,
+    ffmpeg_threads, find_cuts, import_cv2, load_detections, parse_band, platform_name, probe, punch_in, safe_area,
+    select_subject, shots_of)
 
 NOISE_SIGMA_S = 0.15         # denoise the detector before the dead zone
 MIN_HOLD_S = 0.5             # shorter holds become follow segments (continuous motion)
 EXCURSION_S = 0.7            # leaving the dead zone for less than this does not end a hold
 CLAMP_SIGMA_S = 0.08         # soften the corners the keep-in-frame clamp introduces
-PLAN_SLACK = 0.7             # plan with this share of the tolerance `clideo faces` allows, so noise stays inside it
+HEADROOM = 0.75              # share of the platform's top bar that may be filled above a take with no room over the head
 SAME_ZOOM = 1.10             # neighbouring shots whose zooms differ by less than this share one
 
 
@@ -103,51 +104,6 @@ def crop_size(W, H, aspect, zoom):
     return even(cw), even(ch)
 
 
-def safe_area(opts):
-    """Where a face may sit, as fractions of the output: {"left", "top", "right", "bottom"} of the platform zone,
-    the captions' top, and the button rail. None when the output has no platform zone."""
-    if opts.platform == "none" or opts.aspect != "9:16":
-        return None
-    z = ZONES[opts.platform]
-    return {"top": z["top"] / 1920, "bottom": z["bottom"] / 1920, "left": z["left"] / 1080, "right": z["right"] / 1080,
-            "rail_top": z["rail_top"] / 1920, "rail_left": z["rail_left"] / 1080,
-            "captions": opts.captions[0] / 1920 if opts.captions else None}
-
-
-def punch_in(boxes, W, H, full, area, max_zoom):
-    """Crop height that lets the whole face sit in the safe area on nearly every sample, and which area that is.
-
-    The crop cannot leave the source, so a face near the source's edge needs a tighter crop to get away from
-    the output's edge, and a big face needs a wide one. Returns (height, "above-captions" | "safe" | "tight")."""
-    fw, fh = full
-    ratio = fw / fh
-    x0, y0, w, h = np.array(boxes, float).T
-    x1, y1 = x0 + w, y0 + h
-    slack = PLAN_SLACK * UI_TOLERANCE / 1920
-    tightest = fh / max_zoom
-    fits = []
-    limits = [("safe", area["bottom"] + slack)]
-    if area["captions"]:
-        limits.insert(0, ("above-captions", area["captions"] + PLAN_SLACK * CAPTION_TOLERANCE / 1920))
-    for name, bottom in limits:
-        top = area["top"] - slack
-        left = max(0.0, area["left"] - slack)
-        beside_rail = bottom > area["rail_top"] and top + np.percentile(h, 95) / fh > area["rail_top"]
-        right = min(1.0, (area["rail_left"] if beside_rail else area["right"]) + slack)
-        smallest = np.percentile(np.maximum(h / (bottom - top), w / ratio / (right - left)), 95)
-        with np.errstate(divide="ignore", invalid="ignore"):
-            rooms = [np.where(top > 0, np.maximum(y0, 1) / top, np.inf), np.maximum(H - y1, 1) / (1 - bottom),
-                     np.where(left > 0, np.maximum(x0, 1) / max(left, 1e-9) / ratio, np.inf),
-                     np.maximum(W - x1, 1) / max(1 - right, 1e-9) / ratio]
-        largest = min(fh, *(np.percentile(r, 5) for r in rooms))
-        if max(smallest, tightest) <= largest:
-            # a little tighter than the limit when there is room: the detector's box moves a few pixels
-            return (largest if largest >= fh else max(smallest, tightest, 0.98 * largest)), name
-        fits.append(smallest)
-    # no crop makes it safe: a face too big for the area keeps the full height, one at the edge gets what the zoom allows
-    return min(fh, max(min(fits), tightest)), "tight"
-
-
 def share_zoom(shots):
     """Neighbouring shots that need nearly the same crop get the tighter of the two: no tiny size jump at the cut."""
     for a, b in [*zip(shots, shots[1:]), *reversed([*zip(shots, shots[1:])])]:
@@ -158,19 +114,11 @@ def share_zoom(shots):
             a["height"] = b["height"] = low
 
 
-def face_limits(lo_edge, hi_edge, span, near, far, near_slack=1.0, far_slack=1.0):
-    """Range of crop positions (lowest, highest) that keep [lo_edge, hi_edge] between near and far of the span.
-    A face larger than that overflows both ends, in proportion to the slack each end allows."""
-    lowest, highest = hi_edge - far * span, lo_edge - near * span
-    split = lowest - (lowest - highest) * far_slack / (near_slack + far_slack)
-    return np.where(lowest > highest, split, lowest), np.where(lowest > highest, split, highest)
-
-
-def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone):
-    """Crop positions of one shot (frames first..last-1)."""
+def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone, headroom):
+    """Crop positions of one shot (frames first..last-1). y may go down to -headroom (a share of the crop)."""
     W, H, fps, n = det["width"], det["height"], det["fps_value"], last - first
     cw, ch = crop
-    centre = ((W - cw) / 2, (H - ch) / 2)
+    centre, highest = ((W - cw) / 2, (H - ch) / 2), -headroom * ch
     inside = [i for i, s in enumerate(det["samples"]) if first <= s["frame"] < last]
     frames = [det["samples"][i]["frame"] for i in inside]
     faces = [chosen[i] for i in inside]
@@ -187,7 +135,7 @@ def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone):
         window = {"y": (area["top"], bottom, ui, captions if above else ui)}
         def beside(y, face_bottom):
             """The x window of a face whose bottom lands at this height: narrower next to the button rail."""
-            low = (face_bottom - np.clip(y, 0, H - ch)) / ch > area["rail_top"]
+            low = (face_bottom - np.clip(y, highest, H - ch)) / ch > area["rail_top"]
             return area["left"], np.where(low, area["rail_left"], area["right"]), ui, ui
 
     # per-sample target in crop coordinates: face centred, eye line at face_y unless the whole face needs another height
@@ -212,7 +160,10 @@ def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone):
         x, y = ex - cw / 2, ey - opts.face_y * ch
         if window:
             bx, by, bw, bh = face["box"]
-            y = float(np.clip(y, *face_limits(by, by + bh, ch, *window["y"])))
+            lo, hi = face_limits(by, by + bh, ch, *window["y"])
+            y = float(np.clip(y, lo, hi))
+            if y < 0:                         # above the source: no more added picture than the face needs
+                y = float(max(lo, min(0.0, hi)))
             x = float(np.clip(x, *face_limits(bx, bx + bw, cw, *beside(y, by + bh))))
         tx.append(x), ty.append(y), boxes.append(tuple(face["box"])), real.append(is_real)
 
@@ -227,8 +178,8 @@ def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone):
     min_hold, excursion = max(2, int(round(MIN_HOLD_S * fps))), int(round(EXCURSION_S * fps))
     out, hold_count = [], 0
     for axis, target, edge, size, span, full in (("y", interp(ty), by, bh, ch, H), ("x", interp(tx), bx, bw, cw, W)):
-        limit = full - span
-        if limit <= 0:
+        limit, floor = full - span, highest if axis == "y" else 0.0
+        if limit <= floor:
             out.append(np.zeros(n))
             continue
         if n < min_hold:
@@ -249,7 +200,7 @@ def shot_path(det, chosen, first, last, crop, fit, area, opts, deadzone):
             path = gaussian(clamped, CLAMP_SIGMA_S * fps)
             # the softened corners may lag behind a very fast move: never let them cut the face
             path = np.where(seen, np.clip(path, *face_limits(edge, edge + size, span, 0.0, 1.0)), path)
-        out.append(np.clip(path, 0, limit))
+        out.append(np.clip(path, floor, limit))
     return out[1], out[0], hold_count
 
 
@@ -257,7 +208,7 @@ def build_path(det, opts):
     W, H, fps, n = det["width"], det["height"], det["fps_value"], det["frames"]
     auto = opts.zoom == "auto"
     full = crop_size(W, H, opts.aspect, 1.0 if auto else opts.zoom)
-    area = safe_area(opts)
+    area = safe_area(opts.platform, opts.captions) if opts.aspect == "9:16" else None
     chosen, switches = select_subject(det, opts.subject, opts.hold, opts.switch_after)
 
     shots = []
@@ -267,6 +218,10 @@ def build_path(det, opts):
         if boxes:
             limit = opts.max_zoom if auto else 1.0
             shot["height"], shot["fit"] = punch_in(boxes, W, H, full, area, limit) if area else (full[1], "in-frame")
+            if shot["fit"] == "tight" and opts.fill:   # no room above the head: add some, under the platform's top bar
+                shot["headroom"] = HEADROOM * area["top"]
+                shot["height"], shot["fit"] = punch_in(boxes, W, H, full, area, limit, shot["headroom"])
+                shot["head"] = [round(min(b[0] - 0.4 * b[2] for b in boxes)), round(max(b[0] + 1.4 * b[2] for b in boxes))]
         shots.append(shot)
     share_zoom(shots)
 
@@ -278,7 +233,8 @@ def build_path(det, opts):
         shot["crop"] = {"w": cw, "h": ch}
         shot["zoom"] = round(H / ch, 3)
         deadzone = opts.deadzone if opts.deadzone is not None else round(0.10 * cw)
-        sx, sy, count = shot_path(det, chosen, shot["from"], shot["to"], (cw, ch), shot["fit"], area, opts, deadzone)
+        sx, sy, count = shot_path(det, chosen, shot["from"], shot["to"], (cw, ch), shot["fit"], area, opts, deadzone,
+                                  shot.get("headroom", 0.0))
         x.append(sx), y.append(sy)
         holds += count
     x, y = np.concatenate(x), np.concatenate(y)
@@ -383,6 +339,10 @@ def render(src, out, path, info, crf, preset):
     crops = [None] * len(path["x"])
     for shot in path["shots"]:
         crops[shot["from"]:shot["to"]] = [(shot["crop"]["w"], shot["crop"]["h"])] * (shot["to"] - shot["from"])
+    heads = {}   # frame -> columns the head covers, for the picture added above it
+    for shot in path["shots"]:
+        if shot.get("head"):
+            heads.update(dict.fromkeys(range(shot["from"], shot["to"]), shot["head"]))
     xs, ys = np.asarray(path["x"], float), np.asarray(path["y"], float)
     dec = subprocess.Popen(
         ["ffmpeg", "-v", "error", *ffmpeg_threads(), "-i", str(src), "-map", "0:v:0", "-vf", f"fps={path['fps']}",
@@ -409,13 +369,32 @@ def render(src, out, path, info, crf, preset):
         frame = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
         i = min(count, len(xs) - 1)  # decoder gave a frame more than probed: hold the last crop
         cw, ch = crops[i]
-        enc.stdin.write(crop_frame(cv2, frame, xs[i], ys[i], cw, ch, ow, oh, ow / cw, interp).tobytes())
+        y = ys[i]
+        if y < 0:
+            pad = math.ceil(-y) + 2
+            frame, y = add_headroom(cv2, frame, pad, heads.get(i)), y + pad
+        enc.stdin.write(crop_frame(cv2, frame, xs[i], y, cw, ch, ow, oh, ow / cw, interp).tobytes())
         count += 1
     enc.stdin.close()
     dec.wait()
     if enc.wait() != 0:
         sys.exit("encoder failed")
     return count
+
+
+def add_headroom(cv2, frame, pad, head):
+    """Continue the top edge of the picture upwards, softer the further it goes. The columns of a head that
+    touches the edge are bridged with the wall on both sides, so the hair is not smeared."""
+    edge = frame[:4].mean(axis=0, keepdims=True).astype(np.float32)
+    if head:
+        a, b = max(0, int(head[0])), min(frame.shape[1] - 1, int(head[1]))
+        left, right = edge[0, a if a > 0 else b], edge[0, b if b < frame.shape[1] - 1 else a]
+        u = np.linspace(0, 1, b - a + 1, dtype=np.float32)[:, None]
+        edge[0, a:b + 1] = left * (1 - u) + right * u
+    edge = cv2.GaussianBlur(edge, (0, 0), 3)
+    wide = cv2.GaussianBlur(edge, (0, 0), frame.shape[1] / 40)
+    mix = np.linspace(1, 0, pad, dtype=np.float32)[:, None, None] ** 0.5
+    return np.vstack([(wide * mix + edge * (1 - mix)).round().astype(np.uint8), frame])
 
 
 def crop_frame(cv2, frame, x, y, cw, ch, ow, oh, s, interp):
@@ -460,6 +439,8 @@ def parse_args(argv=None):
     ap.add_argument("--hold", type=float, default=1.0, help="seconds to hold the framing on a lost face")
     ap.add_argument("--bridge", type=float, default=4.0,
                     help="a face lost for up to this many seconds inside a shot keeps its framing until it is back")
+    ap.add_argument("--no-fill", dest="fill", action="store_false",
+                    help="never add picture above a take that has no room over the head")
     ap.add_argument("--no-cuts", action="store_true", help="treat the source as one shot")
     ap.add_argument("--detect-fps", type=float, default=5.0)
     ap.add_argument("--min-score", type=float, default=0.7, help="YuNet confidence threshold")
@@ -526,7 +507,7 @@ def main(argv=None):
         Path(out_json).write_text(json.dumps(path))
         report["path"] = out_json
     report.update(crop=path["crop"], output_size=path["output"], frames=path["frames"],
-                  shots=[{k: s[k] for k in ("from", "to", "zoom", "fit") if k in s} for s in path["shots"]],
+                  shots=[{k: s[k] for k in ("from", "to", "zoom", "fit", "headroom") if k in s} for s in path["shots"]],
                   stats=path.get("stats"))
     if not args.path_only:
         started = time.time()
